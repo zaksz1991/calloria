@@ -34,6 +34,7 @@ import { calloriaAgentDeskMobileV8150Plugin } from './build/calloria-agent-desk-
 import { calloriaAgentDeskMobileV8151Plugin } from './build/calloria-agent-desk-mobile-v8151.mjs';
 import { calloriaCaseCrmMobileV8152Plugin } from './build/calloria-case-crm-mobile-v8152.mjs';
 import { calloriaKnowledgeOperationsMobileV8154Plugin } from './build/calloria-knowledge-operations-mobile-v8154.mjs';
+import { calloriaWorkforceControlMobileV8155Plugin } from './build/calloria-workforce-control-mobile-v8155.mjs';
 
 export default defineConfig({
   base: '/',
@@ -85,7 +86,9 @@ export default defineConfig({
     // v8.15.2 adds mobile navigation and list/detail flows to Case Desk + Customer 360.
     calloriaCaseCrmMobileV8152Plugin(),
     // v8.15.4 adds mobile navigation and a list/editor flow to Knowledge Operations.
-    calloriaKnowledgeOperationsMobileV8154Plugin()
+    calloriaKnowledgeOperationsMobileV8154Plugin(),
+    // v8.15.5 makes the existing Workforce Control screen usable on phones.
+    calloriaWorkforceControlMobileV8155Plugin()
   ],
   build: {
     outDir: 'dist',

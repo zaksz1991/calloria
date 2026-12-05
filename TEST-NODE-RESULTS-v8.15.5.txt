@@ -1,0 +1,84 @@
+TAP version 13
+# [calloria-workforce-control-mobile-v8155] Workforce Control mobile layer ready for workforce.html.
+# [calloria-workforce-control-mobile-v8155] Workforce Control mobile layer ready for workforce.html.
+# Subtest: v8.15.5 plugin publishes the expected page and asset contract
+ok 1 - v8.15.5 plugin publishes the expected page and asset contract
+  ---
+  duration_ms: 1.001621
+  type: 'test'
+  ...
+# Subtest: Vite integration config has unique plugins in required order
+ok 2 - Vite integration config has unique plugins in required order
+  ---
+  duration_ms: 5.784746
+  type: 'test'
+  ...
+# Subtest: plugin rejects an incorrect plugin order
+ok 3 - plugin rejects an incorrect plugin order
+  ---
+  duration_ms: 4.271849
+  type: 'test'
+  ...
+# Subtest: plugin rejects duplicate integration plugin registration
+ok 4 - plugin rejects duplicate integration plugin registration
+  ---
+  duration_ms: 2.305925
+  type: 'test'
+  ...
+# Subtest: plugin requires public-root URLs
+ok 5 - plugin requires public-root URLs
+  ---
+  duration_ms: 1.858005
+  type: 'test'
+  ...
+# Subtest: plugin requires the workforce HTML Rollup entry
+ok 6 - plugin requires the workforce HTML Rollup entry
+  ---
+  duration_ms: 2.761399
+  type: 'test'
+  ...
+# Subtest: page-scoped transform injects one CSS and one runtime asset
+ok 7 - page-scoped transform injects one CSS and one runtime asset
+  ---
+  duration_ms: 1.015422
+  type: 'test'
+  ...
+# Subtest: page-scoped transform does not touch other HTML entries
+ok 8 - page-scoped transform does not touch other HTML entries
+  ---
+  duration_ms: 0.154174
+  type: 'test'
+  ...
+# Subtest: transform is idempotent when the marker attributes already exist
+ok 9 - transform is idempotent when the marker attributes already exist
+  ---
+  duration_ms: 0.274409
+  type: 'test'
+  ...
+# Subtest: workforce plugin validates dynamic six-column roster rendering and protected activity actions
+ok 10 - workforce plugin validates dynamic six-column roster rendering and protected activity actions
+  ---
+  duration_ms: 3.760641
+  type: 'test'
+  ...
+# Subtest: CSS and runtime are present and runtime avoids replacing workbench handlers
+ok 11 - CSS and runtime are present and runtime avoids replacing workbench handlers
+  ---
+  duration_ms: 0.508996
+  type: 'test'
+  ...
+# Subtest: root Vite config registers Workforce after Knowledge Operations and retains the case build-gate fix
+ok 12 - root Vite config registers Workforce after Knowledge Operations and retains the case build-gate fix
+  ---
+  duration_ms: 0.270767
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.816495

@@ -1,0 +1,472 @@
+{
+  "total": 93,
+  "passed": 93,
+  "failed": 0,
+  "results": [
+    {
+      "name": "phone-320: no page horizontal overflow",
+      "passed": true,
+      "detail": "320x740"
+    },
+    {
+      "name": "phone-320: menu toggle visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: nav initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: menu opens and aria state updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: open menu has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: Escape closes nav and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: activity controls meet touch size",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: roster converted into labeled cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: roster labels match source headings",
+      "passed": true,
+      "detail": "['Staff account', 'Department', 'Shift', 'Attendance', 'Current activity', 'Adherence']"
+    },
+    {
+      "name": "phone-320: rerendered roster receives labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: rerendered roster has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: shift dialog opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: shift dialog remains within viewport",
+      "passed": true,
+      "detail": "{'x': 5, 'y': 59.203125, 'width': 310, 'height': 680.796875}"
+    },
+    {
+      "name": "phone-320: dialog fields stack within width",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: shift dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 669.953125, 'width': 308, 'height': 71}"
+    },
+    {
+      "name": "phone-320: dialog has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: no page horizontal overflow",
+      "passed": true,
+      "detail": "360x800"
+    },
+    {
+      "name": "phone-360: menu toggle visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: nav initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: menu opens and aria state updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: open menu has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: Escape closes nav and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: activity controls meet touch size",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: roster converted into labeled cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: roster labels match source headings",
+      "passed": true,
+      "detail": "['Staff account', 'Department', 'Shift', 'Attendance', 'Current activity', 'Adherence']"
+    },
+    {
+      "name": "phone-360: rerendered roster receives labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: rerendered roster has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: shift dialog opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: shift dialog remains within viewport",
+      "passed": true,
+      "detail": "{'x': 5, 'y': 64, 'width': 350, 'height': 736}"
+    },
+    {
+      "name": "phone-360: dialog fields stack within width",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: shift dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 729.75, 'width': 348, 'height': 71}"
+    },
+    {
+      "name": "phone-360: dialog has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: no page horizontal overflow",
+      "passed": true,
+      "detail": "390x844"
+    },
+    {
+      "name": "phone-390: menu toggle visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: nav initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: menu opens and aria state updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: open menu has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: Escape closes nav and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: activity controls meet touch size",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: roster converted into labeled cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: roster labels match source headings",
+      "passed": true,
+      "detail": "['Staff account', 'Department', 'Shift', 'Attendance', 'Current activity', 'Adherence']"
+    },
+    {
+      "name": "phone-390: rerendered roster receives labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: rerendered roster has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: shift dialog opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: shift dialog remains within viewport",
+      "passed": true,
+      "detail": "{'x': 5, 'y': 67.53125, 'width': 380, 'height': 776.46875}"
+    },
+    {
+      "name": "phone-390: dialog fields stack within width",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: shift dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 773.28125, 'width': 378, 'height': 71}"
+    },
+    {
+      "name": "phone-390: dialog has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: no page horizontal overflow",
+      "passed": true,
+      "detail": "430x932"
+    },
+    {
+      "name": "phone-430: menu toggle visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: nav initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: menu opens and aria state updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: open menu has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: Escape closes nav and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: activity controls meet touch size",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: roster converted into labeled cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: roster labels match source headings",
+      "passed": true,
+      "detail": "['Staff account', 'Department', 'Shift', 'Attendance', 'Current activity', 'Adherence']"
+    },
+    {
+      "name": "phone-430: rerendered roster receives labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: rerendered roster has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: shift dialog opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: shift dialog remains within viewport",
+      "passed": true,
+      "detail": "{'x': 5, 'y': 74.5625, 'width': 420, 'height': 857.4375}"
+    },
+    {
+      "name": "phone-430: dialog fields stack within width",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: shift dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 861.3125, 'width': 418, 'height': 71}"
+    },
+    {
+      "name": "phone-430: dialog has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: no page horizontal overflow",
+      "passed": true,
+      "detail": "844x390"
+    },
+    {
+      "name": "landscape-844: desktop menu toggle hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: desktop navigation visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: desktop roster retains tabular layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: no page horizontal overflow",
+      "passed": true,
+      "detail": "768x1024"
+    },
+    {
+      "name": "tablet-768: desktop menu toggle hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: desktop navigation visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: desktop roster retains tabular layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-960: no page horizontal overflow",
+      "passed": true,
+      "detail": "960x800"
+    },
+    {
+      "name": "desktop-960: desktop menu toggle hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-960: desktop navigation visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-960: desktop roster retains tabular layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-960: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: no page horizontal overflow",
+      "passed": true,
+      "detail": "1024x768"
+    },
+    {
+      "name": "desktop-1024: desktop menu toggle hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: desktop navigation visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: desktop roster retains tabular layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: no page horizontal overflow",
+      "passed": true,
+      "detail": "1280x800"
+    },
+    {
+      "name": "desktop-1280: desktop menu toggle hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: desktop navigation visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: desktop roster retains tabular layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: no browser runtime errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

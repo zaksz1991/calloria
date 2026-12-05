@@ -1,0 +1,11 @@
+FLOORSHIFT 3D v8.15.5 verification results
+
+Node integration tests: 12 passed, 0 failed.
+Chromium browser fixture checks: 93 passed, 0 failed across 9 viewports (320, 360, 390, 430, 844x390, 768, 960, 1024, 1280).
+JavaScript syntax: passed for Vite config, new Vite plugin and browser runtime.
+CSS parse: 0 parser errors (including nested @media declaration blocks).
+ZIP integrity: checked after packaging.
+
+Browser checks cover responsive nav states, focus restoration, no page-level horizontal overflow, activity-button touch height, roster field labels before and after dynamic row replacement, desktop table restoration, shift dialog viewport fit, stacked fields, sticky action reachability and browser runtime errors.
+
+The browser page is a synthetic fixture based on the inspected source structure, not the live production page. No full-repository Vite production build, GitHub Actions run, Vercel deployment, authenticated Supabase workflow, or physical Android/iPhone test was performed.
