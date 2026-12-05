@@ -16,13 +16,15 @@ const MARKER = 'data-calloria-organization-admin-mobile-v8168';
 const HTML_CONTRACTS = [
   'id="viewRoot"', 'data-view="organization"', 'aria-label="Organisation administration"'
 ];
-const MAIN_CONTRACTS = [
-  'function renderOrganizationWorkspace()', 'function renderCloudOrganizationWorkspace(cloud)',
-  'class="org-grid"', 'class="org-summary-grid"', 'class="org-member-list"',
-  'class="org-member-actions"', 'class="org-form-grid"', 'class="org-policy-grid"',
-  'class="org-role-table"', 'class="org-audit-list"', 'class="org-audit-row"',
-  'class="cloud-tenant-banner"',
-  'class="cloud-local-progress-note"', 'class="org-security-note"'
+const MAIN_FUNCTION_CONTRACTS = [
+  'function renderOrganizationWorkspace()',
+  'function renderCloudOrganizationWorkspace(cloud)'
+];
+const MAIN_CLASS_CONTRACTS = [
+  'org-grid', 'org-summary-grid', 'org-member-list', 'org-member-actions',
+  'org-form-grid', 'org-policy-grid', 'org-role-table', 'org-audit-list',
+  'org-audit-row', 'cloud-tenant-banner', 'cloud-local-progress-note',
+  'org-security-note'
 ];
 const BASE_STYLE_CONTRACTS = [
   '.org-grid{', '.org-role-table{min-width:570px}', '.org-member-list{',
@@ -46,6 +48,32 @@ function requireContracts(source, contracts, label) {
   }
 }
 
+/**
+ * Extract static class tokens from HTML strings and template literals. A class
+ * may be one token among several, e.g. class="grid two org-grid". The old
+ * validator incorrectly required the entire class attribute to equal a token.
+ * Dynamic template expressions are removed before tokenising so conditions do
+ * not masquerade as class names.
+ */
+function extractClassTokens(source) {
+  const tokens = new Set();
+  const attributePattern = /\bclass\s*=\s*([\"'`])([\s\S]*?)\1/g;
+  for (const match of source.matchAll(attributePattern)) {
+    const staticValue = match[2].replace(/\$\{[\s\S]*?\}/g, ' ');
+    for (const token of staticValue.split(/\s+/).filter(Boolean)) tokens.add(token);
+  }
+  return tokens;
+}
+
+function requireClassTokens(source, contracts, label) {
+  const available = extractClassTokens(source);
+  for (const token of contracts) {
+    if (!available.has(token)) {
+      throw new Error(`[${PLUGIN_NAME}] ${label} no longer contains required class token: ${token}.`);
+    }
+  }
+}
+
 export function calloriaOrganizationAdminMobileV8168Plugin() {
   return {
     name: PLUGIN_NAME,
@@ -65,7 +93,8 @@ export function calloriaOrganizationAdminMobileV8168Plugin() {
       const html = requireFile(resolveFile(root, input[ENTRY_KEY]), ENTRY_FILE);
       requireContracts(html, HTML_CONTRACTS, ENTRY_FILE);
       const main = requireFile(resolveFile(root, 'js/main.js'), 'organisation workspace renderer');
-      requireContracts(main, MAIN_CONTRACTS, 'js/main.js');
+      requireContracts(main, MAIN_FUNCTION_CONTRACTS, 'js/main.js');
+      requireClassTokens(main, MAIN_CLASS_CONTRACTS, 'js/main.js');
       const styles = requireFile(resolveFile(root, 'styles.css'), 'organisation base styles');
       requireContracts(styles, BASE_STYLE_CONTRACTS, 'styles.css');
       const publicDir = config.publicDir

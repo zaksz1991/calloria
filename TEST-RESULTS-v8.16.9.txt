@@ -1,0 +1,26 @@
+FLOORSHIFT 3D v8.16.9 — Node regression test results
+
+Suite: tests/organization-admin-class-token-contract-v8169.test.mjs
+Tests: 13
+Passed: 13
+Failed: 0
+Skipped: 0
+
+Coverage:
+- Accept production class="grid two org-grid" markup.
+- Accept production class="ops-summary-grid org-summary-grid" markup.
+- Validate all required organisation class tokens.
+- Reject genuinely missing static classes.
+- Recognise double-, single- and backtick-quoted attributes.
+- Ignore dynamic ${...} expressions as static class evidence.
+- Reject missing renderer functions.
+- Preserve core simulator plugin uniqueness and ordering checks.
+- Preserve root Vite base requirement.
+- Preserve required stylesheet asset check.
+- Preserve HTML stylesheet injection and idempotency.
+
+Syntax: replacement plugin passed node --check.
+Syntax: regression test passed node --check.
+ZIP: archive integrity passed.
+
+The full Vite production build and Vercel deployment have not been run from this hotfix workspace.

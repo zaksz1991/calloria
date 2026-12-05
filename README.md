@@ -1,17 +1,32 @@
-# FLOORSHIFT 3D v8.16.8 — Organisation Administration Mobile Upgrade
+# FLOORSHIFT 3D v8.16.9 — Organisation Admin Build-Gate Hotfix
 
-This is a cumulative, targeted source overlay for the Organisation administration view inside `index.html`.
+A one-file production hotfix for the v8.16.8 Organisation Administration Vite validator.
 
-## Download contents
-- `vite.config.js` — full configuration replacement based on the v8.16.7 integration chain, with v8.16.8 registered after `calloria-core-simulator-mobile-v8167`.
-- `build/calloria-organization-admin-mobile-v8168.mjs` — source-contract guard and HTML CSS injector.
-- `public/calloria-organization-admin-mobile-v8168.css` — mobile/tablet presentation rules.
-- `tests/` — Node integration tests, synthetic organisation fixture and Chromium smoke runner.
-- `evidence/` — screenshots captured from the synthetic fixture.
-- `docs/` — source inspection and mobile acceptance criteria.
+## Root cause
 
-## Core interaction areas covered
-Organisation profile and selection; local/cloud metrics; staff directory and member actions; organisation creation; staff invitation; policy configuration; department catalogue; role permission matrix; administrative audit history; cloud tenant banner and data-boundary notice.
+The Vercel deployment at commit `a0f1b7a` passed install preflight, navigation audit, the v8 integration audit and all preceding plugin configuration checks. It stopped in `configResolved()` because the organisation plugin demanded the literal substring `class="org-grid"`.
 
-## Verification boundary
-The checks in this package prove the plugin contract and the responsive behavior of a synthetic fixture based on the currently inspected production markup. They do not prove the full production bundle, authenticated Supabase behavior, RLS, a Vercel deployment or physical device behavior. See `VERIFICATION-v8.16.8.md`.
+The real renderer uses valid multi-class markup:
+
+```html
+<div class="grid two org-grid">
+<div class="ops-summary-grid org-summary-grid">
+```
+
+The exact-string check incorrectly treated a class token as though it had to be the only value in the HTML class attribute. The class names and renderer are present; this is a validator false positive.
+
+## Correction
+
+The existing plugin name, exported function, plugin ordering, Vite configuration registration, stylesheet injection and CSS contracts are retained. Static class values are now tokenised so a required class can be validated within a multi-class attribute. Dynamic template expressions are stripped before token comparison, preventing a computed expression from falsely satisfying a static contract.
+
+The validator continues to reject genuinely missing organisation classes, missing renderer functions, missing files, invalid Vite base paths and incorrect plugin order.
+
+## Production installation
+
+Replace only:
+
+`build/calloria-organization-admin-mobile-v8168.mjs`
+
+Do not replace `vite.config.js`. Do not add another plugin registration. No CSS, JS application renderer, Supabase function, database migration, environment variable or authentication change is required.
+
+See `INSTALL-GITHUB-v8.16.9.md`.
