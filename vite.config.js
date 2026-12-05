@@ -38,6 +38,7 @@ import { calloriaWorkforceControlMobileV8155Plugin } from './build/calloria-work
 import { calloriaPerformanceCareerMobileV8156Plugin } from './build/calloria-performance-career-mobile-v8156.mjs';
 import { calloriaRoutingControlMobileV8157Plugin } from './build/calloria-routing-control-mobile-v8157.mjs';
 import { calloriaVoicePracticeMobileV8158Plugin } from './build/calloria-voice-practice-mobile-v8158.mjs';
+import { calloriaOmnichannelInboxMobileV8159Plugin } from './build/calloria-omnichannel-inbox-mobile-v8159.mjs';
 
 export default defineConfig({
   base: '/',
@@ -97,7 +98,9 @@ export default defineConfig({
     // v8.15.7 makes skills-based routing and queue-claim controls usable on phones.
     calloriaRoutingControlMobileV8157Plugin(),
     // v8.15.8 makes voice-practice conversation, coaching and ACW usable on phones.
-    calloriaVoicePracticeMobileV8158Plugin()
+    calloriaVoicePracticeMobileV8158Plugin(),
+    // v8.15.9 makes the five transactional messaging inboxes work as mobile list/detail workspaces.
+    calloriaOmnichannelInboxMobileV8159Plugin()
   ],
   build: {
     outDir: 'dist',

@@ -1,0 +1,1 @@
+function renderList(){} async function openConversation(id){} $('#conversation-detail').hidden = false; $('#message-history').replaceChildren();

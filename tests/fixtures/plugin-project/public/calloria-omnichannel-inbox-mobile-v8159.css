@@ -1,0 +1,114 @@
+/* CALLORIA / FLOORSHIFT 3D v8.15.9 — shared multi-channel inbox mobile layer.
+   Injected only into SMS, Email, WhatsApp, Live Chat and Social inbox entries. */
+.calloria-inbox-menu-toggle,.calloria-inbox-back { display:none; }
+.calloria-inbox-page,.calloria-inbox-page * { min-width:0; }
+.calloria-inbox-page :is(button,a,input,select,textarea) { touch-action:manipulation; }
+.calloria-inbox-page :is(h1,h2,p,small,strong,span,label) { overflow-wrap:anywhere; }
+.calloria-inbox-page [hidden] { display:none !important; }
+.calloria-inbox-page .message-history { overscroll-behavior:contain; }
+.calloria-inbox-page :is(.thread-item,.conversation-item) { min-height:82px; }
+@media (max-width:900px) {
+  .calloria-inbox-page :is(.metrics,.metric-row) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .calloria-inbox-page :is(.page-heading,.workspace-heading) { align-items:stretch; flex-direction:column; gap:12px; }
+  .calloria-inbox-page :is(.staff-card,.staff-panel) { width:100%; min-width:0; }
+  .calloria-inbox-page :is(.inbox-layout,.sms-grid) { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .calloria-inbox-page :is(.thread-panel,.conversation-panel) { min-width:0; min-height:0; }
+}
+@media (max-width:760px) {
+  .calloria-inbox-page :is(.email-shell,.wa-shell,.live-shell,.social-shell,.sms-shell) { width:100%; max-width:none; padding:0 12px calc(28px + env(safe-area-inset-bottom)); }
+  .calloria-inbox-page :is(.topbar,.wa-topbar) { position:sticky; top:0; z-index:70; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px 10px; align-items:center; min-height:62px; padding:9px 0; background:#07121d; }
+  .calloria-inbox-page .brand { min-width:0; gap:8px; }
+  .calloria-inbox-page .brand-mark { width:36px; height:36px; flex:0 0 36px; font-size:20px; }
+  .calloria-inbox-page .brand small { font-size:8px; letter-spacing:.1em; line-height:1.3; }
+  .calloria-inbox-menu-toggle { display:inline-flex; min-width:78px; min-height:44px; align-items:center; justify-content:center; padding:8px 11px; border:1px solid #315267; border-radius:10px; background:#10283a; color:#eaf3f8; font:800 12px/1 inherit; cursor:pointer; }
+  .calloria-inbox-menu-toggle:focus-visible,.calloria-inbox-back:focus-visible { outline:2px solid #36cabc; outline-offset:3px; }
+  .calloria-inbox-page :is(.topbar nav,.wa-topbar nav) { display:none; grid-column:1/-1; width:100%; padding:8px; border:1px solid #294357; border-radius:12px; background:#0a1926; flex-direction:column; align-items:stretch; gap:2px; }
+  .calloria-inbox-page :is(.topbar nav,.wa-topbar nav).is-calloria-inbox-open { display:flex; }
+  .calloria-inbox-page :is(.topbar nav,.wa-topbar nav) a { display:flex; align-items:center; min-height:43px; padding:9px 11px; border-radius:8px; color:#c6d8e4; text-decoration:none; font-size:12px; }
+  .calloria-inbox-page :is(.topbar nav,.wa-topbar nav) a:focus-visible { outline:2px solid #36cabc; outline-offset:2px; }
+  .calloria-inbox-page :is(.topbar nav,.wa-topbar nav) #sign-out { width:100%; min-height:43px; margin-top:4px; }
+  .calloria-inbox-page main { padding-top:15px; }
+  .calloria-inbox-page .login-wrap { min-height:calc(82dvh - 65px); align-items:start; padding-top:4vh; }
+  .calloria-inbox-page .login-card { width:100%; max-width:480px; padding:20px 15px; border-radius:15px; }
+  .calloria-inbox-page .login-card h1 { font-size:clamp(26px,8vw,34px); line-height:1.1; }
+  .calloria-inbox-page :is(.stack-form,.reply-card form,.reply-form) { gap:11px; }
+  .calloria-inbox-page :is(.stack-form input,.search-label input,.search-input,.reply-card input,.reply-card textarea,.reply-form textarea,.evidence-select select) { width:100%; min-height:46px; margin-top:5px; padding:11px 12px; border-radius:10px; font-size:16px; }
+  .calloria-inbox-page :is(.button,.reply-footer .button) { min-height:46px; padding:10px 12px; line-height:1.35; white-space:normal; }
+  .calloria-inbox-page :is(.page-heading,.workspace-heading) { display:flex; align-items:stretch; flex-direction:column; gap:10px; margin:2px 0 13px; }
+  .calloria-inbox-page :is(.page-heading h1,.workspace-heading h1) { font-size:clamp(26px,7.5vw,34px); line-height:1.08; }
+  .calloria-inbox-page :is(.page-heading p,.workspace-heading p) { margin:6px 0 0; font-size:11px; line-height:1.5; }
+  .calloria-inbox-page :is(.staff-card,.staff-panel) { min-width:0; width:100%; padding:10px 12px; }
+  .calloria-inbox-page :is(.notice-strip,.provider-banner) { display:flex; flex-direction:column; align-items:flex-start; gap:5px; margin:11px 0; padding:10px 11px; border-radius:10px; font-size:10px; line-height:1.5; }
+  .calloria-inbox-page .notice-strip strong { white-space:normal; }
+  .calloria-inbox-page :is(.metrics,.metric-row) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:11px; }
+  .calloria-inbox-page :is(.metrics article,.metric-row article) { min-width:0; padding:10px; border-radius:11px; }
+  .calloria-inbox-page :is(.metrics article span,.metric-row article span) { font-size:9px; line-height:1.35; }
+  .calloria-inbox-page :is(.metrics article strong,.metric-row article strong) { margin-top:5px; font-size:21px; }
+  .calloria-inbox-page :is(.inbox-layout,.sms-grid) { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; align-items:stretch; }
+  .calloria-inbox-page :is(.thread-panel,.conversation-panel,.message-panel,.panel) { min-width:0; min-height:0; border-radius:13px; }
+  .calloria-inbox-page :is(.thread-panel,.conversation-panel).calloria-inbox-list-panel { padding:11px; }
+  .calloria-inbox-page .panel-heading,.calloria-inbox-page .panel-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 0 10px; }
+  .calloria-inbox-page :is(.panel-heading h2,.panel-head h2) { font-size:17px; line-height:1.2; margin:3px 0 0; }
+  .calloria-inbox-page .panel-heading .button,.calloria-inbox-page .panel-head .button { min-width:78px; min-height:42px; }
+  .calloria-inbox-page .search-label { display:block; padding:8px 0 10px; margin:0; font-size:10px; }
+  .calloria-inbox-page .search-label input { margin-top:5px; }
+  .calloria-inbox-page .search-input { margin:8px 0 10px; }
+  .calloria-inbox-page :is(.filter-row,.filter-grid) { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+  .calloria-inbox-page .filter-row label { display:grid; gap:5px; font-size:10px; }
+  .calloria-inbox-page .filter-row select { width:100%; min-height:44px; font-size:16px; }
+  .calloria-inbox-page :is(.thread-list,.conversation-list) { display:grid; gap:7px; max-height:calc(100dvh - 300px); min-height:120px; overflow-y:auto; overscroll-behavior:contain; padding:0 1px 4px; }
+  .calloria-inbox-page :is(.thread-item,.conversation-item) { display:block; width:100%; min-height:78px; padding:11px; border-radius:10px; text-align:left; }
+  .calloria-inbox-page :is(.thread-top,.thread-bottom,.conversation-top,.conversation-bottom) { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:5px 8px; }
+  .calloria-inbox-page :is(.thread-top strong,.conversation-top strong) { font-size:12px; line-height:1.35; white-space:normal; }
+  .calloria-inbox-page :is(.thread-top small,.thread-bottom small,.conversation-top small,.conversation-bottom small) { font-size:9px; }
+  .calloria-inbox-page :is(.thread-subject,.conversation-subject) { display:block; margin:5px 0 4px; font-size:11px; line-height:1.4; }
+  .calloria-inbox-page :is(.thread-preview,.conversation-preview,.preview) { display:block; max-width:100%; white-space:normal; overflow-wrap:anywhere; font-size:10px; line-height:1.4; }
+  .calloria-inbox-page .mini-badge { max-width:100%; white-space:normal; font-size:9px; }
+  .calloria-inbox-page[data-calloria-inbox-view="list"] .calloria-inbox-detail-panel { display:none !important; }
+  .calloria-inbox-page[data-calloria-inbox-view="detail"] .calloria-inbox-list-panel { display:none !important; }
+  .calloria-inbox-page .calloria-inbox-detail-panel { padding:11px; }
+  .calloria-inbox-back { display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; margin:0 0 11px; padding:9px; border:1px solid #315267; border-radius:10px; background:#10283a; color:#dcecf4; font-size:12px; font-weight:800; cursor:pointer; }
+  .calloria-inbox-page :is(.thread-heading,.conversation-heading) { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding-bottom:10px; }
+  .calloria-inbox-page :is(.thread-heading h2,.conversation-heading h2) { font-size:19px; line-height:1.18; margin:4px 0; }
+  .calloria-inbox-page :is(.thread-heading p,.conversation-heading p) { font-size:10px; line-height:1.4; margin:0; }
+  .calloria-inbox-page :is(.route-badge,.window-badge) { display:inline-flex; align-items:center; max-width:100%; white-space:normal; line-height:1.3; font-size:9px; padding:6px 8px; }
+  .calloria-inbox-page .route-meta { display:flex; flex-direction:column; align-items:stretch; gap:6px; margin:8px 0; padding:4px 0; }
+  .calloria-inbox-page .route-meta :is(span,.route-chip) { display:block; width:100%; padding:7px 8px; font-size:10px; line-height:1.4; overflow-wrap:anywhere; }
+  .calloria-inbox-page :is(.message-history) { min-height:180px; max-height:43dvh; padding:10px; border-radius:11px; gap:8px; }
+  .calloria-inbox-page .message-bubble { max-width:96%; padding:9px 10px; border-radius:11px; font-size:11px; line-height:1.5; }
+  .calloria-inbox-page :is(.message,.customer,.agent) { max-width:96%; padding:9px 10px; border-radius:11px; font-size:11px; line-height:1.5; }
+  .calloria-inbox-page .message-meta { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:6px; font-size:8px; }
+  .calloria-inbox-page :is(.reply-card,.reply-form) { margin-top:10px; padding:11px; border-radius:11px; }
+  .calloria-inbox-page .reply-heading { display:flex; flex-direction:column; align-items:flex-start; gap:5px; font-size:11px; margin-bottom:9px; }
+  .calloria-inbox-page :is(.reply-card textarea,.reply-form textarea) { min-height:102px; resize:vertical; line-height:1.5; }
+  .calloria-inbox-page .reply-footer { display:flex; flex-direction:column; align-items:stretch; gap:8px; margin-top:9px; }
+  .calloria-inbox-page .reply-footer small { display:block; max-width:none; font-size:9px; line-height:1.45; }
+  .calloria-inbox-page .reply-footer .button { width:100%; min-height:48px; }
+  .calloria-inbox-page :is(.attachment-note,.notice-card,.compliance-note,.consent-panel,.thread-warning) { margin-top:10px; padding:10px; border-radius:10px; font-size:10px; line-height:1.5; overflow-wrap:anywhere; }
+  .calloria-inbox-page .consent-panel summary { min-height:40px; display:flex; align-items:center; font-size:11px; }
+  .calloria-inbox-page .consent-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; }
+  .calloria-inbox-page .consent-actions .button { width:100%; min-height:46px; }
+  .calloria-inbox-page :is(.evidence-select,.sms-length-info) { display:block; width:100%; font-size:10px; line-height:1.4; }
+  .calloria-inbox-page .global-status { margin-top:10px; font-size:10px; }
+}
+@media (max-width:370px) {
+  .calloria-inbox-page :is(.email-shell,.wa-shell,.live-shell,.social-shell,.sms-shell) { padding-left:9px; padding-right:9px; }
+  .calloria-inbox-page :is(.metrics article,.metric-row article) { padding:8px; }
+  .calloria-inbox-page :is(.metrics article span,.metric-row article span) { font-size:8px; }
+  .calloria-inbox-page :is(.metrics article strong,.metric-row article strong) { font-size:19px; }
+  .calloria-inbox-page :is(.thread-panel,.conversation-panel,.message-panel,.panel) { border-radius:11px; }
+  .calloria-inbox-page .calloria-inbox-back { min-height:42px; }
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:900px) {
+  .calloria-inbox-page :is(.email-shell,.wa-shell,.live-shell,.social-shell,.sms-shell) { padding-bottom:18px; }
+  .calloria-inbox-page .calloria-inbox-page-heading { margin-bottom:8px; }
+  .calloria-inbox-page :is(.metrics,.metric-row) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .calloria-inbox-page :is(.thread-list,.conversation-list) { max-height:48dvh; }
+  .calloria-inbox-page .message-history { max-height:36dvh; }
+}
+@media (min-width:761px) {
+  .calloria-inbox-page[data-calloria-inbox-view] .calloria-inbox-list-panel,
+  .calloria-inbox-page[data-calloria-inbox-view] .calloria-inbox-detail-panel { display:block; }
+  .calloria-inbox-back,.calloria-inbox-menu-toggle { display:none !important; }
+}
+@media (prefers-reduced-motion:reduce) { .calloria-inbox-page * { scroll-behavior:auto !important; transition:none !important; } }

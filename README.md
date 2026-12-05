@@ -1,5 +1,7 @@
-# FLOORSHIFT 3D v8.15.8 — Voice Practice Studio Mobile
+# FLOORSHIFT 3D v8.15.9 — Omnichannel Inbox Mobile
 
-This cumulative targeted overlay adds phone-first navigation and a bottom-sheet coaching panel to the existing staff Voice Practice Studio. It keeps the conversation transcript primary while exposing the existing optional agent wording field, practice action buttons and security reminder in a focused mobile panel.
+A cumulative targeted overlay for the five existing CALLORIA staff message inboxes: SMS, Email, WhatsApp, Website Live Chat and Social.
 
-The existing Supabase/Agent Desk authentication, scenario engine, call state, browser TTS, scoring, safety gates, ACW and browser-local history are not reimplemented. See installation and verification reports before use.
+The shared layer provides mobile navigation and queue/detail screen switching while preserving each existing channel's source workflow and reply controls.
+
+Read `INSTALL-GITHUB-v8.15.9.md` and `VERIFICATION-v8.15.9.md` before applying. This is not a full repository archive.

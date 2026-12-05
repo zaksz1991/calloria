@@ -1,0 +1,7 @@
+JavaScript syntax checks — Node.js --check
+
+PASS: vite.config.js
+PASS: build/calloria-omnichannel-inbox-mobile-v8159.mjs
+PASS: public/calloria-omnichannel-inbox-mobile-v8159.js
+
+CSS parser: 0 errors in public/calloria-omnichannel-inbox-mobile-v8159.css.

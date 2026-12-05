@@ -1,0 +1,1 @@
+function renderConversationList(){} async function openConversation(id){} $('#conversation-detail').hidden = false; setReplyAvailability(result.conversation);

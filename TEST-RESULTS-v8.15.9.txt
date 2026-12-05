@@ -1,0 +1,16 @@
+FLOORSHIFT 3D / CALLORIA v8.15.9 — TEST SUMMARY
+
+Node plugin / integration regression tests: 19 passed, 0 failed.
+Chromium responsive fixture checks: 40 passed, 0 failed.
+Channel pages: 5 (SMS, Email, WhatsApp, Live Chat, Social).
+Viewport sizes: 8 (320x740, 360x800, 390x844, 430x932, 844x390, 768x1024, 1024x768, 1280x800).
+CSS parser errors: 0.
+JavaScript syntax checks: vite.config.js, new Vite plugin, new browser runtime — all passed.
+
+The browser suite is fixture-based. It checks navigation, list/detail transitions,
+focus restoration, reply-field and send-button reachability, desktop panel visibility,
+and horizontal overflow. It does not execute authenticated channel workbenches or send
+real messages through external providers.
+
+A full application Vite build, GitHub Actions, Vercel deployment, live Supabase/provider
+tests and physical-device tests were not performed.

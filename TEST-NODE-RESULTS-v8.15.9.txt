@@ -1,0 +1,126 @@
+TAP version 13
+# [calloria-omnichannel-inbox-mobile-v8159] Mobile inbox layer validated for 5 channel pages.
+# [calloria-omnichannel-inbox-mobile-v8159] Mobile inbox layer validated for 5 channel pages.
+# Subtest: v8.15.9 plugin validates all five inbox pages and earlier integration order
+ok 1 - v8.15.9 plugin validates all five inbox pages and earlier integration order
+  ---
+  duration_ms: 7.028953
+  type: 'test'
+  ...
+# Subtest: plugin rejects missing SMS entry
+ok 2 - plugin rejects missing SMS entry
+  ---
+  duration_ms: 0.850502
+  type: 'test'
+  ...
+# Subtest: plugin rejects incorrect Email entry
+ok 3 - plugin rejects incorrect Email entry
+  ---
+  duration_ms: 0.80073
+  type: 'test'
+  ...
+# Subtest: plugin rejects out-of-order Voice Practice layer
+ok 4 - plugin rejects out-of-order Voice Practice layer
+  ---
+  duration_ms: 0.406394
+  type: 'test'
+  ...
+# Subtest: plugin rejects non-root Vite base
+ok 5 - plugin rejects non-root Vite base
+  ---
+  duration_ms: 0.308164
+  type: 'test'
+  ...
+# Subtest: plugin validates live chat workbench workflow contract
+ok 6 - plugin validates live chat workbench workflow contract
+  ---
+  duration_ms: 2.944715
+  type: 'test'
+  ...
+# Subtest: plugin validates CSS and runtime assets exist
+ok 7 - plugin validates CSS and runtime assets exist
+  ---
+  duration_ms: 0.640302
+  type: 'test'
+  ...
+# Subtest: injects mobile layer only on SMS page
+ok 8 - injects mobile layer only on SMS page
+  ---
+  duration_ms: 0.405849
+  type: 'test'
+  ...
+# Subtest: injects mobile layer only on Email page
+ok 9 - injects mobile layer only on Email page
+  ---
+  duration_ms: 0.470697
+  type: 'test'
+  ...
+# Subtest: injects mobile layer only on WhatsApp page
+ok 10 - injects mobile layer only on WhatsApp page
+  ---
+  duration_ms: 0.483563
+  type: 'test'
+  ...
+# Subtest: injects mobile layer only on Live Chat page
+ok 11 - injects mobile layer only on Live Chat page
+  ---
+  duration_ms: 0.240773
+  type: 'test'
+  ...
+# Subtest: injects mobile layer only on Social page
+ok 12 - injects mobile layer only on Social page
+  ---
+  duration_ms: 0.105754
+  type: 'test'
+  ...
+# Subtest: does not inject on unrelated entry
+ok 13 - does not inject on unrelated entry
+  ---
+  duration_ms: 0.721317
+  type: 'test'
+  ...
+# Subtest: injection is idempotent when markers already exist
+ok 14 - injection is idempotent when markers already exist
+  ---
+  duration_ms: 0.095496
+  type: 'test'
+  ...
+# Subtest: SMS fixture contains detail queue and reply fields
+ok 15 - SMS fixture contains detail queue and reply fields
+  ---
+  duration_ms: 0.129497
+  type: 'test'
+  ...
+# Subtest: Email fixture contains detail queue and reply fields
+ok 16 - Email fixture contains detail queue and reply fields
+  ---
+  duration_ms: 0.151368
+  type: 'test'
+  ...
+# Subtest: WhatsApp fixture contains detail queue and reply fields
+ok 17 - WhatsApp fixture contains detail queue and reply fields
+  ---
+  duration_ms: 0.094968
+  type: 'test'
+  ...
+# Subtest: Live Chat fixture contains detail queue and reply fields
+ok 18 - Live Chat fixture contains detail queue and reply fields
+  ---
+  duration_ms: 0.073893
+  type: 'test'
+  ...
+# Subtest: Social fixture contains detail queue and reply fields
+ok 19 - Social fixture contains detail queue and reply fields
+  ---
+  duration_ms: 0.067456
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.89116

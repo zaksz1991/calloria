@@ -1,0 +1,1 @@
+function renderThreadList(){} async function openThread(id){} $('#thread-detail').hidden = false; $('#message-history').replaceChildren();
