@@ -1,0 +1,82 @@
+/* CALLORIA / FLOORSHIFT 3D v8.15.7 — Routing Control responsive layer.
+   Injected only into routing-control.html; existing routing and permission logic is unchanged. */
+.routing-mobile-menu-toggle { display:none; }
+.shell, .panel, .main-grid > *, .page-heading > *, .topbar > * { min-width:0; }
+.queue-card, .assignment-card, .rules-grid p { overflow-wrap:anywhere; }
+.assignment-card > div { min-width:0; flex:1 1 auto; }
+.assignment-card .state { flex:0 0 auto; white-space:nowrap; }
+.assignment-card > .button { flex:0 0 auto; }
+
+@media (max-width:760px) {
+  .topbar {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+    gap:10px 12px; padding:11px 12px; position:sticky; top:0;
+  }
+  .brand { min-width:0; gap:9px; }
+  .brand-mark { width:36px; height:36px; flex:0 0 36px; }
+  .brand small { font-size:8px; line-height:1.25; letter-spacing:.1em; }
+  .routing-mobile-menu-toggle {
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-width:76px; min-height:44px; padding:9px 12px; border:1px solid #35566b;
+    border-radius:10px; background:#10293a; color:#eaf2fb; font:750 12px/1 inherit;
+    cursor:pointer; touch-action:manipulation;
+  }
+  .routing-mobile-menu-toggle:focus-visible { outline:2px solid #54d6be; outline-offset:3px; }
+  .topbar nav {
+    display:none; grid-column:1/-1; width:100%; padding:10px; gap:4px;
+    border:1px solid #294458; border-radius:12px; background:#0b1a27;
+    align-items:stretch; justify-content:flex-start; flex-direction:column;
+  }
+  .topbar nav.is-mobile-open { display:flex; }
+  .topbar nav a { display:flex; align-items:center; min-height:44px; padding:9px 11px; border-radius:8px; font-size:13px; }
+  .topbar nav a:focus-visible { outline:2px solid #54d6be; outline-offset:1px; }
+  .topbar nav #sign-out { width:100%; min-height:44px; margin-top:4px; }
+  .shell { width:100%; max-width:none; padding:20px 12px calc(26px + env(safe-area-inset-bottom)); }
+  .login-wrap { width:100%; max-width:510px; margin:5vh auto 0; }
+  .login-card, .panel { min-width:0; padding:14px; border-radius:14px; }
+  .login-card h1, .page-heading h1 { font-size:clamp(26px,7vw,34px); line-height:1.08; overflow-wrap:anywhere; }
+  .form-stack { gap:12px; }
+  .form-stack label { font-size:12px; }
+  input { min-height:46px; font-size:16px; }
+  .button { min-height:44px; white-space:normal; }
+  .page-heading { align-items:stretch; flex-direction:column; gap:12px; margin-bottom:16px; }
+  .page-heading p { max-width:none; font-size:12px; line-height:1.5; }
+  .staff-badge { width:100%; min-width:0; overflow-wrap:anywhere; }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .metric { min-width:0; min-height:90px; padding:12px; border-radius:12px; }
+  .metric span, .metric small { font-size:10px; line-height:1.35; overflow-wrap:anywhere; }
+  .metric strong { font-size:clamp(20px,6vw,25px); margin:7px 0 3px; overflow-wrap:anywhere; }
+  .action-row { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin:12px 0 15px; }
+  .action-row .button { width:100%; min-height:48px; font-size:13px; }
+  .action-row .status { width:100%; min-height:32px; padding:7px 9px; border-radius:8px; background:#0c1d2b; line-height:1.4; overflow-wrap:anywhere; }
+  .main-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .panel-heading { align-items:flex-start; gap:9px; margin-bottom:12px; }
+  .panel-heading h2, .guidance h2 { font-size:17px; line-height:1.25; }
+  .queue-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .queue-card { min-width:0; padding:11px; border-radius:10px; }
+  .queue-card .count { font-size:22px; }
+  .queue-card strong { font-size:11px; line-height:1.35; }
+  .queue-card small { font-size:9px; line-height:1.4; overflow-wrap:anywhere; }
+  .assignment-list { display:grid; gap:8px; }
+  .assignment-card { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; align-items:stretch; padding:12px; }
+  .assignment-card strong { font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+  .assignment-card small { font-size:10px; line-height:1.5; overflow-wrap:anywhere; }
+  .assignment-card .state { font-size:10px; }
+  .assignment-card .button { width:100%; min-height:44px; text-align:center; }
+  .guidance { margin-top:12px; }
+  .rules-grid { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .rules-grid p { min-width:0; margin:0; padding:11px; font-size:11px; line-height:1.5; }
+  .empty-state { padding:15px 12px; line-height:1.5; }
+}
+@media (max-width:360px) {
+  .shell { padding-left:10px; padding-right:10px; }
+  .metric-grid { gap:7px; }
+  .metric { padding:10px; }
+  .queue-grid { grid-template-columns:minmax(0,1fr); }
+  .brand small { font-size:7px; }
+}
+@media (min-width:761px) {
+  .routing-mobile-menu-toggle { display:none !important; }
+  .topbar nav { display:flex !important; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }

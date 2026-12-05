@@ -1,3 +1,3 @@
-# Browser evidence
+# Evidence notes — v8.15.7
 
-Screenshots were captured from the synthetic source-derived fixture using Chromium. They demonstrate the responsive CSS and menu runtime; they are not screenshots of the production app and do not prove authenticated backend functionality.
+Screenshots are generated from `tests/fixtures/routing-control-v8157.html`, a synthetic source-derived fixture. They demonstrate responsive layout and mobile menu behavior; they are not screenshots of the live Vercel app or authenticated production data.

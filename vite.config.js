@@ -36,6 +36,7 @@ import { calloriaCaseCrmMobileV8152Plugin } from './build/calloria-case-crm-mobi
 import { calloriaKnowledgeOperationsMobileV8154Plugin } from './build/calloria-knowledge-operations-mobile-v8154.mjs';
 import { calloriaWorkforceControlMobileV8155Plugin } from './build/calloria-workforce-control-mobile-v8155.mjs';
 import { calloriaPerformanceCareerMobileV8156Plugin } from './build/calloria-performance-career-mobile-v8156.mjs';
+import { calloriaRoutingControlMobileV8157Plugin } from './build/calloria-routing-control-mobile-v8157.mjs';
 
 export default defineConfig({
   base: '/',
@@ -91,7 +92,9 @@ export default defineConfig({
     // v8.15.5 makes the existing Workforce Control screen usable on phones.
     calloriaWorkforceControlMobileV8155Plugin(),
     // v8.15.6 makes staff performance, QA and career workflows usable on phones.
-    calloriaPerformanceCareerMobileV8156Plugin()
+    calloriaPerformanceCareerMobileV8156Plugin(),
+    // v8.15.7 makes skills-based routing and queue-claim controls usable on phones.
+    calloriaRoutingControlMobileV8157Plugin()
   ],
   build: {
     outDir: 'dist',

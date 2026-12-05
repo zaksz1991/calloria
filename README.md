@@ -1,15 +1,5 @@
-# FLOORSHIFT 3D v8.15.6 — Performance & Career Mobile
+# FLOORSHIFT 3D v8.15.7 — Routing Control Mobile
 
-This release targets `performance.html`: monthly performance reviews, manager scorecards, coaching, quality assurance and annual promotion assessments.
+Page-specific responsive layer for the staff skills-based Contact Routing Control Centre. Adds an accessible compact navigation and phone-first layouts for queue metrics, claim controls, department queue tiles, recent assignments and routing rules. Existing Supabase authentication and server-side routing remain authoritative.
 
-## Package contents
-- Updated root `vite.config.js` with v8.15.6 registered after v8.15.5.
-- Retained corrected Case/CRM build validator.
-- New page-scoped Vite plugin, responsive CSS and accessible menu runtime.
-- Node integration tests and Chromium fixture tests.
-- GUI installation instructions, source inspection, acceptance criteria, evidence screenshots and SHA-256 manifest.
-
-## Scope
-Business logic, authentication, role-based access, Supabase actions, QA evaluation, KPI scoring, coaching, promotion exam and database schema are not modified.
-
-This is a cumulative targeted overlay, not a full repository replacement. Browser results are synthetic fixture results. The complete production build, deployment and live authenticated workflows remain unverified.
+This is a cumulative targeted overlay, not a full repository replacement. See `INSTALL-GITHUB-v8.15.7.md` and `VERIFICATION-v8.15.7.md`.

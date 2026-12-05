@@ -1,0 +1,559 @@
+{
+  "version": "8.15.7",
+  "fixture": "synthetic source-derived markup; not production",
+  "viewports": [
+    "320x740",
+    "360x800",
+    "390x844",
+    "430x932",
+    "844x390",
+    "768x1024",
+    "1024x768",
+    "1280x800"
+  ],
+  "total": 108,
+  "passed": 108,
+  "failed": 0,
+  "results": [
+    {
+      "name": "phone-320: no document horizontal overflow",
+      "passed": true,
+      "detail": "320x740"
+    },
+    {
+      "name": "phone-320: menu button visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: nav initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: menu opens and exposes expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: every nav action remains touch reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: Escape closes and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: outside click closes the menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: selecting a route closes the menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: all queue metrics fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: claim and refresh actions are visible and reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: queue cards render independently",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "phone-320: assignment history remains visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: assignment 1 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: assignment 2 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: four routing rules remain readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: no document horizontal overflow",
+      "passed": true,
+      "detail": "360x800"
+    },
+    {
+      "name": "phone-360: menu button visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: nav initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: menu opens and exposes expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: every nav action remains touch reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: Escape closes and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: outside click closes the menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: selecting a route closes the menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: all queue metrics fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: claim and refresh actions are visible and reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: queue cards render independently",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "phone-360: assignment history remains visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: assignment 1 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: assignment 2 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: four routing rules remain readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: no document horizontal overflow",
+      "passed": true,
+      "detail": "390x844"
+    },
+    {
+      "name": "phone-390: menu button visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: nav initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: menu opens and exposes expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: every nav action remains touch reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: Escape closes and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: outside click closes the menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: selecting a route closes the menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: all queue metrics fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: claim and refresh actions are visible and reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: queue cards render independently",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "phone-390: assignment history remains visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: assignment 1 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: assignment 2 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: four routing rules remain readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: no document horizontal overflow",
+      "passed": true,
+      "detail": "430x932"
+    },
+    {
+      "name": "phone-430: menu button visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: nav initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: menu opens and exposes expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: every nav action remains touch reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: Escape closes and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: outside click closes the menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: selecting a route closes the menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: all queue metrics fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: claim and refresh actions are visible and reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: queue cards render independently",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "phone-430: assignment history remains visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: assignment 1 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: assignment 2 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: four routing rules remain readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: no document horizontal overflow",
+      "passed": true,
+      "detail": "844x390"
+    },
+    {
+      "name": "landscape-844: compact menu hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: all queue metrics fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: claim and refresh actions are visible and reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: queue cards render independently",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "landscape-844: assignment history remains visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: assignment 1 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: assignment 2 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: four routing rules remain readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: no document horizontal overflow",
+      "passed": true,
+      "detail": "768x1024"
+    },
+    {
+      "name": "tablet-768: compact menu hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: all queue metrics fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: claim and refresh actions are visible and reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: queue cards render independently",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "tablet-768: assignment history remains visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: assignment 1 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: assignment 2 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: four routing rules remain readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: no document horizontal overflow",
+      "passed": true,
+      "detail": "1024x768"
+    },
+    {
+      "name": "desktop-1024: compact menu hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: all queue metrics fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: claim and refresh actions are visible and reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: queue cards render independently",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "desktop-1024: assignment history remains visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: assignment 1 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: assignment 2 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: four routing rules remain readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: no document horizontal overflow",
+      "passed": true,
+      "detail": "1280x800"
+    },
+    {
+      "name": "desktop-1280: compact menu hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: all queue metrics fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: claim and refresh actions are visible and reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: queue cards render independently",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "name": "desktop-1280: assignment history remains visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: assignment 1 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: assignment 2 stays within viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: four routing rules remain readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: no runtime errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
