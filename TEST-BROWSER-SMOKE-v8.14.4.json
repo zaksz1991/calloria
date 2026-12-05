@@ -1,0 +1,3450 @@
+[
+  {
+    "state": "aptitude question",
+    "viewport": "320x740 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 320,
+      "height": 740,
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 608.2,
+        "right": 308,
+        "bottom": 732,
+        "width": 296,
+        "height": 123.8
+      },
+      "cta": {
+        "x": 25,
+        "y": 665,
+        "right": 295,
+        "bottom": 719,
+        "width": 270,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 25,
+          "y": 484.4,
+          "right": 295,
+          "bottom": 591.6,
+          "width": 270,
+          "height": 107.2
+        },
+        {
+          "x": 25,
+          "y": 601.6,
+          "right": 295,
+          "bottom": 688.5,
+          "width": 270,
+          "height": 86.9
+        },
+        {
+          "x": 25,
+          "y": 698.5,
+          "right": 295,
+          "bottom": 805.7,
+          "width": 270,
+          "height": 107.2
+        }
+      ],
+      "optionHeights": [
+        107,
+        87,
+        107
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 25,
+          "y": 484.4,
+          "right": 295,
+          "bottom": 591.6,
+          "width": 270,
+          "height": 107.2
+        },
+        {
+          "x": 25,
+          "y": 601.6,
+          "right": 295,
+          "bottom": 688.5,
+          "width": 270,
+          "height": 86.9
+        },
+        {
+          "x": 25,
+          "y": 698.5,
+          "right": 295,
+          "bottom": 805.7,
+          "width": 270,
+          "height": 107.2
+        },
+        {
+          "x": 12,
+          "y": 608.2,
+          "right": 308,
+          "bottom": 732,
+          "width": 296,
+          "height": 123.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 250,
+      "scrollHeight": 990,
+      "footerTop": 608.2,
+      "lastContentBottom": 555.7,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/aptitude-question_320x740_top.png",
+      "scrolled": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/aptitude-question_320x740_scrolled.png"
+    }
+  },
+  {
+    "state": "aptitude question",
+    "viewport": "360x800 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 360,
+      "height": 800,
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 685.6,
+        "right": 348,
+        "bottom": 792,
+        "width": 336,
+        "height": 106.4
+      },
+      "cta": {
+        "x": 25,
+        "y": 725,
+        "right": 335,
+        "bottom": 779,
+        "width": 310,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 25,
+          "y": 422,
+          "right": 335,
+          "bottom": 529.1,
+          "width": 310,
+          "height": 107.2
+        },
+        {
+          "x": 25,
+          "y": 539.1,
+          "right": 335,
+          "bottom": 626,
+          "width": 310,
+          "height": 86.9
+        },
+        {
+          "x": 25,
+          "y": 636,
+          "right": 335,
+          "bottom": 722.9,
+          "width": 310,
+          "height": 86.9
+        }
+      ],
+      "optionHeights": [
+        107,
+        87,
+        87
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 25,
+          "y": 422,
+          "right": 335,
+          "bottom": 529.1,
+          "width": 310,
+          "height": 107.2
+        },
+        {
+          "x": 25,
+          "y": 539.1,
+          "right": 335,
+          "bottom": 626,
+          "width": 310,
+          "height": 86.9
+        },
+        {
+          "x": 25,
+          "y": 636,
+          "right": 335,
+          "bottom": 722.9,
+          "width": 310,
+          "height": 86.9
+        },
+        {
+          "x": 12,
+          "y": 685.6,
+          "right": 348,
+          "bottom": 792,
+          "width": 336,
+          "height": 106.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 107,
+      "scrollHeight": 907,
+      "footerTop": 685.6,
+      "lastContentBottom": 615.9,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "aptitude question",
+    "viewport": "390x844 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 390,
+      "height": 844,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 729.6,
+        "right": 378,
+        "bottom": 836,
+        "width": 366,
+        "height": 106.4
+      },
+      "cta": {
+        "x": 25,
+        "y": 769,
+        "right": 365,
+        "bottom": 823,
+        "width": 340,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 31,
+          "y": 430.8,
+          "right": 359,
+          "bottom": 547.8,
+          "width": 328,
+          "height": 117
+        },
+        {
+          "x": 31,
+          "y": 557.8,
+          "right": 359,
+          "bottom": 653,
+          "width": 328,
+          "height": 95.3
+        },
+        {
+          "x": 31,
+          "y": 663,
+          "right": 359,
+          "bottom": 780,
+          "width": 328,
+          "height": 117
+        }
+      ],
+      "optionHeights": [
+        117,
+        95,
+        117
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 430.8,
+          "right": 359,
+          "bottom": 547.8,
+          "width": 328,
+          "height": 117
+        },
+        {
+          "x": 31,
+          "y": 557.8,
+          "right": 359,
+          "bottom": 653,
+          "width": 328,
+          "height": 95.3
+        },
+        {
+          "x": 31,
+          "y": 663,
+          "right": 359,
+          "bottom": 780,
+          "width": 328,
+          "height": 117
+        },
+        {
+          "x": 12,
+          "y": 729.6,
+          "right": 378,
+          "bottom": 836,
+          "width": 366,
+          "height": 106.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 123,
+      "scrollHeight": 967,
+      "footerTop": 729.6,
+      "lastContentBottom": 657,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/aptitude-question_390x844_top.png",
+      "scrolled": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/aptitude-question_390x844_scrolled.png"
+    }
+  },
+  {
+    "state": "aptitude question",
+    "viewport": "430x932 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 430,
+      "height": 932,
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 817.6,
+        "right": 418,
+        "bottom": 924,
+        "width": 406,
+        "height": 106.4
+      },
+      "cta": {
+        "x": 25,
+        "y": 857,
+        "right": 405,
+        "bottom": 911,
+        "width": 380,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 31,
+          "y": 439.6,
+          "right": 399,
+          "bottom": 534.9,
+          "width": 368,
+          "height": 95.3
+        },
+        {
+          "x": 31,
+          "y": 544.9,
+          "right": 399,
+          "bottom": 640.1,
+          "width": 368,
+          "height": 95.3
+        },
+        {
+          "x": 31,
+          "y": 650.1,
+          "right": 399,
+          "bottom": 745.4,
+          "width": 368,
+          "height": 95.3
+        }
+      ],
+      "optionHeights": [
+        95,
+        95,
+        95
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 439.6,
+          "right": 399,
+          "bottom": 534.9,
+          "width": 368,
+          "height": 95.3
+        },
+        {
+          "x": 31,
+          "y": 544.9,
+          "right": 399,
+          "bottom": 640.1,
+          "width": 368,
+          "height": 95.3
+        },
+        {
+          "x": 31,
+          "y": 650.1,
+          "right": 399,
+          "bottom": 745.4,
+          "width": 368,
+          "height": 95.3
+        },
+        {
+          "x": 12,
+          "y": 817.6,
+          "right": 418,
+          "bottom": 924,
+          "width": 406,
+          "height": 106.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "scrollHeight": 932,
+      "footerTop": 817.6,
+      "lastContentBottom": 745.4,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "aptitude question",
+    "viewport": "844x390 landscape",
+    "status": "PASS",
+    "metrics": {
+      "width": 844,
+      "height": 390,
+      "docWidth": 844,
+      "bodyWidth": 844,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 82,
+        "y": 286.6,
+        "right": 762,
+        "bottom": 385,
+        "width": 680,
+        "height": 98.4
+      },
+      "cta": {
+        "x": 92,
+        "y": 321,
+        "right": 752,
+        "bottom": 375,
+        "width": 660,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 27,
+          "y": 344.8,
+          "right": 817,
+          "bottom": 410.3,
+          "width": 790,
+          "height": 65.5
+        },
+        {
+          "x": 27,
+          "y": 420.3,
+          "right": 817,
+          "bottom": 476.3,
+          "width": 790,
+          "height": 56
+        },
+        {
+          "x": 27,
+          "y": 486.3,
+          "right": 817,
+          "bottom": 551.8,
+          "width": 790,
+          "height": 65.5
+        }
+      ],
+      "optionHeights": [
+        66,
+        56,
+        66
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 27,
+          "y": 344.8,
+          "right": 817,
+          "bottom": 410.3,
+          "width": 790,
+          "height": 65.5
+        },
+        {
+          "x": 27,
+          "y": 420.3,
+          "right": 817,
+          "bottom": 476.3,
+          "width": 790,
+          "height": 56
+        },
+        {
+          "x": 27,
+          "y": 486.3,
+          "right": 817,
+          "bottom": 551.8,
+          "width": 790,
+          "height": 65.5
+        },
+        {
+          "x": 82,
+          "y": 286.6,
+          "right": 762,
+          "bottom": 385,
+          "width": 680,
+          "height": 98.4
+        }
+      ],
+      "contentBottomPadding": "156px"
+    },
+    "scrollCheck": {
+      "scrollY": 331,
+      "scrollHeight": 721,
+      "footerTop": 286.6,
+      "lastContentBottom": 220.8,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/aptitude-question_844x390_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "aptitude question",
+    "viewport": "768x1024 tablet",
+    "status": "PASS",
+    "metrics": {
+      "width": 768,
+      "height": 1024,
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 44,
+        "y": 909.6,
+        "right": 724,
+        "bottom": 1016,
+        "width": 680,
+        "height": 106.4
+      },
+      "cta": {
+        "x": 57,
+        "y": 949,
+        "right": 711,
+        "bottom": 1003,
+        "width": 654,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 31,
+          "y": 389.9,
+          "right": 737,
+          "bottom": 463.4,
+          "width": 706,
+          "height": 73.5
+        },
+        {
+          "x": 31,
+          "y": 473.4,
+          "right": 737,
+          "bottom": 541.4,
+          "width": 706,
+          "height": 68
+        },
+        {
+          "x": 31,
+          "y": 551.4,
+          "right": 737,
+          "bottom": 624.9,
+          "width": 706,
+          "height": 73.5
+        }
+      ],
+      "optionHeights": [
+        74,
+        68,
+        74
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 389.9,
+          "right": 737,
+          "bottom": 463.4,
+          "width": 706,
+          "height": 73.5
+        },
+        {
+          "x": 31,
+          "y": 473.4,
+          "right": 737,
+          "bottom": 541.4,
+          "width": 706,
+          "height": 68
+        },
+        {
+          "x": 31,
+          "y": 551.4,
+          "right": 737,
+          "bottom": 624.9,
+          "width": 706,
+          "height": 73.5
+        },
+        {
+          "x": 44,
+          "y": 909.6,
+          "right": 724,
+          "bottom": 1016,
+          "width": 680,
+          "height": 106.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "scrollHeight": 1024,
+      "footerTop": 909.6,
+      "lastContentBottom": 624.9,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "aptitude question",
+    "viewport": "1024x768 desktop",
+    "status": "PASS",
+    "metrics": {
+      "width": 1024,
+      "height": 768,
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "horizontalOverflow": false,
+      "worldDisplay": "block",
+      "sidebarDisplay": "block",
+      "progressDisplay": "block",
+      "footerPosition": "static",
+      "footer": {
+        "x": 292,
+        "y": 977.9,
+        "right": 668,
+        "bottom": 1024.9,
+        "width": 376,
+        "height": 47
+      },
+      "cta": {
+        "x": 583.9,
+        "y": 993.9,
+        "right": 668,
+        "bottom": 1024.9,
+        "width": 84.1,
+        "height": 31
+      },
+      "optionRects": [
+        {
+          "x": 292,
+          "y": 794.9,
+          "right": 668,
+          "bottom": 843.9,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 851.9,
+          "right": 668,
+          "bottom": 900.9,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 908.9,
+          "right": 668,
+          "bottom": 957.9,
+          "width": 376,
+          "height": 49
+        }
+      ],
+      "optionHeights": [
+        49,
+        49,
+        49
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 292,
+          "y": 794.9,
+          "right": 668,
+          "bottom": 843.9,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 851.9,
+          "right": 668,
+          "bottom": 900.9,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 908.9,
+          "right": 668,
+          "bottom": 957.9,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 977.9,
+          "right": 668,
+          "bottom": 1024.9,
+          "width": 376,
+          "height": 47
+        }
+      ],
+      "contentBottomPadding": "20px"
+    },
+    "scrollCheck": {
+      "scrollY": 345,
+      "scrollHeight": 1113,
+      "footerTop": 632.9,
+      "lastContentBottom": 612.9,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/aptitude-question_1024x768_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "practical call",
+    "viewport": "320x740 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 320,
+      "height": 740,
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 590.8,
+        "right": 308,
+        "bottom": 732,
+        "width": 296,
+        "height": 141.2
+      },
+      "cta": {
+        "x": 25,
+        "y": 665,
+        "right": 295,
+        "bottom": 719,
+        "width": 270,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 25,
+          "y": 628.4,
+          "right": 295,
+          "bottom": 755.9,
+          "width": 270,
+          "height": 127.5
+        },
+        {
+          "x": 25,
+          "y": 765.9,
+          "right": 295,
+          "bottom": 833.9,
+          "width": 270,
+          "height": 68
+        },
+        {
+          "x": 25,
+          "y": 843.9,
+          "right": 295,
+          "bottom": 930.8,
+          "width": 270,
+          "height": 86.9
+        }
+      ],
+      "optionHeights": [
+        127,
+        68,
+        87
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 25,
+          "y": 628.4,
+          "right": 295,
+          "bottom": 755.9,
+          "width": 270,
+          "height": 127.5
+        },
+        {
+          "x": 25,
+          "y": 765.9,
+          "right": 295,
+          "bottom": 833.9,
+          "width": 270,
+          "height": 68
+        },
+        {
+          "x": 25,
+          "y": 843.9,
+          "right": 295,
+          "bottom": 930.8,
+          "width": 270,
+          "height": 86.9
+        },
+        {
+          "x": 12,
+          "y": 590.8,
+          "right": 308,
+          "bottom": 732,
+          "width": 296,
+          "height": 141.2
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 375,
+      "scrollHeight": 1115,
+      "footerTop": 590.8,
+      "lastContentBottom": 555.8,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/practical-call_320x740_top.png",
+      "scrolled": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/practical-call_320x740_scrolled.png"
+    }
+  },
+  {
+    "state": "practical call",
+    "viewport": "360x800 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 360,
+      "height": 800,
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 668.2,
+        "right": 348,
+        "bottom": 792,
+        "width": 336,
+        "height": 123.8
+      },
+      "cta": {
+        "x": 25,
+        "y": 725,
+        "right": 335,
+        "bottom": 779,
+        "width": 310,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 25,
+          "y": 571.6,
+          "right": 335,
+          "bottom": 699.1,
+          "width": 310,
+          "height": 127.5
+        },
+        {
+          "x": 25,
+          "y": 709.1,
+          "right": 335,
+          "bottom": 777.1,
+          "width": 310,
+          "height": 68
+        },
+        {
+          "x": 25,
+          "y": 787.1,
+          "right": 335,
+          "bottom": 855.1,
+          "width": 310,
+          "height": 68
+        }
+      ],
+      "optionHeights": [
+        127,
+        68,
+        68
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 25,
+          "y": 571.6,
+          "right": 335,
+          "bottom": 699.1,
+          "width": 310,
+          "height": 127.5
+        },
+        {
+          "x": 25,
+          "y": 709.1,
+          "right": 335,
+          "bottom": 777.1,
+          "width": 310,
+          "height": 68
+        },
+        {
+          "x": 25,
+          "y": 787.1,
+          "right": 335,
+          "bottom": 855.1,
+          "width": 310,
+          "height": 68
+        },
+        {
+          "x": 12,
+          "y": 668.2,
+          "right": 348,
+          "bottom": 792,
+          "width": 336,
+          "height": 123.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 239,
+      "scrollHeight": 1039,
+      "footerTop": 668.2,
+      "lastContentBottom": 616.1,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "practical call",
+    "viewport": "390x844 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 390,
+      "height": 844,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 712.2,
+        "right": 378,
+        "bottom": 836,
+        "width": 366,
+        "height": 123.8
+      },
+      "cta": {
+        "x": 25,
+        "y": 769,
+        "right": 365,
+        "bottom": 823,
+        "width": 340,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 31,
+          "y": 558.8,
+          "right": 359,
+          "bottom": 697.5,
+          "width": 328,
+          "height": 138.8
+        },
+        {
+          "x": 31,
+          "y": 707.5,
+          "right": 359,
+          "bottom": 781,
+          "width": 328,
+          "height": 73.5
+        },
+        {
+          "x": 31,
+          "y": 791,
+          "right": 359,
+          "bottom": 864.5,
+          "width": 328,
+          "height": 73.5
+        }
+      ],
+      "optionHeights": [
+        139,
+        74,
+        74
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 558.8,
+          "right": 359,
+          "bottom": 697.5,
+          "width": 328,
+          "height": 138.8
+        },
+        {
+          "x": 31,
+          "y": 707.5,
+          "right": 359,
+          "bottom": 781,
+          "width": 328,
+          "height": 73.5
+        },
+        {
+          "x": 31,
+          "y": 791,
+          "right": 359,
+          "bottom": 864.5,
+          "width": 328,
+          "height": 73.5
+        },
+        {
+          "x": 12,
+          "y": 712.2,
+          "right": 378,
+          "bottom": 836,
+          "width": 366,
+          "height": 123.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 208,
+      "scrollHeight": 1052,
+      "footerTop": 712.2,
+      "lastContentBottom": 656.5,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/practical-call_390x844_top.png",
+      "scrolled": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/practical-call_390x844_scrolled.png"
+    }
+  },
+  {
+    "state": "practical call",
+    "viewport": "430x932 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 430,
+      "height": 932,
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 800.2,
+        "right": 418,
+        "bottom": 924,
+        "width": 406,
+        "height": 123.8
+      },
+      "cta": {
+        "x": 25,
+        "y": 857,
+        "right": 405,
+        "bottom": 911,
+        "width": 380,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 31,
+          "y": 567.6,
+          "right": 399,
+          "bottom": 684.6,
+          "width": 368,
+          "height": 117
+        },
+        {
+          "x": 31,
+          "y": 694.6,
+          "right": 399,
+          "bottom": 768.1,
+          "width": 368,
+          "height": 73.5
+        },
+        {
+          "x": 31,
+          "y": 778.1,
+          "right": 399,
+          "bottom": 851.6,
+          "width": 368,
+          "height": 73.5
+        }
+      ],
+      "optionHeights": [
+        117,
+        74,
+        74
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 567.6,
+          "right": 399,
+          "bottom": 684.6,
+          "width": 368,
+          "height": 117
+        },
+        {
+          "x": 31,
+          "y": 694.6,
+          "right": 399,
+          "bottom": 768.1,
+          "width": 368,
+          "height": 73.5
+        },
+        {
+          "x": 31,
+          "y": 778.1,
+          "right": 399,
+          "bottom": 851.6,
+          "width": 368,
+          "height": 73.5
+        },
+        {
+          "x": 12,
+          "y": 800.2,
+          "right": 418,
+          "bottom": 924,
+          "width": 406,
+          "height": 123.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 107,
+      "scrollHeight": 1039,
+      "footerTop": 800.2,
+      "lastContentBottom": 744.6,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "practical call",
+    "viewport": "844x390 landscape",
+    "status": "PASS",
+    "metrics": {
+      "width": 844,
+      "height": 390,
+      "docWidth": 844,
+      "bodyWidth": 844,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 82,
+        "y": 286.6,
+        "right": 762,
+        "bottom": 385,
+        "width": 680,
+        "height": 98.4
+      },
+      "cta": {
+        "x": 92,
+        "y": 321,
+        "right": 752,
+        "bottom": 375,
+        "width": 660,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 27,
+          "y": 446.3,
+          "right": 817,
+          "bottom": 511.8,
+          "width": 790,
+          "height": 65.5
+        },
+        {
+          "x": 27,
+          "y": 521.8,
+          "right": 817,
+          "bottom": 577.8,
+          "width": 790,
+          "height": 56
+        },
+        {
+          "x": 27,
+          "y": 587.8,
+          "right": 817,
+          "bottom": 643.8,
+          "width": 790,
+          "height": 56
+        }
+      ],
+      "optionHeights": [
+        66,
+        56,
+        56
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 27,
+          "y": 446.3,
+          "right": 817,
+          "bottom": 511.8,
+          "width": 790,
+          "height": 65.5
+        },
+        {
+          "x": 27,
+          "y": 521.8,
+          "right": 817,
+          "bottom": 577.8,
+          "width": 790,
+          "height": 56
+        },
+        {
+          "x": 27,
+          "y": 587.8,
+          "right": 817,
+          "bottom": 643.8,
+          "width": 790,
+          "height": 56
+        },
+        {
+          "x": 82,
+          "y": 286.6,
+          "right": 762,
+          "bottom": 385,
+          "width": 680,
+          "height": 98.4
+        }
+      ],
+      "contentBottomPadding": "156px"
+    },
+    "scrollCheck": {
+      "scrollY": 423,
+      "scrollHeight": 813,
+      "footerTop": 286.6,
+      "lastContentBottom": 220.8,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/practical-call_844x390_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "practical call",
+    "viewport": "768x1024 tablet",
+    "status": "PASS",
+    "metrics": {
+      "width": 768,
+      "height": 1024,
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": "none",
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 44,
+        "y": 909.6,
+        "right": 724,
+        "bottom": 1016,
+        "width": 680,
+        "height": 106.4
+      },
+      "cta": {
+        "x": 57,
+        "y": 949,
+        "right": 711,
+        "bottom": 1003,
+        "width": 654,
+        "height": 54
+      },
+      "optionRects": [
+        {
+          "x": 31,
+          "y": 517.9,
+          "right": 737,
+          "bottom": 591.4,
+          "width": 706,
+          "height": 73.5
+        },
+        {
+          "x": 31,
+          "y": 601.4,
+          "right": 737,
+          "bottom": 669.4,
+          "width": 706,
+          "height": 68
+        },
+        {
+          "x": 31,
+          "y": 679.4,
+          "right": 737,
+          "bottom": 747.4,
+          "width": 706,
+          "height": 68
+        }
+      ],
+      "optionHeights": [
+        74,
+        68,
+        68
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 517.9,
+          "right": 737,
+          "bottom": 591.4,
+          "width": 706,
+          "height": 73.5
+        },
+        {
+          "x": 31,
+          "y": 601.4,
+          "right": 737,
+          "bottom": 669.4,
+          "width": 706,
+          "height": 68
+        },
+        {
+          "x": 31,
+          "y": 679.4,
+          "right": 737,
+          "bottom": 747.4,
+          "width": 706,
+          "height": 68
+        },
+        {
+          "x": 44,
+          "y": 909.6,
+          "right": 724,
+          "bottom": 1016,
+          "width": 680,
+          "height": 106.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "scrollHeight": 1024,
+      "footerTop": 909.6,
+      "lastContentBottom": 747.4,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "practical call",
+    "viewport": "1024x768 desktop",
+    "status": "PASS",
+    "metrics": {
+      "width": 1024,
+      "height": 768,
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "horizontalOverflow": false,
+      "worldDisplay": "block",
+      "sidebarDisplay": "block",
+      "progressDisplay": "block",
+      "footerPosition": "static",
+      "footer": {
+        "x": 292,
+        "y": 1061.1,
+        "right": 668,
+        "bottom": 1119.1,
+        "width": 376,
+        "height": 58
+      },
+      "cta": {
+        "x": 596.7,
+        "y": 1077.1,
+        "right": 668,
+        "bottom": 1119.1,
+        "width": 71.3,
+        "height": 42
+      },
+      "optionRects": [
+        {
+          "x": 292,
+          "y": 878.1,
+          "right": 668,
+          "bottom": 927.1,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 935.1,
+          "right": 668,
+          "bottom": 984.1,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 992.1,
+          "right": 668,
+          "bottom": 1041.1,
+          "width": 376,
+          "height": 49
+        }
+      ],
+      "optionHeights": [
+        49,
+        49,
+        49
+      ],
+      "lastReviewItem": null,
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 292,
+          "y": 878.1,
+          "right": 668,
+          "bottom": 927.1,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 935.1,
+          "right": 668,
+          "bottom": 984.1,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 992.1,
+          "right": 668,
+          "bottom": 1041.1,
+          "width": 376,
+          "height": 49
+        },
+        {
+          "x": 292,
+          "y": 1061.1,
+          "right": 668,
+          "bottom": 1119.1,
+          "width": 376,
+          "height": 58
+        }
+      ],
+      "contentBottomPadding": "20px"
+    },
+    "scrollCheck": {
+      "scrollY": 439,
+      "scrollHeight": 1207,
+      "footerTop": 622.1,
+      "lastContentBottom": 602.1,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/practical-call_1024x768_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "final response review",
+    "viewport": "320x740 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 320,
+      "height": 740,
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 608.2,
+        "right": 308,
+        "bottom": 732,
+        "width": 296,
+        "height": 123.8
+      },
+      "cta": {
+        "x": 25,
+        "y": 665,
+        "right": 295,
+        "bottom": 719,
+        "width": 270,
+        "height": 54
+      },
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": {
+        "x": 38,
+        "y": 844.4,
+        "right": 282,
+        "bottom": 1206.9,
+        "width": 244,
+        "height": 362.5
+      },
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 38,
+          "y": 434.4,
+          "right": 282,
+          "bottom": 777.4,
+          "width": 244,
+          "height": 343
+        },
+        {
+          "x": 38,
+          "y": 844.4,
+          "right": 282,
+          "bottom": 1206.9,
+          "width": 244,
+          "height": 362.5
+        },
+        {
+          "x": 12,
+          "y": 608.2,
+          "right": 308,
+          "bottom": 732,
+          "width": 296,
+          "height": 123.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 872,
+      "scrollHeight": 1612,
+      "footerTop": 608.2,
+      "lastContentBottom": 334.9,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/final-response-review_320x740_top.png",
+      "scrolled": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/final-response-review_320x740_scrolled.png"
+    }
+  },
+  {
+    "state": "final response review",
+    "viewport": "360x800 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 360,
+      "height": 800,
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 668.2,
+        "right": 348,
+        "bottom": 792,
+        "width": 336,
+        "height": 123.8
+      },
+      "cta": {
+        "x": 25,
+        "y": 725,
+        "right": 335,
+        "bottom": 779,
+        "width": 310,
+        "height": 54
+      },
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": {
+        "x": 38,
+        "y": 822.8,
+        "right": 322,
+        "bottom": 1165.8,
+        "width": 284,
+        "height": 343
+      },
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 38,
+          "y": 412.8,
+          "right": 322,
+          "bottom": 755.8,
+          "width": 284,
+          "height": 343
+        },
+        {
+          "x": 38,
+          "y": 822.8,
+          "right": 322,
+          "bottom": 1165.8,
+          "width": 284,
+          "height": 343
+        },
+        {
+          "x": 12,
+          "y": 668.2,
+          "right": 348,
+          "bottom": 792,
+          "width": 336,
+          "height": 123.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 771,
+      "scrollHeight": 1571,
+      "footerTop": 668.2,
+      "lastContentBottom": 394.8,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "final response review",
+    "viewport": "390x844 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 390,
+      "height": 844,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 712.2,
+        "right": 378,
+        "bottom": 836,
+        "width": 366,
+        "height": 123.8
+      },
+      "cta": {
+        "x": 25,
+        "y": 769,
+        "right": 365,
+        "bottom": 823,
+        "width": 340,
+        "height": 54
+      },
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": {
+        "x": 44,
+        "y": 764.8,
+        "right": 346,
+        "bottom": 1066.3,
+        "width": 302,
+        "height": 301.5
+      },
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 44,
+          "y": 415.8,
+          "right": 346,
+          "bottom": 697.8,
+          "width": 302,
+          "height": 282
+        },
+        {
+          "x": 44,
+          "y": 764.8,
+          "right": 346,
+          "bottom": 1066.3,
+          "width": 302,
+          "height": 301.5
+        },
+        {
+          "x": 12,
+          "y": 712.2,
+          "right": 378,
+          "bottom": 836,
+          "width": 366,
+          "height": 123.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 631,
+      "scrollHeight": 1475,
+      "footerTop": 712.2,
+      "lastContentBottom": 435.3,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/final-response-review_390x844_top.png",
+      "scrolled": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/final-response-review_390x844_scrolled.png"
+    }
+  },
+  {
+    "state": "final response review",
+    "viewport": "430x932 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 430,
+      "height": 932,
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 12,
+        "y": 800.2,
+        "right": 418,
+        "bottom": 924,
+        "width": 406,
+        "height": 123.8
+      },
+      "cta": {
+        "x": 25,
+        "y": 857,
+        "right": 405,
+        "bottom": 911,
+        "width": 380,
+        "height": 54
+      },
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": {
+        "x": 44,
+        "y": 764.8,
+        "right": 386,
+        "bottom": 1046.8,
+        "width": 342,
+        "height": 282
+      },
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 44,
+          "y": 415.8,
+          "right": 386,
+          "bottom": 697.8,
+          "width": 342,
+          "height": 282
+        },
+        {
+          "x": 44,
+          "y": 764.8,
+          "right": 386,
+          "bottom": 1046.8,
+          "width": 342,
+          "height": 282
+        },
+        {
+          "x": 12,
+          "y": 800.2,
+          "right": 418,
+          "bottom": 924,
+          "width": 406,
+          "height": 123.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 505,
+      "scrollHeight": 1437,
+      "footerTop": 800.2,
+      "lastContentBottom": 541.8,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "final response review",
+    "viewport": "844x390 landscape",
+    "status": "PASS",
+    "metrics": {
+      "width": 844,
+      "height": 390,
+      "docWidth": 844,
+      "bodyWidth": 844,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 82,
+        "y": 286.6,
+        "right": 762,
+        "bottom": 385,
+        "width": 680,
+        "height": 98.4
+      },
+      "cta": {
+        "x": 92,
+        "y": 321,
+        "right": 752,
+        "bottom": 375,
+        "width": 660,
+        "height": 54
+      },
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": {
+        "x": 40,
+        "y": 637.9,
+        "right": 804,
+        "bottom": 880.9,
+        "width": 764,
+        "height": 243
+      },
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 40,
+          "y": 347.4,
+          "right": 804,
+          "bottom": 570.9,
+          "width": 764,
+          "height": 223.5
+        },
+        {
+          "x": 40,
+          "y": 637.9,
+          "right": 804,
+          "bottom": 880.9,
+          "width": 764,
+          "height": 243
+        },
+        {
+          "x": 82,
+          "y": 286.6,
+          "right": 762,
+          "bottom": 385,
+          "width": 680,
+          "height": 98.4
+        }
+      ],
+      "contentBottomPadding": "156px"
+    },
+    "scrollCheck": {
+      "scrollY": 827,
+      "scrollHeight": 1217,
+      "footerTop": 286.6,
+      "lastContentBottom": 53.9,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/final-response-review_844x390_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "final response review",
+    "viewport": "768x1024 tablet",
+    "status": "PASS",
+    "metrics": {
+      "width": 768,
+      "height": 1024,
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": "fixed",
+      "footer": {
+        "x": 44,
+        "y": 909.6,
+        "right": 724,
+        "bottom": 1016,
+        "width": 680,
+        "height": 106.4
+      },
+      "cta": {
+        "x": 57,
+        "y": 949,
+        "right": 711,
+        "bottom": 1003,
+        "width": 654,
+        "height": 54
+      },
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": {
+        "x": 44,
+        "y": 682.4,
+        "right": 724,
+        "bottom": 925.4,
+        "width": 680,
+        "height": 243
+      },
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 44,
+          "y": 372.4,
+          "right": 724,
+          "bottom": 615.4,
+          "width": 680,
+          "height": 243
+        },
+        {
+          "x": 44,
+          "y": 682.4,
+          "right": 724,
+          "bottom": 925.4,
+          "width": 680,
+          "height": 243
+        },
+        {
+          "x": 44,
+          "y": 909.6,
+          "right": 724,
+          "bottom": 1016,
+          "width": 680,
+          "height": 106.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 256,
+      "scrollHeight": 1280,
+      "footerTop": 909.6,
+      "lastContentBottom": 669.4,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "final response review",
+    "viewport": "1024x768 desktop",
+    "status": "PASS",
+    "metrics": {
+      "width": 1024,
+      "height": 768,
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "horizontalOverflow": false,
+      "worldDisplay": "block",
+      "sidebarDisplay": "block",
+      "progressDisplay": null,
+      "footerPosition": "static",
+      "footer": {
+        "x": 292,
+        "y": 1271.6,
+        "right": 970,
+        "bottom": 1318.6,
+        "width": 678,
+        "height": 47
+      },
+      "cta": {
+        "x": 812,
+        "y": 1287.6,
+        "right": 970,
+        "bottom": 1318.6,
+        "width": 158,
+        "height": 31
+      },
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": {
+        "x": 653,
+        "y": 792,
+        "right": 954,
+        "bottom": 1081,
+        "width": 301,
+        "height": 289
+      },
+      "primaryAction": null,
+      "targetRects": [
+        {
+          "x": 308,
+          "y": 792,
+          "right": 609,
+          "bottom": 1045,
+          "width": 301,
+          "height": 253
+        },
+        {
+          "x": 653,
+          "y": 792,
+          "right": 954,
+          "bottom": 1081,
+          "width": 301,
+          "height": 289
+        },
+        {
+          "x": 292,
+          "y": 1271.6,
+          "right": 970,
+          "bottom": 1318.6,
+          "width": 678,
+          "height": 47
+        }
+      ],
+      "contentBottomPadding": "20px"
+    },
+    "scrollCheck": {
+      "scrollY": 639,
+      "scrollHeight": 1407,
+      "footerTop": 632.6,
+      "lastContentBottom": 442,
+      "lastContentClear": true,
+      "horizontalOverflow": false
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/final-response-review_1024x768_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "employment offer",
+    "viewport": "320x740 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 320,
+      "height": 740,
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 30,
+        "y": 281.4,
+        "right": 290,
+        "bottom": 333.4,
+        "width": 260,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 11,
+          "y": 70,
+          "right": 309,
+          "bottom": 352.4,
+          "width": 298,
+          "height": 282.4
+        },
+        {
+          "x": 30,
+          "y": 281.4,
+          "right": 290,
+          "bottom": 333.4,
+          "width": 260,
+          "height": 52
+        },
+        {
+          "x": 31,
+          "y": 495.4,
+          "right": 289,
+          "bottom": 535.8,
+          "width": 258,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 535.8,
+          "right": 289,
+          "bottom": 593.6,
+          "width": 258,
+          "height": 57.8
+        },
+        {
+          "x": 31,
+          "y": 593.6,
+          "right": 289,
+          "bottom": 634,
+          "width": 258,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 634,
+          "right": 289,
+          "bottom": 674.4,
+          "width": 258,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 674.4,
+          "right": 289,
+          "bottom": 714.8,
+          "width": 258,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 714.8,
+          "right": 289,
+          "bottom": 755.2,
+          "width": 258,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 755.2,
+          "right": 289,
+          "bottom": 812,
+          "width": 258,
+          "height": 56.8
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 281.4,
+      "actionBottom": 333.4,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/employment-offer_320x740_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "employment offer",
+    "viewport": "360x800 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 360,
+      "height": 800,
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 30,
+        "y": 263.4,
+        "right": 330,
+        "bottom": 315.4,
+        "width": 300,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 11,
+          "y": 70,
+          "right": 349,
+          "bottom": 334.4,
+          "width": 338,
+          "height": 264.4
+        },
+        {
+          "x": 30,
+          "y": 263.4,
+          "right": 330,
+          "bottom": 315.4,
+          "width": 300,
+          "height": 52
+        },
+        {
+          "x": 31,
+          "y": 477.4,
+          "right": 329,
+          "bottom": 517.8,
+          "width": 298,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 517.8,
+          "right": 329,
+          "bottom": 575.6,
+          "width": 298,
+          "height": 57.8
+        },
+        {
+          "x": 31,
+          "y": 575.6,
+          "right": 329,
+          "bottom": 616,
+          "width": 298,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 616,
+          "right": 329,
+          "bottom": 656.4,
+          "width": 298,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 656.4,
+          "right": 329,
+          "bottom": 696.8,
+          "width": 298,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 696.8,
+          "right": 329,
+          "bottom": 737.2,
+          "width": 298,
+          "height": 40.4
+        },
+        {
+          "x": 31,
+          "y": 737.2,
+          "right": 329,
+          "bottom": 776.6,
+          "width": 298,
+          "height": 39.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 263.4,
+      "actionBottom": 315.4,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "employment offer",
+    "viewport": "390x844 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 390,
+      "height": 844,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 33,
+        "y": 263.4,
+        "right": 357,
+        "bottom": 315.4,
+        "width": 324,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 14,
+          "y": 70,
+          "right": 376,
+          "bottom": 334.4,
+          "width": 362,
+          "height": 264.4
+        },
+        {
+          "x": 33,
+          "y": 263.4,
+          "right": 357,
+          "bottom": 315.4,
+          "width": 324,
+          "height": 52
+        },
+        {
+          "x": 34,
+          "y": 477.4,
+          "right": 356,
+          "bottom": 517.8,
+          "width": 322,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 517.8,
+          "right": 356,
+          "bottom": 558.2,
+          "width": 322,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 558.2,
+          "right": 356,
+          "bottom": 598.6,
+          "width": 322,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 598.6,
+          "right": 356,
+          "bottom": 639,
+          "width": 322,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 639,
+          "right": 356,
+          "bottom": 679.4,
+          "width": 322,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 679.4,
+          "right": 356,
+          "bottom": 719.8,
+          "width": 322,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 719.8,
+          "right": 356,
+          "bottom": 759.2,
+          "width": 322,
+          "height": 39.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 263.4,
+      "actionBottom": 315.4,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/employment-offer_390x844_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "employment offer",
+    "viewport": "430x932 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 430,
+      "height": 932,
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 33,
+        "y": 245.4,
+        "right": 397,
+        "bottom": 297.4,
+        "width": 364,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 14,
+          "y": 70,
+          "right": 416,
+          "bottom": 316.4,
+          "width": 402,
+          "height": 246.4
+        },
+        {
+          "x": 33,
+          "y": 245.4,
+          "right": 397,
+          "bottom": 297.4,
+          "width": 364,
+          "height": 52
+        },
+        {
+          "x": 34,
+          "y": 459.4,
+          "right": 396,
+          "bottom": 499.8,
+          "width": 362,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 499.8,
+          "right": 396,
+          "bottom": 540.2,
+          "width": 362,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 540.2,
+          "right": 396,
+          "bottom": 580.6,
+          "width": 362,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 580.6,
+          "right": 396,
+          "bottom": 621,
+          "width": 362,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 621,
+          "right": 396,
+          "bottom": 661.4,
+          "width": 362,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 661.4,
+          "right": 396,
+          "bottom": 701.8,
+          "width": 362,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 701.8,
+          "right": 396,
+          "bottom": 741.2,
+          "width": 362,
+          "height": 39.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 245.4,
+      "actionBottom": 297.4,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "employment offer",
+    "viewport": "844x390 landscape",
+    "status": "PASS",
+    "metrics": {
+      "width": 844,
+      "height": 390,
+      "docWidth": 844,
+      "bodyWidth": 844,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 33,
+        "y": 194.4,
+        "right": 811,
+        "bottom": 246.4,
+        "width": 778,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 14,
+          "y": 55,
+          "right": 830,
+          "bottom": 265.4,
+          "width": 816,
+          "height": 210.4
+        },
+        {
+          "x": 33,
+          "y": 194.4,
+          "right": 811,
+          "bottom": 246.4,
+          "width": 778,
+          "height": 52
+        },
+        {
+          "x": 34,
+          "y": 390.4,
+          "right": 810,
+          "bottom": 430.8,
+          "width": 776,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 430.8,
+          "right": 810,
+          "bottom": 471.2,
+          "width": 776,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 471.2,
+          "right": 810,
+          "bottom": 511.6,
+          "width": 776,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 511.6,
+          "right": 810,
+          "bottom": 552,
+          "width": 776,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 552,
+          "right": 810,
+          "bottom": 592.4,
+          "width": 776,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 592.4,
+          "right": 810,
+          "bottom": 632.8,
+          "width": 776,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 632.8,
+          "right": 810,
+          "bottom": 672.2,
+          "width": 776,
+          "height": 39.4
+        }
+      ],
+      "contentBottomPadding": "156px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 194.4,
+      "actionBottom": 246.4,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/employment-offer_844x390_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "employment offer",
+    "viewport": "768x1024 tablet",
+    "status": "PASS",
+    "metrics": {
+      "width": 768,
+      "height": 1024,
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 33,
+        "y": 209.4,
+        "right": 735,
+        "bottom": 261.4,
+        "width": 702,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 14,
+          "y": 70,
+          "right": 754,
+          "bottom": 280.4,
+          "width": 740,
+          "height": 210.4
+        },
+        {
+          "x": 33,
+          "y": 209.4,
+          "right": 735,
+          "bottom": 261.4,
+          "width": 702,
+          "height": 52
+        },
+        {
+          "x": 34,
+          "y": 405.4,
+          "right": 734,
+          "bottom": 445.8,
+          "width": 700,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 445.8,
+          "right": 734,
+          "bottom": 486.2,
+          "width": 700,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 486.2,
+          "right": 734,
+          "bottom": 526.6,
+          "width": 700,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 526.6,
+          "right": 734,
+          "bottom": 567,
+          "width": 700,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 567,
+          "right": 734,
+          "bottom": 607.4,
+          "width": 700,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 607.4,
+          "right": 734,
+          "bottom": 647.8,
+          "width": 700,
+          "height": 40.4
+        },
+        {
+          "x": 34,
+          "y": 647.8,
+          "right": 734,
+          "bottom": 687.2,
+          "width": 700,
+          "height": 39.4
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 209.4,
+      "actionBottom": 261.4,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "employment offer",
+    "viewport": "1024x768 desktop",
+    "status": "PASS",
+    "metrics": {
+      "width": 1024,
+      "height": 768,
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "horizontalOverflow": false,
+      "worldDisplay": "block",
+      "sidebarDisplay": "block",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 292,
+        "y": 715.9,
+        "right": 452.8,
+        "bottom": 746.9,
+        "width": 160.8,
+        "height": 31
+      },
+      "targetRects": [
+        {
+          "x": 272,
+          "y": 539.5,
+          "right": 688,
+          "bottom": 892.5,
+          "width": 416,
+          "height": 353
+        },
+        {
+          "x": 292,
+          "y": 715.9,
+          "right": 452.8,
+          "bottom": 746.9,
+          "width": 160.8,
+          "height": 31
+        },
+        {
+          "x": 722,
+          "y": 670.5,
+          "right": 970,
+          "bottom": 699.5,
+          "width": 248,
+          "height": 29
+        },
+        {
+          "x": 722,
+          "y": 699.5,
+          "right": 970,
+          "bottom": 728.5,
+          "width": 248,
+          "height": 29
+        },
+        {
+          "x": 722,
+          "y": 728.5,
+          "right": 970,
+          "bottom": 757.5,
+          "width": 248,
+          "height": 29
+        },
+        {
+          "x": 722,
+          "y": 757.5,
+          "right": 970,
+          "bottom": 786.5,
+          "width": 248,
+          "height": 29
+        },
+        {
+          "x": 722,
+          "y": 786.5,
+          "right": 970,
+          "bottom": 815.5,
+          "width": 248,
+          "height": 29
+        },
+        {
+          "x": 722,
+          "y": 815.5,
+          "right": 970,
+          "bottom": 844.5,
+          "width": 248,
+          "height": 29
+        },
+        {
+          "x": 722,
+          "y": 844.5,
+          "right": 970,
+          "bottom": 872.5,
+          "width": 248,
+          "height": 28
+        }
+      ],
+      "contentBottomPadding": "20px"
+    },
+    "scrollCheck": null,
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/employment-offer_1024x768_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "assessment not passed",
+    "viewport": "320x740 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 320,
+      "height": 740,
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 25,
+        "y": 536.6,
+        "right": 295,
+        "bottom": 588.6,
+        "width": 270,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 25,
+          "y": 243.6,
+          "right": 295,
+          "bottom": 330.6,
+          "width": 270,
+          "height": 87
+        },
+        {
+          "x": 25,
+          "y": 339.6,
+          "right": 295,
+          "bottom": 426.6,
+          "width": 270,
+          "height": 87
+        },
+        {
+          "x": 25,
+          "y": 435.6,
+          "right": 295,
+          "bottom": 522.6,
+          "width": 270,
+          "height": 87
+        },
+        {
+          "x": 25,
+          "y": 536.6,
+          "right": 295,
+          "bottom": 588.6,
+          "width": 270,
+          "height": 52
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 536.6,
+      "actionBottom": 588.6,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/assessment-not-passed_320x740_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "assessment not passed",
+    "viewport": "360x800 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 360,
+      "height": 800,
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 25,
+        "y": 536.6,
+        "right": 335,
+        "bottom": 588.6,
+        "width": 310,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 25,
+          "y": 243.6,
+          "right": 335,
+          "bottom": 330.6,
+          "width": 310,
+          "height": 87
+        },
+        {
+          "x": 25,
+          "y": 339.6,
+          "right": 335,
+          "bottom": 426.6,
+          "width": 310,
+          "height": 87
+        },
+        {
+          "x": 25,
+          "y": 435.6,
+          "right": 335,
+          "bottom": 522.6,
+          "width": 310,
+          "height": 87
+        },
+        {
+          "x": 25,
+          "y": 536.6,
+          "right": 335,
+          "bottom": 588.6,
+          "width": 310,
+          "height": 52
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 536.6,
+      "actionBottom": 588.6,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "assessment not passed",
+    "viewport": "390x844 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 390,
+      "height": 844,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 31,
+        "y": 525.2,
+        "right": 359,
+        "bottom": 577.2,
+        "width": 328,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 232.2,
+          "right": 359,
+          "bottom": 319.2,
+          "width": 328,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 328.2,
+          "right": 359,
+          "bottom": 415.2,
+          "width": 328,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 424.2,
+          "right": 359,
+          "bottom": 511.2,
+          "width": 328,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 525.2,
+          "right": 359,
+          "bottom": 577.2,
+          "width": 328,
+          "height": 52
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 525.2,
+      "actionBottom": 577.2,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/assessment-not-passed_390x844_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "assessment not passed",
+    "viewport": "430x932 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 430,
+      "height": 932,
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 31,
+        "y": 525.2,
+        "right": 399,
+        "bottom": 577.2,
+        "width": 368,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 232.2,
+          "right": 399,
+          "bottom": 319.2,
+          "width": 368,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 328.2,
+          "right": 399,
+          "bottom": 415.2,
+          "width": 368,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 424.2,
+          "right": 399,
+          "bottom": 511.2,
+          "width": 368,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 525.2,
+          "right": 399,
+          "bottom": 577.2,
+          "width": 368,
+          "height": 52
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 525.2,
+      "actionBottom": 577.2,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "assessment not passed",
+    "viewport": "844x390 landscape",
+    "status": "PASS",
+    "metrics": {
+      "width": 844,
+      "height": 390,
+      "docWidth": 844,
+      "bodyWidth": 844,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 27,
+        "y": 469.8,
+        "right": 817,
+        "bottom": 521.8,
+        "width": 790,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 27,
+          "y": 176.8,
+          "right": 817,
+          "bottom": 263.8,
+          "width": 790,
+          "height": 87
+        },
+        {
+          "x": 27,
+          "y": 272.8,
+          "right": 817,
+          "bottom": 359.8,
+          "width": 790,
+          "height": 87
+        },
+        {
+          "x": 27,
+          "y": 368.8,
+          "right": 817,
+          "bottom": 455.8,
+          "width": 790,
+          "height": 87
+        },
+        {
+          "x": 27,
+          "y": 469.8,
+          "right": 817,
+          "bottom": 521.8,
+          "width": 790,
+          "height": 52
+        }
+      ],
+      "contentBottomPadding": "156px"
+    },
+    "scrollCheck": {
+      "scrollY": 301,
+      "actionTop": 168.8,
+      "actionBottom": 220.8,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/assessment-not-passed_844x390_top.png",
+      "scrolled": null
+    }
+  },
+  {
+    "state": "assessment not passed",
+    "viewport": "768x1024 tablet",
+    "status": "PASS",
+    "metrics": {
+      "width": 768,
+      "height": 1024,
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "horizontalOverflow": false,
+      "worldDisplay": "none",
+      "sidebarDisplay": "none",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 31,
+        "y": 488.8,
+        "right": 737,
+        "bottom": 540.8,
+        "width": 706,
+        "height": 52
+      },
+      "targetRects": [
+        {
+          "x": 31,
+          "y": 195.8,
+          "right": 737,
+          "bottom": 282.8,
+          "width": 706,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 291.8,
+          "right": 737,
+          "bottom": 378.8,
+          "width": 706,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 387.8,
+          "right": 737,
+          "bottom": 474.8,
+          "width": 706,
+          "height": 87
+        },
+        {
+          "x": 31,
+          "y": 488.8,
+          "right": 737,
+          "bottom": 540.8,
+          "width": 706,
+          "height": 52
+        }
+      ],
+      "contentBottomPadding": "170px"
+    },
+    "scrollCheck": {
+      "scrollY": 0,
+      "actionTop": 488.8,
+      "actionBottom": 540.8,
+      "actionReachable": true
+    },
+    "screenshots": {
+      "top": null,
+      "scrolled": null
+    }
+  },
+  {
+    "state": "assessment not passed",
+    "viewport": "1024x768 desktop",
+    "status": "PASS",
+    "metrics": {
+      "width": 1024,
+      "height": 768,
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "horizontalOverflow": false,
+      "worldDisplay": "block",
+      "sidebarDisplay": "block",
+      "progressDisplay": null,
+      "footerPosition": null,
+      "footer": null,
+      "cta": null,
+      "optionRects": [],
+      "optionHeights": [],
+      "lastReviewItem": null,
+      "primaryAction": {
+        "x": 292,
+        "y": 979.3,
+        "right": 412.8,
+        "bottom": 1010.3,
+        "width": 120.8,
+        "height": 31
+      },
+      "targetRects": [
+        {
+          "x": 292,
+          "y": 672.3,
+          "right": 970,
+          "bottom": 759.3,
+          "width": 678,
+          "height": 87
+        },
+        {
+          "x": 292,
+          "y": 773.3,
+          "right": 970,
+          "bottom": 860.3,
+          "width": 678,
+          "height": 87
+        },
+        {
+          "x": 292,
+          "y": 874.3,
+          "right": 970,
+          "bottom": 961.3,
+          "width": 678,
+          "height": 87
+        },
+        {
+          "x": 292,
+          "y": 979.3,
+          "right": 412.8,
+          "bottom": 1010.3,
+          "width": 120.8,
+          "height": 31
+        }
+      ],
+      "contentBottomPadding": "20px"
+    },
+    "scrollCheck": null,
+    "screenshots": {
+      "top": "/mnt/data/FLOORSHIFT_3D_v8.14.4_Assessment_Mobile_Flow/evidence/assessment-not-passed_1024x768_top.png",
+      "scrolled": null
+    }
+  }
+]

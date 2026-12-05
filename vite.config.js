@@ -29,6 +29,7 @@ import { calloriaProductionIntegrationGatePluginV8 } from './build/calloria-prod
 import { calloriaWorkforceCloudRecoveryPortabilityPluginV809 } from './build/calloria-workforce-cloud-recovery-portability-v809.mjs';
 import { calloriaShiftPerformanceLedgerPluginV813 } from './build/calloria-shift-performance-ledger-v813.mjs';
 import { calloriaMobileFirstRebuildPluginV814 } from './build/calloria-mobile-first-rebuild-v814.mjs';
+import { calloriaAssessmentMobileV8144Plugin } from './build/calloria-assessment-mobile-v8144.mjs';
 
 export default defineConfig({
   base: '/',
@@ -70,7 +71,9 @@ export default defineConfig({
     // Fail configuration/build when a required suite plugin or application entry is missing.
     calloriaProductionIntegrationGatePluginV8(),
     // v8.14 must be registered: it applies the shared mobile CSS/runtime to every HTML entry.
-    calloriaMobileFirstRebuildPluginV814()
+    calloriaMobileFirstRebuildPluginV814(),
+    // v8.14.4 applies a focused mobile layout to recruitment assessment and offer stages.
+    calloriaAssessmentMobileV8144Plugin()
   ],
   build: {
     outDir: 'dist',

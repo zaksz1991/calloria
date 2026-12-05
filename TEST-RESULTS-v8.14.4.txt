@@ -1,0 +1,13 @@
+# v8.14.4 Test Results
+
+- Node regression tests: 22/22 passed; 0 failed.
+- Chromium viewport/state checks: 35/35 passed; 0 failed.
+- Assessment states: aptitude question, practical customer call, final response review, employment offer, assessment not passed.
+- Viewports: 320×740, 360×800, 390×844, 430×932, 844×390, 768×1024, 1024×768.
+- Horizontal overflow: none in all 35 fixture checks.
+- Fixed action/scroll-clearance checks: passed for all tested aptitude, practical and review states.
+- Employment-offer and retake action reachability: passed.
+- CSS recursive parse: 0 syntax errors.
+- JavaScript syntax: `vite.config.js`, v8.14.4 plugin, shared v8.14 plugin and shared mobile runtime passed `node --check`.
+
+Build boundary: full Vite production build, GitHub Actions, Vercel deployment, live application route and physical-device testing were not run.
