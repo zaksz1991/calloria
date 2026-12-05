@@ -27,6 +27,7 @@ import { calloriaTryItStudioPlugin } from './build/calloria-try-it-studio-v6-58.
 import { calloriaWorkforceDevelopmentSuitePluginsV8 } from './build/calloria-workforce-development-suite-v8.mjs';
 import { calloriaProductionIntegrationGatePluginV8 } from './build/calloria-production-integration-gate-v8.mjs';
 import { calloriaWorkforceCloudRecoveryPortabilityPluginV809 } from './build/calloria-workforce-cloud-recovery-portability-v809.mjs';
+import { calloriaShiftPerformanceLedgerPluginV813 } from './build/calloria-shift-performance-ledger-v813.mjs';
 export default defineConfig({
   base: '/',
   publicDir: 'public',
@@ -62,6 +63,8 @@ export default defineConfig({
     ...calloriaWorkforceDevelopmentSuitePluginsV8(),
     // v8.9 adds portability after the v8.8 recovery checklist transform.
     calloriaWorkforceCloudRecoveryPortabilityPluginV809(),
+    // v8.13 records a privacy-filtered shift work ledger after operations are completed.
+    calloriaShiftPerformanceLedgerPluginV813(),
     // Fail configuration/build when a required suite plugin or application entry is missing.
     calloriaProductionIntegrationGatePluginV8()
   ],
