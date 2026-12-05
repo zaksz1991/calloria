@@ -1,0 +1,119 @@
+/* CALLORIA v8.17.8 — app-wide keyboard and assistive-technology layer. */
+html.calloria-a11y-ready {
+  scroll-behavior: auto;
+}
+
+.calloria-skip-link {
+  position: fixed;
+  z-index: 100000;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: calc(100vw - 20px);
+  padding: 12px 18px;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  background: #063c42;
+  color: #ffffff;
+  font: 700 15px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  transform: translateY(calc(-100% - 24px));
+  transition: transform .16s ease;
+}
+
+.calloria-skip-link:focus,
+.calloria-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #9af0e7;
+  outline-offset: 3px;
+}
+
+html.calloria-a11y-ready :where(
+  a[href], button, input, select, textarea, summary,
+  [role="button"], [role="link"], [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 3px solid #11a99c;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .92);
+}
+
+html.calloria-a11y-ready #viewRoot:focus,
+html.calloria-a11y-ready .main-area:focus,
+html.calloria-a11y-ready #gameLaunchScreen:focus {
+  outline: 3px solid #11a99c;
+  outline-offset: -3px;
+}
+
+.calloria-a11y-live-region {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (prefers-contrast: more) {
+  html.calloria-a11y-ready :where(
+    a[href], button, input, select, textarea, summary,
+    [role="button"], [role="link"]
+  ) {
+    border-color: currentColor;
+  }
+
+  html.calloria-a11y-ready :where(
+    a[href], button, input, select, textarea, summary,
+    [role="button"], [role="link"], [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
+    outline-width: 4px;
+    outline-offset: 4px;
+  }
+}
+
+@media (forced-colors: active) {
+  .calloria-skip-link {
+    border: 2px solid ButtonText;
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  html.calloria-a11y-ready :where(
+    a[href], button, input, select, textarea, summary,
+    [role="button"], [role="link"], [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
+    outline: 3px solid Highlight;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.calloria-a11y-ready,
+  html.calloria-a11y-ready *,
+  html.calloria-a11y-ready *::before,
+  html.calloria-a11y-ready *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .calloria-skip-link {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .calloria-skip-link {
+    min-height: 50px;
+    font-size: 16px;
+  }
+}
