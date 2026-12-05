@@ -2,7 +2,8 @@
 /**
  * CALLORIA production build preflight.
  * Node built-ins only: safe to run from npm's preinstall lifecycle.
- * v8.0 adds the ordered integration audit to prebuild and preserves v7.03 npm 11 safeguards.
+ * v8.17.3 also locks the diagnostic runner to the exact npm test file set and
+ * verifies both production workflows continue to run and upload diagnostics.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,6 +18,13 @@ const mode = process.argv.includes('--install')
 const failures = [];
 const warnings = [];
 const EXPECTED_PREBUILD = 'node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
+const EXPECTED_TEST = 'node --test tests/*.test.mjs tests/commitment-engine-v69.test.cjs';
+const DIAGNOSTIC_RUNNER = 'node tools/calloria-node-test-diagnostic-v8172.mjs';
+const PRODUCTION_WORKFLOWS = [
+  '.github/workflows/calloria-production-build.yml',
+  '.github/workflows/calloria-production-gate.yml'
+];
+
 function readJson(relativePath) {
   const absolutePath = path.join(root, relativePath);
   try {
@@ -26,11 +34,23 @@ function readJson(relativePath) {
     return null;
   }
 }
+
+function readText(relativePath) {
+  const absolutePath = path.join(root, relativePath);
+  try {
+    return fs.readFileSync(absolutePath, 'utf8');
+  } catch (error) {
+    failures.push(`${relativePath}: could not be read (${error.message})`);
+    return '';
+  }
+}
+
 function requireFile(relativePath, reason) {
   if (!fs.existsSync(path.join(root, relativePath))) {
     failures.push(`Missing ${relativePath}${reason ? ` (${reason})` : ''}`);
   }
 }
+
 const pkg = readJson('package.json');
 if (pkg) {
   if (pkg.private !== true) failures.push('package.json must set "private": true.');
@@ -46,6 +66,7 @@ if (pkg) {
     'verify:workforce-backup': 'node --test tests/workforce-trend-backup-v805.test.mjs',
     'verify:workforce-cloud-remediation': 'node --test tests/workforce-trend-cloud-remediation-v807.test.mjs',
     'verify:workforce-cloud-recovery-progress': 'node --test tests/workforce-trend-cloud-recovery-progress-v808.test.mjs',
+    test: EXPECTED_TEST,
     check: 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs'
   };
   for (const [name, expected] of Object.entries(expectedScripts)) {
@@ -53,7 +74,7 @@ if (pkg) {
       failures.push(`package.json script "${name}" must be exactly: ${expected}`);
     }
   }
-  for (const name of ['dev', 'preview', 'test', 'verify:navigation']) {
+  for (const name of ['dev', 'preview', 'verify:navigation']) {
     if (typeof pkg.scripts?.[name] !== 'string' || !pkg.scripts[name].trim()) {
       failures.push(`package.json is missing the "${name}" script.`);
     }
@@ -91,6 +112,7 @@ if (pkg) {
     }
   }
 }
+
 const viteConfigPath = path.join(root, 'vite.config.js');
 requireFile('vite.config.js', 'Vite production build configuration');
 if (fs.existsSync(viteConfigPath)) {
@@ -107,10 +129,13 @@ if (fs.existsSync(viteConfigPath)) {
   if (entries.length === 0) failures.push('vite.config.js contains no recognised Rollup entry points; inspect the build configuration.');
   for (const entry of entries) requireFile(entry, 'Vite/Rollup build entry point');
 }
+
 for (const file of [
   'tools/calloria-build-artifact-audit.mjs',
   'tools/calloria-navigation-integrity-audit.mjs',
   'tools/calloria-v8-integration-audit.mjs',
+  'tools/calloria-node-test-diagnostic-v8172.mjs',
+  ...PRODUCTION_WORKFLOWS,
   'build/calloria-workforce-development-suite-v8.mjs',
   'build/calloria-production-integration-gate-v8.mjs',
   'build/calloria-workforce-trend-cloud-sync-v801.mjs',
@@ -131,7 +156,22 @@ for (const file of [
   'tests/workforce-trend-cloud-remediation-v807.test.mjs',
   'js/workforce-trend-cloud-recovery-progress-engine-v808.js',
   'tests/workforce-trend-cloud-recovery-progress-v808.test.mjs'
-]) requireFile(file, 'CALLORIA v8.8 workforce cloud recovery requirement');
+]) requireFile(file, 'CALLORIA production integration requirement');
+
+// Keep the CI execution contract synchronized with package.json's exact test command.
+for (const workflowPath of PRODUCTION_WORKFLOWS) {
+  if (!fs.existsSync(path.join(root, workflowPath))) continue;
+  const workflow = readText(workflowPath);
+  if (!workflow.includes(DIAGNOSTIC_RUNNER)) {
+    failures.push(`${workflowPath} must execute ${DIAGNOSTIC_RUNNER}.`);
+  }
+  if (!/if:\s*always\(\)/.test(workflow)
+      || !/uses:\s*actions\/upload-artifact@v\d+/.test(workflow)
+      || !/path:\s*calloria-test-diagnostics\//.test(workflow)) {
+    failures.push(`${workflowPath} must upload calloria-test-diagnostics/ using an always() artifact step.`);
+  }
+}
+
 if (mode === 'build') {
   for (const [name, expectedVersion] of [
     ['vite', '6.4.5'], ['three', '0.170.0'],
@@ -147,6 +187,7 @@ if (mode === 'build') {
     }
   }
 }
+
 if (mode === 'install') {
   const runtimeMajor = Number(process.versions.node.split('.')[0]);
   if (runtimeMajor !== 22) failures.push(`Install is running on Node ${process.versions.node}; CALLORIA is pinned to Node 22.x.`);
@@ -154,12 +195,13 @@ if (mode === 'install') {
     failures.push('npm_config_ignore_scripts=true prevents CALLORIA install safeguards and the approved esbuild setup from running.');
   }
 }
+
 if (failures.length) {
   console.error(`CALLORIA ${mode} preflight failed (${failures.length} issue${failures.length === 1 ? '' : 's'}):`);
   for (const failure of failures) console.error(`- ${failure}`);
-  console.error('Restore the complete source tree and exact Node 22/dependency contract before retrying.');
+  console.error('Restore the complete source tree and exact Node 22/dependency/CI contracts before retrying.');
   process.exitCode = 1;
 } else {
-  console.log(`CALLORIA ${mode} preflight passed: manifest, Node 22 pin, Vite imports, Rollup entries, npm esbuild approval${mode === 'build' ? ', and installed package versions' : ''}.`);
+  console.log(`CALLORIA ${mode} preflight passed: manifest, Node 22 pin, Vite imports, Rollup entries, npm esbuild approval, diagnostic runner and both production CI workflows${mode === 'build' ? ', and installed package versions' : ''}.`);
   for (const warning of warnings) console.warn(`CALLORIA ${mode} preflight warning: ${warning}`);
 }

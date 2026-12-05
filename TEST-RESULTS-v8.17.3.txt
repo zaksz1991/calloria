@@ -1,0 +1,16 @@
+Node.js v22.16.0
+
+Command:
+node --test tests/calloria-v8173-test-contract.test.mjs
+
+Tests:
+1. valid package, diagnostic runner and both workflow artifact contracts pass — PASS
+2. preflight rejects npm test command drift that would desynchronise diagnostic discovery — PASS
+3. preflight rejects a missing diagnostic runner before workflow execution — PASS
+4. preflight rejects a workflow that does not upload diagnostics after failure — PASS
+5. preflight validates both production workflows independently — PASS
+
+Totals: 5 passed, 0 failed, 0 skipped.
+JavaScript syntax checks: passed.
+Full repository test suite: not run.
+Full Vite build: not run.

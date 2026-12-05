@@ -1,28 +1,16 @@
-# FLOORSHIFT 3D v8.17.2 — CI Diagnostics for Both Production Workflows
+# v8.17.3 Final CI Contract Guard
 
-This is a targeted CI-only overlay for `zaksz1991/calloria`. It corrects an integration gap in v8.17.1: the earlier diagnostic workflow changed only `calloria-production-build.yml`, while the separate `calloria-production-gate.yml` continued to run plain `npm test`. GitHub Actions therefore continued to fail in the uninstrumented regression workflow.
+A cumulative targeted overlay for `zaksz1991/calloria`.
 
-The current repository at commit `c55556e` has two independent production checks. Both live workflow files still contain plain `npm test`; the earlier v8.17.1 overlay changed only one workflow and missed the regression gate. Both now call the same aggregate-first diagnostic runner and upload its diagnostic folder even when the tests fail.
+## Files
 
-## Runtime behavior
+- `tools/calloria-build-preflight.mjs` — complete replacement. Adds cross-file enforcement for the exact `npm test` command and both diagnostic GitHub Actions workflows.
+- `tests/calloria-v8173-test-contract.test.mjs` — new Node regression test. It creates isolated temporary repository fixtures and tests positive and negative contract cases.
 
-1. Discover the same top-level Node test files matched by `npm test` in `package.json`.
-2. Run the complete test set together first. The aggregate result remains authoritative.
-3. On aggregate failure, re-run each file in isolation and capture its spec-reporter output.
-4. Write `aggregate-test-run.log`, per-file logs, `summary.json` and `summary.md`.
-5. Redact known secret environment values before writing diagnostic logs.
-6. Return non-zero whenever the aggregate suite fails. Neither workflow proceeds to build after a failed test step.
+## Does not include
 
-The two workflows upload `calloria-test-diagnostics/` as a GitHub Actions artifact even when the test step fails. The build, manifest checks, and GLB delivery checks remain in their original sequence and are not skipped or weakened.
+This is not a full repository export and does not include the app source, `vite.config.js`, workflow files, dependencies, Supabase configuration or model assets. Those existing files are preserved and validated by the updated preflight.
 
-## Scope
+## Verification boundary
 
-Only these five repository paths are added/replaced:
-
-- `.github/workflows/calloria-production-build.yml`
-- `.github/workflows/calloria-production-gate.yml`
-- `tools/calloria-node-test-diagnostic-v8172.mjs`
-- `tests/calloria-node-test-diagnostic-v8172.test.mjs`
-- `tests/fixtures/diagnostic-v8172/` (four small fixtures, including the explicitly named CJS suite in package.json)
-
-No `vite.config.js`, app runtime source, Supabase, Vercel variables, GLB model, or production business logic changes are included.
+The five new fixture tests and JavaScript syntax checks pass under Node 22.16.0. The complete repository test suite and Vite build have not been run in this environment.
