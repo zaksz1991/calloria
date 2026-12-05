@@ -1,3 +1,1 @@
-# Evidence notes — v8.15.8
-
-All screenshots were generated from `tests/fixtures/voice-practice-v8158.html`, a synthetic fixture based on the public HTML and workbench class/ID contracts. They are visual regression evidence only, not screenshots of the live Vercel application or authenticated staff data.
+Screenshots are captured from a synthetic Chromium fixture derived from the inspected Sales Desk HTML structure and workflow selectors. They are not screenshots of the live authenticated production app.

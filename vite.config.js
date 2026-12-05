@@ -39,6 +39,7 @@ import { calloriaPerformanceCareerMobileV8156Plugin } from './build/calloria-per
 import { calloriaRoutingControlMobileV8157Plugin } from './build/calloria-routing-control-mobile-v8157.mjs';
 import { calloriaVoicePracticeMobileV8158Plugin } from './build/calloria-voice-practice-mobile-v8158.mjs';
 import { calloriaOmnichannelInboxMobileV8159Plugin } from './build/calloria-omnichannel-inbox-mobile-v8159.mjs';
+import { calloriaSalesDeskMobileV8160Plugin } from './build/calloria-sales-desk-mobile-v8160.mjs';
 
 export default defineConfig({
   base: '/',
@@ -100,7 +101,9 @@ export default defineConfig({
     // v8.15.8 makes voice-practice conversation, coaching and ACW usable on phones.
     calloriaVoicePracticeMobileV8158Plugin(),
     // v8.15.9 makes the five transactional messaging inboxes work as mobile list/detail workspaces.
-    calloriaOmnichannelInboxMobileV8159Plugin()
+    calloriaOmnichannelInboxMobileV8159Plugin(),
+    // v8.16.0 makes sales opportunity creation, pipeline selection and follow-up usable on phones.
+    calloriaSalesDeskMobileV8160Plugin()
   ],
   build: {
     outDir: 'dist',

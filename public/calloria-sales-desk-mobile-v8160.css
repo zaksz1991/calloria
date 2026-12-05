@@ -1,0 +1,127 @@
+/* CALLORIA / FLOORSHIFT 3D v8.16.0 — Sales Desk workflow mobile layer.
+   Scoped to sales-desk.html; existing desktop rules and business workflows remain intact. */
+.calloria-sales-shell,.calloria-sales-shell *{min-width:0}
+.calloria-sales-shell :is(button,a,input,select,textarea){touch-action:manipulation}
+.calloria-sales-shell :is(h1,h2,h3,p,small,strong,span,label){overflow-wrap:anywhere}
+.calloria-sales-shell [hidden]{display:none!important}
+.calloria-sales-menu-toggle,.calloria-sales-mobile-actions,.calloria-sales-back{display:none}
+.calloria-sales-shell .portfolio-panel[data-calloria-sales-portfolio="closed"] .portfolio-grid{display:none}
+.calloria-sales-portfolio-toggle{display:none}
+.calloria-sales-shell .portfolio-panel[data-calloria-sales-portfolio="closed"] .portfolio-heading-note{display:none}
+@media(max-width:900px){
+  body:has(.calloria-sales-shell){overflow-x:hidden}
+  .calloria-sales-shell{padding:0 10px 30px}
+  .calloria-sales-shell .topbar{min-height:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+  .calloria-sales-shell .brand{gap:9px;white-space:normal}
+  .calloria-sales-shell .brand-mark{width:35px;height:35px;flex:0 0 35px;font-size:20px}
+  .calloria-sales-shell .brand b{font-size:11px}
+  .calloria-sales-shell .brand small{font-size:8px;letter-spacing:.1em}
+  .calloria-sales-menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:82px;min-height:42px;padding:9px 12px;border:1px solid #36546b;border-radius:10px;background:#10283a;color:#e7f3fa;font-size:12px;font-weight:800}
+  .calloria-sales-shell .topnav{display:none;order:3;width:100%;padding:10px;border:1px solid #23384c;border-radius:12px;background:#0d1c2b;justify-content:stretch;align-items:stretch;gap:7px}
+  .calloria-sales-shell .topnav.is-calloria-sales-open{display:grid;grid-template-columns:1fr}
+  .calloria-sales-shell .topnav a,.calloria-sales-shell .topnav button{display:flex;align-items:center;min-height:42px;padding:8px 10px;border:1px solid #263f54;border-radius:9px;font-size:12px}
+  .calloria-sales-shell main{padding-top:15px}
+  .calloria-sales-shell .login-wrap{min-height:calc(100dvh - 100px);padding:18px 0}
+  .calloria-sales-shell .login-card{padding:20px 16px;border-radius:17px}
+  .calloria-sales-shell .login-card h1{font-size:29px}
+  .calloria-sales-shell .login-card .form-stack input{min-height:46px;font-size:16px}
+  .calloria-sales-shell .page-heading{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:13px}
+  .calloria-sales-shell .page-heading h1{font-size:clamp(24px,7vw,31px);line-height:1.1;margin:6px 0}
+  .calloria-sales-shell .page-heading p{font-size:11px;line-height:1.5}
+  .calloria-sales-shell .staff-badge{display:block;width:100%;min-width:0;margin:0;padding:9px 11px}
+  .calloria-sales-shell .staff-badge strong{font-size:11px}
+  .calloria-sales-shell .staff-badge small{font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+  .calloria-sales-shell .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 11px}
+  .calloria-sales-shell .metric{padding:10px;border-radius:11px}
+  .calloria-sales-shell .metric span,.calloria-sales-shell .metric small{font-size:9px;line-height:1.35}
+  .calloria-sales-shell .metric strong{font-size:22px;margin:4px 0}
+  .calloria-sales-mobile-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 11px;padding:5px;border:1px solid #23384c;border-radius:12px;background:#0a1a28}
+  .calloria-sales-mobile-actions button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 7px;border:1px solid #36546b;border-radius:9px;background:#10283a;color:#e6f2f9;font:inherit;font-size:11px;font-weight:800}
+  .calloria-sales-mobile-actions button[aria-pressed="true"]{border-color:#54d5e8;background:#163747;color:#9feaf1;box-shadow:inset 0 0 0 1px #54d5e844}
+  .calloria-sales-shell .main-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+  .calloria-sales-shell .main-grid>.panel{grid-column:auto;width:100%;padding:12px;border-radius:13px}
+  .calloria-sales-shell .main-grid>.create-panel,
+  .calloria-sales-shell .main-grid>.pipeline-panel,
+  .calloria-sales-shell .main-grid>.detail-panel{display:block}
+  .calloria-sales-shell[data-calloria-sales-view="pipeline"] .main-grid>.create-panel,
+  .calloria-sales-shell[data-calloria-sales-view="pipeline"] .main-grid>.detail-panel{display:none!important}
+  .calloria-sales-shell[data-calloria-sales-view="create"] .main-grid>.pipeline-panel,
+  .calloria-sales-shell[data-calloria-sales-view="create"] .main-grid>.detail-panel{display:none!important}
+  .calloria-sales-shell[data-calloria-sales-view="detail"] .main-grid>.create-panel,
+  .calloria-sales-shell[data-calloria-sales-view="detail"] .main-grid>.pipeline-panel{display:none!important}
+  .calloria-sales-shell .panel-heading,.calloria-sales-shell .section-heading{align-items:flex-start;gap:8px;margin-bottom:11px}
+  .calloria-sales-shell .panel-heading h2,.calloria-sales-shell .section-heading h3{font-size:17px;line-height:1.2}
+  .calloria-sales-shell .panel-heading .button{min-height:42px;min-width:76px}
+  .calloria-sales-shell .form-stack{gap:11px}
+  .calloria-sales-shell .form-stack label,.calloria-sales-shell .filter-row label{font-size:11px;gap:6px}
+  .calloria-sales-shell .form-stack :is(input,select,textarea),.calloria-sales-shell .filter-row select{width:100%;min-height:44px;padding:10px;font-size:16px;line-height:1.4}
+  .calloria-sales-shell .form-stack textarea{min-height:110px;resize:vertical}
+  .calloria-sales-shell .two-col{grid-template-columns:minmax(0,1fr);gap:10px}
+  .calloria-sales-shell .privacy-hint{font-size:10px;line-height:1.5;padding:10px}
+  .calloria-sales-shell .form-stack>.button{min-height:48px}
+  .calloria-sales-shell .filter-row{max-width:none;margin:0 0 10px}
+  .calloria-sales-shell .filter-row select{min-height:44px}
+  .calloria-sales-shell .opportunity-list{max-height:calc(100dvh - 330px);min-height:140px;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 4px;gap:7px}
+  .calloria-sales-shell .opportunity-card{min-height:88px;padding:11px;border-radius:11px}
+  .calloria-sales-shell .opportunity-card strong{font-size:12px;line-height:1.4;margin:6px 0}
+  .calloria-sales-shell .opportunity-card small{font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+  .calloria-sales-shell .queue-top{align-items:flex-start;flex-wrap:wrap;gap:6px}
+  .calloria-sales-shell .stage-pill{max-width:100%;white-space:normal;line-height:1.3;font-size:9px;padding:5px 7px}
+  .calloria-sales-back{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0 0 10px;padding:9px;border:1px solid #315267;border-radius:10px;background:#10283a;color:#dcecf4;font-size:11px;font-weight:800}
+  .calloria-sales-shell .detail-title{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+  .calloria-sales-shell .detail-title h2{font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+  .calloria-sales-shell .detail-title p{font-size:10px;line-height:1.4}
+  .calloria-sales-shell .summary-block{margin:11px 0;padding:11px;border-radius:10px}
+  .calloria-sales-shell .summary-block p{font-size:12px;line-height:1.55}
+  .calloria-sales-shell .detail-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+  .calloria-sales-shell .meta-cell{padding:8px}
+  .calloria-sales-shell .meta-cell span{font-size:9px;line-height:1.3}
+  .calloria-sales-shell .meta-cell strong{font-size:10px;line-height:1.4}
+  .calloria-sales-shell .detail-section{padding:12px 0}
+  .calloria-sales-shell .recommendation-option{padding:10px;gap:9px}
+  .calloria-sales-shell .recommendation-option input{width:19px;height:19px;flex:0 0 19px}
+  .calloria-sales-shell .recommendation-option strong{font-size:11px;line-height:1.45}
+  .calloria-sales-shell .recommendation-option small{font-size:10px;line-height:1.45}
+  .calloria-sales-shell .recommend-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+  .calloria-sales-shell .recommend-actions .button,.calloria-sales-shell .stage-actions .button{width:100%;min-height:46px;white-space:normal;line-height:1.35}
+  .calloria-sales-shell .stage-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+  .calloria-sales-shell .followup-block{padding:11px;border-radius:11px}
+  .calloria-sales-shell #followup-form>.button{width:100%;min-height:46px;white-space:normal}
+  .calloria-sales-shell .followup-row,.calloria-sales-shell .event-row{align-items:stretch;flex-direction:column;gap:8px;padding:10px;font-size:10px;line-height:1.45}
+  .calloria-sales-shell .followup-row button{width:100%;min-height:44px}
+  .calloria-sales-shell .event-row small{font-size:9px}
+  .calloria-sales-shell .presented-card{padding:10px}
+  .calloria-sales-shell .presented-card-top{align-items:flex-start;flex-direction:column;gap:6px}
+  .calloria-sales-shell .tiny-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .calloria-sales-shell .tiny-actions button{min-height:42px;white-space:normal}
+  .calloria-sales-shell .global-status{font-size:10px;line-height:1.5;margin:10px 1px}
+  .calloria-sales-shell .portfolio-panel{margin-top:10px;padding:12px}
+  .calloria-sales-portfolio-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+  .calloria-sales-shell .portfolio-panel .panel-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .calloria-sales-shell .portfolio-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .calloria-sales-shell .portfolio-card{padding:11px}
+  .calloria-sales-shell .portfolio-card h3{font-size:12px}
+  .calloria-sales-shell .portfolio-card p,.calloria-sales-shell .portfolio-card small{font-size:10px;line-height:1.5}
+  .calloria-sales-shell .portfolio-card a{display:inline-flex;align-items:center;min-height:38px}
+  .calloria-sales-shell .portfolio-panel[data-calloria-sales-portfolio="closed"] .portfolio-grid{display:none}
+}
+@media(max-width:370px){
+  .calloria-sales-shell{padding-left:8px;padding-right:8px}
+  .calloria-sales-shell .metric{padding:8px}
+  .calloria-sales-shell .metric span,.calloria-sales-shell .metric small{font-size:8px}
+  .calloria-sales-shell .metric strong{font-size:20px}
+  .calloria-sales-shell .detail-meta{grid-template-columns:minmax(0,1fr)}
+  .calloria-sales-shell .calloria-sales-mobile-actions button{font-size:10px}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:900px){
+  .calloria-sales-shell .metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .calloria-sales-shell .opportunity-list{max-height:48dvh}
+  .calloria-sales-shell .login-wrap{min-height:auto}
+}
+@media(min-width:901px){
+  .calloria-sales-menu-toggle,.calloria-sales-mobile-actions,.calloria-sales-back{display:none!important}
+  .calloria-sales-shell .topnav{display:flex!important}
+  .calloria-sales-shell .portfolio-panel .portfolio-grid{display:grid!important}
+  .calloria-sales-shell .portfolio-heading-note{display:block!important}
+}
+@media(prefers-reduced-motion:reduce){.calloria-sales-shell *{scroll-behavior:auto!important;transition:none!important}}
