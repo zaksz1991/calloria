@@ -1,0 +1,77 @@
+TAP version 13
+# [calloria-organization-admin-mobile-v8168] Local/cloud organisation workspace, member, policy, role-matrix and audit contracts validated; permissions and persistence remain unchanged.
+# Subtest: Vite config registers the Organisation plugin once and after the core simulator plugin
+ok 1 - Vite config registers the Organisation plugin once and after the core simulator plugin
+  ---
+  duration_ms: 1.234622
+  type: 'test'
+  ...
+# Subtest: metadata pins the Organisation view to the core simulator integration
+ok 2 - metadata pins the Organisation view to the core simulator integration
+  ---
+  duration_ms: 0.204023
+  type: 'test'
+  ...
+# Subtest: accepts the current page, local/cloud renderers and organisation styles
+ok 3 - accepts the current page, local/cloud renderers and organisation styles
+  ---
+  duration_ms: 3.319895
+  type: 'test'
+  ...
+# Subtest: rejects missing or duplicated core plugin registration
+ok 4 - rejects missing or duplicated core plugin registration
+  ---
+  duration_ms: 3.058045
+  type: 'test'
+  ...
+# Subtest: rejects incorrect plugin ordering
+ok 5 - rejects incorrect plugin ordering
+  ---
+  duration_ms: 0.922196
+  type: 'test'
+  ...
+# Subtest: rejects non-root Vite base because CSS is emitted at public root
+ok 6 - rejects non-root Vite base because CSS is emitted at public root
+  ---
+  duration_ms: 1.083249
+  type: 'test'
+  ...
+# Subtest: rejects when main HTML does not expose the organisation navigation and view root
+ok 7 - rejects when main HTML does not expose the organisation navigation and view root
+  ---
+  duration_ms: 6.144957
+  type: 'test'
+  ...
+# Subtest: rejects if the actual local/cloud organization renderer contracts disappear
+ok 8 - rejects if the actual local/cloud organization renderer contracts disappear
+  ---
+  duration_ms: 1.906266
+  type: 'test'
+  ...
+# Subtest: rejects if the expected legacy organisation table layout changes unexpectedly
+ok 9 - rejects if the expected legacy organisation table layout changes unexpectedly
+  ---
+  duration_ms: 2.065212
+  type: 'test'
+  ...
+# Subtest: rejects missing mobile CSS asset
+ok 10 - rejects missing mobile CSS asset
+  ---
+  duration_ms: 1.56229
+  type: 'test'
+  ...
+# Subtest: injects mobile CSS exactly once into index.html only
+ok 11 - injects mobile CSS exactly once into index.html only
+  ---
+  duration_ms: 0.497082
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.48688

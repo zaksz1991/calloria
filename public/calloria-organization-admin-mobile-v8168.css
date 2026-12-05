@@ -1,0 +1,108 @@
+/* CALLORIA v8.16.8 — organisation administration mobile presentation layer.
+   Scoped to the dynamic Organisation view; desktop and application logic remain intact. */
+#viewRoot .org-grid,
+#viewRoot .org-grid > .panel,
+#viewRoot .org-grid .table-wrap,
+#viewRoot .org-summary-grid,
+#viewRoot .org-member,
+#viewRoot .org-audit-row,
+#viewRoot .cloud-tenant-banner,
+#viewRoot .cloud-local-progress-note { min-width: 0; max-width: 100%; }
+
+#viewRoot .org-summary-grid > .metric-card { min-width: 0; overflow-wrap: anywhere; }
+#viewRoot .org-summary-grid > .metric-card > span { line-height: 1.35; }
+#viewRoot .org-summary-grid > .metric-card > strong { font-variant-numeric: tabular-nums; }
+#viewRoot .org-member-copy,
+#viewRoot .org-member-copy small,
+#viewRoot .org-role-table td,
+#viewRoot .org-audit-row small,
+#viewRoot .data-row strong { overflow-wrap: anywhere; word-break: normal; }
+
+@media (max-width: 760px) {
+  #viewRoot .org-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+  #viewRoot .org-grid > .panel { width: 100%; padding: 12px; }
+  #viewRoot .org-grid .panel-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+  #viewRoot .org-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+  #viewRoot .org-summary-grid > .metric-card { padding: 10px; }
+  #viewRoot .org-summary-grid > .metric-card > span { font-size: 8px; letter-spacing: .025em; }
+  #viewRoot .org-summary-grid > .metric-card > strong { font-size: clamp(18px, 6vw, 25px); }
+  #viewRoot .org-summary-grid > .metric-card > small { font-size: 8px; line-height: 1.4; }
+
+  #viewRoot .org-form { display: grid; gap: 6px; }
+  #viewRoot .org-form-grid,
+  #viewRoot .org-policy-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 4px; }
+  #viewRoot .org-form .form-field { min-width: 0; margin: 7px 0; }
+  #viewRoot .org-form input,
+  #viewRoot .org-form select,
+  #viewRoot .org-form textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 46px; padding: 11px 12px; font-size: 16px; line-height: 1.35; }
+  #viewRoot .org-form textarea { min-height: 116px; }
+  #viewRoot .org-form > .btn,
+  #viewRoot .org-form .btn { width: 100%; min-height: 46px; justify-content: center; font-size: 12px; }
+
+  #viewRoot .org-member-list { max-height: min(460px, 58vh); overscroll-behavior: contain; }
+  #viewRoot .org-member { align-items: flex-start; flex-wrap: wrap; gap: 8px; padding: 10px; }
+  #viewRoot .org-member-copy { flex: 1 1 calc(100% - 44px); }
+  #viewRoot .org-member-actions { width: calc(100% - 42px); margin-left: 42px; display: flex; flex-wrap: wrap; align-items: center; justify-items: start; gap: 8px; }
+  #viewRoot .org-member-actions .btn { min-height: 40px; padding: 8px 11px; font-size: 10px; }
+
+  #viewRoot .org-grid .table-wrap { width: 100%; max-width: 100%; overflow: visible !important; }
+  #viewRoot .org-role-table { display: block; width: 100% !important; min-width: 0 !important; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  #viewRoot .org-role-table thead { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  #viewRoot .org-role-table tbody { display: grid; gap: 9px; width: 100%; }
+  #viewRoot .org-role-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.025); }
+  #viewRoot .org-role-table td { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; padding: 7px 2px; border: 0; border-bottom: 1px solid rgba(127,147,164,.15); text-align: right; font-size: 10px; }
+  #viewRoot .org-role-table td::before { flex: 0 1 auto; color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .035em; text-align: left; text-transform: uppercase; }
+  #viewRoot .org-role-table td:nth-child(1) { grid-column: 1 / -1; align-items: center; justify-content: flex-start; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 800; text-align: left; }
+  #viewRoot .org-role-table td:nth-child(1)::before { content: 'ROLE'; }
+  #viewRoot .org-role-table td:nth-child(2)::before { content: 'ORGANISATION'; }
+  #viewRoot .org-role-table td:nth-child(3)::before { content: 'MEMBERS'; }
+  #viewRoot .org-role-table td:nth-child(4)::before { content: 'CASES'; }
+  #viewRoot .org-role-table td:nth-child(5)::before { content: 'REPORTS'; }
+  #viewRoot .org-role-table td:nth-child(6)::before { content: 'AUDIT'; }
+  #viewRoot .org-role-table td:first-child { min-width: 0 !important; }
+
+  #viewRoot .org-security-note,
+  #viewRoot .org-disclaimer { padding: 11px 12px; font-size: 10px; line-height: 1.6; overflow-wrap: anywhere; }
+  #viewRoot .org-audit-list { max-height: 390px; overscroll-behavior: contain; }
+  #viewRoot .org-audit-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px 0; }
+  #viewRoot .org-audit-row time { font-size: 9px; }
+  #viewRoot .org-audit-row strong { font-size: 10px; }
+  #viewRoot .org-audit-row small { font-size: 9px; }
+
+  #viewRoot .cloud-tenant-banner { align-items: flex-start; flex-direction: column; gap: 10px; padding: 12px; }
+  #viewRoot .cloud-tenant-banner > div { min-width: 0; width: 100%; }
+  #viewRoot .cloud-tenant-banner > div strong,
+  #viewRoot .cloud-tenant-banner > div small { display: block; overflow-wrap: anywhere; }
+  #viewRoot .cloud-tenant-state { max-width: 100%; white-space: normal; }
+  #viewRoot .org-grid h4 + .data-row,
+  #viewRoot .org-grid h4 + .data-row ~ .data-row { align-items: flex-start; flex-direction: column; gap: 4px; }
+  #viewRoot .org-grid h4 + .data-row > span,
+  #viewRoot .org-grid h4 + .data-row ~ .data-row > span,
+  #viewRoot .org-grid h4 + .data-row > strong,
+  #viewRoot .org-grid h4 + .data-row ~ .data-row > strong { width: 100%; text-align: left; overflow-wrap: anywhere; }
+  #viewRoot .cloud-local-progress-note { display: grid; gap: 6px; padding: 12px; }
+  #viewRoot .org-department-tags { gap: 6px; }
+  #viewRoot .org-department-tags span { max-width: 100%; overflow-wrap: anywhere; line-height: 1.4; }
+  #viewRoot .data-list .data-row { align-items: flex-start; flex-direction: column; gap: 4px; }
+  #viewRoot .data-list .data-row > span,
+  #viewRoot .data-list .data-row > strong { width: 100%; text-align: left; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 400px) {
+  #viewRoot .org-role-table tbody tr { grid-template-columns: minmax(0, 1fr); }
+  #viewRoot .org-role-table td:nth-child(n+2) { min-height: 32px; }
+  #viewRoot .org-summary-grid > .metric-card { padding: 8px; }
+  #viewRoot .org-member-actions { align-items: stretch; flex-direction: column; }
+  #viewRoot .org-member-actions .btn { width: 100%; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  #viewRoot .org-grid { gap: 10px; }
+  #viewRoot .org-member-list { max-height: 46vh; }
+  #viewRoot .org-audit-list { max-height: 34vh; }
+  #viewRoot .org-grid > .panel { padding: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #viewRoot .org-grid *, #viewRoot .org-summary-grid * { scroll-behavior: auto !important; transition: none !important; }
+}

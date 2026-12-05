@@ -46,6 +46,7 @@ import { calloriaCustomerCareMobileV8164Plugin } from './build/calloria-customer
 import { calloriaAssetInspectorMobileV8165Plugin } from './build/calloria-asset-inspector-mobile-v8165.mjs';
 import { calloriaVoiceOperationsMobileV8166Plugin } from './build/calloria-voice-operations-mobile-v8166.mjs';
 import { calloriaCoreSimulatorMobileV8167Plugin } from './build/calloria-core-simulator-mobile-v8167.mjs';
+import { calloriaOrganizationAdminMobileV8168Plugin } from './build/calloria-organization-admin-mobile-v8168.mjs';
 
 export default defineConfig({
   base: '/',
@@ -121,7 +122,9 @@ export default defineConfig({
     // v8.16.6 adapts the authenticated Voice Operations console for phone/tablet use.
     calloriaVoiceOperationsMobileV8166Plugin(),
     // v8.16.7 makes the core game shell navigation and immersive 3D HUD touch-first.
-    calloriaCoreSimulatorMobileV8167Plugin()
+    calloriaCoreSimulatorMobileV8167Plugin(),
+    // v8.16.8 adapts local/cloud organisation administration, roles and audit records for phones.
+    calloriaOrganizationAdminMobileV8168Plugin()
   ],
   build: {
     outDir: 'dist',

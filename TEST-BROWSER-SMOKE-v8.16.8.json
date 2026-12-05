@@ -1,0 +1,585 @@
+{
+  "release": "v8.16.8",
+  "suite": "Organisation Administration responsive browser smoke",
+  "fixture": "Synthetic fixture matching the inspected dynamic Organisation view classes; not production data or a live application run.",
+  "viewports": [
+    {
+      "name": "phone-320",
+      "width": 320,
+      "height": 740
+    },
+    {
+      "name": "phone-360",
+      "width": 360,
+      "height": 800
+    },
+    {
+      "name": "phone-390",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "phone-430",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "name": "landscape-844",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "name": "tablet-768",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "compact-desktop-1024",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "name": "desktop-1280",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "assertion_count": 76,
+  "passed": 76,
+  "failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "document_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "view_root_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "organisation_panels_fit",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "role_table_visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "member_cards_exist",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "audit_events_exist",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "role_table_mobile_cards",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "role_table_fits",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "summary_two_columns",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "form_single_column",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "controls_touch_height",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "width": 320,
+      "height": 740,
+      "check": "tenant_banner_stacked",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "document_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "view_root_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "organisation_panels_fit",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "role_table_visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "member_cards_exist",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "audit_events_exist",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "role_table_mobile_cards",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "role_table_fits",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "summary_two_columns",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "form_single_column",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "controls_touch_height",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "width": 360,
+      "height": 800,
+      "check": "tenant_banner_stacked",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "document_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "view_root_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "organisation_panels_fit",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "role_table_visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "member_cards_exist",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "audit_events_exist",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "role_table_mobile_cards",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "role_table_fits",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "summary_two_columns",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "form_single_column",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "controls_touch_height",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "width": 390,
+      "height": 844,
+      "check": "tenant_banner_stacked",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "document_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "view_root_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "organisation_panels_fit",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "role_table_visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "member_cards_exist",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "audit_events_exist",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "role_table_mobile_cards",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "role_table_fits",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "summary_two_columns",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "form_single_column",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "controls_touch_height",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "width": 430,
+      "height": 932,
+      "check": "tenant_banner_stacked",
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "check": "document_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "check": "view_root_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "check": "organisation_panels_fit",
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "check": "role_table_visible",
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "check": "member_cards_exist",
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "check": "audit_events_exist",
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "check": "desktop_role_table_keeps_wide_layout",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "check": "document_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "check": "view_root_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "check": "organisation_panels_fit",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "check": "role_table_visible",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "check": "member_cards_exist",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "check": "audit_events_exist",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "check": "desktop_role_table_keeps_wide_layout",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop-1024",
+      "width": 1024,
+      "height": 768,
+      "check": "document_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop-1024",
+      "width": 1024,
+      "height": 768,
+      "check": "view_root_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop-1024",
+      "width": 1024,
+      "height": 768,
+      "check": "organisation_panels_fit",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop-1024",
+      "width": 1024,
+      "height": 768,
+      "check": "role_table_visible",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop-1024",
+      "width": 1024,
+      "height": 768,
+      "check": "member_cards_exist",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop-1024",
+      "width": 1024,
+      "height": 768,
+      "check": "audit_events_exist",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop-1024",
+      "width": 1024,
+      "height": 768,
+      "check": "desktop_role_table_keeps_wide_layout",
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "width": 1280,
+      "height": 800,
+      "check": "document_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "width": 1280,
+      "height": 800,
+      "check": "view_root_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "width": 1280,
+      "height": 800,
+      "check": "organisation_panels_fit",
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "width": 1280,
+      "height": 800,
+      "check": "role_table_visible",
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "width": 1280,
+      "height": 800,
+      "check": "member_cards_exist",
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "width": 1280,
+      "height": 800,
+      "check": "audit_events_exist",
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "width": 1280,
+      "height": 800,
+      "check": "desktop_role_table_keeps_wide_layout",
+      "passed": true
+    }
+  ]
+}

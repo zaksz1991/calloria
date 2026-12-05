@@ -1,0 +1,15 @@
+FLOORSHIFT 3D v8.16.8 — TEST RESULTS
+
+Node: `node --test tests/organisation-admin-mobile-v8168.test.mjs`
+Result: 11 tests passed; 0 failed.
+
+Chromium: `python tests/run-browser-smoke-v8168.py`
+Result: 76 assertions passed; 0 failed across 8 viewport configurations.
+
+CSS: tinycss2 stylesheet parse
+Result: 0 parser errors.
+
+Syntax: `node --check vite.config.js` and `node --check build/calloria-organization-admin-mobile-v8168.mjs`
+Result: passed.
+
+Browser test scope: synthetic fixture based on the inspected dynamic Organisation view markup. Not a live production test.

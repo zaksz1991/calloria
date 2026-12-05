@@ -1,21 +1,17 @@
-# FLOORSHIFT 3D v8.16.7 — Core Simulator Mobile Upgrade
+# FLOORSHIFT 3D v8.16.8 — Organisation Administration Mobile Upgrade
 
-This is a cumulative targeted overlay for the CALLORIA core simulator at `index.html`.
+This is a cumulative, targeted source overlay for the Organisation administration view inside `index.html`.
 
-The release addresses the core game's narrow-screen navigation and the 3D floor's touch HUD. It replaces the cramped mobile navigation strip with a focused accessible drawer, makes the existing launch actions mobile-sized, ensures the original joystick/sprint/interact controls are exposed on coarse-pointer portrait/landscape/tablet screens, and positions the station operation sheet clear of the touch controls.
+## Download contents
+- `vite.config.js` — full configuration replacement based on the v8.16.7 integration chain, with v8.16.8 registered after `calloria-core-simulator-mobile-v8167`.
+- `build/calloria-organization-admin-mobile-v8168.mjs` — source-contract guard and HTML CSS injector.
+- `public/calloria-organization-admin-mobile-v8168.css` — mobile/tablet presentation rules.
+- `tests/` — Node integration tests, synthetic organisation fixture and Chromium smoke runner.
+- `evidence/` — screenshots captured from the synthetic fixture.
+- `docs/` — source inspection and mobile acceptance criteria.
 
-The original `js/main.js`, `js/production-world.js`, `styles.css`, game state, Three.js renderer, business logic and Supabase integrations remain authoritative and are not replaced.
+## Core interaction areas covered
+Organisation profile and selection; local/cloud metrics; staff directory and member actions; organisation creation; staff invitation; policy configuration; department catalogue; role permission matrix; administrative audit history; cloud tenant banner and data-boundary notice.
 
-## Package type
-
-Cumulative targeted overlay — **not** a complete repository replacement. It carries the v8.16.6 build configuration and the v8.16.3 Operations Intelligence validator correction. Follow `INSTALL-GITHUB-v8.16.7.md` and preserve all unlisted project files, the `.git` directory, model assets and configuration.
-
-## Verification summary
-
-- 13 Node integration tests passed.
-- 353 Chromium browser assertions passed across nine viewport configurations.
-- 0 CSS parser errors.
-- JavaScript syntax checks passed.
-- ZIP archive integrity passed.
-
-The browser tests use a synthetic fixture based on inspected production DOM/source contracts. They do not constitute a live production build, real GLB/WebGL test or physical-device certification. See `VERIFICATION-v8.16.7.md` for the exact boundary.
+## Verification boundary
+The checks in this package prove the plugin contract and the responsive behavior of a synthetic fixture based on the currently inspected production markup. They do not prove the full production bundle, authenticated Supabase behavior, RLS, a Vercel deployment or physical device behavior. See `VERIFICATION-v8.16.8.md`.
