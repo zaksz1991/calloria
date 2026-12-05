@@ -1,15 +1,15 @@
-# FLOORSHIFT 3D v8.15.5 — Workforce Control Mobile
+# FLOORSHIFT 3D v8.15.6 — Performance & Career Mobile
 
-A cumulative, page-scoped mobile upgrade for Workforce Control.
+This release targets `performance.html`: monthly performance reviews, manager scorecards, coaching, quality assurance and annual promotion assessments.
 
-## Package type
-Targeted overlay, not a full repository replacement. See `INSTALL-GITHUB-v8.15.5.md`.
+## Package contents
+- Updated root `vite.config.js` with v8.15.6 registered after v8.15.5.
+- Retained corrected Case/CRM build validator.
+- New page-scoped Vite plugin, responsive CSS and accessible menu runtime.
+- Node integration tests and Chromium fixture tests.
+- GUI installation instructions, source inspection, acceptance criteria, evidence screenshots and SHA-256 manifest.
 
-## Files
-- `vite.config.js` — complete current Vite config with v8.15.5 plugin registered.
-- `build/calloria-case-crm-mobile-v8152.mjs` — retains the v8.15.3 correction for dynamically generated `.case-editor`.
-- `build/calloria-workforce-control-mobile-v8155.mjs` — page-scoped Vite validator/injector.
-- `public/calloria-workforce-control-mobile-v8155.css` and `.js` — phone layout and menu/roster behavior.
-- `tests/` and `docs/` — regression, browser fixture, acceptance and source inspection records.
+## Scope
+Business logic, authentication, role-based access, Supabase actions, QA evaluation, KPI scoring, coaching, promotion exam and database schema are not modified.
 
-The package assumes the existing CALLORIA repository and prior v8.14/v8.15 layers are present. Preserve all unlisted source, app assets and configuration.
+This is a cumulative targeted overlay, not a full repository replacement. Browser results are synthetic fixture results. The complete production build, deployment and live authenticated workflows remain unverified.

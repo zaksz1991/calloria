@@ -1,0 +1,699 @@
+{
+  "version": "8.15.6",
+  "fixture": "synthetic source-derived HTML structure; not production",
+  "viewports": [
+    "320x740",
+    "360x800",
+    "390x844",
+    "430x932",
+    "844x390",
+    "768x1024",
+    "1024x768",
+    "1280x800"
+  ],
+  "total": 136,
+  "passed": 136,
+  "failed": 0,
+  "results": [
+    {
+      "name": "phone-320: no document horizontal overflow",
+      "passed": true,
+      "detail": "320x740"
+    },
+    {
+      "name": "phone-320: compact menu control visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: staff navigation initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: menu opens and aria-expanded updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: open nav causes no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: Escape closes and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: manager table becomes cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: all seven team columns receive mobile labels",
+      "passed": true,
+      "detail": "['\"Staff reference\"', '\"Department\"', '\"Role\"', '\"Score\"', '\"Gates\"', '\"Status\"', '\"Action\"']"
+    },
+    {
+      "name": "phone-320: personal scorecard rows receive mobile labels",
+      "passed": true,
+      "detail": "['\"Period\"', '\"Role profile\"', '\"Score\"', '\"Rating\"', '\"Review status\"']"
+    },
+    {
+      "name": "phone-320: QA rubric inputs fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: scorecard dialog remains horizontally within viewport",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 29.59375, 'width': 308, 'height': 680.796875}"
+    },
+    {
+      "name": "phone-320: scorecard actions remain horizontally reachable",
+      "passed": true,
+      "detail": "{'x': 18, 'y': 648.390625, 'width': 284, 'height': 61}"
+    },
+    {
+      "name": "phone-320: scorecard actions stay reachable after internal scroll",
+      "passed": true,
+      "detail": "{'x': 18, 'y': 637.265625, 'width': 284, 'height': 61}"
+    },
+    {
+      "name": "phone-320: KPI score/sample/evidence inputs stack",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "phone-320: review dialog remains in viewport width",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 29.8125, 'width': 308, 'height': 680.375}"
+    },
+    {
+      "name": "phone-320: review dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 18, 'y': 639.1875, 'width': 284, 'height': 59}"
+    },
+    {
+      "name": "phone-320: QA notes and submit fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: promotion answer target remains usable",
+      "passed": true,
+      "detail": "{'x': 35, 'y': 330.875, 'width': 250, 'height': 56.78125}"
+    },
+    {
+      "name": "phone-320: promotion exam has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: no document horizontal overflow",
+      "passed": true,
+      "detail": "360x800"
+    },
+    {
+      "name": "phone-360: compact menu control visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: staff navigation initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: menu opens and aria-expanded updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: open nav causes no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: Escape closes and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: manager table becomes cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: all seven team columns receive mobile labels",
+      "passed": true,
+      "detail": "['\"Staff reference\"', '\"Department\"', '\"Role\"', '\"Score\"', '\"Gates\"', '\"Status\"', '\"Action\"']"
+    },
+    {
+      "name": "phone-360: personal scorecard rows receive mobile labels",
+      "passed": true,
+      "detail": "['\"Period\"', '\"Role profile\"', '\"Score\"', '\"Rating\"', '\"Review status\"']"
+    },
+    {
+      "name": "phone-360: QA rubric inputs fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: scorecard dialog remains horizontally within viewport",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 32, 'width': 348, 'height': 736}"
+    },
+    {
+      "name": "phone-360: scorecard actions remain horizontally reachable",
+      "passed": true,
+      "detail": "{'x': 18, 'y': 706, 'width': 324, 'height': 61}"
+    },
+    {
+      "name": "phone-360: scorecard actions stay reachable after internal scroll",
+      "passed": true,
+      "detail": "{'x': 18, 'y': 694.828125, 'width': 324, 'height': 61}"
+    },
+    {
+      "name": "phone-360: KPI score/sample/evidence inputs stack",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "phone-360: review dialog remains in viewport width",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 68.3125, 'width': 348, 'height': 663.375}"
+    },
+    {
+      "name": "phone-360: review dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 18, 'y': 660.6875, 'width': 324, 'height': 59}"
+    },
+    {
+      "name": "phone-360: QA notes and submit fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: promotion answer target remains usable",
+      "passed": true,
+      "detail": "{'x': 35, 'y': 330.875, 'width': 290, 'height': 56.78125}"
+    },
+    {
+      "name": "phone-360: promotion exam has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: no document horizontal overflow",
+      "passed": true,
+      "detail": "390x844"
+    },
+    {
+      "name": "phone-390: compact menu control visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: staff navigation initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: menu opens and aria-expanded updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: open nav causes no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: Escape closes and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: manager table becomes cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: all seven team columns receive mobile labels",
+      "passed": true,
+      "detail": "['\"Staff reference\"', '\"Department\"', '\"Role\"', '\"Score\"', '\"Gates\"', '\"Status\"', '\"Action\"']"
+    },
+    {
+      "name": "phone-390: personal scorecard rows receive mobile labels",
+      "passed": true,
+      "detail": "['\"Period\"', '\"Role profile\"', '\"Score\"', '\"Rating\"', '\"Review status\"']"
+    },
+    {
+      "name": "phone-390: QA rubric inputs fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: scorecard dialog remains horizontally within viewport",
+      "passed": true,
+      "detail": "{'x': 8, 'y': 33.765625, 'width': 374, 'height': 776.46875}"
+    },
+    {
+      "name": "phone-390: scorecard actions remain horizontally reachable",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 748.234375, 'width': 346, 'height': 61}"
+    },
+    {
+      "name": "phone-390: scorecard actions stay reachable after internal scroll",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 734.671875, 'width': 346, 'height': 61}"
+    },
+    {
+      "name": "phone-390: KPI score/sample/evidence inputs stack",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "phone-390: review dialog remains in viewport width",
+      "passed": true,
+      "detail": "{'x': 8, 'y': 96.8125, 'width': 374, 'height': 650.375}"
+    },
+    {
+      "name": "phone-390: review dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 674.1875, 'width': 346, 'height': 59}"
+    },
+    {
+      "name": "phone-390: QA notes and submit fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: promotion answer target remains usable",
+      "passed": true,
+      "detail": "{'x': 35, 'y': 316.875, 'width': 320, 'height': 56.78125}"
+    },
+    {
+      "name": "phone-390: promotion exam has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: no document horizontal overflow",
+      "passed": true,
+      "detail": "430x932"
+    },
+    {
+      "name": "phone-430: compact menu control visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: staff navigation initially collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: menu opens and aria-expanded updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: open nav causes no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: Escape closes and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: manager table becomes cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: all seven team columns receive mobile labels",
+      "passed": true,
+      "detail": "['\"Staff reference\"', '\"Department\"', '\"Role\"', '\"Score\"', '\"Gates\"', '\"Status\"', '\"Action\"']"
+    },
+    {
+      "name": "phone-430: personal scorecard rows receive mobile labels",
+      "passed": true,
+      "detail": "['\"Period\"', '\"Role profile\"', '\"Score\"', '\"Rating\"', '\"Review status\"']"
+    },
+    {
+      "name": "phone-430: QA rubric inputs fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: scorecard dialog remains horizontally within viewport",
+      "passed": true,
+      "detail": "{'x': 8, 'y': 37.28125, 'width': 414, 'height': 857.4375}"
+    },
+    {
+      "name": "phone-430: scorecard actions remain horizontally reachable",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 834.71875, 'width': 386, 'height': 59}"
+    },
+    {
+      "name": "phone-430: scorecard actions stay reachable after internal scroll",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 821.6875, 'width': 386, 'height': 59}"
+    },
+    {
+      "name": "phone-430: KPI score/sample/evidence inputs stack",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "phone-430: review dialog remains in viewport width",
+      "passed": true,
+      "detail": "{'x': 8, 'y': 140.8125, 'width': 414, 'height': 650.375}"
+    },
+    {
+      "name": "phone-430: review dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 718.1875, 'width': 386, 'height': 59}"
+    },
+    {
+      "name": "phone-430: QA notes and submit fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: promotion answer target remains usable",
+      "passed": true,
+      "detail": "{'x': 35, 'y': 297.375, 'width': 360, 'height': 48}"
+    },
+    {
+      "name": "phone-430: promotion exam has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: no document horizontal overflow",
+      "passed": true,
+      "detail": "844x390"
+    },
+    {
+      "name": "landscape-844: compact menu control hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: desktop navigation stays visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: desktop manager table keeps table rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: QA rubric inputs fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: scorecard dialog remains horizontally within viewport",
+      "passed": true,
+      "detail": "{'x': 32, 'y': 19.5, 'width': 780, 'height': 351}"
+    },
+    {
+      "name": "landscape-844: scorecard actions remain horizontally reachable",
+      "passed": true,
+      "detail": "{'x': 55, 'y': 975.921875, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "landscape-844: scorecard actions stay reachable after internal scroll",
+      "passed": true,
+      "detail": "{'x': 55, 'y': 311.921875, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "landscape-844: review dialog remains in viewport width",
+      "passed": true,
+      "detail": "{'x': 32, 'y': 19.5, 'width': 780, 'height': 351}"
+    },
+    {
+      "name": "landscape-844: review dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 55, 'y': 311.84375, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "landscape-844: QA notes and submit fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: promotion answer target remains usable",
+      "passed": true,
+      "detail": "{'x': 63, 'y': 321.59375, 'width': 718, 'height': 44}"
+    },
+    {
+      "name": "landscape-844: promotion exam has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: no document horizontal overflow",
+      "passed": true,
+      "detail": "768x1024"
+    },
+    {
+      "name": "tablet-768: compact menu control hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: desktop navigation stays visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: desktop manager table keeps table rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: QA rubric inputs fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: scorecard dialog remains horizontally within viewport",
+      "passed": true,
+      "detail": "{'x': 17, 'y': 51.203125, 'width': 734, 'height': 921.59375}"
+    },
+    {
+      "name": "tablet-768: scorecard actions remain horizontally reachable",
+      "passed": true,
+      "detail": "{'x': 40, 'y': 1007.625, 'width': 688, 'height': 36}"
+    },
+    {
+      "name": "tablet-768: scorecard actions stay reachable after internal scroll",
+      "passed": true,
+      "detail": "{'x': 40, 'y': 914.625, 'width': 688, 'height': 36}"
+    },
+    {
+      "name": "tablet-768: review dialog remains in viewport width",
+      "passed": true,
+      "detail": "{'x': 17, 'y': 216.828125, 'width': 734, 'height': 590.34375}"
+    },
+    {
+      "name": "tablet-768: review dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 40, 'y': 748.171875, 'width': 688, 'height': 36}"
+    },
+    {
+      "name": "tablet-768: QA notes and submit fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: promotion answer target remains usable",
+      "passed": true,
+      "detail": "{'x': 63, 'y': 321.59375, 'width': 642, 'height': 44}"
+    },
+    {
+      "name": "tablet-768: promotion exam has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: no document horizontal overflow",
+      "passed": true,
+      "detail": "1024x768"
+    },
+    {
+      "name": "desktop-1024: compact menu control hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: desktop navigation stays visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: desktop manager table keeps table rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: QA rubric inputs fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: scorecard dialog remains horizontally within viewport",
+      "passed": true,
+      "detail": "{'x': 122, 'y': 38.40625, 'width': 780, 'height': 691.1875}"
+    },
+    {
+      "name": "desktop-1024: scorecard actions remain horizontally reachable",
+      "passed": true,
+      "detail": "{'x': 145, 'y': 994.828125, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "desktop-1024: scorecard actions stay reachable after internal scroll",
+      "passed": true,
+      "detail": "{'x': 145, 'y': 670.828125, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "desktop-1024: review dialog remains in viewport width",
+      "passed": true,
+      "detail": "{'x': 122, 'y': 88.828125, 'width': 780, 'height': 590.34375}"
+    },
+    {
+      "name": "desktop-1024: review dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 145, 'y': 620.171875, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "desktop-1024: QA notes and submit fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: promotion answer target remains usable",
+      "passed": true,
+      "detail": "{'x': 103, 'y': 304.59375, 'width': 818, 'height': 44}"
+    },
+    {
+      "name": "desktop-1024: promotion exam has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: no runtime errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: no document horizontal overflow",
+      "passed": true,
+      "detail": "1280x800"
+    },
+    {
+      "name": "desktop-1280: compact menu control hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: desktop navigation stays visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: desktop manager table keeps table rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: QA rubric inputs fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: scorecard dialog remains horizontally within viewport",
+      "passed": true,
+      "detail": "{'x': 250, 'y': 40, 'width': 780, 'height': 720}"
+    },
+    {
+      "name": "desktop-1280: scorecard actions remain horizontally reachable",
+      "passed": true,
+      "detail": "{'x': 273, 'y': 996.421875, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "desktop-1280: scorecard actions stay reachable after internal scroll",
+      "passed": true,
+      "detail": "{'x': 273, 'y': 701.421875, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "desktop-1280: review dialog remains in viewport width",
+      "passed": true,
+      "detail": "{'x': 250, 'y': 104.828125, 'width': 780, 'height': 590.34375}"
+    },
+    {
+      "name": "desktop-1280: review dialog actions remain reachable",
+      "passed": true,
+      "detail": "{'x': 273, 'y': 636.171875, 'width': 734, 'height': 36}"
+    },
+    {
+      "name": "desktop-1280: QA notes and submit fit viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: promotion answer target remains usable",
+      "passed": true,
+      "detail": "{'x': 231, 'y': 304.59375, 'width': 818, 'height': 44}"
+    },
+    {
+      "name": "desktop-1280: promotion exam has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: no runtime errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

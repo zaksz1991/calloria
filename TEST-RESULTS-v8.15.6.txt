@@ -1,0 +1,11 @@
+FLOORSHIFT 3D v8.15.6 verification summary
+
+Node integration tests: 9 passed, 0 failed.
+Chromium fixture checks: 136 passed, 0 failed.
+Viewports: 320x740, 360x800, 390x844, 430x932, 844x390, 768x1024, 1024x768, 1280x800.
+JavaScript syntax checks: passed (vite.config.js, corrected Case/CRM validator, new Vite plugin, browser runtime).
+CSS parser: 0 parse/declaration errors.
+ZIP integrity: passed after archive creation.
+
+Chromium fixture scope: synthetic source-derived HTML using the performance route's IDs/classes and representative employee/manager/QA content. It does not execute the actual Supabase backend or live authenticated application logic.
+Full Vite production build, GitHub Actions, Vercel deployment, live authenticated QA/scorecard/promotion workflows, and physical Android/iPhone tests: not performed.
