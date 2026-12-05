@@ -1,0 +1,5 @@
+Operations Intelligence mobile browser smoke
+Passed: 58
+Failed: 0
+Viewport sweep: 9 sizes
+Fixture only; no authenticated production data.

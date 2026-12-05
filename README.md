@@ -1,18 +1,9 @@
-# FLOORSHIFT 3D v8.16.1 — Support Router Mobile
+# FLOORSHIFT 3D / CALLORIA v8.16.2
 
-Targeted mobile upgrade for the public guest Support Router and private request-status page.
+Operations Intelligence mobile responsive overlay. This is a cumulative targeted overlay, not a full repository.
 
-## Verified in this package
+Target: `operations-intelligence.html`. The build plugin validates the original HTML/workbench/engine contracts and injects only the new CSS and progressive-enhancement runtime into that entry.
 
-- Node integration checks: 14/14 passed.
-- Chromium responsive viewport cases: 9/9 passed across 9 viewports.
-- Browser assertions: 178.
-- CSS parser errors: 0.
-- JavaScript syntax checks: passed.
-- ZIP integrity: passed.
+No database migration, environment variable, dependency, authentication change, Edge Function change or report-engine replacement is included.
 
-## Scope and limitation
-
-This preserves the existing support routing workbench, request validation, privacy redaction, storage consent, and one-time status token. Browser checks use a synthetic fixture based on inspected source and do not execute the live Supabase Edge Function. The full app build, GitHub Actions, Vercel deployment and physical devices were not tested.
-
-See `INSTALL-GITHUB-v8.16.1.md` before applying. This is not a full repository replacement.
+Browser verification uses synthetic aggregate data and source-shaped HTML. It is not a live authenticated production test.

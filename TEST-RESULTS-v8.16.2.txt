@@ -1,0 +1,13 @@
+FLOORSHIFT 3D / CALLORIA v8.16.2 — Operations Intelligence Mobile
+
+Node integration tests: 12 passed, 0 failed.
+Chromium browser fixture assertions: 58 passed, 0 failed.
+Viewport sizes: 320x740, 360x800, 390x844, 430x932, 844x390 landscape, 768x1024, 900x800, 1024x768, 1280x800.
+JavaScript syntax checks: passed for vite.config.js, build/calloria-operations-intelligence-mobile-v8162.mjs, public/calloria-operations-intelligence-mobile-v8162.js.
+CSS parse: 13 top-level rules, 0 nested/top-level parser errors.
+ZIP integrity: checked after archive creation.
+
+Browser checks include mobile menu open/close, Escape and focus restoration, navigation link dismissal, backdrop dismissal, dynamic table label hydration after replacement, card conversion, chart accessibility, 90-day chart internal scrolling without page overflow, metric/panel layouts, desktop navigation, and 320px login layout.
+
+All browser tests use the package's synthetic aggregate-data fixture. No customer data, staff account or live Edge Function is accessed.
+Not performed: full repository Vite build, GitHub Actions, Vercel deployment, authenticated production tests, Supabase requests, or physical Android/iPhone tests.

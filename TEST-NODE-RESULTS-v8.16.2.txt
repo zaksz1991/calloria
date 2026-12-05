@@ -1,0 +1,83 @@
+TAP version 13
+# [calloria-operations-intelligence-mobile-v8162] Aggregate command centre, authentication, personal/team scope and privacy boundaries validated.
+# Subtest: exports a stable v8.16.2 plugin contract
+ok 1 - exports a stable v8.16.2 plugin contract
+  ---
+  duration_ms: 0.923419
+  type: 'test'
+  ...
+# Subtest: plugin name is stable and post-enforced
+ok 2 - plugin name is stable and post-enforced
+  ---
+  duration_ms: 0.527432
+  type: 'test'
+  ...
+# Subtest: validates full operations reporting, auth, privacy and original source contracts
+ok 3 - validates full operations reporting, auth, privacy and original source contracts
+  ---
+  duration_ms: 5.426645
+  type: 'test'
+  ...
+# Subtest: rejects duplicate or missing predecessor plugins
+ok 4 - rejects duplicate or missing predecessor plugins
+  ---
+  duration_ms: 3.332719
+  type: 'test'
+  ...
+# Subtest: rejects plugin order drift
+ok 5 - rejects plugin order drift
+  ---
+  duration_ms: 1.806831
+  type: 'test'
+  ...
+# Subtest: rejects a non-root Vite base
+ok 6 - rejects a non-root Vite base
+  ---
+  duration_ms: 2.663229
+  type: 'test'
+  ...
+# Subtest: rejects a wrong operations-intelligence entry
+ok 7 - rejects a wrong operations-intelligence entry
+  ---
+  duration_ms: 1.514616
+  type: 'test'
+  ...
+# Subtest: rejects missing privacy boundary markup
+ok 8 - rejects missing privacy boundary markup
+  ---
+  duration_ms: 1.476422
+  type: 'test'
+  ...
+# Subtest: rejects missing aggregation API / session authorization source
+ok 9 - rejects missing aggregation API / session authorization source
+  ---
+  duration_ms: 2.159359
+  type: 'test'
+  ...
+# Subtest: rejects missing metric normaliser contract
+ok 10 - rejects missing metric normaliser contract
+  ---
+  duration_ms: 2.281078
+  type: 'test'
+  ...
+# Subtest: injects stylesheet and runtime only on operations-intelligence.html
+ok 11 - injects stylesheet and runtime only on operations-intelligence.html
+  ---
+  duration_ms: 0.2738
+  type: 'test'
+  ...
+# Subtest: HTML injection is idempotent when markers already exist
+ok 12 - HTML injection is idempotent when markers already exist
+  ---
+  duration_ms: 0.089069
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.144431

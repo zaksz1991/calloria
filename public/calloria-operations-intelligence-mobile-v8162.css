@@ -1,0 +1,112 @@
+/* CALLORIA / FLOORSHIFT 3D v8.16.2 — Operations Intelligence mobile layer.
+   Scoped to the Operations Intelligence entry; preserves the dark command-centre visual system. */
+.oi-topbar,.oi-shell,.oi-topbar *,.oi-shell *{min-width:0}
+.oi-shell :is(h1,h2,h3,p,span,strong,small,a,td,th,label){overflow-wrap:anywhere}
+.oi-shell :is(button,a,input,select,textarea):focus-visible,.oi-topbar :is(button,a):focus-visible{outline:3px solid #8cebdd;outline-offset:2px}
+.oi-mobile-menu-toggle,.oi-mobile-nav-scrim{display:none}
+.oi-table-wrap{min-width:0;max-width:100%}
+.oi-daily-chart{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
+.oi-daily-chart:focus-visible,.oi-table-wrap:focus-visible{outline:2px solid #8cebdd;outline-offset:3px;border-radius:8px}
+@media(max-width:900px){
+  html:has(.oi-topbar){scroll-padding-top:78px}
+  body:has(.oi-topbar){overflow-x:hidden}
+  .oi-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 12px;min-height:62px;z-index:80}
+  .oi-brand{min-width:0;gap:9px;white-space:normal}
+  .oi-mark{width:36px;height:36px;flex:0 0 36px;border-radius:10px;font-size:21px}
+  .oi-brand b{font-size:13px;letter-spacing:.1em}
+  .oi-brand small{font-size:8px;line-height:1.35;letter-spacing:.08em;overflow-wrap:anywhere}
+  .oi-mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:82px;min-height:44px;padding:9px 12px;border:1px solid #35546b;border-radius:10px;background:#14283b;color:#edf5fb;font:700 12px 'DM Sans',system-ui,sans-serif;touch-action:manipulation}
+  .oi-topbar nav.oi-mobile-nav{display:none;grid-column:1/-1;align-items:stretch;justify-content:flex-start;flex-direction:column;flex-wrap:nowrap;gap:6px;width:100%;max-height:calc(100svh - 82px);overflow-y:auto;overscroll-behavior:contain;padding:9px;border:1px solid #31465f;border-radius:12px;background:#0d1929}
+  .oi-topbar nav.oi-mobile-nav.is-oi-open{display:flex}
+  .oi-topbar nav.oi-mobile-nav a{display:flex;align-items:center;min-height:44px;padding:10px 12px;border:1px solid #263c54;border-radius:9px;background:#14243a;color:#d8e3f1;font-size:12px;line-height:1.35}
+  .oi-topbar nav.oi-mobile-nav a.active{background:#254257;color:#fff;border-color:#477187}
+  .oi-topbar nav.oi-mobile-nav .oi-button{min-height:44px;width:100%;text-align:center}
+  .oi-mobile-nav-scrim{display:none;position:fixed;inset:62px 0 0;z-index:70;border:0;padding:0;background:#020812a8}
+  .oi-mobile-nav-scrim.is-oi-visible{display:block}
+  .oi-shell{width:100%;max-width:900px;margin:0 auto;padding:19px 12px 32px}
+  .oi-heading-row{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:13px;margin-bottom:12px}
+  .oi-heading-row h1{font-size:clamp(27px,7.5vw,36px);line-height:1.08;margin:7px 0 5px}
+  .oi-muted{font-size:11px;line-height:1.5}
+  .oi-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
+  .oi-range{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:3px;padding:4px}
+  .oi-range button{min-width:0;min-height:42px;padding:8px 5px;font-size:11px}
+  .oi-button{min-height:44px;padding:10px 12px;font-size:12px}
+  .oi-toolbar #oi-refresh{width:100%;min-height:46px}
+  .oi-statusline{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:10px 0 14px;font-size:10px;line-height:1.45}
+  .oi-notice{font-size:11px;line-height:1.55;margin:10px 0;padding:11px 12px}
+  .oi-section{margin:17px 0}
+  .oi-section-head{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:11px}
+  .oi-section-head h2{font-size:16px;line-height:1.25}
+  .oi-caption,.oi-footnote{font-size:10px;line-height:1.5}
+  .oi-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .oi-metric{min-height:106px;padding:12px;border-radius:12px}
+  .oi-metric span{font-size:10px;line-height:1.4}
+  .oi-metric strong{font-size:23px;margin:9px 0 5px;line-height:1.05;overflow-wrap:anywhere}
+  .oi-metric small{font-size:9px;line-height:1.4;display:block}
+  .oi-grid,.oi-grid.two{grid-template-columns:minmax(0,1fr);gap:10px;margin:11px 0}
+  .oi-panel{padding:14px;border-radius:13px}
+  .oi-risk-grid,.oi-staff-grid,.oi-quality-grid,.oi-voice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .oi-risk-grid>div,.oi-staff-grid>div,.oi-quality-grid>div,.oi-voice-grid>div{padding:10px;border-radius:9px}
+  .oi-risk-grid strong,.oi-staff-grid strong,.oi-quality-grid strong,.oi-voice-grid strong{font-size:20px;line-height:1.1;margin-bottom:5px;overflow-wrap:anywhere}
+  .oi-risk-grid span,.oi-staff-grid span,.oi-quality-grid span,.oi-voice-grid span{font-size:9px;line-height:1.4}
+  .oi-pill{align-self:flex-start;font-size:9px}
+  .oi-bars{gap:10px}
+  .oi-bar-row{grid-template-columns:minmax(74px,88px) minmax(0,1fr) 34px;gap:6px;font-size:10px}
+  .oi-bar-label{font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+  .oi-bar-track{height:11px;min-width:0}
+  .oi-bar-value{font-size:10px}
+  .oi-table-wrap{overflow:visible}
+  .oi-table{display:block;width:100%;min-width:0;border-collapse:separate;border-spacing:0}
+  .oi-table thead{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+  .oi-table tbody{display:grid;gap:9px;width:100%}
+  .oi-table tr{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:8px 10px;border:1px solid #2b3d54;border-radius:10px;background:#0c1828}
+  .oi-table td{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;min-width:0;padding:7px 2px;border-bottom:1px solid #24364d;text-align:right!important;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+  .oi-table td:last-child{border-bottom:0}
+  .oi-table td::before{content:attr(data-label);flex:1 1 48%;min-width:0;text-align:left;color:#91a8c2;font-size:9px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+  .oi-table td:first-child{color:#edf5ff;font-weight:800}
+  .oi-table td.num{font-variant-numeric:tabular-nums}
+  .oi-daily-chart{height:160px;min-height:160px;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 1px 10px;scroll-snap-type:x proximity}
+  .oi-day{flex:0 0 31px;min-width:31px;scroll-snap-align:start}
+  .oi-day-bars{height:122px}
+  .oi-day small{font-size:8px}
+  .oi-legend{display:flex;align-items:center;flex:0 0 auto;gap:12px;white-space:nowrap;font-size:9px}
+  .oi-login-card{width:100%;max-width:490px;margin:5vh auto;padding:20px 15px;border-radius:14px}
+  .oi-login-card h1{font-size:29px;line-height:1.1}
+  .oi-login-card p{font-size:11px;line-height:1.55}
+  .oi-login-card form{gap:12px;margin-top:18px}
+  .oi-login-card label{font-size:11px}
+  .oi-login-card input{min-height:46px;padding:11px;font-size:16px}
+  .oi-footer{display:flex;flex-direction:column;gap:7px;padding:18px 2px 0;font-size:9px;line-height:1.5}
+}
+@media(max-width:360px){
+  .oi-topbar{padding:8px 9px;gap:7px}
+  .oi-brand{gap:7px}
+  .oi-brand b{font-size:12px}
+  .oi-brand small{font-size:7px}
+  .oi-mobile-menu-toggle{min-width:72px;padding:8px;font-size:11px}
+  .oi-shell{padding-left:9px;padding-right:9px}
+  .oi-panel{padding:12px}
+  .oi-metric{padding:10px;min-height:103px}
+  .oi-metric strong{font-size:21px}
+  .oi-risk-grid>div,.oi-staff-grid>div,.oi-quality-grid>div,.oi-voice-grid>div{padding:9px}
+}
+@media(min-width:561px) and (max-width:900px){
+  .oi-heading-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .oi-toolbar{width:min(350px,100%)}
+  .oi-range{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .oi-grid.two{grid-template-columns:minmax(0,1fr)}
+  .oi-risk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px) and (orientation:landscape) and (max-height:520px){
+  .oi-shell{padding-top:14px}
+  .oi-heading-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .oi-toolbar{width:min(310px,100%)}
+  .oi-metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .oi-grid.two{grid-template-columns:minmax(0,1fr)}
+  .oi-risk-grid,.oi-staff-grid,.oi-quality-grid,.oi-voice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:901px){
+  .oi-mobile-menu-toggle,.oi-mobile-nav-scrim{display:none!important}
+  .oi-topbar nav.oi-mobile-nav{display:flex!important}
+}
+@media(prefers-reduced-motion:reduce){.oi-shell *,.oi-topbar *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

@@ -1,0 +1,6 @@
+JavaScript syntax validation
+- vite.config.js: PASS (node --check)
+- build/calloria-operations-intelligence-mobile-v8162.mjs: PASS (node --check)
+- public/calloria-operations-intelligence-mobile-v8162.js: PASS (node --check)
+CSS parsing
+- public/calloria-operations-intelligence-mobile-v8162.css: PASS (tinycss2, 0 parser errors)

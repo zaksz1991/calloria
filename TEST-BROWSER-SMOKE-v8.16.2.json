@@ -1,0 +1,300 @@
+{
+  "version": "8.16.2",
+  "suite": "Operations Intelligence Mobile Chromium Fixture Smoke",
+  "synthetic_fixture": true,
+  "viewport_cases": 9,
+  "passed": 58,
+  "failed": 0,
+  "results": [
+    {
+      "test": "mobile menu button is present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "navigation initially collapsed on phone",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "menu opens on phone",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "expanded state is announced",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "first navigation destination receives focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Escape closes navigation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Escape restores focus to menu button",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "navigation destination closes menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "backdrop closes navigation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "department cells receive source header labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "provider cells receive exact source labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "department table becomes stacked cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "mobile table cells show their semantic label",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "refreshed table rows are automatically labelled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "daily trend is keyboard reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "daily trend has accessible region label",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "six core indicators are present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "queue risk contains seven indicators",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "90-day chart scrolls inside its own region",
+      "passed": true,
+      "detail": "{'scrollWidth': 3420, 'clientWidth': 276}"
+    },
+    {
+      "test": "90-day chart does not create page-level horizontal overflow",
+      "passed": true,
+      "detail": "{'scrollWidth': 320, 'clientWidth': 320}"
+    },
+    {
+      "test": "channel chart has accessible region label",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "status updates are announced politely",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "all reporting periods remain available",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 320x740",
+      "passed": true,
+      "detail": "{'sw': 320, 'cw': 320, 'bw': 320, 'bcw': 320, 'chart': [3420, 276]}"
+    },
+    {
+      "test": "metrics use compact columns at 320x740",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "test": "mobile menu remains visible at 320x740",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "wide panels stack at 320x740",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 360x800",
+      "passed": true,
+      "detail": "{'sw': 360, 'cw': 360, 'bw': 360, 'bcw': 360, 'chart': [3420, 316]}"
+    },
+    {
+      "test": "metrics use compact columns at 360x800",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "test": "mobile menu remains visible at 360x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "wide panels stack at 360x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 390x844",
+      "passed": true,
+      "detail": "{'sw': 390, 'cw': 390, 'bw': 390, 'bcw': 390, 'chart': [3420, 336]}"
+    },
+    {
+      "test": "metrics use compact columns at 390x844",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "test": "mobile menu remains visible at 390x844",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "wide panels stack at 390x844",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 430x932",
+      "passed": true,
+      "detail": "{'sw': 430, 'cw': 430, 'bw': 430, 'bcw': 430, 'chart': [3420, 376]}"
+    },
+    {
+      "test": "metrics use compact columns at 430x932",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "test": "mobile menu remains visible at 430x932",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "wide panels stack at 430x932",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 844x390",
+      "passed": true,
+      "detail": "{'sw': 844, 'cw': 844, 'bw': 844, 'bcw': 844, 'chart': [3420, 790]}"
+    },
+    {
+      "test": "metrics use compact columns at 844x390",
+      "passed": true,
+      "detail": "3"
+    },
+    {
+      "test": "mobile menu remains visible at 844x390",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "wide panels stack at 844x390",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 768x1024",
+      "passed": true,
+      "detail": "{'sw': 768, 'cw': 768, 'bw': 768, 'bcw': 768, 'chart': [3420, 714]}"
+    },
+    {
+      "test": "metrics use compact columns at 768x1024",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "test": "mobile menu remains visible at 768x1024",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "wide panels stack at 768x1024",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 900x800",
+      "passed": true,
+      "detail": "{'sw': 900, 'cw': 900, 'bw': 900, 'bcw': 900, 'chart': [3420, 846]}"
+    },
+    {
+      "test": "metrics use compact columns at 900x800",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "test": "mobile menu remains visible at 900x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "wide panels stack at 900x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 1024x768",
+      "passed": true,
+      "detail": "{'sw': 1024, 'cw': 1024, 'bw': 1024, 'bcw': 1024, 'chart': [926, 926]}"
+    },
+    {
+      "test": "desktop menu toggle is hidden at 1024x768",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "desktop navigation remains visible at 1024x768",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "no document horizontal overflow at 1280x800",
+      "passed": true,
+      "detail": "{'sw': 1280, 'cw': 1280, 'bw': 1280, 'bcw': 1280, 'chart': [1182, 1182]}"
+    },
+    {
+      "test": "desktop menu toggle is hidden at 1280x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "desktop navigation remains visible at 1280x800",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "restricted staff login remains within 320px viewport",
+      "passed": true,
+      "detail": "{'sw': 320, 'cw': 320, 'card': 302}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+CSS parser: tinycss2
+File: public/calloria-operations-intelligence-mobile-v8162.css
+Top-level rules: 13
+Nested/top-level parser errors: 0
+Result: PASS
