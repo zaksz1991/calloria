@@ -1,0 +1,84 @@
+TAP version 13
+# [calloria-voice-operations-mobile-v8166] Voice Operations mobile layer validated; staff auth, callback approval, consent evidence, idempotency and provider actions remain in the existing workbench.
+# [calloria-voice-operations-mobile-v8166] Voice Operations mobile layer validated; staff auth, callback approval, consent evidence, idempotency and provider actions remain in the existing workbench.
+# Subtest: registers the v8.16.6 post-plugin after Asset Inspector
+ok 1 - registers the v8.16.6 post-plugin after Asset Inspector
+  ---
+  duration_ms: 4.94064
+  type: 'test'
+  ...
+# Subtest: validates Voice Console page, original CSS, authentication and workbench workflows
+ok 2 - validates Voice Console page, original CSS, authentication and workbench workflows
+  ---
+  duration_ms: 4.23732
+  type: 'test'
+  ...
+# Subtest: injects one CSS and runtime pair only into voice-console.html
+ok 3 - injects one CSS and runtime pair only into voice-console.html
+  ---
+  duration_ms: 0.255364
+  type: 'test'
+  ...
+# Subtest: rejects registration before Asset Inspector
+ok 4 - rejects registration before Asset Inspector
+  ---
+  duration_ms: 2.672469
+  type: 'test'
+  ...
+# Subtest: rejects duplicate plugin registration
+ok 5 - rejects duplicate plugin registration
+  ---
+  duration_ms: 2.232169
+  type: 'test'
+  ...
+# Subtest: rejects non-root base because injected assets use absolute public paths
+ok 6 - rejects non-root base because injected assets use absolute public paths
+  ---
+  duration_ms: 1.55124
+  type: 'test'
+  ...
+# Subtest: rejects an incorrect voiceConsole Rollup entry
+ok 7 - rejects an incorrect voiceConsole Rollup entry
+  ---
+  duration_ms: 1.06237
+  type: 'test'
+  ...
+# Subtest: rejects missing original Voice Console files
+ok 8 - rejects missing original Voice Console files
+  ---
+  duration_ms: 1.125992
+  type: 'test'
+  ...
+# Subtest: rejects missing callback/approval markup
+ok 9 - rejects missing callback/approval markup
+  ---
+  duration_ms: 1.823893
+  type: 'test'
+  ...
+# Subtest: rejects changed API authentication that does not carry the session access token
+ok 10 - rejects changed API authentication that does not carry the session access token
+  ---
+  duration_ms: 2.060037
+  type: 'test'
+  ...
+# Subtest: requires existing consent confirmation and outbound idempotency contracts
+ok 11 - requires existing consent confirmation and outbound idempotency contracts
+  ---
+  duration_ms: 1.51747
+  type: 'test'
+  ...
+# Subtest: Vite config includes the previous build-gate correction and registers Voice Operations after Asset Inspector
+ok 12 - Vite config includes the previous build-gate correction and registers Voice Operations after Asset Inspector
+  ---
+  duration_ms: 0.287288
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.556053

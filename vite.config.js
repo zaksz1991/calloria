@@ -44,6 +44,7 @@ import { calloriaSupportRouterMobileV8161Plugin } from './build/calloria-support
 import { calloriaOperationsIntelligenceMobileV8162Plugin } from './build/calloria-operations-intelligence-mobile-v8162.mjs';
 import { calloriaCustomerCareMobileV8164Plugin } from './build/calloria-customer-care-mobile-v8164.mjs';
 import { calloriaAssetInspectorMobileV8165Plugin } from './build/calloria-asset-inspector-mobile-v8165.mjs';
+import { calloriaVoiceOperationsMobileV8166Plugin } from './build/calloria-voice-operations-mobile-v8166.mjs';
 
 export default defineConfig({
   base: '/',
@@ -115,7 +116,9 @@ export default defineConfig({
     // v8.16.4 makes the public Customer Care assistant, product directory and case controls usable on phones.
     calloriaCustomerCareMobileV8164Plugin(),
     // v8.16.5 adds a phone-first asset library/detail flow without changing GLB inspection logic.
-    calloriaAssetInspectorMobileV8165Plugin()
+    calloriaAssetInspectorMobileV8165Plugin(),
+    // v8.16.6 adapts the authenticated Voice Operations console for phone/tablet use.
+    calloriaVoiceOperationsMobileV8166Plugin()
   ],
   build: {
     outDir: 'dist',

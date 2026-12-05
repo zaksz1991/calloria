@@ -1,0 +1,28 @@
+FLOORSHIFT 3D v8.16.6 — TEST RESULTS
+
+Node:
+  node --test tests/voice-operations-mobile-v8166.test.mjs
+  12 passed, 0 failed.
+
+Chromium:
+  python tests/run-browser-smoke-v8166.py
+  183 passed, 0 failed.
+  Nine viewport profiles: 320x740, 360x800, 390x844, 430x932,
+  844x390 landscape, 768x1024, 1024x768, 1280x800, 1920x1080.
+
+Syntax:
+  node --check build/calloria-voice-operations-mobile-v8166.mjs — passed
+  node --check public/calloria-voice-operations-mobile-v8166.js — passed
+
+CSS:
+  tinycss2 parse_stylesheet — 0 parser errors.
+
+Browser fixture coverage:
+  navigation open/close/Escape/focus restore/outside click/link close;
+  login/workspace viewport containment; mobile metrics/forms/cards;
+  dynamic call-history labels after replacement; desktop restoration;
+  no document-level horizontal overflow.
+
+Not run:
+  Full repository npm/Vite build, GitHub Actions, Vercel deployment,
+  live Supabase authentication, Edge Function/provider calling, physical devices.

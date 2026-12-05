@@ -1,0 +1,1290 @@
+{
+  "testSuite": "FLOORSHIFT 3D v8.16.6 Voice Operations Mobile",
+  "total": 183,
+  "passed": 183,
+  "failed": 0,
+  "results": [
+    {
+      "viewport": "phone-320",
+      "check": "mobile-breakpoint-class",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "menu-toggle-presence",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "navigation-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "navigation-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "escape-closes-navigation",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "escape-restores-toggle-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "nav-selection-closes-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "outside-click-closes-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "mobile-callback-buttons-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "mobile-metrics-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "mobile-content-single-column",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "mobile-callback-form-single-column",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "history-becomes-labelled-cards",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "history-uses-card-row-layout",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "refreshed-history-row-labelled",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "refreshed-history-no-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-breakpoint-class",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "menu-toggle-presence",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "navigation-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "navigation-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "escape-closes-navigation",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "escape-restores-toggle-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "nav-selection-closes-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "outside-click-closes-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-callback-buttons-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-metrics-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-content-single-column",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-callback-form-single-column",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "history-becomes-labelled-cards",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "history-uses-card-row-layout",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "refreshed-history-row-labelled",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "refreshed-history-no-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-breakpoint-class",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "menu-toggle-presence",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "navigation-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "navigation-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "escape-closes-navigation",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "escape-restores-toggle-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "nav-selection-closes-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "outside-click-closes-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-callback-buttons-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-metrics-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-content-single-column",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-callback-form-single-column",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "history-becomes-labelled-cards",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "history-uses-card-row-layout",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "refreshed-history-row-labelled",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "refreshed-history-no-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-breakpoint-class",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "menu-toggle-presence",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "navigation-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "navigation-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "escape-closes-navigation",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "escape-restores-toggle-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "nav-selection-closes-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "outside-click-closes-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-callback-buttons-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-metrics-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-content-single-column",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-callback-form-single-column",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "history-becomes-labelled-cards",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "history-uses-card-row-layout",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "refreshed-history-row-labelled",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "refreshed-history-no-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "menu-toggle-presence",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-metrics-four-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-content-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-history-table-keeps-header",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-top-links-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "menu-toggle-presence",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-metrics-four-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-content-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-history-table-keeps-header",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-top-links-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "menu-toggle-presence",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-metrics-four-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-content-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-history-table-keeps-header",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-top-links-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "menu-toggle-presence",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-metrics-four-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-content-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-history-table-keeps-header",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-top-links-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "menu-toggle-presence",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "document-horizontal-overflow-login",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "login-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "touch-login-input-height",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "document-horizontal-overflow-workspace",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "callback-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "outbound-form-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "consent-text-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "callback-actions-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "table-rendered-without-doc-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "desktop-metrics-four-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "desktop-content-two-columns",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "desktop-history-table-keeps-header",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "desktop-top-links-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "failures": []
+}

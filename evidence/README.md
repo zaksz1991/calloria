@@ -1,1 +1,3 @@
-These screenshots were captured from a synthetic Chromium fixture that mirrors the inspected production Asset Inspector DOM structure. The 3D viewer is a placeholder. The screenshots demonstrate the mobile library/detail layout and responsive control placement; they are not screenshots of live deployed GLB rendering.
+# v8.16.6 Browser Fixture Evidence
+
+Screenshots were captured from the synthetic Playwright fixture used by `tests/run-browser-smoke-v8166.py`. The fixture reproduces the inspected Voice Console page structure and base CSS behavior for layout validation. It does not contain live call data and does not connect to Supabase or a telephony provider.
