@@ -1,3 +1,3 @@
-# Evidence notes — v8.15.7
+# Evidence notes — v8.15.8
 
-Screenshots are generated from `tests/fixtures/routing-control-v8157.html`, a synthetic source-derived fixture. They demonstrate responsive layout and mobile menu behavior; they are not screenshots of the live Vercel app or authenticated production data.
+All screenshots were generated from `tests/fixtures/voice-practice-v8158.html`, a synthetic fixture based on the public HTML and workbench class/ID contracts. They are visual regression evidence only, not screenshots of the live Vercel application or authenticated staff data.

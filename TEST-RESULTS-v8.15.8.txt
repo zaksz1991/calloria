@@ -1,0 +1,5 @@
+Node integration tests: 11 passed, 0 failed.
+Browser smoke: 120/120 passed; 0 failed
+CSS top-level parse errors: 0
+JavaScript syntax: vite.config.js, mobile plugin and runtime all passed node --check.
+ZIP integrity: checked after archive creation.

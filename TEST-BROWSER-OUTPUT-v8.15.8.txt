@@ -1,0 +1,1 @@
+Browser smoke: 120/120 passed; 0 failed

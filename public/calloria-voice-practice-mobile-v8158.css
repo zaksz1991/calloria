@@ -1,0 +1,129 @@
+/* CALLORIA / FLOORSHIFT 3D v8.15.8 — Voice Practice mobile layer.
+   Injected only into voice-simulator.html. It does not modify the call engine. */
+/* Preserve native hidden-state behavior when component classes define display. */
+#login-panel[hidden],#workspace[hidden],#acw-panel[hidden],#score-panel[hidden],#sign-out[hidden] { display:none !important; }
+.voice-mobile-menu-toggle,.voice-mobile-coach-toggle,.voice-mobile-coach-close { display:none; }
+.shell,.topbar > *,main > *,#workspace > *, .call-layout > *, .setup-card > * { min-width:0; }
+.message,.caller-details,.history-row > * { overflow-wrap:anywhere; }
+button,a,input,select,textarea { touch-action:manipulation; }
+@media (max-width:980px) {
+  .call-layout { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .coach-panel { margin-top:0; }
+}
+@media (max-width:760px) {
+  .shell { max-width:none; width:100%; padding:0 12px 36px; }
+  .topbar { min-height:64px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px 12px; padding:10px 0; position:sticky; top:0; z-index:40; background:#07121d; }
+  .brand { min-width:0; gap:8px; }
+  .brand-mark { width:36px; height:36px; flex:0 0 36px; }
+  .brand small { font-size:8px; letter-spacing:.1em; line-height:1.25; }
+  .voice-mobile-menu-toggle { display:inline-flex; align-items:center; justify-content:center; min-width:78px; min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:#142b3e; color:var(--text); font:750 12px/1 inherit; cursor:pointer; }
+  .voice-mobile-menu-toggle:focus-visible,.voice-mobile-coach-toggle:focus-visible,.voice-mobile-coach-close:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .topnav { display:none; grid-column:1/-1; width:100%; padding:9px; border:1px solid var(--line); border-radius:12px; background:#0a1926; align-items:stretch; flex-direction:column; gap:3px; }
+  .topnav.is-mobile-open { display:flex; }
+  .topnav a { display:flex; align-items:center; min-height:44px; padding:9px 11px; border-radius:8px; font-size:13px; }
+  .topnav #sign-out { width:100%; min-height:44px; margin-top:3px; }
+  main { padding-top:17px; }
+  .login-wrap { min-height:calc(82dvh - 70px); align-items:start; padding-top:5vh; }
+  .login-card { width:100%; padding:20px 15px; border-radius:15px; }
+  .login-card h1 { font-size:clamp(27px,8vw,34px); line-height:1.1; }
+  .stack-form { gap:13px; }
+  label { font-size:12px; }
+  input,select,textarea { min-height:46px; padding:12px; font-size:16px; }
+  .button { min-height:44px; padding:10px 12px; white-space:normal; line-height:1.35; }
+  .page-heading { display:flex; flex-direction:column; align-items:stretch; gap:11px; margin-bottom:14px; }
+  .page-heading h1 { font-size:clamp(27px,7.5vw,35px); line-height:1.08; }
+  .page-heading p { font-size:12px; line-height:1.5; margin-bottom:0; }
+  .staff-badge { min-width:0; width:100%; }
+  .notice { display:block; padding:11px 12px; font-size:11px; line-height:1.5; }
+  .notice strong { display:block; margin-bottom:4px; }
+  .setup-card { display:grid; grid-template-columns:minmax(0,1fr); gap:13px; padding:14px; margin-bottom:13px; }
+  .setup-copy p { font-size:12px; line-height:1.5; }
+  .setup-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; align-items:stretch; }
+  .setup-controls .button { width:100%; min-height:48px; }
+  .scenario-summary { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; padding-top:10px; font-size:11px; }
+  .scenario-summary > span { display:grid; grid-template-columns:minmax(84px,auto) minmax(0,1fr); align-items:start; gap:6px; line-height:1.4; }
+  .call-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+  .call-panel { padding:13px; }
+  .call-head { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:start; }
+  .call-head h2 { font-size:18px; line-height:1.2; overflow-wrap:anywhere; }
+  .call-head p { font-size:11px; line-height:1.4; margin-bottom:0; }
+  .call-clock { min-width:92px; text-align:right; }
+  .call-clock strong { font-size:23px; margin:5px 0 3px; }
+  .call-clock small { font-size:8px; line-height:1.3; display:block; }
+  .state-chip { font-size:8px; padding:5px 7px; }
+  .caller-card { display:grid; grid-template-columns:42px minmax(0,1fr); gap:10px; padding:11px; margin:13px 0 11px; }
+  .caller-details { gap:3px; }
+  .caller-details strong { font-size:12px; }
+  .caller-details span { font-size:10px; line-height:1.35; }
+  .caller-tone { grid-column:1/-1; border-left:0; border-top:1px solid var(--line); padding:8px 0 0; min-width:0; display:flex; justify-content:space-between; align-items:center; }
+  .caller-tone span { font-size:9px; }
+  .caller-tone strong { font-size:11px; }
+  .call-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:10px; }
+  .call-controls .button { min-width:0; width:100%; min-height:46px; padding:8px 7px; font-size:10px; line-height:1.3; }
+  #finish-call { grid-column:1/-1; }
+  .conversation { height:clamp(280px,48dvh,440px); min-height:260px; padding:10px; gap:9px; overscroll-behavior:contain; }
+  .message { max-width:94%; padding:10px 11px; font-size:12px; line-height:1.5; }
+  .message.system { max-width:100%; }
+  .message-meta { font-size:8px; }
+  .disclaimer-line { font-size:9px; line-height:1.45; }
+  .voice-mobile-coach-toggle { display:none; position:static; z-index:auto; width:100%; max-width:none; margin:0 0 11px; min-height:48px; border:1px solid #2a8379; border-radius:12px; background:linear-gradient(135deg,#55ddc5,#32a99e); color:#06242a; box-shadow:none; align-items:center; justify-content:center; font-size:13px; font-weight:850; }
+  .voice-mobile-coach-toggle.is-visible { display:flex; }
+  .coach-panel { display:none; }
+  .coach-panel.is-mobile-open { display:block !important; position:fixed; z-index:922; inset:auto 0 0; width:100%; max-width:680px; max-height:min(86dvh,760px); margin:0 auto; padding:13px 14px calc(18px + env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; border-radius:20px 20px 0 0; box-shadow:0 -18px 55px #000b; }
+  .voice-mobile-coach-close { display:flex; position:sticky; top:0; z-index:2; width:100%; align-items:center; justify-content:center; min-height:44px; margin:-2px 0 12px; border:1px solid var(--line); border-radius:10px; background:#112b3b; color:var(--text); font-size:12px; font-weight:800; }
+  .voice-mobile-scrim { position:fixed; z-index:921; inset:0; background:#000a; border:0; padding:0; }
+  .response-label { margin-top:7px; }
+  #agent-wording { min-height:92px; font-size:16px; }
+  .action-grid { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:11px; }
+  .action-button { min-height:56px; padding:11px; font-size:12px; line-height:1.4; }
+  .action-button .number { width:22px; height:22px; font-size:10px; }
+  .safety-reminder { padding:11px; margin-top:12px; }
+  .safety-reminder p { font-size:11px; line-height:1.5; }
+  .acw-panel { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding:14px; margin-top:13px; }
+  .acw-panel[hidden],.score-panel[hidden] { display:none !important; }
+  .acw-panel > div:first-child p { font-size:11px; line-height:1.5; }
+  .acw-form { display:grid; gap:12px; }
+  .acw-form select { min-height:48px; }
+  .acw-form textarea { min-height:108px; }
+  .acw-form .button { width:100%; min-height:50px; }
+  .score-panel { padding:14px; margin-top:13px; }
+  .score-heading { display:grid; grid-template-columns:minmax(0,1fr) 62px; gap:8px; align-items:center; }
+  .score-heading h2 { font-size:17px; line-height:1.25; }
+  .score-heading p { font-size:10px; line-height:1.4; }
+  .score-value { width:58px; height:58px; border-width:4px; font-size:19px; }
+  .criteria-list { grid-template-columns:minmax(0,1fr); gap:7px; }
+  .criterion { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:10px; font-size:10px; }
+  .recommendations { font-size:11px; line-height:1.5; }
+  .score-panel > .button { width:100%; min-height:48px; }
+  .history-panel { padding:14px; margin-top:13px; }
+  .panel-head { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+  .panel-head h2 { font-size:17px; }
+  .panel-head .button { width:100%; }
+  .history-list { display:grid; gap:8px; }
+  .history-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px 10px; padding:11px; }
+  .history-row > div { min-width:0; }
+  .history-row strong { font-size:11px; line-height:1.4; }
+  .history-row small { font-size:9px; line-height:1.4; overflow-wrap:anywhere; }
+  .history-score { font-size:13px; align-self:start; }
+  .history-outcome { grid-column:1/-1; font-size:10px; }
+  html.voice-coach-open { overflow:hidden; }
+}
+@media (max-width:375px) {
+  .shell { padding-left:10px; padding-right:10px; }
+  .call-panel,.setup-card,.acw-panel,.score-panel,.history-panel { padding:11px; }
+  .call-head { grid-template-columns:minmax(0,1fr) auto; gap:6px; }
+  .call-clock { min-width:82px; }
+  .call-clock strong { font-size:21px; }
+  .caller-card { padding:9px; }
+  .call-controls .button { font-size:9px; }
+}
+@media (orientation:landscape) and (max-width:900px) {
+  .conversation { height:45dvh; min-height:220px; }
+  .coach-panel.is-mobile-open { max-height:88dvh; }
+}
+@media (min-width:761px) {
+  .voice-mobile-menu-toggle,.voice-mobile-coach-toggle,.voice-mobile-coach-close,.voice-mobile-scrim { display:none !important; }
+  .topnav { display:flex !important; }
+  .coach-panel { display:block !important; position:static; max-height:none; overflow:visible; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }

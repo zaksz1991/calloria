@@ -1,0 +1,620 @@
+{
+  "version": "8.15.8",
+  "fixture": "synthetic source-derived markup; not production",
+  "viewports": [
+    "320x740",
+    "360x800",
+    "390x844",
+    "430x932",
+    "844x390",
+    "768x1024",
+    "980x900",
+    "1024x768",
+    "1280x800"
+  ],
+  "total": 120,
+  "passed": 120,
+  "failed": 0,
+  "results": [
+    {
+      "name": "phone-320: no document horizontal overflow",
+      "passed": true,
+      "detail": "320x740"
+    },
+    {
+      "name": "phone-320: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: mobile nav trigger visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: nav collapsed on initial load",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: coach trigger visible with active action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: coach panel collapsed by default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: menu opens with expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: nav links have touch target height",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: Escape closes menu and returns focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: coach opens and exposes expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: close control receives focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: coach drawer stays within viewport",
+      "passed": true,
+      "detail": "{'x': 0, 'y': 103.609375, 'width': 320, 'height': 636.390625}"
+    },
+    {
+      "name": "phone-320: Escape closes coach and returns focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: backdrop dismisses coach",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: existing action selection closes coach",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: coaching trigger does not overlap the transcript",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-320: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 10, 'y': -64.671875, 'width': 300, 'height': 872.640625}"
+    },
+    {
+      "name": "phone-320: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 72.6875, 'width': 276, 'height': 100}"
+    },
+    {
+      "name": "phone-320: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 404.6875, 'width': 276, 'height': 355.1875}"
+    },
+    {
+      "name": "phone-320: call control touch heights",
+      "passed": true,
+      "detail": "[46, 46, 46, 46]"
+    },
+    {
+      "name": "phone-360: no document horizontal overflow",
+      "passed": true,
+      "detail": "360x800"
+    },
+    {
+      "name": "phone-360: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: mobile nav trigger visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: nav collapsed on initial load",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: coach trigger visible with active action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: coach panel collapsed by default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: menu opens with expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: nav links have touch target height",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: Escape closes menu and returns focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: coach opens and exposes expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: close control receives focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: coach drawer stays within viewport",
+      "passed": true,
+      "detail": "{'x': 0, 'y': 112, 'width': 360, 'height': 688}"
+    },
+    {
+      "name": "phone-360: Escape closes coach and returns focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: backdrop dismisses coach",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: existing action selection closes coach",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: coaching trigger does not overlap the transcript",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-360: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 10, 'y': -18.671875, 'width': 340, 'height': 886.0625}"
+    },
+    {
+      "name": "phone-360: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 103.296875, 'width': 316, 'height': 100}"
+    },
+    {
+      "name": "phone-360: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 22, 'y': 435.296875, 'width': 316, 'height': 384}"
+    },
+    {
+      "name": "phone-360: call control touch heights",
+      "passed": true,
+      "detail": "[46, 46, 46, 46]"
+    },
+    {
+      "name": "phone-390: no document horizontal overflow",
+      "passed": true,
+      "detail": "390x844"
+    },
+    {
+      "name": "phone-390: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: mobile nav trigger visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: nav collapsed on initial load",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: coach trigger visible with active action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: coach panel collapsed by default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: menu opens with expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: nav links have touch target height",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: Escape closes menu and returns focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: coach opens and exposes expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: close control receives focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: coach drawer stays within viewport",
+      "passed": true,
+      "detail": "{'x': 0, 'y': 118.171875, 'width': 390, 'height': 725.828125}"
+    },
+    {
+      "name": "phone-390: Escape closes coach and returns focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: backdrop dismisses coach",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: existing action selection closes coach",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: coaching trigger does not overlap the transcript",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-390: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 12, 'y': 18.25, 'width': 366, 'height': 893.578125}"
+    },
+    {
+      "name": "phone-390: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 26, 'y': 120.625, 'width': 338, 'height': 104}"
+    },
+    {
+      "name": "phone-390: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 26, 'y': 456.625, 'width': 338, 'height': 405.109375}"
+    },
+    {
+      "name": "phone-390: call control touch heights",
+      "passed": true,
+      "detail": "[46, 46, 46, 46]"
+    },
+    {
+      "name": "phone-430: no document horizontal overflow",
+      "passed": true,
+      "detail": "430x932"
+    },
+    {
+      "name": "phone-430: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: mobile nav trigger visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: nav collapsed on initial load",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: coach trigger visible with active action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: coach panel collapsed by default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: menu opens with expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: nav links have touch target height",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: Escape closes menu and returns focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: coach opens and exposes expanded state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: close control receives focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: coach drawer stays within viewport",
+      "passed": true,
+      "detail": "{'x': 0, 'y': 189.90625, 'width': 430, 'height': 742.09375}"
+    },
+    {
+      "name": "phone-430: Escape closes coach and returns focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: backdrop dismisses coach",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: existing action selection closes coach",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: coaching trigger does not overlap the transcript",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone-430: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 12, 'y': 62.5, 'width': 406, 'height': 928.46875}"
+    },
+    {
+      "name": "phone-430: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 26, 'y': 164.875, 'width': 378, 'height': 104}"
+    },
+    {
+      "name": "phone-430: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 26, 'y': 500.875, 'width': 378, 'height': 440}"
+    },
+    {
+      "name": "phone-430: call control touch heights",
+      "passed": true,
+      "detail": "[46, 46, 46, 46]"
+    },
+    {
+      "name": "landscape-844: no document horizontal overflow",
+      "passed": true,
+      "detail": "844x390"
+    },
+    {
+      "name": "landscape-844: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: mobile nav trigger hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: coach panel remains in page layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape-844: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 24, 'y': 536.46875, 'width': 796, 'height': 541.796875}"
+    },
+    {
+      "name": "landscape-844: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 663.265625, 'width': 754, 'height': 83.5}"
+    },
+    {
+      "name": "landscape-844: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 813.765625, 'width': 754, 'height': 220}"
+    },
+    {
+      "name": "tablet-768: no document horizontal overflow",
+      "passed": true,
+      "detail": "768x1024"
+    },
+    {
+      "name": "tablet-768: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: mobile nav trigger hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: coach panel remains in page layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-768: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 24, 'y': 591.109375, 'width': 720, 'height': 731.796875}"
+    },
+    {
+      "name": "tablet-768: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 717.90625, 'width': 678, 'height': 83.5}"
+    },
+    {
+      "name": "tablet-768: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 868.40625, 'width': 678, 'height': 410}"
+    },
+    {
+      "name": "compact-980: no document horizontal overflow",
+      "passed": true,
+      "detail": "980x900"
+    },
+    {
+      "name": "compact-980: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "compact-980: mobile nav trigger hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "compact-980: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "compact-980: coach panel remains in page layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "compact-980: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 24, 'y': 499.078125, 'width': 932, 'height': 731.796875}"
+    },
+    {
+      "name": "compact-980: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 625.875, 'width': 890, 'height': 83.5}"
+    },
+    {
+      "name": "compact-980: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 776.375, 'width': 890, 'height': 410}"
+    },
+    {
+      "name": "desktop-1024: no document horizontal overflow",
+      "passed": true,
+      "detail": "1024x768"
+    },
+    {
+      "name": "desktop-1024: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: mobile nav trigger hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: coach panel remains in page layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1024: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 24, 'y': 501.078125, 'width': 639.328125, 'height': 731.796875}"
+    },
+    {
+      "name": "desktop-1024: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 627.875, 'width': 597.328125, 'height': 83.5}"
+    },
+    {
+      "name": "desktop-1024: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 778.375, 'width': 597.328125, 'height': 410}"
+    },
+    {
+      "name": "desktop-1280: no document horizontal overflow",
+      "passed": true,
+      "detail": "1280x800"
+    },
+    {
+      "name": "desktop-1280: login/workspace hidden states are respected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: mobile nav trigger hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: desktop nav visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: coach panel remains in page layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop-1280: .call-panel fits viewport width",
+      "passed": true,
+      "detail": "{'x': 24, 'y': 482.484375, 'width': 809.984375, 'height': 731.796875}"
+    },
+    {
+      "name": "desktop-1280: .caller-card fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 609.28125, 'width': 767.984375, 'height': 83.5}"
+    },
+    {
+      "name": "desktop-1280: #conversation fits viewport width",
+      "passed": true,
+      "detail": "{'x': 45, 'y': 759.78125, 'width': 767.984375, 'height': 410}"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+TAP version 13
+# [calloria-voice-practice-mobile-v8158] Voice Practice mobile layer ready for voice-simulator.html.
+# Subtest: release metadata targets voice-simulator.html only
+ok 1 - release metadata targets voice-simulator.html only
+  ---
+  duration_ms: 1.16398
+  type: 'test'
+  ...
+# Subtest: Vite config registers Voice Practice after Routing Control and retains the multi-page entry
+ok 2 - Vite config registers Voice Practice after Routing Control and retains the multi-page entry
+  ---
+  duration_ms: 1.320122
+  type: 'test'
+  ...
+# Subtest: plugin accepts the full expected prior plugin chain and current page/workbench contracts
+ok 3 - plugin accepts the full expected prior plugin chain and current page/workbench contracts
+  ---
+  duration_ms: 3.032521
+  type: 'test'
+  ...
+# Subtest: plugin fails closed when an earlier integration layer is absent
+ok 4 - plugin fails closed when an earlier integration layer is absent
+  ---
+  duration_ms: 0.634558
+  type: 'test'
+  ...
+# Subtest: plugin rejects duplicate registration and incorrect order
+ok 5 - plugin rejects duplicate registration and incorrect order
+  ---
+  duration_ms: 0.848111
+  type: 'test'
+  ...
+# Subtest: plugin rejects a non-root Vite asset base
+ok 6 - plugin rejects a non-root Vite asset base
+  ---
+  duration_ms: 0.567889
+  type: 'test'
+  ...
+# Subtest: plugin requires static voice page DOM, not merely an HTML entry file
+ok 7 - plugin requires static voice page DOM, not merely an HTML entry file
+  ---
+  duration_ms: 3.806564
+  type: 'test'
+  ...
+# Subtest: plugin rejects missing call-engine workflow contracts
+ok 8 - plugin rejects missing call-engine workflow contracts
+  ---
+  duration_ms: 5.853166
+  type: 'test'
+  ...
+# Subtest: plugin injects assets only into voice-simulator.html and is idempotent
+ok 9 - plugin injects assets only into voice-simulator.html and is idempotent
+  ---
+  duration_ms: 0.767043
+  type: 'test'
+  ...
+# Subtest: mobile runtime adds no auth, telephony, scoring, persistence or API behavior
+ok 10 - mobile runtime adds no auth, telephony, scoring, persistence or API behavior
+  ---
+  duration_ms: 1.016638
+  type: 'test'
+  ...
+# Subtest: CSS keeps native hidden states and the desktop coach panel behavior
+ok 11 - CSS keeps native hidden states and the desktop coach panel behavior
+  ---
+  duration_ms: 0.391431
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 127.646173

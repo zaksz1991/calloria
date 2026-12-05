@@ -1,5 +1,5 @@
-# FLOORSHIFT 3D v8.15.7 — Routing Control Mobile
+# FLOORSHIFT 3D v8.15.8 — Voice Practice Studio Mobile
 
-Page-specific responsive layer for the staff skills-based Contact Routing Control Centre. Adds an accessible compact navigation and phone-first layouts for queue metrics, claim controls, department queue tiles, recent assignments and routing rules. Existing Supabase authentication and server-side routing remain authoritative.
+This cumulative targeted overlay adds phone-first navigation and a bottom-sheet coaching panel to the existing staff Voice Practice Studio. It keeps the conversation transcript primary while exposing the existing optional agent wording field, practice action buttons and security reminder in a focused mobile panel.
 
-This is a cumulative targeted overlay, not a full repository replacement. See `INSTALL-GITHUB-v8.15.7.md` and `VERIFICATION-v8.15.7.md`.
+The existing Supabase/Agent Desk authentication, scenario engine, call state, browser TTS, scoring, safety gates, ACW and browser-local history are not reimplemented. See installation and verification reports before use.
