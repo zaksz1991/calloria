@@ -1,0 +1,239 @@
+/* CALLORIA / FLOORSHIFT 3D v8.17.0 — Supervisor Desk + Promise Control.
+   Presentation only: no queue, SLA, ownership, review or callback logic changes. */
+#viewRoot:has(.supervisor-control-panel),
+#viewRoot:has(.promise-control-panel) { min-width: 0; }
+
+#viewRoot .supervisor-control-panel,
+#viewRoot .supervisor-escalation-desk,
+#viewRoot .supervisor-handover-panel,
+#viewRoot .promise-control-panel,
+#viewRoot .promise-escalation-card { min-width: 0; max-width: 100%; }
+#viewRoot .supervisor-control-panel *,
+#viewRoot .supervisor-escalation-desk *,
+#viewRoot .supervisor-handover-panel *,
+#viewRoot .promise-control-panel *,
+#viewRoot .promise-escalation-card * { min-width: 0; }
+#viewRoot .supervisor-contact-copy strong,
+#viewRoot .supervisor-contact-copy small,
+#viewRoot .supervisor-escalation-head > strong,
+#viewRoot .supervisor-escalation-meta span,
+#viewRoot .supervisor-handover-card,
+#viewRoot .promise-escalation-card,
+#viewRoot .promise-control-table td { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  #viewRoot:has(.supervisor-control-panel) > .ops-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #viewRoot:has(.supervisor-control-panel) > .ops-summary-grid .metric-card { padding: 10px; }
+  #viewRoot:has(.supervisor-control-panel) > .ops-summary-grid .metric-value { font-size: clamp(17px, 5.5vw, 22px); }
+  #viewRoot .supervisor-control-panel,
+  #viewRoot .supervisor-escalation-desk,
+  #viewRoot .supervisor-handover-panel { padding: 12px; }
+  #viewRoot .supervisor-control-panel > .panel-head,
+  #viewRoot .supervisor-escalation-desk > .panel-head,
+  #viewRoot .supervisor-handover-panel > .panel-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+  #viewRoot .supervisor-control-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #viewRoot .supervisor-control-status,
+  #viewRoot .supervisor-mode-wrap { padding: 11px; }
+  #viewRoot .supervisor-control-status > strong { font-size: 20px; }
+  #viewRoot .supervisor-mode-list { grid-template-columns: minmax(0, 1fr); }
+  #viewRoot .supervisor-mode-button { min-height: 54px; padding: 10px; }
+  #viewRoot .supervisor-mode-button strong { font-size: 11px; }
+  #viewRoot .supervisor-mode-button small { font-size: 10.5px; }
+  #viewRoot .supervisor-control-reason { font-size: 10px; line-height: 1.45; }
+  #viewRoot .supervisor-control-reason input { box-sizing: border-box; min-height: 44px; width: 100%; font-size: 16px; }
+  #viewRoot .supervisor-intake-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #viewRoot .supervisor-intake-metrics > div { padding: 9px; }
+  #viewRoot .supervisor-intake-metrics span { font-size: 9px; line-height: 1.4; overflow-wrap: anywhere; }
+  #viewRoot .supervisor-intake-metrics strong { font-size: 16px; overflow-wrap: anywhere; }
+  #viewRoot .supervisor-control-panel > .muted-note { font-size: 9px; line-height: 1.55; }
+
+  #viewRoot .supervisor-queue-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #viewRoot .supervisor-queue-grid > .panel { padding: 11px; }
+  #viewRoot .supervisor-queue-grid .panel-head { align-items: flex-start; flex-direction: column; }
+  #viewRoot .supervisor-triage-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 8px;
+    padding: 11px 0;
+  }
+  #viewRoot .supervisor-triage-row .supervisor-contact-copy { grid-column: 1 / -1; }
+  #viewRoot .supervisor-triage-row label { grid-column: span 1; }
+  #viewRoot .supervisor-triage-row .supervisor-reason { grid-column: 1 / -1; }
+  #viewRoot .supervisor-triage-row select,
+  #viewRoot .supervisor-triage-row input { box-sizing: border-box; min-height: 42px; height: auto; padding: 9px; font-size: 15px; }
+  #viewRoot .supervisor-triage-row button { grid-column: 1 / -1; min-height: 42px; width: 100%; }
+  #viewRoot .supervisor-triage-row .pill,
+  #viewRoot .supervisor-triage-row .digital-sla-pill { grid-column: 1 / -1; justify-self: start; white-space: normal; }
+
+  #viewRoot .supervisor-escalation-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #viewRoot .supervisor-escalation-metrics > div { padding: 9px; }
+  #viewRoot .supervisor-escalation-metrics span { font-size: 9px; line-height: 1.4; }
+  #viewRoot .supervisor-escalation-metrics strong { font-size: 18px; }
+  #viewRoot .supervisor-escalation-card { padding: 10px; }
+  #viewRoot .supervisor-escalation-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+  #viewRoot .supervisor-escalation-head > strong { flex-basis: auto; width: 100%; min-width: 0; font-size: 12px; }
+  #viewRoot .supervisor-escalation-meta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; font-size: 10px; }
+  #viewRoot .supervisor-escalation-resolution,
+  #viewRoot .supervisor-escalation-reassign form { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #viewRoot .supervisor-escalation-resolution textarea,
+  #viewRoot .supervisor-escalation-reassign input { box-sizing: border-box; width: 100%; min-height: 44px; font-size: 15px; }
+  #viewRoot .supervisor-escalation-resolution button,
+  #viewRoot .supervisor-escalation-reassign button { min-height: 42px; width: 100%; }
+
+  #viewRoot .supervisor-handover-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #viewRoot .supervisor-handover-metrics > div { padding: 9px; }
+  #viewRoot .supervisor-handover-metrics span { font-size: 9px; line-height: 1.4; }
+  #viewRoot .supervisor-handover-metrics strong { font-size: 18px; }
+  #viewRoot .supervisor-handover-compose { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 10px; }
+  #viewRoot .supervisor-handover-create .form-grid { grid-template-columns: minmax(0, 1fr); }
+  #viewRoot .supervisor-handover-create input,
+  #viewRoot .supervisor-handover-create textarea,
+  #viewRoot .supervisor-handover-action input { box-sizing: border-box; width: 100%; min-height: 44px; font-size: 15px; }
+  #viewRoot .supervisor-handover-create textarea { min-height: 110px; }
+  #viewRoot .supervisor-handover-create > button,
+  #viewRoot .supervisor-handover-action > button { width: 100%; min-height: 44px; }
+  #viewRoot .supervisor-handover-head { align-items: flex-start; flex-direction: column; }
+  #viewRoot .supervisor-handover-action,
+  #viewRoot .supervisor-handover-action.cancel { grid-template-columns: minmax(0, 1fr); }
+
+  #viewRoot .timeline-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #viewRoot .timeline-row time { font-size: 9px; }
+  #viewRoot .supervisor-escalation-desk .muted-note,
+  #viewRoot .supervisor-handover-panel .muted-note { line-height: 1.55; overflow-wrap: anywhere; }
+
+  #viewRoot:has(.promise-control-panel) > .promise-control-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #viewRoot .promise-control-metrics .metric-card { padding: 10px; }
+  #viewRoot .promise-control-metrics .metric-value { font-size: clamp(17px, 5.5vw, 22px); }
+  #viewRoot .promise-control-panel { padding: 11px; }
+  #viewRoot .promise-control-panel > .panel-head { align-items: flex-start; flex-direction: column; }
+  #viewRoot .promise-control-table { width: 100%; max-height: none; overflow: visible; }
+  #viewRoot .promise-control-table table,
+  #viewRoot .promise-control-table tbody { display: block; width: 100%; min-width: 0; }
+  #viewRoot .promise-control-table thead {
+    position: absolute !important;
+    width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  #viewRoot .promise-control-table tr.promise-risk-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: 100%; min-width: 0;
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--line, #dce5eb);
+    border-radius: 10px;
+    background: var(--surface, #fff);
+  }
+  #viewRoot .promise-control-table td {
+    display: grid;
+    grid-template-columns: minmax(100px, .72fr) minmax(0, 1.28fr);
+    align-items: start;
+    gap: 9px;
+    width: 100%; max-width: none; min-width: 0;
+    padding: 8px 2px;
+    border: 0;
+    border-bottom: 1px solid rgba(127,147,164,.18);
+    font-size: 10px;
+    text-align: left;
+    white-space: normal;
+  }
+  #viewRoot .promise-control-table td:last-child { border-bottom: 0; }
+  #viewRoot .promise-control-table tr:has(td[colspan]) td { display: block; grid-template-columns: minmax(0, 1fr); }
+  #viewRoot .promise-control-table tr:has(td[colspan]) td::before { display: none !important; content: none !important; }
+  #viewRoot .promise-control-table td::before {
+    display: block;
+    color: var(--muted, #778896);
+    font-size: 9px;
+    line-height: 1.45;
+    font-weight: 800;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+  #viewRoot .promise-control-table td:nth-child(1)::before { content: 'Customer / reference'; }
+  #viewRoot .promise-control-table td:nth-child(2)::before { content: 'Owner / team'; }
+  #viewRoot .promise-control-table td:nth-child(3)::before { content: 'Promised outcome'; }
+  #viewRoot .promise-control-table td:nth-child(4)::before { content: 'Agreed due time'; }
+  #viewRoot .promise-control-table td:nth-child(5)::before { content: 'Risk'; }
+  #viewRoot .promise-control-table td:nth-child(6)::before { content: 'Callback task'; }
+  #viewRoot .promise-control-table td:nth-child(7)::before { content: 'Actions'; }
+  #viewRoot .promise-control-table td:first-child { border-left: 0 !important; }
+  #viewRoot .promise-control-table td strong,
+  #viewRoot .promise-control-table td small,
+  #viewRoot .promise-control-table td .promise-task-state { max-width: 100%; overflow-wrap: anywhere; }
+  #viewRoot .promise-row-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; min-width: 0; }
+  #viewRoot .promise-row-actions .btn { min-height: 42px; padding: 8px; font-size: 10px; white-space: normal; }
+  #viewRoot .promise-control-panel + .grid.two { grid-template-columns: minmax(0, 1fr); }
+  #viewRoot .promise-control-panel + .grid.two > .panel { min-width: 0; padding: 11px; }
+  #viewRoot .promise-control-panel + .grid.two .table-wrap { max-width: 100%; overflow: visible; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap table,
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap tbody { display: block; width: 100%; min-width: 0; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap thead {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0;
+    margin: 0 0 9px; padding: 8px 10px; border: 1px solid var(--line, #dce5eb);
+    border-radius: 9px; background: var(--surface, #fff);
+  }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td {
+    display: grid; grid-template-columns: minmax(86px, .72fr) minmax(0, 1.28fr);
+    align-items: start; gap: 8px; width: 100%; min-width: 0; max-width: none;
+    padding: 7px 2px; border: 0; border-bottom: 1px solid rgba(127,147,164,.18);
+    font-size: 10px; white-space: normal; overflow-wrap: anywhere;
+  }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td:last-child { border-bottom: 0; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap tr:has(td[colspan]) td { display: block; grid-template-columns: minmax(0, 1fr); }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap tr:has(td[colspan]) td::before { display: none !important; content: none !important; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td::before {
+    display: block; color: var(--muted, #778896); font-size: 9px; line-height: 1.4;
+    font-weight: 800; letter-spacing: .035em; text-transform: uppercase;
+  }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td:nth-child(1)::before { content: 'Owner'; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td:nth-child(2)::before { content: 'Open promises'; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td:nth-child(3)::before { content: 'Critical'; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td:nth-child(4)::before { content: 'Due now'; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td:nth-child(5)::before { content: 'At risk'; }
+  #viewRoot .promise-control-panel + .grid.two > .panel:first-child .table-wrap td:nth-child(6)::before { content: 'Missing task'; }
+  #viewRoot .promise-escalation-card { padding: 10px; }
+  #viewRoot .promise-escalation-card .form-grid.two { grid-template-columns: minmax(0, 1fr); }
+  #viewRoot .promise-escalation-card input,
+  #viewRoot .promise-escalation-card textarea { font-size: 15px; }
+  #viewRoot .promise-escalation-card > button,
+  #viewRoot .promise-escalation-card .btn { width: 100%; min-height: 44px; }
+}
+
+@media (max-width: 380px) {
+  #viewRoot .supervisor-control-panel,
+  #viewRoot .supervisor-escalation-desk,
+  #viewRoot .supervisor-handover-panel,
+  #viewRoot .promise-control-panel { padding: 9px; }
+  #viewRoot .supervisor-intake-metrics > div,
+  #viewRoot .supervisor-escalation-metrics > div,
+  #viewRoot .supervisor-handover-metrics > div { padding: 8px; }
+  #viewRoot .promise-control-table td { grid-template-columns: minmax(86px, .66fr) minmax(0, 1.34fr); gap: 7px; }
+  #viewRoot .promise-row-actions { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  #viewRoot .supervisor-intake-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #viewRoot .supervisor-triage-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #viewRoot .supervisor-escalation-desk,
+  #viewRoot .supervisor-handover-panel,
+  #viewRoot .promise-control-panel { padding: 9px; }
+  #viewRoot .supervisor-handover-history { max-height: 40vh; overflow: auto; overscroll-behavior: contain; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #viewRoot .supervisor-control-panel *,
+  #viewRoot .supervisor-escalation-desk *,
+  #viewRoot .supervisor-handover-panel *,
+  #viewRoot .promise-control-panel * { scroll-behavior: auto !important; transition: none !important; }
+}

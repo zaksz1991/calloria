@@ -47,6 +47,7 @@ import { calloriaAssetInspectorMobileV8165Plugin } from './build/calloria-asset-
 import { calloriaVoiceOperationsMobileV8166Plugin } from './build/calloria-voice-operations-mobile-v8166.mjs';
 import { calloriaCoreSimulatorMobileV8167Plugin } from './build/calloria-core-simulator-mobile-v8167.mjs';
 import { calloriaOrganizationAdminMobileV8168Plugin } from './build/calloria-organization-admin-mobile-v8168.mjs';
+import { calloriaSupervisorCommandCentreMobileV8170Plugin } from './build/calloria-supervisor-command-centre-mobile-v8170.mjs';
 
 export default defineConfig({
   base: '/',
@@ -124,7 +125,9 @@ export default defineConfig({
     // v8.16.7 makes the core game shell navigation and immersive 3D HUD touch-first.
     calloriaCoreSimulatorMobileV8167Plugin(),
     // v8.16.8 adapts local/cloud organisation administration, roles and audit records for phones.
-    calloriaOrganizationAdminMobileV8168Plugin()
+    calloriaOrganizationAdminMobileV8168Plugin(),
+    // v8.17.0 adapts the integrated Supervisor Desk and Customer Promise Control views for phones.
+    calloriaSupervisorCommandCentreMobileV8170Plugin()
   ],
   build: {
     outDir: 'dist',

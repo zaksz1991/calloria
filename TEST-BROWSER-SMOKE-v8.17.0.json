@@ -1,0 +1,954 @@
+{
+  "release": "8.17.0",
+  "test_scope": "Synthetic HTML fixtures based on inspected production renderer markup; not live production app.",
+  "browser": "Chromium via Playwright",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 740,
+      "label": "phone-320"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "label": "phone-360"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "label": "phone-375"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "label": "phone-390"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "label": "phone-430"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "landscape-844"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "label": "tablet-768"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "label": "desktop-1024"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "label": "desktop-1280"
+    }
+  ],
+  "checks_total": 128,
+  "passed": 128,
+  "failed": 0,
+  "results": [
+    {
+      "page": "supervisor",
+      "viewport": "phone-320",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=320, document=320, body=320"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-320",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "144px 144px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-320",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "276px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-320",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "132px 132px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-320",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-320",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-360",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=360, document=360, body=360"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-360",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "164px 164px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-360",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "316px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-360",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "152px 152px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-360",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-360",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-375",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=375, document=375, body=375"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-375",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "171.5px 171.5px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-375",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "331px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-375",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "159.5px 159.5px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-375",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-375",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-390",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=390, document=390, body=390"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-390",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "179px 179px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-390",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "340px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-390",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "167px 167px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-390",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-390",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-430",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=430, document=430, body=430"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-430",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "199px 199px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-430",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "380px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-430",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "187px 187px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-430",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "phone-430",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "landscape-844",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=844, document=844, body=844"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "landscape-844",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "194.5px 194.5px 194.5px 194.5px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "landscape-844",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "254px 508px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "landscape-844",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "116px 116px 116px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "landscape-844",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=34px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "landscape-844",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "tablet-768",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=768, document=768, body=768"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "tablet-768",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "175.5px 175.5px 175.5px 175.5px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "tablet-768",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "228.656px 457.328px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "tablet-768",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "103.328px 103.328px 103.344px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "tablet-768",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=34px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "tablet-768",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1024",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=1024, document=1024, body=1024"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1024",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "156.328px 156.328px 156.328px 156.344px 156.328px 156.328px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1024",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "313.984px 628px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1024",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "146px 146px 146px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1024",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=34px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1024",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1280",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=1280, document=1280, body=1280"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1280",
+      "check": "supervisor KPI grid uses two columns on phones",
+      "passed": true,
+      "detail": "169.141px 169.141px 169.141px 169.141px 169.141px 169.141px 169.141px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1280",
+      "check": "queue intake control stacks on phones",
+      "passed": true,
+      "detail": "399.328px 798.672px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1280",
+      "check": "triage controls reflow for viewport",
+      "passed": true,
+      "detail": "136.984px 79.9219px 102.734px 114.156px 55.1406px 53.0625px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1280",
+      "check": "supervisor action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=34px"
+    },
+    {
+      "page": "supervisor",
+      "viewport": "desktop-1280",
+      "check": "handover history remains available",
+      "passed": true,
+      "detail": "history section present"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-320",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=320, document=320, body=320"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-320",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "144px 144px"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-320",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-320",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"', '\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-320",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-320",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['\"Owner\"', '\"Open promises\"', '\"Critical\"', '\"Due now\"', '\"At risk\"', '\"Missing task\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-320",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-320",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "promise-empty-state",
+      "viewport": "phone-320",
+      "check": "risk portfolio empty state remains a single readable block",
+      "passed": true,
+      "detail": "display=block, before=none"
+    },
+    {
+      "page": "promise-empty-state",
+      "viewport": "phone-320",
+      "check": "owner workload empty state remains a single readable block",
+      "passed": true,
+      "detail": "display=block, before=none"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-360",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=360, document=360, body=360"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-360",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "164px 164px"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-360",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-360",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"', '\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-360",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-360",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['\"Owner\"', '\"Open promises\"', '\"Critical\"', '\"Due now\"', '\"At risk\"', '\"Missing task\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-360",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-360",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-375",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=375, document=375, body=375"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-375",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "171.5px 171.5px"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-375",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-375",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"', '\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-375",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-375",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['\"Owner\"', '\"Open promises\"', '\"Critical\"', '\"Due now\"', '\"At risk\"', '\"Missing task\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-375",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-375",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-390",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=390, document=390, body=390"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-390",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "179px 179px"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-390",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-390",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"', '\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-390",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-390",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['\"Owner\"', '\"Open promises\"', '\"Critical\"', '\"Due now\"', '\"At risk\"', '\"Missing task\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-390",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-390",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-430",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=430, document=430, body=430"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-430",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "199px 199px"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-430",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-430",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"', '\"Customer / reference\"', '\"Owner / team\"', '\"Promised outcome\"', '\"Agreed due time\"', '\"Risk\"', '\"Callback task\"', '\"Actions\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-430",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-430",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['\"Owner\"', '\"Open promises\"', '\"Critical\"', '\"Due now\"', '\"At risk\"', '\"Missing task\"']"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-430",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=block, row=grid"
+    },
+    {
+      "page": "promise",
+      "viewport": "phone-430",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=42px"
+    },
+    {
+      "page": "promise",
+      "viewport": "landscape-844",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=844, document=844, body=844"
+    },
+    {
+      "page": "promise",
+      "viewport": "landscape-844",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "262.656px 262.672px 262.656px"
+    },
+    {
+      "page": "promise",
+      "viewport": "landscape-844",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=table, row=table-row"
+    },
+    {
+      "page": "promise",
+      "viewport": "landscape-844",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none']"
+    },
+    {
+      "page": "promise",
+      "viewport": "landscape-844",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "landscape-844",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['none', 'none', 'none', 'none', 'none', 'none']"
+    },
+    {
+      "page": "promise",
+      "viewport": "landscape-844",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=table, row=table-row"
+    },
+    {
+      "page": "promise",
+      "viewport": "landscape-844",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=33px"
+    },
+    {
+      "page": "promise",
+      "viewport": "tablet-768",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=768, document=768, body=768"
+    },
+    {
+      "page": "promise",
+      "viewport": "tablet-768",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "237.328px 237.328px 237.328px"
+    },
+    {
+      "page": "promise",
+      "viewport": "tablet-768",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=table, row=table-row"
+    },
+    {
+      "page": "promise",
+      "viewport": "tablet-768",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none']"
+    },
+    {
+      "page": "promise",
+      "viewport": "tablet-768",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "tablet-768",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['none', 'none', 'none', 'none', 'none', 'none']"
+    },
+    {
+      "page": "promise",
+      "viewport": "tablet-768",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=table, row=table-row"
+    },
+    {
+      "page": "promise",
+      "viewport": "tablet-768",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=33px"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1024",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=1024, document=1024, body=1024"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1024",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "322.656px 322.672px 322.656px"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1024",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=table, row=table-row"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1024",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none']"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1024",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1024",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['none', 'none', 'none', 'none', 'none', 'none']"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1024",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=table, row=table-row"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1024",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=33px"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1280",
+      "check": "no document horizontal overflow",
+      "passed": true,
+      "detail": "inner=1280, document=1280, body=1280"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1280",
+      "check": "promise KPI grid uses source-consistent columns",
+      "passed": true,
+      "detail": "199px 199px 199px 199px 199px 199px"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1280",
+      "check": "promise portfolio is card-based on phones and table on desktop",
+      "passed": true,
+      "detail": "table=table, row=table-row"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1280",
+      "check": "seven promise fields have mobile labels",
+      "passed": true,
+      "detail": "['none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none']"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1280",
+      "check": "each promise risk record retains seven fields",
+      "passed": true,
+      "detail": "cells=14"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1280",
+      "check": "owner exposure records display six labelled fields on phones",
+      "passed": true,
+      "detail": "['none', 'none', 'none', 'none', 'none', 'none']"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1280",
+      "check": "owner exposure table becomes labelled cards on phones",
+      "passed": true,
+      "detail": "table=table, row=table-row"
+    },
+    {
+      "page": "promise",
+      "viewport": "desktop-1280",
+      "check": "promise action buttons meet touch-height target",
+      "passed": true,
+      "detail": "min=33px"
+    }
+  ],
+  "failures": []
+}

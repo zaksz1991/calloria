@@ -1,0 +1,23 @@
+FLOORSHIFT 3D v8.17.0 — Test summary
+
+Node integration/regression:
+- 27 tests passed
+- 0 tests failed
+- Includes 13 v8.16.9 Organisation validator regression tests and 14 Supervisor/Promise Control integration tests.
+
+Chromium responsive browser fixtures:
+- 128 assertions passed
+- 0 assertions failed
+- 2 synthetic pages: Supervisor Command Centre and Customer Promise Control
+- 9 viewports: 320x740, 360x800, 375x812, 390x844, 430x932, 844x390, 768x1024, 1024x768, 1280x800
+
+CSS parsing:
+- public/calloria-organization-admin-mobile-v8168.css: 0 parser errors
+- public/calloria-supervisor-command-centre-mobile-v8170.css: 0 parser errors
+
+JavaScript syntax:
+- vite.config.js: passed
+- build/calloria-organization-admin-mobile-v8168.mjs: passed
+- build/calloria-supervisor-command-centre-mobile-v8170.mjs: passed
+
+Full Vite production build, GitHub Actions, Vercel deployment, production browser checks and physical mobile-device testing were not performed.

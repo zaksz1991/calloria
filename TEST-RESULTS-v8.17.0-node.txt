@@ -1,0 +1,177 @@
+TAP version 13
+# [calloria-organization-admin-mobile-v8168] Local/cloud organisation workspace, member, policy, role-matrix and audit contracts validated; permissions and persistence remain unchanged.
+# [calloria-organization-admin-mobile-v8168] Local/cloud organisation workspace, member, policy, role-matrix and audit contracts validated; permissions and persistence remain unchanged.
+# [calloria-organization-admin-mobile-v8168] Local/cloud organisation workspace, member, policy, role-matrix and audit contracts validated; permissions and persistence remain unchanged.
+# [calloria-organization-admin-mobile-v8168] Local/cloud organisation workspace, member, policy, role-matrix and audit contracts validated; permissions and persistence remain unchanged.
+# Subtest: accepts production multi-class org-grid attribute
+ok 1 - accepts production multi-class org-grid attribute
+  ---
+  duration_ms: 5.630872
+  type: 'test'
+  ...
+# Subtest: accepts production multi-class org-summary-grid attribute
+ok 2 - accepts production multi-class org-summary-grid attribute
+  ---
+  duration_ms: 2.348128
+  type: 'test'
+  ...
+# Subtest: validates every required organisation class token
+ok 3 - validates every required organisation class token
+  ---
+  duration_ms: 2.372093
+  type: 'test'
+  ...
+# Subtest: rejects a genuinely missing organisation class token
+ok 4 - rejects a genuinely missing organisation class token
+  ---
+  duration_ms: 3.047951
+  type: 'test'
+  ...
+# Subtest: recognises static class tokens in single-quoted and backtick attributes
+ok 5 - recognises static class tokens in single-quoted and backtick attributes
+  ---
+  duration_ms: 3.328905
+  type: 'test'
+  ...
+# Subtest: does not treat a class name inside a dynamic expression as a static contract
+ok 6 - does not treat a class name inside a dynamic expression as a static contract
+  ---
+  duration_ms: 1.742933
+  type: 'test'
+  ...
+# Subtest: rejects a missing renderer function contract
+ok 7 - rejects a missing renderer function contract
+  ---
+  duration_ms: 1.693901
+  type: 'test'
+  ...
+# Subtest: rejects missing core simulator plugin registration
+ok 8 - rejects missing core simulator plugin registration
+  ---
+  duration_ms: 1.175858
+  type: 'test'
+  ...
+# Subtest: rejects duplicate core simulator plugin registration
+ok 9 - rejects duplicate core simulator plugin registration
+  ---
+  duration_ms: 2.274256
+  type: 'test'
+  ...
+# Subtest: rejects incorrect plugin ordering
+ok 10 - rejects incorrect plugin ordering
+  ---
+  duration_ms: 1.944183
+  type: 'test'
+  ...
+# Subtest: rejects non-root Vite base
+ok 11 - rejects non-root Vite base
+  ---
+  duration_ms: 1.825901
+  type: 'test'
+  ...
+# Subtest: rejects missing mobile CSS asset
+ok 12 - rejects missing mobile CSS asset
+  ---
+  duration_ms: 1.192607
+  type: 'test'
+  ...
+# Subtest: injects the stylesheet into index.html once and not other pages
+ok 13 - injects the stylesheet into index.html once and not other pages
+  ---
+  duration_ms: 0.202944
+  type: 'test'
+  ...
+# [calloria-supervisor-command-centre-mobile-v8170] Supervisor intake, voice/digital triage, escalation ownership, shift handover and customer-promise portfolio contracts validated; operational engines remain authoritative.
+# Subtest: registers once in the root Vite configuration after Organisation Admin
+ok 14 - registers once in the root Vite configuration after Organisation Admin
+  ---
+  duration_ms: 4.985239
+  type: 'test'
+  ...
+# Subtest: exports the expected v8.17.0 plugin metadata
+ok 15 - exports the expected v8.17.0 plugin metadata
+  ---
+  duration_ms: 0.287796
+  type: 'test'
+  ...
+# Subtest: extracts individual tokens from multi-class HTML and template attributes
+ok 16 - extracts individual tokens from multi-class HTML and template attributes
+  ---
+  duration_ms: 1.180051
+  type: 'test'
+  ...
+# Subtest: does not count class names contributed only by a dynamic expression
+ok 17 - does not count class names contributed only by a dynamic expression
+  ---
+  duration_ms: 0.240447
+  type: 'test'
+  ...
+# Subtest: accepts the supervisor and promise-control renderer contracts
+ok 18 - accepts the supervisor and promise-control renderer contracts
+  ---
+  duration_ms: 7.217731
+  type: 'test'
+  ...
+# Subtest: rejects a missing renderer
+ok 19 - rejects a missing renderer
+  ---
+  duration_ms: 2.139249
+  type: 'test'
+  ...
+# Subtest: rejects a genuinely missing operational class token
+ok 20 - rejects a genuinely missing operational class token
+  ---
+  duration_ms: 3.607124
+  type: 'test'
+  ...
+# Subtest: rejects a missing supervisor action contract
+ok 21 - rejects a missing supervisor action contract
+  ---
+  duration_ms: 1.59233
+  type: 'test'
+  ...
+# Subtest: rejects missing class selectors in the original stylesheet
+ok 22 - rejects missing class selectors in the original stylesheet
+  ---
+  duration_ms: 2.286137
+  type: 'test'
+  ...
+# Subtest: rejects absent view-root and navigation destinations
+ok 23 - rejects absent view-root and navigation destinations
+  ---
+  duration_ms: 1.861649
+  type: 'test'
+  ...
+# Subtest: rejects missing stylesheet asset
+ok 24 - rejects missing stylesheet asset
+  ---
+  duration_ms: 1.795272
+  type: 'test'
+  ...
+# Subtest: requires registration exactly once and after Organisation Admin
+ok 25 - requires registration exactly once and after Organisation Admin
+  ---
+  duration_ms: 1.490769
+  type: 'test'
+  ...
+# Subtest: requires public-root Vite base and the main HTML entry
+ok 26 - requires public-root Vite base and the main HTML entry
+  ---
+  duration_ms: 1.520679
+  type: 'test'
+  ...
+# Subtest: injects supervisor stylesheet into index.html once and no other HTML page
+ok 27 - injects supervisor stylesheet into index.html once and no other HTML page
+  ---
+  duration_ms: 0.177386
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.964421
