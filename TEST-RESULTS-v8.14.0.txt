@@ -1,0 +1,26 @@
+FLOORSHIFT 3D v8.14.0 — focused verification
+
+Node built-in test suite:
+  5 tests passed
+  0 tests failed
+
+Checks:
+  - Vite HTML injection contract
+  - Idempotent injection
+  - 320/375/376/600/900/1024 responsive breakpoints and safe-area coverage
+  - Simulator, recruitment, assessment, operations, supervisor and workforce selector coverage
+  - Mobile navigation, table wrapping and overflow diagnostics
+
+Syntax checks:
+  - build/calloria-mobile-first-rebuild-v814.mjs: passed (node --check)
+  - public/calloria-mobile-first-v814.js: passed (node --check)
+  - CSS parsed with tinycss2: 26 top-level rules, 0 syntax errors
+
+Not run:
+  - Full repository test suite
+  - Full Vite build / post-build artifact audit
+  - GitHub Actions / Vercel preview or production deployment
+  - Playwright/browser screenshots
+  - Real Android/iPhone testing
+
+The focused checks establish only the additive assets' static contracts. They do not establish complete mobile acceptance.

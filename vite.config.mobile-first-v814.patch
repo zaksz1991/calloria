@@ -1,0 +1,11 @@
+*** Begin Patch
+*** Update File: vite.config.js
+@@
+ import { calloriaWorkforceCloudRecoveryPortabilityPluginV809 } from './build/calloria-workforce-cloud-recovery-portability-v809.mjs';
++import { calloriaMobileFirstRebuildPluginV814 } from './build/calloria-mobile-first-rebuild-v814.mjs';
+@@
+-    calloriaProductionIntegrationGatePluginV8()
++    calloriaProductionIntegrationGatePluginV8(),
++    // Apply the mobile-first layer to every configured Vite HTML entry.
++    calloriaMobileFirstRebuildPluginV814()
+*** End Patch

@@ -1,0 +1,546 @@
+/* ========================================================================
+   CALLORIA / FLOORSHIFT 3D v8.14.0
+   Application-wide mobile-first layout layer.
+   Loaded last on every Vite HTML entry by calloria-mobile-first-rebuild.
+   ======================================================================== */
+
+:root {
+  --calloria-mobile-gutter: clamp(12px, 3.8vw, 22px);
+  --calloria-mobile-nav-height: calc(62px + env(safe-area-inset-bottom, 0px));
+  --calloria-mobile-header-height: 58px;
+  --calloria-visual-height: 100dvh;
+  --calloria-tap-target: 44px;
+}
+
+html {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--calloria-mobile-header-height) + 12px);
+  scroll-padding-bottom: calc(var(--calloria-mobile-nav-height) + 12px);
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+img, svg, video, canvas, iframe { max-width: 100%; }
+img, video { height: auto; }
+button, input, select, textarea { font: inherit; }
+button, [role="button"], input[type="button"], input[type="submit"] { touch-action: manipulation; }
+button { min-width: 0; }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #55dec8 !important;
+  outline-offset: 2px;
+}
+
+:where(p, small, strong, span, label, a, button, td, th) { overflow-wrap: anywhere; }
+
+/* The app's many independently styled workspaces share the same safe box. */
+:where(
+  .app-shell, .calloria-shell, .desk-shell, .care-shell, .perf-shell,
+  .wfm-shell, .shell, .page-shell, .workspace-shell, .operations-shell
+) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+:where(
+  main, .main-area, .content-wrap, .workspace, .workspace-body,
+  .care-layout, .page-content, .page-body, .desk-content, .work-area
+) { min-width: 0; max-width: 100%; }
+
+:where(
+  .panel, .card, .metric-card, .queue-panel, .login-card, .login-wrap,
+  .login-panel, .workspace-panel, .care-panel, .perf-panel, .wfm-panel,
+  .call-panel, .digital-panel, .modal-content, .dialog-content
+) { min-width: 0; max-width: 100%; }
+
+:where(input, select, textarea, button, .button, .btn, .primary-button, .secondary-button) {
+  max-width: 100%;
+}
+
+/* Desktop navigation is converted to a controlled drawer, not squeezed. */
+.calloria-mobile-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  flex-direction: column;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid rgba(130, 170, 185, .3);
+  border-radius: 12px;
+  color: inherit;
+  background: rgba(255, 255, 255, .06);
+  cursor: pointer;
+}
+.calloria-mobile-menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.calloria-mobile-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.calloria-mobile-table-scroll table { min-width: 620px; width: 100%; }
+.calloria-mobile-table-scroll:focus-visible { outline-offset: -3px; }
+
+/* Large tablet and compact laptop. */
+@media (max-width: 1024px) {
+  :where(
+    .desk-grid, .care-layout, .perf-grid, .wfm-grid, .call-layout,
+    .workspace-grid, .digital-workspace, .wrapup-layout, .ops-grid,
+    .case-layout, .customer-layout, .voice-grid, .knowledge-grid,
+    .support-grid, .routing-grid, .command-centre-grid, .dashboard-grid,
+    .inspector-grid, .main-grid, .content-grid, .two-column-layout
+  ) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :where(.desk-grid, .care-layout, .perf-grid, .wfm-grid, .call-layout,
+    .workspace-grid, .digital-workspace, .wrapup-layout) > * { min-width: 0; }
+
+  :where(.topnav, .perf-nav, .wfm-nav, .care-nav, .header-meta, .desk-nav,
+    .page-nav, .staff-nav) { min-width: 0; }
+}
+
+/* Phone / touch tablet. */
+@media (max-width: 900px) {
+  body { font-size: 14px; }
+
+  :where(.app-shell, .calloria-shell, .desk-shell, .care-shell, .perf-shell,
+    .wfm-shell, .shell, .page-shell, .workspace-shell, .operations-shell) {
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+
+  :where(.topbar, .care-header, .perf-topbar, .wfm-topbar) {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--calloria-mobile-header-height);
+    padding: max(7px, env(safe-area-inset-top)) var(--calloria-mobile-gutter) 7px;
+  }
+
+  :where(.topbar, .care-header, .perf-topbar, .wfm-topbar) > :first-child { min-width: 0; }
+  :where(.brand, .care-brand, .perf-brand, .wfm-brand, .brand-lockup) {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 58px);
+  }
+
+  .calloria-mobile-menu-toggle { display: inline-flex; order: 3; }
+
+  :where(.topnav, .perf-nav, .wfm-nav, .care-nav, .header-meta, .desk-nav,
+    .page-nav, .staff-nav)[data-calloria-mobile-menu="true"] {
+    display: none !important;
+    position: fixed !important;
+    z-index: 1200 !important;
+    top: calc(var(--calloria-mobile-header-height) + env(safe-area-inset-top, 0px) + 6px) !important;
+    right: var(--calloria-mobile-gutter) !important;
+    left: var(--calloria-mobile-gutter) !important;
+    width: auto !important;
+    max-width: 520px;
+    max-height: calc(100dvh - var(--calloria-mobile-header-height) - 28px - env(safe-area-inset-bottom, 0px));
+    margin-inline: auto;
+    padding: 10px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    border: 1px solid rgba(125, 165, 180, .28);
+    border-radius: 16px;
+    background: #0c1d2b;
+    color: #eaf3f5;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .48);
+  }
+
+  body[data-calloria-mobile-menu-open] :where(.topnav, .perf-nav, .wfm-nav,
+    .care-nav, .header-meta, .desk-nav, .page-nav, .staff-nav)[data-calloria-mobile-menu="true"] {
+    display: flex !important;
+  }
+
+  :where(.topnav, .perf-nav, .wfm-nav, .care-nav, .header-meta, .desk-nav,
+    .page-nav, .staff-nav)[data-calloria-mobile-menu="true"] a,
+  :where(.topnav, .perf-nav, .wfm-nav, .care-nav, .header-meta, .desk-nav,
+    .page-nav, .staff-nav)[data-calloria-mobile-menu="true"] button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    text-align: left;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  :where(.main-area, .content-wrap, .care-layout, .desk-shell > main,
+    .perf-shell > main, .wfm-shell > main, .shell > main, .page-content) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: 0 !important;
+    padding: 14px var(--calloria-mobile-gutter) calc(18px + env(safe-area-inset-bottom));
+  }
+
+  :where(.app-shell, .calloria-shell) .main-area {
+    padding-bottom: calc(var(--calloria-mobile-nav-height) + 18px) !important;
+  }
+
+  /* Convert the 15-item game sidebar into a swipeable bottom dock. */
+  .calloria-shell > .sidebar,
+  .app-shell > .sidebar {
+    position: fixed !important;
+    z-index: 1000 !important;
+    inset: auto 0 0 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    gap: 4px;
+    width: 100% !important;
+    height: var(--calloria-mobile-nav-height) !important;
+    min-height: var(--calloria-mobile-nav-height) !important;
+    max-height: var(--calloria-mobile-nav-height) !important;
+    margin: 0 !important;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom)) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border: 0 !important;
+    border-top: 1px solid rgba(145, 185, 198, .22) !important;
+    border-radius: 0 !important;
+    background: rgba(6, 18, 29, .97) !important;
+    backdrop-filter: blur(18px);
+  }
+  .calloria-shell > .sidebar::-webkit-scrollbar,
+  .app-shell > .sidebar::-webkit-scrollbar { display: none; }
+  .sidebar > .side-section-label,
+  .sidebar > .sidebar-bottom { display: none !important; }
+  .sidebar > .nav-item {
+    display: flex !important;
+    position: relative;
+    flex: 0 0 58px;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 58px;
+    min-height: 48px;
+    height: 48px;
+    margin: 0 !important;
+    padding: 4px 3px !important;
+    border-radius: 10px !important;
+    font-size: 9px !important;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .sidebar > .nav-item .nav-icon { display: block; font-size: 17px; line-height: 1; }
+  .sidebar > .nav-item > span:not(.nav-icon):not(.nav-count) { display: none !important; }
+  .sidebar > .nav-item .nav-count { position: absolute; top: 1px; right: 4px; }
+
+  :where(.workspace-heading, .page-heading, .perf-heading, .wfm-heading,
+    .panel-head, .call-head, .care-heading) {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  :where(.workspace-heading, .page-heading, .perf-heading, .wfm-heading) > :first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  :where(h1) { font-size: clamp(23px, 6vw, 32px); line-height: 1.14; }
+  :where(h2) { font-size: clamp(18px, 4.7vw, 24px); line-height: 1.2; }
+  :where(h3) { line-height: 1.25; }
+  :where(p) { max-width: 100%; line-height: 1.55; }
+
+  /* Every major operational workspace becomes a vertical work stack. */
+  :where(
+    .desk-grid, .care-layout, .perf-grid, .wfm-grid, .call-layout,
+    .workspace-grid, .digital-workspace, .wrapup-layout, .ops-grid,
+    .case-layout, .customer-layout, .voice-grid, .knowledge-grid,
+    .support-grid, .routing-grid, .command-centre-grid, .dashboard-grid,
+    .inspector-grid, .main-grid, .content-grid, .two-column-layout,
+    .queue-workspace, .agent-workspace, .message-workspace, .case-workspace
+  ) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    min-width: 0;
+    gap: 12px !important;
+  }
+
+  :where(.metric-row, .perf-metrics, .wfm-metrics, .metric-grid,
+    .ops-summary-grid, .supervisor-escalation-metrics, .digital-channel-grid,
+    .stats-grid, .game-stats-bar, .queue-metrics, .summary-metrics) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100%;
+    min-width: 0;
+  }
+  :where(.metric-row, .perf-metrics, .wfm-metrics, .metric-grid,
+    .ops-summary-grid, .supervisor-escalation-metrics, .digital-channel-grid,
+    .stats-grid, .game-stats-bar, .queue-metrics, .summary-metrics) > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.form-grid, .form-row, .setup-controls, .career-actions,
+    .activity-buttons, .filter-row, .search-row) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    min-width: 0;
+    gap: 10px !important;
+  }
+
+  :where(.panel, .card, .login-card, .login-panel, .queue-panel,
+    .workspace-panel, .perf-panel, .wfm-panel, .call-panel, .care-panel,
+    .metric-card, .campaign-card, .case-card, .customer-card) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: clamp(12px, 3.5vw, 17px);
+    border-radius: 14px;
+  }
+
+  :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: var(--calloria-tap-target);
+    font-size: 16px !important;
+    line-height: 1.4;
+  }
+  :where(textarea) { min-height: 112px; }
+  :where(button, .button, .btn, .perf-button, .wfm-button,
+    .game-primary-button, .game-secondary-button, .touch-game-button) {
+    min-height: var(--calloria-tap-target);
+    max-width: 100%;
+    white-space: normal;
+  }
+  :where(.button-row, .actions, .form-actions, .panel-actions,
+    .composer-foot, .call-actions, .digital-composer-foot, .outbound-live-reply-foot) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  :where(.button-row, .actions, .form-actions, .panel-actions,
+    .composer-foot, .call-actions, .digital-composer-foot, .outbound-live-reply-foot) > button {
+    flex: 1 1 132px;
+  }
+
+  :where(.queue-contact-row, .digital-queue-row, .case-followup-queue-row,
+    .timeline-row, .data-row, .customer-result-row) {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+  :where(.queue-contact-main, .digital-queue-main, .case-followup-queue-copy,
+    .timeline-row > div) { min-width: 0; }
+  :where(.queue-contact-main small, .digital-queue-main small) {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  :where(.queue-wait, .priority-label, .digital-queue-meta) {
+    justify-self: start;
+    white-space: normal;
+  }
+
+  :where(.digital-side-stack, .case-detail-grid, .customer-facts,
+    .case-followup-facts, .knowledge-card-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  :where(.modal, .dialog, dialog, .modal-dialog, .modal-content,
+    .assessment-modal, .overlay-panel) {
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  /* Game launch and the 3D world use the real available phone height. */
+  body.calloria-game-launch .world-panel {
+    min-height: 0 !important;
+    height: var(--calloria-visual-height) !important;
+    max-height: var(--calloria-visual-height) !important;
+  }
+  body.calloria-game-launch #gameLaunchScreen {
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+    gap: 12px !important;
+    padding: max(12px, env(safe-area-inset-top)) var(--calloria-mobile-gutter) max(12px, env(safe-area-inset-bottom)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  body.calloria-game-launch .game-launch-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  body.calloria-game-launch .game-launch-account {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+  body.calloria-game-launch .game-launch-account > * { flex: 1 1 120px; min-width: 0; }
+  body.calloria-game-launch .game-launch-copy { width: 100%; max-width: 100%; align-self: center; }
+  body.calloria-game-launch .game-launch-copy h1 { font-size: clamp(34px, 10vw, 56px); line-height: .98; }
+  body.calloria-game-launch .game-launch-copy p { max-width: 44ch; }
+  body.calloria-game-launch .game-launch-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.calloria-game-launch .game-launch-actions > button { width: 100%; min-width: 0; }
+  body.calloria-game-launch .game-launch-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  body.calloria-game-launch .game-stats-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.calloria-game-launch .game-stat { min-width: 0; padding: 8px 5px; }
+  body.calloria-game-launch .game-stat strong { font-size: clamp(18px, 6vw, 25px); }
+  body.calloria-game-launch .game-stat span { font-size: 8px; letter-spacing: .05em; }
+
+  body.calloria-game-playing .world-panel,
+  body.calloria-game-playing #worldCanvas { width: 100%; max-width: 100%; }
+  body.calloria-game-playing .touch-controls {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  body.calloria-game-playing .touch-joystick { width: clamp(76px, 22vw, 100px); height: clamp(76px, 22vw, 100px); }
+  body.calloria-game-playing .touch-joystick-knob { width: 36px; height: 36px; }
+  body.calloria-game-playing .touch-game-button { min-width: 52px; min-height: 52px; }
+  body.calloria-game-playing .station-panel {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: calc(116px + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: min(48dvh, 390px) !important;
+    overflow: auto !important;
+  }
+
+  /* Assessment controls remain visible, large enough and below question text. */
+  :where(.assessment-layout, .assessment-workspace, .aptitude-layout,
+    .practical-call-layout, .candidate-layout, .recruitment-layout) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    width: 100%;
+  }
+  :where(.assessment-actions, .assessment-footer, .question-actions,
+    .test-navigation, .candidate-actions) {
+    position: sticky;
+    bottom: calc(var(--calloria-mobile-nav-height) + 8px);
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(7, 18, 29, .96);
+    border: 1px solid rgba(150, 185, 200, .18);
+    border-radius: 13px;
+    backdrop-filter: blur(14px);
+  }
+  :where(.assessment-actions, .assessment-footer, .question-actions,
+    .test-navigation, .candidate-actions) > button { flex: 1 1 120px; }
+
+  /* Responsive tables and dense operational timelines. */
+  :where(.data-table, table) { font-size: 12px; }
+  :where(th, td) { padding: 9px 8px; vertical-align: top; }
+  :where(.table-responsive, .table-wrap, .table-container) {
+    max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+
+  /* Do not let decorative fixed widgets cover the primary action area. */
+  :where(.toast, .toast-container, .notification-stack) {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+}
+
+/* Narrow phones: 320–375 px. */
+@media (max-width: 375px) {
+  :root { --calloria-mobile-gutter: 11px; }
+  :where(.metric-row, .perf-metrics, .wfm-metrics, .metric-grid,
+    .ops-summary-grid, .supervisor-escalation-metrics, .digital-channel-grid,
+    .stats-grid, .game-stats-bar, .queue-metrics, .summary-metrics) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  :where(.digital-side-stack, .case-detail-grid, .customer-facts,
+    .case-followup-facts, .knowledge-card-grid) { grid-template-columns: minmax(0, 1fr) !important; }
+  :where(.brand-caption, .care-brand small, .perf-brand small, .wfm-brand small) { display: none; }
+  :where(.panel, .card, .login-card, .queue-panel) { padding: 11px; }
+  :where(.nav-item) { min-width: 54px; flex-basis: 54px; }
+  body.calloria-game-launch .game-launch-copy h1 { font-size: clamp(31px, 10vw, 40px); }
+}
+
+/* Larger phones: 376–600 px keep useful two-up metric cards. */
+@media (min-width: 376px) and (max-width: 600px) {
+  :where(.metric-row, .perf-metrics, .wfm-metrics, .metric-grid,
+    .ops-summary-grid, .supervisor-escalation-metrics, .digital-channel-grid,
+    .stats-grid, .game-stats-bar, .queue-metrics, .summary-metrics) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Short landscape phones: preserve usable controls without pinning a tall dock. */
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  :root { --calloria-mobile-header-height: 46px; --calloria-mobile-nav-height: 50px; }
+  :where(.topbar, .care-header, .perf-topbar, .wfm-topbar) { min-height: 46px; }
+  .calloria-shell > .sidebar, .app-shell > .sidebar {
+    height: var(--calloria-mobile-nav-height) !important;
+    min-height: var(--calloria-mobile-nav-height) !important;
+    max-height: var(--calloria-mobile-nav-height) !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+  .sidebar > .nav-item { min-height: 44px; height: 44px; }
+  body.calloria-game-playing .station-panel { max-height: 38dvh !important; bottom: calc(94px + env(safe-area-inset-bottom)) !important; }
+  body.calloria-game-playing .touch-joystick { width: 68px; height: 68px; }
+  body.calloria-game-playing .touch-game-button { min-width: 46px; min-height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

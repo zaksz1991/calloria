@@ -1,8 +1,3 @@
-# FLOORSHIFT 3D v8.13.3
+# FLOORSHIFT 3D v8.14.0 — Mobile-First Interface Rebuild
 
-Targeted source overlay: two files only.
-
-- `build/calloria-mobile-responsive-repair-v6-10.mjs` — replace existing plugin.
-- `tests/mobile-native-first-person-compat-v8133.test.mjs` — add regression tests.
-
-This is not a full repository archive. It follows v8.13.2 and does not include the rest of the application source or assets.
+Additive project integration package for the current `zaksz1991/calloria` repository. See `INSTALL-GITHUB-v8.14.0.md` before merging. Do not overwrite unlisted files or treat the package as a complete repository snapshot.
