@@ -1,0 +1,28 @@
+FLOORSHIFT 3D / CALLORIA — v8.17.5 test results
+Runtime: Node.js v22.16.0
+
+Syntax check:
+  node --check tools/calloria-node-test-diagnostic-v8172.mjs
+  PASS
+
+Regression test command:
+  node --test <existing v8.17.4 summary test> tests/calloria-v8175-summary-evidence.test.mjs
+
+Results:
+  Existing v8.17.4 summary regression tests: 3 passed
+  New v8.17.5 summary-evidence regression tests: 3 passed
+  Total: 6 passed, 0 failed
+
+Specific checks:
+  - failed test title appears in the Actions step summary: PASS
+  - failed assertion marker appears in the Actions step summary: PASS
+  - JSON failure record carries a redacted excerpt: PASS
+  - successful aggregate suite is reported as PASS: PASS
+  - aggregate test failure retains exit code 1: PASS
+  - environment secret is not exposed in Markdown/Actions summary: PASS
+  - Actions summary output remains bounded: PASS
+  - syntax validation: PASS
+  - archive integrity: PASS
+
+Boundary:
+  No complete repository test run, production build, GitHub Actions run, Vercel deployment, or live application acceptance test was performed in this environment.
