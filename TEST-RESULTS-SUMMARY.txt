@@ -1,0 +1,26 @@
+CALLORIA v8.17.6 — Preparation checks
+
+Runtime: Node.js v22.16.0
+JavaScript syntax checks:
+- js/calloria-mobile-navigation-v8176.js — PASS
+- js/calloria-mobile-navigation-core-v8176.mjs — PASS
+
+Focused regression suite:
+- 9 tests passed
+- 0 failed
+- 0 skipped
+
+Static package checks:
+- CSS braces and parentheses balanced — PASS
+- index.html parsed — PASS
+- 35 original HTML IDs unique — PASS
+- 17 current navigation destinations retained — PASS
+- Existing main.js loads before the new navigation module — PASS
+
+Not run / not claimed:
+- Full CALLORIA npm test suite
+- Repository npm run check
+- Vite production build and post-build asset audit
+- Browser screenshot or interactive end-to-end testing
+- Physical Android/iOS device testing
+- Live Vercel deployment verification

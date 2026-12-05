@@ -1,0 +1,381 @@
+.calloria-mobile-dock,
+.calloria-mobile-more-backdrop {
+  display: none;
+}
+
+.calloria-mobile-more-backdrop[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  body.calloria-mobile-nav-ready .sidebar {
+    display: none !important;
+  }
+
+  body.calloria-mobile-nav-ready:not(.calloria-assessment-mode) .content-wrap {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important;
+  }
+
+  body.calloria-mobile-nav-ready .calloria-mobile-dock {
+    position: fixed;
+    z-index: 95;
+    inset-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    display: grid !important;
+    grid-template-columns: minmax(0, 5fr) minmax(48px, 1fr);
+    align-items: stretch;
+    gap: 3px;
+    box-sizing: border-box;
+    min-height: 66px;
+    padding: 5px 6px;
+    border: 1px solid rgba(169, 220, 220, .24);
+    border-radius: 18px;
+    background: rgba(5, 19, 30, .96);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .42);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    color: #d8e9e9;
+    font-family: 'DM Sans', sans-serif;
+    padding-bottom: calc(5px + env(safe-area-inset-bottom));
+  }
+
+  .calloria-mobile-dock-items {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .calloria-mobile-dock .calloria-mobile-nav-item,
+  .calloria-mobile-more-trigger {
+    position: relative;
+    display: flex !important;
+    flex: initial !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0 !important;
+    min-height: 54px;
+    height: 100%;
+    margin: 0 !important;
+    padding: 4px 2px !important;
+    overflow: hidden;
+    border: 1px solid transparent !important;
+    border-radius: 12px;
+    background: transparent !important;
+    color: #a9c2c8 !important;
+    font: 700 9px/1.15 'DM Sans', sans-serif !important;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .calloria-mobile-dock .calloria-mobile-nav-item .nav-icon {
+    display: block;
+    flex: 0 0 auto;
+    font-size: 17px !important;
+    line-height: 18px;
+  }
+
+  .calloria-mobile-dock .calloria-mobile-nav-item > span:not(.nav-icon):not(.nav-count) {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 9px;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+  }
+
+  .calloria-mobile-dock .calloria-mobile-nav-item.active,
+  .calloria-mobile-more-trigger.active {
+    border-color: rgba(93, 221, 199, .24) !important;
+    background: rgba(40, 148, 133, .19) !important;
+    color: #83ead8 !important;
+  }
+
+  .calloria-mobile-dock .calloria-mobile-nav-item:focus-visible,
+  .calloria-mobile-more-trigger:focus-visible,
+  .calloria-mobile-more-sheet button:focus-visible,
+  .calloria-mobile-more-sheet a:focus-visible {
+    outline: 2px solid #71e0d0;
+    outline-offset: 2px;
+  }
+
+  .calloria-mobile-dock .calloria-mobile-nav-item:disabled {
+    opacity: .38;
+    cursor: not-allowed;
+  }
+
+  .calloria-mobile-dock .nav-count {
+    position: absolute !important;
+    top: 2px !important;
+    right: 2px !important;
+    min-width: 15px !important;
+    height: 15px !important;
+    padding: 0 3px;
+    border-radius: 999px;
+    background: #d98a38;
+    color: #101c22;
+    font-size: 9px !important;
+    font-weight: 800;
+    line-height: 15px;
+  }
+
+  .calloria-mobile-more-trigger {
+    border-color: rgba(169, 220, 220, .12) !important;
+  }
+
+  .calloria-mobile-more-icon {
+    display: block;
+    height: 18px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 14px;
+  }
+
+  .calloria-mobile-more-backdrop:not([hidden]) {
+    position: fixed;
+    z-index: 110;
+    inset: 0;
+    display: flex !important;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+    background: rgba(1, 8, 13, .68);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+
+  .calloria-mobile-more-sheet {
+    box-sizing: border-box;
+    width: min(100%, 680px);
+    max-height: min(86dvh, 760px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 18px 15px calc(16px + env(safe-area-inset-bottom));
+    border: 1px solid rgba(169, 220, 220, .2);
+    border-radius: 22px;
+    background: linear-gradient(155deg, #102c3b, #071923 78%);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .58);
+    color: #edf8f6;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .calloria-mobile-more-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .calloria-mobile-more-eyebrow {
+    color: #65dcca;
+    font: 800 8px/1.2 'Manrope', sans-serif;
+    letter-spacing: 1.7px;
+  }
+
+  .calloria-mobile-more-header h2 {
+    margin: 5px 0 3px;
+    color: #f2fbf8;
+    font: 800 clamp(19px, 5vw, 24px)/1.15 'Manrope', sans-serif;
+    letter-spacing: -.5px;
+  }
+
+  .calloria-mobile-more-header p {
+    margin: 0;
+    color: #a8c0c5;
+    font: 400 11px/1.45 'DM Sans', sans-serif;
+  }
+
+  .calloria-mobile-more-close {
+    display: grid;
+    flex: 0 0 40px;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(169, 220, 220, .2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .05);
+    color: #effaf7;
+    font: 400 26px/1 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+
+  .calloria-mobile-more-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 13px 10px;
+  }
+
+  .calloria-mobile-more-group {
+    min-width: 0;
+  }
+
+  .calloria-mobile-more-group h3 {
+    margin: 0 0 7px;
+    color: #7edccd;
+    font: 800 9px/1.3 'Manrope', sans-serif;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+  }
+
+  .calloria-mobile-more-items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .calloria-mobile-more-sheet .calloria-mobile-nav-item {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid rgba(169, 220, 220, .11);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .035);
+    color: #d4e5e6;
+    font: 600 11px/1.25 'DM Sans', sans-serif;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+  }
+
+  .calloria-mobile-more-sheet .calloria-mobile-nav-item .nav-icon {
+    display: block;
+    flex: 0 0 20px;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .calloria-mobile-more-sheet .calloria-mobile-nav-item > span:not(.nav-icon):not(.nav-count) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .calloria-mobile-more-sheet .calloria-mobile-nav-item.active {
+    border-color: rgba(93, 221, 199, .4);
+    background: rgba(40, 148, 133, .16);
+    color: #83ead8;
+  }
+
+  .calloria-mobile-more-sheet .calloria-mobile-nav-item:disabled {
+    opacity: .38;
+    cursor: not-allowed;
+  }
+
+  .calloria-mobile-more-sheet .nav-count {
+    flex: 0 0 auto;
+    min-width: 17px;
+    height: 17px;
+    margin-left: auto;
+    border-radius: 999px;
+    background: #d98a38;
+    color: #101c22;
+    font: 800 9px/17px 'DM Sans', sans-serif;
+    text-align: center;
+  }
+
+  .calloria-mobile-customer-care {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    margin-top: 16px;
+    padding: 10px 12px;
+    border: 1px solid rgba(93, 221, 199, .2);
+    border-radius: 12px;
+    background: rgba(40, 148, 133, .1);
+    color: #c9e7e4 !important;
+    text-decoration: none !important;
+  }
+
+  .calloria-mobile-customer-care .support-icon {
+    display: grid;
+    flex: 0 0 30px;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(93, 221, 199, .13);
+    color: #80e6d5;
+  }
+
+  .calloria-mobile-customer-care strong {
+    display: block;
+    font: 700 11px/1.3 'Manrope', sans-serif;
+  }
+
+  .calloria-mobile-customer-care small {
+    display: block;
+    margin-top: 2px;
+    color: #9db8bd;
+    font: 400 9px/1.3 'DM Sans', sans-serif;
+  }
+
+  body.calloria-mobile-more-open {
+    overflow: hidden !important;
+  }
+
+  body.calloria-game-launch .calloria-mobile-dock,
+  body.calloria-game-playing .calloria-mobile-dock,
+  body.calloria-immersive .calloria-mobile-dock,
+  body.calloria-assessment-mode .calloria-mobile-dock,
+  body.calloria-game-launch .calloria-mobile-more-backdrop,
+  body.calloria-game-playing .calloria-mobile-more-backdrop,
+  body.calloria-immersive .calloria-mobile-more-backdrop,
+  body.calloria-assessment-mode .calloria-mobile-more-backdrop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .calloria-mobile-dock .calloria-mobile-nav-item,
+  .calloria-mobile-more-trigger {
+    font-size: 8px !important;
+  }
+
+  .calloria-mobile-dock .calloria-mobile-nav-item > span:not(.nav-icon):not(.nav-count) {
+    font-size: 8px;
+  }
+
+  .calloria-mobile-more-sheet {
+    padding-inline: 12px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  body.calloria-mobile-nav-ready .calloria-mobile-dock {
+    min-height: 56px;
+    padding-block: 3px;
+  }
+
+  .calloria-mobile-dock .calloria-mobile-nav-item,
+  .calloria-mobile-more-trigger {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calloria-mobile-dock *,
+  .calloria-mobile-more-sheet * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
