@@ -1,0 +1,26 @@
+CALLORIA v8.18.1 — Focused Verification Results
+
+Node regression suite:
+  tests/calloria-assessment-viewport-v8181.test.mjs
+  tests: 8
+  pass: 8
+  fail: 0
+  skipped: 0
+
+JavaScript syntax:
+  js/calloria-assessment-viewport-v8181.js — PASS
+  tests/calloria-assessment-viewport-v8181.test.mjs — PASS
+
+Static checks:
+  Main page duplicate IDs — PASS (none found)
+  New stylesheet and runtime links in index.html — PASS
+  Assessment runtime order — PASS
+  Modified stylesheet brace balance — PASS
+  ZIP integrity — PASS (checked after packaging)
+
+Scope boundary:
+  Full repository test suite — NOT RUN
+  Full Vite production build — NOT RUN
+  Browser rendering — NOT RUN
+  Physical Android/iOS keyboard testing — NOT RUN
+  Live deployment — NOT RUN

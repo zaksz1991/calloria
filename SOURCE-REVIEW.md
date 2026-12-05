@@ -1,22 +1,24 @@
-# CALLORIA v8.18.0 — Source Review
+# CALLORIA v8.18.1 — Source Review
 
-## Observed issue
+## Scope reviewed
 
-In the supplied v8.17.7 assessment stylesheet, answer options were set to a one-column CSS grid and option labels/action wrappers were set to flex layout outside the mobile media query. This meant the mobile presentation rules could also override the application's desktop assessment layout.
+The v8.18.0-integrated main-page shell and assessment stylesheet were used as the base. The existing assessment detector remains the owner of the `calloria-mobile-assessment-ready` state and the existing action rail remains the source of Back / Next / Submit controls.
 
 ## Change made
 
-- Generic min-width and overflow safeguards remain at the base level.
-- Touch-first answer cards, single-column option groups, large controls, and the sticky action rail are now scoped to `max-width: 760px`.
-- The `max-width: 380px` compact-phone behaviour remains.
-- Short landscape screens retain the non-sticky action fallback.
-- Assessment detection, action classification and scoring code are not modified.
-- The main page release label is updated to v8.18.0; existing stylesheet and runtime references are retained.
+A separate viewport coordinator was added. It is deliberately presentation-only: it measures the current action rail, reads VisualViewport dimensions and applies three CSS custom properties to `#viewRoot`. The existing CSS consumes the keyboard inset for the sticky rail's bottom offset and uses measured scroll clearance for the view and question scroll areas.
+
+The coordinator is gated by the existing assessment-ready body class and the 760px mobile breakpoint. It cleans up its measurements when the assessment UI closes or the viewport returns to desktop width. Resize, orientation, content changes, action-rail size changes and VisualViewport resize/scroll events trigger remeasurement.
 
 ## Files
 
-- Replaced `calloria-assessment-mobile-v8177.css`.
-- Updated `index.html` for the release label only.
-- Added one focused CSS regression test.
+Replace:
+- `index.html`
+- `calloria-assessment-mobile-v8177.css`
 
-This is a targeted overlay, not a full application source archive.
+Add:
+- `js/calloria-assessment-viewport-v8181.js`
+- `tests/calloria-assessment-viewport-v8181.test.mjs`
+- release documentation and test results.
+
+No assessment scoring or application workflow source was changed.

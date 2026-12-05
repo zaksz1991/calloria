@@ -1,5 +1,7 @@
-# CALLORIA v8.18.0 — Assessment Layout Isolation
+# CALLORIA v8.18.1 — Mobile Keyboard and Assessment Viewport
 
-This package fixes a desktop/mobile CSS scope leak in the recruitment assessment enhancement. The earlier assessment layer applied one-column answer groups and flex action wrappers at all viewport sizes. v8.18.0 keeps structural overflow protections globally and confines touch-first layout changes to screens up to 760px wide. Compact-phone and short-landscape fallbacks are retained.
+This focused overlay improves the recruitment assessment experience when a mobile on-screen keyboard is open. It measures the existing assessment action rail and the browser's VisualViewport, then moves the sticky Back / Next / Submit rail above a detected keyboard and reserves matching scroll clearance for questions and focused controls.
 
-The package includes two targeted application-file replacements (`index.html` and `calloria-assessment-mobile-v8177.css`), one regression test and release documentation. It is not a complete copy of the CALLORIA application. Apply only the files listed in `INSTALL-GITHUB-v8.18.0.md`.
+The coordinator activates only while CALLORIA's existing `calloria-mobile-assessment-ready` state is active and the viewport is at or below 760px. It clears its CSS measurements outside that state. It does not change assessment scoring, answer state, recruitment progression, navigation, application data, APIs, Supabase or dependencies.
+
+This package is a targeted overlay, not a complete CALLORIA source snapshot.

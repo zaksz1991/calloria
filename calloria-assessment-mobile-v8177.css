@@ -235,3 +235,18 @@ body.calloria-mobile-assessment-ready .calloria-assessment-question {
     transition-duration: .01ms !important;
   }
 }
+
+/* v8.18.1: reserve scroll clearance for the measured sticky rail and keyboard. */
+body.calloria-mobile-assessment-ready #viewRoot {
+  scroll-padding-bottom: var(--calloria-assessment-scroll-clearance, 110px);
+}
+
+body.calloria-mobile-assessment-ready .calloria-assessment-question {
+  scroll-margin-bottom: var(--calloria-assessment-scroll-clearance, 110px);
+}
+
+@media (max-width: 760px) {
+  body.calloria-mobile-assessment-ready .calloria-assessment-actions {
+    bottom: var(--calloria-assessment-keyboard-inset, 0px);
+  }
+}
