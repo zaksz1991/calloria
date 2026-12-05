@@ -1,16 +1,17 @@
-# v8.17.3 Final CI Contract Guard
+# FLOORSHIFT 3D v8.17.3 — Preflight-only integration fix
 
-A cumulative targeted overlay for `zaksz1991/calloria`.
+This is a one-file correction for the current `main` branch.
 
-## Files
+The current repository already contains `tests/calloria-v8173-test-contract.test.mjs` and both production workflows already call `tools/calloria-node-test-diagnostic-v8172.mjs`. However, `tools/calloria-build-preflight.mjs` on `main` is still the older version and does not enforce the contracts covered by that regression test.
 
-- `tools/calloria-build-preflight.mjs` — complete replacement. Adds cross-file enforcement for the exact `npm test` command and both diagnostic GitHub Actions workflows.
-- `tests/calloria-v8173-test-contract.test.mjs` — new Node regression test. It creates isolated temporary repository fixtures and tests positive and negative contract cases.
+## Apply
 
-## Does not include
+Replace only:
 
-This is not a full repository export and does not include the app source, `vite.config.js`, workflow files, dependencies, Supabase configuration or model assets. Those existing files are preserved and validated by the updated preflight.
+`tools/calloria-build-preflight.mjs`
+
+Do not re-add or overwrite the existing v8.17.3 test file. Do not modify either workflow, `package.json`, Vite configuration, app source, Supabase files, migrations, or assets.
 
 ## Verification boundary
 
-The five new fixture tests and JavaScript syntax checks pass under Node 22.16.0. The complete repository test suite and Vite build have not been run in this environment.
+The replacement preflight passed all five v8.17.3 test cases under Node 22.16.0. This is an isolated test of the preflight contract; it is not the complete repository test suite, full Vite build, or deployment verification.
