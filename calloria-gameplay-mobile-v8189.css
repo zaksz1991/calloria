@@ -1,0 +1,216 @@
+/* CALLORIA v8.18.9 — touch-first immersive gameplay HUD and viewport layout. */
+:root {
+  --calloria-gameplay-visual-vh: 100dvh;
+  --calloria-gameplay-visual-vw: 100vw;
+  --calloria-gameplay-touch-dock-height: 132px;
+  --calloria-gameplay-station-panel-height: 0px;
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  body.calloria-game-playing .world-panel,
+  body.calloria-immersive .world-panel {
+    min-height: 0 !important;
+    height: var(--calloria-gameplay-visual-vh, 100dvh) !important;
+    max-height: var(--calloria-gameplay-visual-vh, 100dvh) !important;
+    overflow: hidden !important;
+  }
+
+  body.calloria-game-playing .immersive-hud:not(.hidden),
+  body.calloria-immersive .immersive-hud:not(.hidden) {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: var(--calloria-gameplay-visual-vh, 100dvh) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    pointer-events: none;
+  }
+
+  body.calloria-game-playing .immersive-topline,
+  body.calloria-immersive .immersive-topline {
+    position: absolute !important;
+    top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+    left: max(10px, env(safe-area-inset-left, 0px)) !important;
+    right: max(10px, env(safe-area-inset-right, 0px)) !important;
+    z-index: 28 !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    pointer-events: none;
+  }
+
+  body.calloria-game-playing .immersive-location,
+  body.calloria-immersive .immersive-location,
+  body.calloria-game-playing .immersive-exit,
+  body.calloria-immersive .immersive-exit {
+    pointer-events: auto;
+  }
+
+  body.calloria-game-playing .immersive-exit,
+  body.calloria-immersive .immersive-exit {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    flex: 0 0 auto !important;
+  }
+
+  body.calloria-game-playing .immersive-bottomline,
+  body.calloria-immersive .immersive-bottomline {
+    display: none !important;
+  }
+
+  body.calloria-game-playing .touch-controls,
+  body.calloria-immersive .touch-controls {
+    position: absolute !important;
+    z-index: 30 !important;
+    inset: auto 0 calc(env(safe-area-inset-bottom, 0px) + 8px) 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(52px, .7fr) minmax(0, 1fr) !important;
+    align-items: end !important;
+    gap: 8px !important;
+    min-height: var(--calloria-gameplay-touch-dock-height, 132px) !important;
+    box-sizing: border-box !important;
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px)) !important;
+    pointer-events: none;
+  }
+
+  body.calloria-game-playing .touch-movement,
+  body.calloria-immersive .touch-movement,
+  body.calloria-game-playing .touch-actions,
+  body.calloria-immersive .touch-actions {
+    min-width: 0 !important;
+    pointer-events: auto;
+  }
+
+  body.calloria-game-playing .touch-movement,
+  body.calloria-immersive .touch-movement {
+    display: grid !important;
+    justify-items: start !important;
+    gap: 4px !important;
+  }
+
+  body.calloria-game-playing .touch-joystick,
+  body.calloria-immersive .touch-joystick {
+    width: clamp(92px, 27vw, 136px) !important;
+    height: clamp(92px, 27vw, 136px) !important;
+    max-width: 100% !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+
+  body.calloria-game-playing .touch-joystick-ring,
+  body.calloria-immersive .touch-joystick-ring {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  body.calloria-game-playing .touch-joystick-knob,
+  body.calloria-immersive .touch-joystick-knob {
+    touch-action: none !important;
+    will-change: transform;
+  }
+
+  body.calloria-game-playing .touch-look-caption,
+  body.calloria-immersive .touch-look-caption {
+    align-self: center !important;
+    justify-self: center !important;
+    max-width: 100px !important;
+    margin: 0 !important;
+    text-align: center !important;
+    line-height: 1.25 !important;
+    pointer-events: none !important;
+  }
+
+  body.calloria-game-playing .touch-actions,
+  body.calloria-immersive .touch-actions {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+
+  body.calloria-game-playing .touch-game-button,
+  body.calloria-immersive .touch-game-button {
+    min-width: 52px !important;
+    min-height: 52px !important;
+    flex: 0 0 auto !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body.calloria-game-playing .station-hint,
+  body.calloria-immersive .station-hint {
+    position: absolute !important;
+    z-index: 26 !important;
+    left: max(12px, env(safe-area-inset-left, 0px)) !important;
+    right: max(12px, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--calloria-gameplay-touch-dock-height, 132px) + 12px) !important;
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    pointer-events: none;
+  }
+
+  body.calloria-game-playing .station-panel,
+  body.calloria-immersive .station-panel {
+    position: absolute !important;
+    z-index: 32 !important;
+    top: calc(env(safe-area-inset-top, 0px) + 58px) !important;
+    left: max(10px, env(safe-area-inset-left, 0px)) !important;
+    right: max(10px, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--calloria-gameplay-touch-dock-height, 132px) + 12px) !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    overflow: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape), (pointer: coarse) and (max-height: 520px) {
+  body.calloria-game-playing .touch-controls,
+  body.calloria-immersive .touch-controls {
+    --calloria-gameplay-touch-dock-height: 94px;
+    min-height: 94px !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 4px) !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+
+  body.calloria-game-playing .touch-joystick,
+  body.calloria-immersive .touch-joystick {
+    width: clamp(76px, 17vh, 94px) !important;
+    height: clamp(76px, 17vh, 94px) !important;
+  }
+
+  body.calloria-game-playing .touch-game-button,
+  body.calloria-immersive .touch-game-button {
+    min-width: 46px !important;
+    min-height: 46px !important;
+  }
+
+  body.calloria-game-playing .immersive-location small,
+  body.calloria-immersive .immersive-location small {
+    display: none !important;
+  }
+
+  body.calloria-game-playing .station-panel,
+  body.calloria-immersive .station-panel {
+    top: calc(env(safe-area-inset-top, 0px) + 48px) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 102px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.calloria-game-playing .touch-controls *,
+  body.calloria-immersive .touch-controls * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

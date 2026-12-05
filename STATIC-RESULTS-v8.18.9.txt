@@ -1,0 +1,4 @@
+HTML IDs: 35 total, 35 unique, 0 duplicates
+Local imports: 16 checked, 0 missing
+CSS structural balance: 8 root CSS files checked
+New index references: 2 checked, 0 missing

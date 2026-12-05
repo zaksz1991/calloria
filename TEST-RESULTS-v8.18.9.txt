@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: viewport snapshot prefers VisualViewport dimensions when available
+ok 1 - viewport snapshot prefers VisualViewport dimensions when available
+  ---
+  duration_ms: 1.544356
+  type: 'test'
+  ...
+# Subtest: viewport snapshot safely falls back to window dimensions
+ok 2 - viewport snapshot safely falls back to window dimensions
+  ---
+  duration_ms: 0.328124
+  type: 'test'
+  ...
+# Subtest: portrait touch viewport is classified separately
+ok 3 - portrait touch viewport is classified separately
+  ---
+  duration_ms: 0.163086
+  type: 'test'
+  ...
+# Subtest: landscape touch viewport is classified separately
+ok 4 - landscape touch viewport is classified separately
+  ---
+  duration_ms: 0.169205
+  type: 'test'
+  ...
+# Subtest: short touch viewport is treated as landscape/compact
+ok 5 - short touch viewport is treated as landscape/compact
+  ---
+  duration_ms: 0.164698
+  type: 'test'
+  ...
+# Subtest: desktop pointer stays on desktop mode above the mobile width breakpoint
+ok 6 - desktop pointer stays on desktop mode above the mobile width breakpoint
+  ---
+  duration_ms: 0.110747
+  type: 'test'
+  ...
+# Subtest: narrow viewport is treated as touch-capable even when pointer metadata is absent
+ok 7 - narrow viewport is treated as touch-capable even when pointer metadata is absent
+  ---
+  duration_ms: 0.152059
+  type: 'test'
+  ...
+# Subtest: state returns rounded CSS viewport dimensions
+ok 8 - state returns rounded CSS viewport dimensions
+  ---
+  duration_ms: 0.178258
+  type: 'test'
+  ...
+# Subtest: invalid viewport values fall back to non-zero dimensions
+ok 9 - invalid viewport values fall back to non-zero dimensions
+  ---
+  duration_ms: 0.265881
+  type: 'test'
+  ...
+# Subtest: runtime binds resize, orientation, VisualViewport and safe ResizeObserver hooks
+ok 10 - runtime binds resize, orientation, VisualViewport and safe ResizeObserver hooks
+  ---
+  duration_ms: 0.486403
+  type: 'test'
+  ...
+# Subtest: runtime does not bind to joystick movement or alter game input handlers
+ok 11 - runtime does not bind to joystick movement or alter game input handlers
+  ---
+  duration_ms: 0.263898
+  type: 'test'
+  ...
+# Subtest: CSS respects safe areas and viewport variables on touch displays
+ok 12 - CSS respects safe areas and viewport variables on touch displays
+  ---
+  duration_ms: 0.178679
+  type: 'test'
+  ...
+# Subtest: compact landscape layout reduces control footprint without hiding controls
+ok 13 - compact landscape layout reduces control footprint without hiding controls
+  ---
+  duration_ms: 0.342976
+  type: 'test'
+  ...
+# Subtest: touch target controls remain at least 52px in normal mobile orientation
+ok 14 - touch target controls remain at least 52px in normal mobile orientation
+  ---
+  duration_ms: 0.228524
+  type: 'test'
+  ...
+# Subtest: station panel remains independently scrollable above touch controls
+ok 15 - station panel remains independently scrollable above touch controls
+  ---
+  duration_ms: 0.276967
+  type: 'test'
+  ...
+# Subtest: index includes the new gameplay overlay exactly once and updates release label
+ok 16 - index includes the new gameplay overlay exactly once and updates release label
+  ---
+  duration_ms: 0.905033
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.938959

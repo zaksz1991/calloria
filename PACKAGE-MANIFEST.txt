@@ -1,20 +1,24 @@
-CALLORIA v8.18.8 — Mobile Modal Focus Containment
+CALLORIA v8.18.9 — Mobile Gameplay HUD and Viewport
 
 Added:
-- js/calloria-mobile-modal-focus-core-v8188.mjs
-- tests/calloria-mobile-modal-focus-v8188.test.mjs
-- CHANGELOG-v8.18.8.md
+- calloria-gameplay-mobile-v8189.css
+- js/calloria-gameplay-mobile-core-v8189.mjs
+- js/calloria-gameplay-mobile-v8189.js
+- tests/calloria-gameplay-mobile-v8189.test.mjs
+- CHANGELOG-v8.18.9.md
 - README.md
-- INSTALL-GITHUB-v8.18.8.md
-- VERIFICATION-v8.18.8.md
-- TEST-RESULTS-v8.18.8.txt
+- INSTALL-GITHUB-v8.18.9.md
+- VERIFICATION-v8.18.9.md
+- TEST-RESULTS-v8.18.9.txt
 - PACKAGE-MANIFEST.txt
 
 Replaced:
 - index.html
-- js/calloria-mobile-navigation-v8176.js
-- Tests updated to assert the v8.18.8 release marker and shared focus utility.
 
-Cumulative files from prior v8.18.4–v8.18.7 overlays are retained. See the prior changelog and source review files in this package for the scope of those earlier changes.
+Cumulative files from CALLORIA v8.18.4 through v8.18.8 are retained. This is a source overlay package, not the full application repository. Keep all unlisted application files, game assets, environment settings and backend configuration.
 
-Not included: the full CALLORIA application, complete original assets, server-side services, .env files, Git metadata, Supabase credentials, Vercel configuration.
+Verification artifacts:
+- TEST-RESULTS-v8.18.9.txt
+- TEST-RESULTS-CUMULATIVE-v8.18.9.txt
+- SYNTAX-RESULTS-v8.18.9.txt
+- STATIC-RESULTS-v8.18.9.txt
