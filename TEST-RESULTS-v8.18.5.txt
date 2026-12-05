@@ -1,0 +1,538 @@
+TAP version 13
+# Subtest: announces active workspace and its page heading without repeating the route label
+ok 1 - announces active workspace and its page heading without repeating the route label
+  ---
+  duration_ms: 3.835251
+  type: 'test'
+  ...
+# Subtest: falls back to the active destination or a generic update
+ok 2 - falls back to the active destination or a generic update
+  ---
+  duration_ms: 0.124117
+  type: 'test'
+  ...
+# Subtest: chooses the visible content surface for skip navigation
+ok 3 - chooses the visible content surface for skip navigation
+  ---
+  duration_ms: 0.224347
+  type: 'test'
+  ...
+# Subtest: does not announce route changes while the application is in immersive gameplay
+ok 4 - does not announce route changes while the application is in immersive gameplay
+  ---
+  duration_ms: 0.198438
+  type: 'test'
+  ...
+# Subtest: normalises accessible names and strips zero-width characters
+ok 5 - normalises accessible names and strips zero-width characters
+  ---
+  duration_ms: 0.443376
+  type: 'test'
+  ...
+# Subtest: index includes accessibility styling and runtime after the existing feature modules
+ok 6 - index includes accessibility styling and runtime after the existing feature modules
+  ---
+  duration_ms: 7.513155
+  type: 'test'
+  ...
+# Subtest: accessibility runtime provides skip navigation, status announcements and reduced-motion-aware scrolling
+ok 7 - accessibility runtime provides skip navigation, status announcements and reduced-motion-aware scrolling
+  ---
+  duration_ms: 1.674104
+  type: 'test'
+  ...
+# Subtest: accessibility CSS supports focus visibility, contrast modes and reduced motion
+ok 8 - accessibility CSS supports focus visibility, contrast modes and reduced motion
+  ---
+  duration_ms: 1.564049
+  type: 'test'
+  ...
+# Subtest: previous navigation and mobile-assessment modules remain in the package
+ok 9 - previous navigation and mobile-assessment modules remain in the package
+  ---
+  duration_ms: 1.449557
+  type: 'test'
+  ...
+# Subtest: normalises focus signatures and removes zero-width characters
+ok 10 - normalises focus signatures and removes zero-width characters
+  ---
+  duration_ms: 3.193336
+  type: 'test'
+  ...
+# Subtest: focus transfers only after a keyboard-initiated assessment advance
+ok 11 - focus transfers only after a keyboard-initiated assessment advance
+  ---
+  duration_ms: 0.335674
+  type: 'test'
+  ...
+# Subtest: focus does not transfer when assessment mode is inactive
+ok 12 - focus does not transfer when assessment mode is inactive
+  ---
+  duration_ms: 0.168353
+  type: 'test'
+  ...
+# Subtest: focus does not transfer when question signatures are missing or unchanged
+ok 13 - focus does not transfer when question signatures are missing or unchanged
+  ---
+  duration_ms: 0.167351
+  type: 'test'
+  ...
+# Subtest: focus transfer requires a genuinely different identifiable question
+ok 14 - focus transfer requires a genuinely different identifiable question
+  ---
+  duration_ms: 0.342775
+  type: 'test'
+  ...
+# Subtest: runtime handles keyboard activation only and does not intercept navigation
+ok 15 - runtime handles keyboard activation only and does not intercept navigation
+  ---
+  duration_ms: 7.855199
+  type: 'test'
+  ...
+# Subtest: runtime moves focus to the new question heading and keeps it out of tab order
+ok 16 - runtime moves focus to the new question heading and keeps it out of tab order
+  ---
+  duration_ms: 0.787243
+  type: 'test'
+  ...
+# Subtest: runtime is scoped to recruitment assessment state and cleans up on exit
+ok 17 - runtime is scoped to recruitment assessment state and cleans up on exit
+  ---
+  duration_ms: 2.520616
+  type: 'test'
+  ...
+# Subtest: runtime remains free of scoring, network and persistence responsibilities
+ok 18 - runtime remains free of scoring, network and persistence responsibilities
+  ---
+  duration_ms: 1.031239
+  type: 'test'
+  ...
+# Subtest: focus transfer suppresses the duplicate v8.18.2 live announcement only during keyboard advance
+ok 19 - focus transfer suppresses the duplicate v8.18.2 live announcement only during keyboard advance
+  ---
+  duration_ms: 1.443468
+  type: 'test'
+  ...
+# Subtest: normalises whitespace and zero-width characters in accessible text
+ok 20 - normalises whitespace and zero-width characters in accessible text
+  ---
+  duration_ms: 2.515478
+  type: 'test'
+  ...
+# Subtest: announces checked and cleared response labels without exposing raw input values
+ok 21 - announces checked and cleared response labels without exposing raw input values
+  ---
+  duration_ms: 0.322735
+  type: 'test'
+  ...
+# Subtest: builds a concise question progress announcement
+ok 22 - builds a concise question progress announcement
+  ---
+  duration_ms: 0.205729
+  type: 'test'
+  ...
+# Subtest: validation feedback prefers the visible message and has a safe fallback
+ok 23 - validation feedback prefers the visible message and has a safe fallback
+  ---
+  duration_ms: 0.378068
+  type: 'test'
+  ...
+# Subtest: question change requires two identifiable non-empty signatures
+ok 24 - question change requires two identifiable non-empty signatures
+  ---
+  duration_ms: 0.297818
+  type: 'test'
+  ...
+# Subtest: runtime is gated to the existing assessment-ready state and reuses one live region
+ok 25 - runtime is gated to the existing assessment-ready state and reuses one live region
+  ---
+  duration_ms: 7.113444
+  type: 'test'
+  ...
+# Subtest: response changes and custom radio choices are announced without intercepting input
+ok 26 - response changes and custom radio choices are announced without intercepting input
+  ---
+  duration_ms: 0.904248
+  type: 'test'
+  ...
+# Subtest: Next and Submit validation feedback is announced only when the same identifiable question remains
+ok 27 - Next and Submit validation feedback is announced only when the same identifiable question remains
+  ---
+  duration_ms: 3.424734
+  type: 'test'
+  ...
+# Subtest: runtime has no scoring, network or persistence responsibilities
+ok 28 - runtime has no scoring, network or persistence responsibilities
+  ---
+  duration_ms: 1.343408
+  type: 'test'
+  ...
+# Subtest: release shell loads mobile navigation, assessment, viewport and interaction layers in order
+ok 29 - release shell loads mobile navigation, assessment, viewport and interaction layers in order
+  ---
+  duration_ms: 1.17826
+  type: 'test'
+  ...
+# Subtest: normalises whitespace and common action icon characters
+ok 30 - normalises whitespace and common action icon characters
+  ---
+  duration_ms: 0.876056
+  type: 'test'
+  ...
+# Subtest: classifies backward navigation controls
+ok 31 - classifies backward navigation controls
+  ---
+  duration_ms: 0.318349
+  type: 'test'
+  ...
+# Subtest: classifies forward and completion controls
+ok 32 - classifies forward and completion controls
+  ---
+  duration_ms: 0.277677
+  type: 'test'
+  ...
+# Subtest: does not misclassify unrelated buttons as assessment navigation
+ok 33 - does not misclassify unrelated buttons as assessment navigation
+  ---
+  duration_ms: 0.224948
+  type: 'test'
+  ...
+# Subtest: explicit assessment mode activates the mobile adapter without requiring markup heuristics
+ok 34 - explicit assessment mode activates the mobile adapter without requiring markup heuristics
+  ---
+  duration_ms: 0.122554
+  type: 'test'
+  ...
+# Subtest: assessment markers plus question content activate the adapter
+ok 35 - assessment markers plus question content activate the adapter
+  ---
+  duration_ms: 0.080611
+  type: 'test'
+  ...
+# Subtest: question cue, multiple choices and a navigation action activate the adapter
+ok 36 - question cue, multiple choices and a navigation action activate the adapter
+  ---
+  duration_ms: 0.131457
+  type: 'test'
+  ...
+# Subtest: isolated markers do not activate the adapter on unrelated pages
+ok 37 - isolated markers do not activate the adapter on unrelated pages
+  ---
+  duration_ms: 0.077357
+  type: 'test'
+  ...
+# Subtest: a single radio/checkbox input is not treated as an answer set
+ok 38 - a single radio/checkbox input is not treated as an answer set
+  ---
+  duration_ms: 0.272419
+  type: 'test'
+  ...
+# Subtest: finds the smallest safe ancestor with a complete answer set
+ok 39 - finds the smallest safe ancestor with a complete answer set
+  ---
+  duration_ms: 0.321152
+  type: 'test'
+  ...
+# Subtest: counts only recognised assessment action controls
+ok 40 - counts only recognised assessment action controls
+  ---
+  duration_ms: 0.154311
+  type: 'test'
+  ...
+# Subtest: index includes the assessment stylesheet and preserves the current app entry points
+ok 41 - index includes the assessment stylesheet and preserves the current app entry points
+  ---
+  duration_ms: 13.800875
+  type: 'test'
+  ...
+# Subtest: assessment runtime is loaded after the existing main and mobile navigation modules
+ok 42 - assessment runtime is loaded after the existing main and mobile navigation modules
+  ---
+  duration_ms: 1.274124
+  type: 'test'
+  ...
+# Subtest: runtime observes dynamic assessment content and body mode changes
+ok 43 - runtime observes dynamic assessment content and body mode changes
+  ---
+  duration_ms: 0.697097
+  type: 'test'
+  ...
+# Subtest: CSS stacks answer choices and creates touch-sized answer labels
+ok 44 - CSS stacks answer choices and creates touch-sized answer labels
+  ---
+  duration_ms: 0.654914
+  type: 'test'
+  ...
+# Subtest: CSS keeps assessment actions visible with safe-area handling on phones
+ok 45 - CSS keeps assessment actions visible with safe-area handling on phones
+  ---
+  duration_ms: 0.956186
+  type: 'test'
+  ...
+# Subtest: CSS restores ordinary document flow in short landscape screens
+ok 46 - CSS restores ordinary document flow in short landscape screens
+  ---
+  duration_ms: 0.542334
+  type: 'test'
+  ...
+# Subtest: viewport coordinator is loaded after the assessment detector
+ok 47 - viewport coordinator is loaded after the assessment detector
+  ---
+  duration_ms: 0.748885
+  type: 'test'
+  ...
+# Subtest: virtual keyboard measurement uses VisualViewport with a conservative threshold
+ok 48 - virtual keyboard measurement uses VisualViewport with a conservative threshold
+  ---
+  duration_ms: 0.232369
+  type: 'test'
+  ...
+# Subtest: sticky action rail height is measured and observed for dynamic changes
+ok 49 - sticky action rail height is measured and observed for dynamic changes
+  ---
+  duration_ms: 0.135644
+  type: 'test'
+  ...
+# Subtest: keyboard and rail measurements are cleared outside mobile assessment mode
+ok 50 - keyboard and rail measurements are cleared outside mobile assessment mode
+  ---
+  duration_ms: 0.09977
+  type: 'test'
+  ...
+# Subtest: mobile sticky rail follows the measured keyboard inset
+ok 51 - mobile sticky rail follows the measured keyboard inset
+  ---
+  duration_ms: 0.230086
+  type: 'test'
+  ...
+# Subtest: question and view scrolling reserve measured clearance
+ok 52 - question and view scrolling reserve measured clearance
+  ---
+  duration_ms: 0.138418
+  type: 'test'
+  ...
+# Subtest: viewport coordinator does not modify answer scoring or assessment decisions
+ok 53 - viewport coordinator does not modify answer scoring or assessment decisions
+  ---
+  duration_ms: 0.377658
+  type: 'test'
+  ...
+# Subtest: CSS braces remain balanced
+ok 54 - CSS braces remain balanced
+  ---
+  duration_ms: 1.574745
+  type: 'test'
+  ...
+# Subtest: normalises case, accents, punctuation and repeated whitespace
+ok 55 - normalises case, accents, punctuation and repeated whitespace
+  ---
+  duration_ms: 4.703625
+  type: 'test'
+  ...
+# Subtest: empty query returns all valid destination views in source order
+ok 56 - empty query returns all valid destination views in source order
+  ---
+  duration_ms: 0.871148
+  type: 'test'
+  ...
+# Subtest: matches destination labels and visible names without requiring exact words
+ok 57 - matches destination labels and visible names without requiring exact words
+  ---
+  duration_ms: 0.172359
+  type: 'test'
+  ...
+# Subtest: matches view identifiers for destinations with short display names
+ok 58 - matches view identifiers for destinations with short display names
+  ---
+  duration_ms: 0.236696
+  type: 'test'
+  ...
+# Subtest: matches multi-word queries across label and text fields
+ok 59 - matches multi-word queries across label and text fields
+  ---
+  duration_ms: 0.187121
+  type: 'test'
+  ...
+# Subtest: does not return malformed entries or duplicate view results
+ok 60 - does not return malformed entries or duplicate view results
+  ---
+  duration_ms: 0.218739
+  type: 'test'
+  ...
+# Subtest: returns no results for an unmatched term
+ok 61 - returns no results for an unmatched term
+  ---
+  duration_ms: 0.23267
+  type: 'test'
+  ...
+# Subtest: reports full-list and filtered result counts accessibly
+ok 62 - reports full-list and filtered result counts accessibly
+  ---
+  duration_ms: 0.202123
+  type: 'test'
+  ...
+# Subtest: navigation runtime creates labelled live search and filters only More-sheet items
+ok 63 - navigation runtime creates labelled live search and filters only More-sheet items
+  ---
+  duration_ms: 15.586111
+  type: 'test'
+  ...
+# Subtest: release page keeps all 17 route identifiers and advances the visible release label
+ok 64 - release page keeps all 17 route identifiers and advances the visible release label
+  ---
+  duration_ms: 1.87764
+  type: 'test'
+  ...
+# Subtest: search stylesheet is mobile-scoped, responsive and supports forced-colour focus
+ok 65 - search stylesheet is mobile-scoped, responsive and supports forced-colour focus
+  ---
+  duration_ms: 1.108304
+  type: 'test'
+  ...
+# Subtest: keeps the five high-frequency destinations in the mobile dock
+ok 66 - keeps the five high-frequency destinations in the mobile dock
+  ---
+  duration_ms: 2.697322
+  type: 'test'
+  ...
+# Subtest: places every secondary CALLORIA destination in the More sheet
+ok 67 - places every secondary CALLORIA destination in the More sheet
+  ---
+  duration_ms: 0.320622
+  type: 'test'
+  ...
+# Subtest: preserves all current navigation destinations without omissions
+ok 68 - preserves all current navigation destinations without omissions
+  ---
+  duration_ms: 0.344077
+  type: 'test'
+  ...
+# Subtest: does not duplicate destinations when source navigation contains duplicates
+ok 69 - does not duplicate destinations when source navigation contains duplicates
+  ---
+  duration_ms: 0.263856
+  type: 'test'
+  ...
+# Subtest: retains future/unmapped destinations in an Other group
+ok 70 - retains future/unmapped destinations in an Other group
+  ---
+  duration_ms: 0.282755
+  type: 'test'
+  ...
+# Subtest: ignores malformed and empty destination entries safely
+ok 71 - ignores malformed and empty destination entries safely
+  ---
+  duration_ms: 0.199439
+  type: 'test'
+  ...
+# Subtest: secondary sections have unique destination ownership
+ok 72 - secondary sections have unique destination ownership
+  ---
+  duration_ms: 0.287482
+  type: 'test'
+  ...
+# Subtest: index adds the new runtime after the existing application runtime
+ok 73 - index adds the new runtime after the existing application runtime
+  ---
+  duration_ms: 11.486413
+  type: 'test'
+  ...
+# Subtest: mobile CSS removes the overflowing original sidebar and preserves assessment mode
+ok 74 - mobile CSS removes the overflowing original sidebar and preserves assessment mode
+  ---
+  duration_ms: 1.593283
+  type: 'test'
+  ...
+# Subtest: normalises destination identifiers, labels, visible text and disabled state
+ok 75 - normalises destination identifiers, labels, visible text and disabled state
+  ---
+  duration_ms: 2.377922
+  type: 'test'
+  ...
+# Subtest: ignores malformed, hidden and aria-hidden destinations
+ok 76 - ignores malformed, hidden and aria-hidden destinations
+  ---
+  duration_ms: 0.25911
+  type: 'test'
+  ...
+# Subtest: deduplicates repeated view identifiers using the first source record
+ok 77 - deduplicates repeated view identifiers using the first source record
+  ---
+  duration_ms: 0.241593
+  type: 'test'
+  ...
+# Subtest: inventory signature ignores label/disabled state but preserves route order
+ok 78 - inventory signature ignores label/disabled state but preserves route order
+  ---
+  duration_ms: 0.381543
+  type: 'test'
+  ...
+# Subtest: detects newly added, removed and permission-hidden destinations
+ok 79 - detects newly added, removed and permission-hidden destinations
+  ---
+  duration_ms: 0.19967
+  type: 'test'
+  ...
+# Subtest: treats malformed inventory inputs as an empty structure
+ok 80 - treats malformed inventory inputs as an empty structure
+  ---
+  duration_ms: 0.246791
+  type: 'test'
+  ...
+# Subtest: reports navigation availability without leaking destination identifiers
+ok 81 - reports navigation availability without leaking destination identifiers
+  ---
+  duration_ms: 0.238929
+  type: 'test'
+  ...
+# Subtest: mobile navigation reads the live sidebar inventory rather than freezing initial routes
+ok 82 - mobile navigation reads the live sidebar inventory rather than freezing initial routes
+  ---
+  duration_ms: 9.454691
+  type: 'test'
+  ...
+# Subtest: runtime rebuilds groups and dock while preserving focus for surviving More destinations
+ok 83 - runtime rebuilds groups and dock while preserving focus for surviving More destinations
+  ---
+  duration_ms: 1.453653
+  type: 'test'
+  ...
+# Subtest: sidebar observer watches permission, visibility and route-identity changes
+ok 84 - sidebar observer watches permission, visibility and route-identity changes
+  ---
+  duration_ms: 1.0386
+  type: 'test'
+  ...
+# Subtest: unknown new destinations remain reachable through the existing Other group
+ok 85 - unknown new destinations remain reachable through the existing Other group
+  ---
+  duration_ms: 0.674062
+  type: 'test'
+  ...
+# Subtest: the actual navigation planner keeps newly registered routes reachable under Other
+ok 86 - the actual navigation planner keeps newly registered routes reachable under Other
+  ---
+  duration_ms: 2.486545
+  type: 'test'
+  ...
+# Subtest: release page preserves existing 17 destinations and advances to v8.18.5
+ok 87 - release page preserves existing 17 destinations and advances to v8.18.5
+  ---
+  duration_ms: 0.683296
+  type: 'test'
+  ...
+# Subtest: new dynamic navigation stylesheet keeps the empty state accessible in forced colours
+ok 88 - new dynamic navigation stylesheet keeps the empty state accessible in forced colours
+  ---
+  duration_ms: 0.828574
+  type: 'test'
+  ...
+1..88
+# tests 88
+# suites 0
+# pass 88
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 513.439712

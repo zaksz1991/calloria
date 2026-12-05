@@ -1,27 +1,29 @@
-CALLORIA v8.18.4 — PACKAGE MANIFEST
+CALLORIA v8.18.5 — PACKAGE MANIFEST
 
 Package type: Cumulative mobile navigation / accessibility overlay
-Baseline: v8.18.3 enhancement package
+Baseline: v8.18.4 enhancement package
 
 Added:
-  calloria-mobile-nav-search-v8184.css
-  js/calloria-mobile-navigation-search-core-v8184.mjs
-  tests/calloria-mobile-navigation-search-v8184.test.mjs
-  CHANGELOG-v8.18.4.md
-  INSTALL-GITHUB-v8.18.4.md
+  calloria-navigation-resilience-v8185.css
+  js/calloria-navigation-inventory-core-v8185.mjs
+  tests/calloria-navigation-resilience-v8185.test.mjs
+  CHANGELOG-v8.18.5.md
+  INSTALL-GITHUB-v8.18.5.md
   SOURCE-REVIEW.md
-  VERIFICATION-v8.18.4.md
-  TEST-RESULTS-v8.18.4.txt
+  VERIFICATION-v8.18.5.md
+  TEST-RESULTS-v8.18.5.txt
+  PACKAGE-MANIFEST.txt
 
 Updated:
-  index.html (release label)
-  js/calloria-mobile-navigation-v8176.js (search UI, filtering and hidden-item focus handling)
+  index.html (visible release marker)
+  js/calloria-mobile-navigation-v8176.js (live inventory reconciliation, permission sync, focus-safe rebuild)
+  cumulative regression tests (release marker assertions updated)
 
 Retained:
-  v8.17.6–v8.18.3 mobile navigation, assessment and accessibility modules and tests
+  v8.17.6–v8.18.4 mobile navigation, assessment and accessibility modules, styles and tests
 
 Not included:
-  Core app runtime and operational engines
+  Complete application runtime and operational engines
   Base styles.css and other application stylesheets
   package.json / package-lock.json / Vite config
   public/assets, GLB files and 3D models

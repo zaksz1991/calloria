@@ -28,7 +28,7 @@ test('viewport coordinator is loaded after the assessment detector', () => {
   const detector = html.indexOf('/js/calloria-assessment-mobile-v8177.js');
   const coordinator = html.indexOf('/js/calloria-assessment-viewport-v8181.js');
   assert.ok(detector >= 0 && coordinator > detector);
-  assert.match(html, /CALLORIA · RELEASE v8\.18\.4/);
+  assert.match(html, /CALLORIA · RELEASE v8\.18\.5/);
 });
 
 test('virtual keyboard measurement uses VisualViewport with a conservative threshold', () => {

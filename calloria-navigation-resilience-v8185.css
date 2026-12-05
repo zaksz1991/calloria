@@ -1,0 +1,18 @@
+/* CALLORIA v8.18.5 — resilient dynamic navigation inventory states. */
+.calloria-mobile-nav-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px dashed rgba(169, 220, 220, .28);
+  border-radius: 12px;
+  color: #b8cbd0;
+  font: 500 12px/1.5 'DM Sans', sans-serif;
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .calloria-mobile-nav-empty {
+    border: 1px dashed CanvasText;
+    color: CanvasText;
+  }
+}
