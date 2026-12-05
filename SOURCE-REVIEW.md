@@ -1,28 +1,26 @@
-# Source Review — CALLORIA v8.18.5
+# Source Review — CALLORIA v8.18.6
 
 ## Baseline inspected
 
-The v8.18.4 package builds its mobile navigation from the desktop sidebar once during module initialisation. A `MutationObserver` calls `syncNavigation()` later, but the original `sourceByView` map and mobile groups were not rebuilt when destination buttons were added, removed, hidden or assigned a new `data-view`. That could leave the mobile navigation stale after late route registration or permission changes.
+The immediately preceding v8.18.5 package and its mobile-navigation runtime, search helper, CSS, index entry point and regression suite were inspected. The runtime's `applyDestinationFilter()` set `emptyState.hidden` according to whether any `.calloria-mobile-more-group` elements existed. Those group elements remain in the DOM when their child destinations are all hidden by a no-match query. This caused a blank visible results region while the separate live search status announced zero matches.
 
 ## Implementation
 
-- `js/calloria-navigation-inventory-core-v8185.mjs` provides deterministic inventory normalisation, unique route handling, order-sensitive structure signatures and non-sensitive empty-state wording.
-- `js/calloria-mobile-navigation-v8176.js` now re-reads the sidebar inventory, reconciles the source map and route plan, rebuilds the mobile dock / More groups when the route structure changes, and updates destination clones when only labels, counts, active state or permission state changes.
-- The observer now watches `style`, `aria-disabled`, `aria-hidden`, `hidden` and `data-view` in addition to existing state and text mutations. Visibility checks exclude the sidebar container itself because the established mobile stylesheet intentionally hides that desktop container.
-- Mutation bursts are coalesced with `queueMicrotask` to avoid repeated full reconciliation in one DOM update cycle.
-- Focused More-menu and dock items regain focus after a rebuild when the destination still exists; otherwise focus returns to the search field or More trigger, depending on where focus originated.
-- `calloria-navigation-resilience-v8185.css` styles the empty-state message and supports forced-colour mode.
-- `index.html` advances the visible release marker to v8.18.5. The existing module entry point remains unchanged.
+- Added `js/calloria-navigation-search-state-core-v8186.mjs` to calculate empty-state visibility and wording from match count, total destinations and query state.
+- Replaced group-count-based visibility with actual matched-destination state.
+- Added focus recovery when a live filter update hides the currently focused destination button.
+- Added `calloria-navigation-search-state-v8186.css` so the `hidden` state is explicit and visible empty-state styling remains usable in forced-colour mode.
+- Updated the root HTML's visible release marker to v8.18.6.
+- Updated cumulative marker assertions and added ten focused tests.
 
-## Safety and compatibility checks
+## Safety and compatibility
 
-- The desktop sidebar remains authoritative; this module only creates mobile clones.
-- Existing `data-view` values and the established mobile group plan are preserved.
-- Unknown future destinations are routed into the existing `Other` group from `calloria-mobile-navigation-core-v8176.mjs`.
-- Hidden, aria-hidden, CSS-hidden and visibility-hidden source items are not copied into mobile navigation.
-- Native `disabled` and `aria-disabled` states are synchronised to clones.
-- No new routes, permissions, API calls, persistence, network requests, database changes, credentials or dependencies are introduced.
+- The desktop sidebar remains the authoritative destination inventory.
+- All 17 existing `data-view` identifiers remain present and unique.
+- Search matching and result-count announcements continue to use the existing v8.18.4 core helper.
+- The change adds no routes, permissions, persistence, API calls, network requests, database changes, dependencies or secrets.
+- Recruitment, score calculation, customer records, shift operations and 3D gameplay code are not changed by this package.
 
-## Limitations
+## Verification boundary
 
-Tests cover deterministic inventory logic and source integration contracts. A real browser/DOM integration run, full Vite production build, live app deployment, screen-reader interaction and physical-device testing were not available in this package workspace and are not claimed.
+The cumulative focused Node test suite, JavaScript syntax, relative-import existence, HTML ID uniqueness, navigation route count, CSS brace balance and ZIP integrity were checked in this package workspace. The complete project dependency manifest and full application source are not included, so a full Vite production build, browser DOM integration, screen-reader session, physical-device test and live deployment are not claimed.

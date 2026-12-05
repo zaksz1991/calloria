@@ -1,0 +1,21 @@
+/* CALLORIA v8.18.6 — visible no-results and inventory empty states. */
+.calloria-mobile-nav-empty[hidden] {
+  display: none !important;
+}
+
+.calloria-mobile-nav-empty:not([hidden]) {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .calloria-mobile-nav-empty:not([hidden]) {
+    margin-top: 2px;
+  }
+}
+
+@media (forced-colors: active) {
+  .calloria-mobile-nav-empty:not([hidden]) {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}

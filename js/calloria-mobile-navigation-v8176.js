@@ -1,15 +1,16 @@
 import '../calloria-mobile-navigation-v8176.css';
 import '../calloria-mobile-nav-search-v8184.css';
 import '../calloria-navigation-resilience-v8185.css';
+import '../calloria-navigation-search-state-v8186.css';
 import {
   filterNavigationDestinations,
   buildNavigationSearchStatus
 } from './calloria-mobile-navigation-search-core-v8184.mjs';
 import {
   normaliseNavigationInventory,
-  hasNavigationInventoryChanged,
-  buildNavigationInventoryStatus
+  hasNavigationInventoryChanged
 } from './calloria-navigation-inventory-core-v8185.mjs';
+import { buildNavigationEmptyState, shouldRestoreNavigationSearchFocus } from './calloria-navigation-search-state-core-v8186.mjs';
 import { createMobileNavigationPlan } from './calloria-mobile-navigation-core-v8176.mjs';
 
 const sidebar = document.querySelector('.sidebar');
@@ -165,6 +166,11 @@ if (!sidebar) {
       text: button.textContent || ''
     }));
     const matchedViews = new Set(filterNavigationDestinations(entries, searchInput.value));
+    const focusedDestination = document.activeElement instanceof HTMLElement
+      && groupsHost.contains(document.activeElement)
+      && document.activeElement.matches('.calloria-mobile-nav-item[data-view]')
+      ? document.activeElement
+      : null;
     for (const button of destinationButtons) {
       button.hidden = !matchedViews.has(button.dataset.view);
     }
@@ -172,8 +178,16 @@ if (!sidebar) {
     for (const group of groups) {
       group.hidden = !group.querySelector('.calloria-mobile-nav-item[data-view]:not([hidden])');
     }
-    emptyState.hidden = groups.length > 0;
-    if (!groups.length) emptyState.textContent = buildNavigationInventoryStatus(plan.secondary.length);
+    const emptyStateModel = buildNavigationEmptyState(
+      matchedViews.size,
+      destinationButtons.length,
+      searchInput.value
+    );
+    emptyState.hidden = emptyStateModel.hidden;
+    emptyState.textContent = emptyStateModel.text;
+    if (focusedDestination && shouldRestoreNavigationSearchFocus(focusedDestination.dataset.view, matchedViews)) {
+      searchInput.focus({ preventScroll: true });
+    }
     searchStatus.textContent = buildNavigationSearchStatus(
       matchedViews.size,
       destinationButtons.length,

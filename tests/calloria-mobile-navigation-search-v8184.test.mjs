@@ -69,7 +69,7 @@ test('release page keeps all 17 route identifiers and advances the visible relea
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const matches = [...html.matchAll(/data-view="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(matches).size, 17);
-  assert.match(html, /CALLORIA · RELEASE v8\.18\.5/);
+  assert.match(html, /CALLORIA · RELEASE v8\.18\.6/);
   assert.doesNotMatch(html, /CALLORIA · RELEASE v8\.18\.3/);
 });
 

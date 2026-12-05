@@ -1,21 +1,20 @@
-# CALLORIA v8.18.5 — Dynamic Navigation Resilience
+# CALLORIA v8.18.6 — Mobile Navigation Empty-State Repair
 
-This cumulative enhancement updates CALLORIA's mobile navigation so it follows the current navigation inventory at runtime.
+This cumulative overlay repairs the mobile More-menu zero-results state.
 
-Previously, the mobile dock and More menu built a one-time copy of the desktop sidebar. If the application later added, removed, hid or relabelled a destination, the mobile copy could remain stale until a reload. v8.18.5 makes the desktop sidebar the live source of truth and reconciles the mobile navigation when it changes.
+In v8.18.5, the no-results paragraph was hidden whenever any group container existed. Group containers remain present even when every destination in them is filtered out, so the search could announce zero matches while leaving a blank results area. v8.18.6 bases the empty state on the actual matched-destination count.
 
-## User-visible improvements
+The update also preserves keyboard access by moving focus to the search box when a live update hides the currently focused destination. All previous mobile navigation, assessment and accessibility overlay modules remain in the package.
 
-- Newly available workspaces appear without requiring a reload.
-- Removed or hidden workspaces disappear from the mobile navigation.
-- Disabled permissions stay disabled in the mobile copy.
-- Updated names and icons are reflected in the dock and More sheet.
-- Future route identifiers not in the predefined groups are retained under **Other**.
-- Search remains active when the destination list refreshes.
-- Keyboard focus is restored when the focused More-menu destination survives a refresh.
+## Package contents
 
-## Scope
+- Updated `index.html` release marker.
+- Updated `js/calloria-mobile-navigation-v8176.js`.
+- New `js/calloria-navigation-search-state-core-v8186.mjs`.
+- New `calloria-navigation-search-state-v8186.css`.
+- Updated cumulative release-marker assertions.
+- New focused regression tests and release documentation.
 
-This is a cumulative mobile/accessibility overlay based on v8.18.4. It retains the v8.17.6–v8.18.4 support modules and tests. It does not contain CALLORIA's complete application runtime, full base styles, package manifests, environment configuration, 3D asset library or GLB files.
+See `INSTALL-GITHUB-v8.18.6.md` for the exact merge list and `VERIFICATION-v8.18.6.md` for tested scope.
 
-See `INSTALL-GITHUB-v8.18.5.md`, `SOURCE-REVIEW.md` and `VERIFICATION-v8.18.5.md` for merge scope and checks.
+This is an additive source overlay, not the complete CALLORIA application. It does not include the full game runtime, project dependency manifest, base application styles, GLB asset library or deployment configuration.

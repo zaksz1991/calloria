@@ -66,7 +66,7 @@ test('index adds the new runtime after the existing application runtime', async 
   assert.ok(navigationIndex > mainIndex, 'mobile navigation runs after the existing app module');
   assert.match(html, /data-view="overview"/);
   assert.match(html, /data-view="organization"/);
-  assert.match(html, /CALLORIA · RELEASE v8\.18\.5/);
+  assert.match(html, /CALLORIA · RELEASE v8\.18\.6/);
   assert.doesNotMatch(html, /CALLORIA · BUILD 1\.4\.0/);
 });
 
