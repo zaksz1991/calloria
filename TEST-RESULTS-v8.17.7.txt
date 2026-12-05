@@ -1,0 +1,28 @@
+CALLORIA v8.17.7 — Mobile Assessment Flow
+
+Runtime: Node.js v22.16.0
+
+Focused regression suites:
+- Assessment-flow tests: 17 passed, 0 failed, 0 skipped.
+- Retained mobile-navigation tests: 9 passed, 0 failed, 0 skipped.
+- Combined: 26 passed, 0 failed, 0 skipped.
+
+JavaScript syntax checks:
+- js/calloria-assessment-mobile-v8177.js — PASS
+- js/calloria-assessment-mobile-core-v8177.mjs — PASS
+- js/calloria-mobile-navigation-v8176.js — PASS
+- js/calloria-mobile-navigation-core-v8176.mjs — PASS
+
+Static checks:
+- index.html parsed — PASS
+- Duplicate HTML IDs — 0
+- Required viewRoot — exactly 1
+- Assessment CSS brace/parenthesis balance — PASS
+- Single stylesheet reference and runtime module reference — PASS
+
+Not run / not claimed:
+- Full repository npm run check
+- Full repository npm test
+- Vite production build and post-build GLB audit
+- Browser visual/interaction testing or physical-device testing
+- Live deployment verification
