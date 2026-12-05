@@ -20,12 +20,11 @@ jobs:
   verify:
     name: Tests, Vite build and GLB delivery
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
-
       - name: Set up the repository Node version
         uses: actions/setup-node@v7
         with:
@@ -35,11 +34,20 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Check core JavaScript syntax
+      - name: Check core JavaScript syntax and build contracts
         run: npm run check
 
-      - name: Run regression tests
-        run: npm test
+      - name: Run regression tests with aggregate and per-file diagnostics
+        run: node tools/calloria-node-test-diagnostic-v8172.mjs
+
+      - name: Upload regression diagnostics even when tests fail
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: calloria-node-test-diagnostics-regression-gate-${{ github.run_id }}
+          path: calloria-test-diagnostics/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Build production application
         run: npm run build

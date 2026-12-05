@@ -1,14 +1,28 @@
-# FLOORSHIFT 3D v8.17.1 — Final Integration Diagnostics
+# FLOORSHIFT 3D v8.17.2 — CI Diagnostics for Both Production Workflows
 
-This is a targeted CI diagnostics overlay for the existing `zaksz1991/calloria` repository. It does not add another product module or alter application runtime code.
+This is a targeted CI-only overlay for `zaksz1991/calloria`. It corrects an integration gap in v8.17.1: the earlier diagnostic workflow changed only `calloria-production-build.yml`, while the separate `calloria-production-gate.yml` continued to run plain `npm test`. GitHub Actions therefore continued to fail in the uninstrumented regression workflow.
 
-The latest public GitHub Actions production-build run (`8.17 #81`, commit `c55556e`, 5 December 2026) failed at **Run the complete Node test suite**, before `npm run check` and `npm run build` could execute. The preceding run (`8.16.9 #80`, commit `9ab9df6`) failed at the same step. The public run summary exposes the failing step but not the individual test output without an authenticated GitHub session.
+The current repository at commit `c55556e` has two independent production checks. Both live workflow files still contain plain `npm test`; the earlier v8.17.1 overlay changed only one workflow and missed the regression gate. Both now call the same aggregate-first diagnostic runner and upload its diagnostic folder even when the tests fail.
 
-This overlay changes the production-build workflow to run the same test-file set one file at a time, preserve each test's stdout/stderr, and upload a per-file diagnostic artifact even when the test step fails. The overall exit status remains non-zero if any test file fails. This improves diagnosis; it does not hide, skip, or waive failures.
+## Runtime behavior
 
-## What this package does not do
+1. Discover the same top-level Node test files matched by `npm test` in `package.json`.
+2. Run the complete test set together first. The aggregate result remains authoritative.
+3. On aggregate failure, re-run each file in isolation and capture its spec-reporter output.
+4. Write `aggregate-test-run.log`, per-file logs, `summary.json` and `summary.md`.
+5. Redact known secret environment values before writing diagnostic logs.
+6. Return non-zero whenever the aggregate suite fails. Neither workflow proceeds to build after a failed test step.
 
-- It does not change the Node tests or mark tests as skipped.
-- It does not bypass `npm run check` or `npm run build`.
-- It does not change Supabase, authentication, business logic, Vite plugins, GLB assets, or app data.
-- It does not prove the whole product is complete or production-ready.
+The two workflows upload `calloria-test-diagnostics/` as a GitHub Actions artifact even when the test step fails. The build, manifest checks, and GLB delivery checks remain in their original sequence and are not skipped or weakened.
+
+## Scope
+
+Only these five repository paths are added/replaced:
+
+- `.github/workflows/calloria-production-build.yml`
+- `.github/workflows/calloria-production-gate.yml`
+- `tools/calloria-node-test-diagnostic-v8172.mjs`
+- `tests/calloria-node-test-diagnostic-v8172.test.mjs`
+- `tests/fixtures/diagnostic-v8172/` (four small fixtures, including the explicitly named CJS suite in package.json)
+
+No `vite.config.js`, app runtime source, Supabase, Vercel variables, GLB model, or production business logic changes are included.

@@ -1,6 +1,6 @@
 name: CALLORIA production build
 
-on:
+'on':
   push:
     branches: [main]
   pull_request:
@@ -21,11 +21,12 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up the repository Node version
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          package-manager-cache: false
 
       - name: Align npm with Vercel's npm 11 install-script policy
         run: |
@@ -36,16 +37,16 @@ jobs:
       - name: Install dependencies using the Vercel install command
         run: npm install --no-audit --no-fund
 
-      - name: Run the complete Node test suite with per-file diagnostics
-        run: node tools/calloria-node-test-diagnostic-v8171.mjs
+      - name: Run the complete Node test suite with aggregate and per-file diagnostics
+        run: node tools/calloria-node-test-diagnostic-v8172.mjs
 
       - name: Upload Node test diagnostics even when tests fail
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: calloria-node-test-diagnostics-${{ github.run_number }}
+          name: calloria-node-test-diagnostics-production-build-${{ github.run_id }}
           path: calloria-test-diagnostics/
-          if-no-files-found: ignore
+          if-no-files-found: warn
           retention-days: 14
 
       - name: Validate the restored build manifest and source graph

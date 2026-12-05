@@ -1,0 +1,19 @@
+FLOORSHIFT 3D v8.17.2 — LOCAL PACKAGE TESTS
+
+Node runner/workflow tests: 3 passed, 0 failed
+1. Aggregate success fixture (two MJS suites + explicitly named CJS suite): PASS
+2. Aggregate failure and per-file identification (three files; exact failing file/assertion found): PASS
+3. Both production workflows invoke diagnostics, upload artifacts, and retain blocking build gates: PASS
+
+Static checks:
+- Node syntax check for diagnostic runner: PASS
+- Node syntax check for its test suite: PASS
+- YAML parse: calloria-production-build.yml PASS
+- YAML parse: calloria-production-gate.yml PASS
+- Existing npm run check preserved: PASS
+- Existing npm run build preserved in both workflows: PASS
+- GLB model/output validation preserved in regression gate: PASS
+- Diagnostic artifact upload uses if: always() in both workflows: PASS
+- ZIP integrity: PASS
+
+LIMITATION: Full repository tests, GitHub Actions after installation, Vite production build, Vercel deployment, and runtime acceptance were not performed in this overlay workspace.
