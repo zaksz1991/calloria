@@ -1,30 +1,45 @@
-CALLORIA v8.18.6 — PACKAGE MANIFEST
-
-Package type: Cumulative mobile navigation / accessibility overlay
-Baseline: v8.18.5 enhancement package
-
-Added:
-  calloria-navigation-search-state-v8186.css
-  js/calloria-navigation-search-state-core-v8186.mjs
-  tests/calloria-navigation-search-state-v8186.test.mjs
-  CHANGELOG-v8.18.6.md
-  INSTALL-GITHUB-v8.18.6.md
-  VERIFICATION-v8.18.6.md
-  TEST-RESULTS-v8.18.6.txt
-  PACKAGE-MANIFEST.txt
-
-Updated:
-  index.html (visible release marker)
-  js/calloria-mobile-navigation-v8176.js (zero-match empty-state and focus recovery)
-  cumulative release marker assertions
-  README.md / SOURCE-REVIEW.md
-
-Retained:
-  v8.17.6–v8.18.5 mobile navigation, assessment and accessibility modules, styles and tests
-
-Not included:
-  Complete application runtime and operational engines
-  Base application stylesheet and unrelated application stylesheets
-  package.json / package-lock.json / Vite configuration
-  public/assets, GLB files and 3D models
-  environment files, credentials and deployment settings
+CHANGELOG-v8.18.4.md
+CHANGELOG-v8.18.5.md
+CHANGELOG-v8.18.6.md
+CHANGELOG-v8.18.7.md
+INSTALL-GITHUB-v8.18.6.md
+INSTALL-GITHUB-v8.18.7.md
+README.md
+SOURCE-REVIEW.md
+TEST-RESULTS-v8.18.6.txt
+TEST-RESULTS-v8.18.7.txt
+VERIFICATION-v8.18.6.md
+VERIFICATION-v8.18.7.md
+calloria-accessibility-v8178.css
+calloria-assessment-mobile-v8177.css
+calloria-mobile-modal-isolation-v8187.css
+calloria-mobile-nav-search-v8184.css
+calloria-mobile-navigation-v8176.css
+calloria-navigation-resilience-v8185.css
+calloria-navigation-search-state-v8186.css
+index.html
+js/calloria-accessibility-core-v8178.mjs
+js/calloria-accessibility-v8178.js
+js/calloria-assessment-focus-core-v8183.mjs
+js/calloria-assessment-focus-v8183.js
+js/calloria-assessment-interaction-core-v8182.mjs
+js/calloria-assessment-interaction-v8182.js
+js/calloria-assessment-mobile-core-v8177.mjs
+js/calloria-assessment-mobile-v8177.js
+js/calloria-assessment-viewport-v8181.js
+js/calloria-mobile-modal-isolation-core-v8187.mjs
+js/calloria-mobile-navigation-core-v8176.mjs
+js/calloria-mobile-navigation-search-core-v8184.mjs
+js/calloria-mobile-navigation-v8176.js
+js/calloria-navigation-inventory-core-v8185.mjs
+js/calloria-navigation-search-state-core-v8186.mjs
+tests/calloria-accessibility-v8178.test.mjs
+tests/calloria-assessment-focus-v8183.test.mjs
+tests/calloria-assessment-interaction-v8182.test.mjs
+tests/calloria-assessment-mobile-v8177.test.mjs
+tests/calloria-assessment-viewport-v8181.test.mjs
+tests/calloria-mobile-modal-isolation-v8187.test.mjs
+tests/calloria-mobile-navigation-search-v8184.test.mjs
+tests/calloria-mobile-navigation-v8176.test.mjs
+tests/calloria-navigation-resilience-v8185.test.mjs
+tests/calloria-navigation-search-state-v8186.test.mjs

@@ -1,26 +1,28 @@
-# Source Review — CALLORIA v8.18.6
+# Source Review — CALLORIA v8.18.7
 
-## Baseline inspected
+## Baseline
 
-The immediately preceding v8.18.5 package and its mobile-navigation runtime, search helper, CSS, index entry point and regression suite were inspected. The runtime's `applyDestinationFilter()` set `emptyState.hidden` according to whether any `.calloria-mobile-more-group` elements existed. Those group elements remain in the DOM when their child destinations are all hidden by a no-match query. This caused a blank visible results region while the separate live search status announced zero matches.
+The v8.18.6 cumulative overlay was inspected, including its root `index.html`, mobile navigation runtime, modal DOM construction, focus trap, navigation inventory / search helpers, accessibility layer, stylesheets and regression tests.
 
-## Implementation
+The mobile More sheet had `role="dialog"`, `aria-modal="true"`, Escape-to-close, focus restoration and a Tab focus trap. However, the background `.app-shell.calloria-shell`, mobile dock, skip link and toast host were not made inert or hidden from assistive technology for the dialog's lifetime. A visual backdrop alone does not provide that interaction isolation.
 
-- Added `js/calloria-navigation-search-state-core-v8186.mjs` to calculate empty-state visibility and wording from match count, total destinations and query state.
-- Replaced group-count-based visibility with actual matched-destination state.
-- Added focus recovery when a live filter update hides the currently focused destination button.
-- Added `calloria-navigation-search-state-v8186.css` so the `hidden` state is explicit and visible empty-state styling remains usable in forced-colour mode.
-- Updated the root HTML's visible release marker to v8.18.6.
-- Updated cumulative marker assertions and added ten focused tests.
+## Change made
 
-## Safety and compatibility
+- Added `js/calloria-mobile-modal-isolation-core-v8187.mjs`.
+- The helper snapshots each target's existing `inert` and `aria-hidden` state, applies background isolation, and returns an idempotent restoration function.
+- Updated `js/calloria-mobile-navigation-v8176.js` to isolate the actual existing application shell, injected skip link, dock and toast host when opening the More sheet.
+- The close path restores the exact captured state before focusing the previously active control.
+- Added `calloria-mobile-modal-isolation-v8187.css` to lock background document scrolling and constrain touch overscroll to the sheet.
+- Updated `index.html` to load the stylesheet and show release v8.18.7.
+- Added 11 focused unit / integration-contract assertions and updated cumulative release-marker tests.
 
-- The desktop sidebar remains the authoritative destination inventory.
-- All 17 existing `data-view` identifiers remain present and unique.
-- Search matching and result-count announcements continue to use the existing v8.18.4 core helper.
-- The change adds no routes, permissions, persistence, API calls, network requests, database changes, dependencies or secrets.
-- Recruitment, score calculation, customer records, shift operations and 3D gameplay code are not changed by this package.
+## Compatibility / safety
 
-## Verification boundary
+- The dialog sheet itself is not made inert.
+- The five-item dock is isolated only while the modal is open; it is restored on every normal close path, including Escape, backdrop click, route selection and suppression during immersive / assessment states.
+- Previous application `inert` and `aria-hidden` values are not overwritten permanently.
+- No business data, scoring, recruitment state, customer records, permissions, API calls, Supabase settings or operational engines are changed.
 
-The cumulative focused Node test suite, JavaScript syntax, relative-import existence, HTML ID uniqueness, navigation route count, CSS brace balance and ZIP integrity were checked in this package workspace. The complete project dependency manifest and full application source are not included, so a full Vite production build, browser DOM integration, screen-reader session, physical-device test and live deployment are not claimed.
+## Limits
+
+The package is an overlay based on the previous overlay chain, not a complete source snapshot. The full Vite project, browser runtime and device environment are not present in this workspace. The package tests are not a substitute for a full app build or real assistive-technology validation.

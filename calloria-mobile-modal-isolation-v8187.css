@@ -1,0 +1,23 @@
+/* Prevent the page behind the mobile More dialog from scrolling. */
+body.calloria-mobile-more-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body.calloria-mobile-more-open .calloria-mobile-more-backdrop:not([hidden]) {
+  touch-action: pan-y;
+}
+
+body.calloria-mobile-more-open .calloria-mobile-more-sheet {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.calloria-mobile-more-open .calloria-mobile-more-backdrop,
+  body.calloria-mobile-more-open .calloria-mobile-more-sheet {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

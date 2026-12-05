@@ -1,20 +1,19 @@
-# CALLORIA v8.18.6 — Mobile Navigation Empty-State Repair
+# CALLORIA v8.18.7 — Mobile Navigation Modal Isolation
 
-This cumulative overlay repairs the mobile More-menu zero-results state.
+This cumulative source overlay makes the mobile **More destinations** sheet behave as a modal for keyboard, pointer and assistive-technology users.
 
-In v8.18.5, the no-results paragraph was hidden whenever any group container existed. Group containers remain present even when every destination in them is filtered out, so the search could announce zero matches while leaving a blank results area. v8.18.6 bases the empty state on the actual matched-destination count.
+## Change
 
-The update also preserves keyboard access by moving focus to the search box when a live update hides the currently focused destination. All previous mobile navigation, assessment and accessibility overlay modules remain in the package.
+When the sheet opens, CALLORIA temporarily isolates the background application shell, the mobile navigation dock, the skip link and toast host. It sets `inert` and `aria-hidden` on those regions while preserving their previous values. When the sheet closes, the exact prior state is restored before focus returns to the original trigger.
 
-## Package contents
+The overlay also prevents the document behind the sheet from scrolling while preserving vertical scrolling inside the sheet. The existing dialog focus trap, Escape handling, navigation search, result state and all 17 route identifiers are retained.
 
-- Updated `index.html` release marker.
-- Updated `js/calloria-mobile-navigation-v8176.js`.
-- New `js/calloria-navigation-search-state-core-v8186.mjs`.
-- New `calloria-navigation-search-state-v8186.css`.
-- Updated cumulative release-marker assertions.
-- New focused regression tests and release documentation.
+## Files
 
-See `INSTALL-GITHUB-v8.18.6.md` for the exact merge list and `VERIFICATION-v8.18.6.md` for tested scope.
+- `index.html` — release marker and modal-isolation stylesheet reference.
+- `js/calloria-mobile-navigation-v8176.js` — modal background isolation lifecycle.
+- `js/calloria-mobile-modal-isolation-core-v8187.mjs` — reversible inert / ARIA state helper.
+- `calloria-mobile-modal-isolation-v8187.css` — modal scroll containment and reduced-motion handling.
+- `tests/` — cumulative regression suite plus v8.18.7 isolation tests.
 
-This is an additive source overlay, not the complete CALLORIA application. It does not include the full game runtime, project dependency manifest, base application styles, GLB asset library or deployment configuration.
+This is an overlay, not the complete CALLORIA application. It does not include the full simulator runtime, production dependency manifest, original base styles, GLB assets, backend, or deployment configuration.

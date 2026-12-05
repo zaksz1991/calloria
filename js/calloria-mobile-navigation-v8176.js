@@ -11,6 +11,7 @@ import {
   hasNavigationInventoryChanged
 } from './calloria-navigation-inventory-core-v8185.mjs';
 import { buildNavigationEmptyState, shouldRestoreNavigationSearchFocus } from './calloria-navigation-search-state-core-v8186.mjs';
+import { isolateModalBackground } from './calloria-mobile-modal-isolation-core-v8187.mjs';
 import { createMobileNavigationPlan } from './calloria-mobile-navigation-core-v8176.mjs';
 
 const sidebar = document.querySelector('.sidebar');
@@ -297,6 +298,15 @@ if (!sidebar) {
     if (!backdrop.hidden) return;
     focusBeforeOpen = document.activeElement;
     restoreFocusOnClose = true;
+    // aria-modal alone does not prevent background keyboard or pointer interaction.
+    // Isolate the application shell, the dock trigger and the live toast host while
+    // keeping the modal sheet itself available to assistive technology.
+    restoreBackgroundIsolation = isolateModalBackground([
+      document.querySelector('.app-shell.calloria-shell'),
+      document.querySelector('.calloria-skip-link'),
+      dock,
+      document.querySelector('#toastHost')
+    ]);
     backdrop.hidden = false;
     document.body.classList.add('calloria-mobile-more-open');
     moreButton.setAttribute('aria-expanded', 'true');
@@ -308,6 +318,10 @@ if (!sidebar) {
     backdrop.hidden = true;
     document.body.classList.remove('calloria-mobile-more-open');
     moreButton.setAttribute('aria-expanded', 'false');
+    if (restoreBackgroundIsolation) {
+      restoreBackgroundIsolation();
+      restoreBackgroundIsolation = null;
+    }
     if (restoreFocus && restoreFocusOnClose) {
       const target = focusBeforeOpen instanceof HTMLElement && focusBeforeOpen.isConnected
         ? focusBeforeOpen
