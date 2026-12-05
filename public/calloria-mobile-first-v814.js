@@ -1,9 +1,11 @@
-/* CALLORIA / FLOORSHIFT 3D v8.14.2 — route-aware phone navigation and QA. */
+/* CALLORIA / FLOORSHIFT 3D v8.14.3 — cross-page mobile header navigation repair. */
 (() => {
   'use strict';
 
   const MOBILE_QUERY = '(max-width: 760px)';
+  const HEADER_DRAWER_QUERY = '(max-width: 900px)';
   const mobileMedia = window.matchMedia(MOBILE_QUERY);
+  const headerDrawerMedia = window.matchMedia(HEADER_DRAWER_QUERY);
   const PRIMARY_VIEWS = new Set(['overview', 'inbound', 'outbound', 'digital', 'crm']);
   const HEADER_NAV_SELECTORS = [
     'header nav', '.topnav', '.perf-nav', '.wfm-nav', '.care-nav',
@@ -22,7 +24,7 @@
   };
 
   document.documentElement.dataset.calloriaRoute = route;
-  document.documentElement.dataset.calloriaMobileLayer = '8.14.2';
+  document.documentElement.dataset.calloriaMobileLayer = '8.14.3';
 
   function setExpanded(sidebar, button, expanded) {
     sidebar.dataset.calloriaMobileExpanded = expanded ? 'true' : 'false';
@@ -91,9 +93,13 @@
       const header = nav.closest('header');
       if (!header) return;
       nav.dataset.calloriaMobileMenu = 'true';
+      nav.classList.add('calloria-mobile-route-nav');
       const id = nav.id || `calloria-mobile-route-nav-${index + 1}`;
       nav.id = id;
+      header.dataset.calloriaMobileHeader = 'true';
       nav.setAttribute('aria-label', nav.getAttribute('aria-label') || 'Page navigation');
+      nav.setAttribute('aria-hidden', String(headerDrawerMedia.matches));
+      nav.dataset.calloriaMobileOpen = 'false';
 
       const toggle = document.createElement('button');
       toggle.type = 'button';
@@ -103,19 +109,27 @@
       toggle.setAttribute('aria-label', 'Open page navigation');
       toggle.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
 
-      const brand = header.querySelector('.brand, .care-brand, .perf-brand, .wfm-brand, .brand-lockup');
+      const brand = header.querySelector('.brand, .desk-brand, .care-brand, .perf-brand, .wfm-brand, .brand-lockup');
       if (brand?.parentElement === header) brand.insertAdjacentElement('afterend', toggle);
       else header.insertBefore(toggle, nav);
 
-      const close = () => {
-        document.body.removeAttribute('data-calloria-mobile-menu-open');
+      const close = ({ restoreFocus = false } = {}) => {
+        if (document.body.getAttribute('data-calloria-mobile-menu-open') === id) {
+          document.body.removeAttribute('data-calloria-mobile-menu-open');
+        }
+        nav.dataset.calloriaMobileOpen = 'false';
+        nav.setAttribute('aria-hidden', String(headerDrawerMedia.matches));
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Open page navigation');
+        if (restoreFocus && headerDrawerMedia.matches) toggle.focus({ preventScroll: true });
       };
       const open = () => {
         document.body.setAttribute('data-calloria-mobile-menu-open', id);
+        nav.dataset.calloriaMobileOpen = 'true';
+        nav.setAttribute('aria-hidden', 'false');
         toggle.setAttribute('aria-expanded', 'true');
         toggle.setAttribute('aria-label', 'Close page navigation');
+        requestAnimationFrame(() => nav.querySelector('a,button,[tabindex]:not([tabindex="-1"])')?.focus({ preventScroll: true }));
       };
       toggle.addEventListener('click', () => {
         if (document.body.getAttribute('data-calloria-mobile-menu-open') === id) close();
@@ -125,14 +139,21 @@
         if (event.target.closest('a,button')) close();
       });
       document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') close();
+        if (event.key === 'Escape' && document.body.getAttribute('data-calloria-mobile-menu-open') === id) {
+          close({ restoreFocus: true });
+        }
       });
       document.addEventListener('click', event => {
         if (document.body.getAttribute('data-calloria-mobile-menu-open') !== id) return;
         if (!nav.contains(event.target) && !toggle.contains(event.target)) close();
       });
-      mobileMedia.addEventListener?.('change', event => {
-        if (!event.matches) close();
+      headerDrawerMedia.addEventListener?.('change', event => {
+        if (!event.matches) {
+          close();
+          nav.setAttribute('aria-hidden', 'false');
+        } else {
+          nav.setAttribute('aria-hidden', 'true');
+        }
       });
     });
   }
@@ -201,7 +222,7 @@
         };
       });
     const report = {
-      version: '8.14.2',
+      version: '8.14.3',
       route: state.route,
       viewportWidth,
       viewportHeight,
@@ -227,7 +248,7 @@
     panel.className = 'calloria-mobile-audit-panel';
     panel.hidden = true;
     panel.setAttribute('aria-label', 'Mobile layout audit');
-    panel.innerHTML = '<strong>CALLORIA MOBILE LAYOUT AUDIT · v8.14.2</strong><pre></pre><button type="button" data-calloria-audit-refresh>Refresh report</button> <button type="button" data-calloria-audit-copy>Copy JSON</button>';
+    panel.innerHTML = '<strong>CALLORIA MOBILE LAYOUT AUDIT · v8.14.3</strong><pre></pre><button type="button" data-calloria-audit-refresh>Refresh report</button> <button type="button" data-calloria-audit-copy>Copy JSON</button>';
     const pre = panel.querySelector('pre');
     const refresh = () => {
       const report = auditLayout();
@@ -304,7 +325,7 @@
     installTableScrollRegions();
     installObservers();
     installAuditPanel();
-    document.documentElement.dataset.calloriaMobileFirst = '8.14.2';
+    document.documentElement.dataset.calloriaMobileFirst = '8.14.3';
     if (state.auditEnabled) auditLayout();
   }
 

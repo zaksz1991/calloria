@@ -1,0 +1,48 @@
+FLOORSHIFT 3D / CALLORIA v8.14.3 — TEST RESULTS
+
+Node regression tests
+Command:
+  node --test tests/calloria-mobile-header-nav-v8143.test.mjs tests/calloria-mobile-v8142-regression.test.mjs
+Result:
+  15 tests passed
+  0 tests failed
+  8 cross-page header navigation tests
+  7 retained v8.14.2 mobile activation/workspace tests
+
+JavaScript syntax
+  public/calloria-mobile-first-v814.js — passed
+  build/calloria-mobile-first-rebuild-v814.mjs — passed
+
+CSS parsing
+  tinycss2 stylesheet parse — 52 top-level rules, 0 parse errors
+
+Headless Chromium fixture smoke test
+  320 x 740 portrait — passed
+  360 x 800 portrait — passed
+  390 x 844 portrait — passed
+  430 x 932 portrait — passed
+  844 x 390 tablet landscape — passed
+  1100 x 800 desktop — passed
+
+Fixture smoke test exercised four actual header DOM variants represented in the fixture:
+  header.topbar > nav.topnav
+  header.desk-header > nav (plain nav)
+  header.crm-header > nav (plain nav)
+  header.care-header > .header-meta (div)
+
+Browser assertions:
+  - document width did not exceed the tested viewport width
+  - mobile/tablet navigation toggle appeared
+  - initial menu was hidden
+  - open drawer remained within viewport bounds
+  - first link had a minimum 48px rendered height
+  - Escape closed the drawer and restored focus
+  - outside click closed the drawer
+  - desktop navigation remained in-flow and the hamburger was hidden
+
+Important limitations
+  - Browser checks used a local synthetic fixture, not the live production pages.
+  - No physical Android or iPhone was tested.
+  - No complete repository Vite production build or post-build audit was run.
+  - No GitHub Actions or Vercel deployment was performed.
+  - This release repairs the shared header-navigation contract only; it does not certify every page, form, dialog, agent workstation, 3D interaction or operations screen.

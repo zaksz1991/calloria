@@ -980,3 +980,133 @@ button, [role="button"], a, input, select, textarea { touch-action:manipulation;
 @media (prefers-reduced-motion:reduce) {
   .calloria-mobile-audit-panel, .calloria-mobile-audit-toggle { transition:none !important; }
 }
+
+
+/* ========================================================================
+   v8.14.3 — cross-page header navigation contract repair.
+   Confirmed page structures include:
+   - .desk-shell > header.topbar > .topnav (Agent Desk)
+   - .desk-shell > header.desk-header > nav (Case Desk)
+   - .crm-shell > header.crm-header > nav (Customer 360)
+   - .care-shell > header.care-header > .header-meta (Customer Care)
+   The earlier drawer CSS only styled a list of named nav classes. Plain
+   header nav elements were enhanced by JS but were never hidden/styled as
+   a drawer. This attribute contract styles the actual enhanced element.
+   ======================================================================== */
+:root {
+  --calloria-route-header-height: 58px;
+  --calloria-route-nav-gutter: max(10px, env(safe-area-inset-left, 0px));
+}
+
+@media (max-width: 900px) {
+  header[data-calloria-mobile-header="true"] {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: var(--calloria-route-header-height) !important;
+    max-height: none !important;
+    padding: max(7px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 7px var(--calloria-route-nav-gutter) !important;
+  }
+
+  header[data-calloria-mobile-header="true"] > :first-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 54px) !important;
+    overflow-wrap: anywhere;
+  }
+
+  header[data-calloria-mobile-header="true"] .calloria-mobile-menu-toggle {
+    display: inline-flex !important;
+    flex: 0 0 44px !important;
+    order: 20 !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+  }
+
+  /* Apply drawer behaviour to every enhanced header child, regardless of
+     whether its original tag was nav or div.header-meta. */
+  header[data-calloria-mobile-header="true"] > [data-calloria-mobile-menu="true"] {
+    display: none !important;
+    position: fixed !important;
+    z-index: 1200 !important;
+    top: calc(var(--calloria-route-header-height) + env(safe-area-inset-top, 0px) + 8px) !important;
+    right: max(10px, env(safe-area-inset-right, 0px)) !important;
+    left: max(10px, env(safe-area-inset-left, 0px)) !important;
+    width: auto !important;
+    max-width: 560px !important;
+    max-height: calc(100dvh - var(--calloria-route-header-height) - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    margin-inline: auto !important;
+    padding: 10px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    border: 1px solid rgba(125, 165, 180, .32) !important;
+    border-radius: 16px !important;
+    background: #0c1d2b !important;
+    color: #eaf3f5 !important;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .48) !important;
+  }
+
+  header[data-calloria-mobile-header="true"] > [data-calloria-mobile-menu="true"][data-calloria-mobile-open="true"] {
+    display: flex !important;
+  }
+
+  header[data-calloria-mobile-header="true"] > [data-calloria-mobile-menu="true"] a,
+  header[data-calloria-mobile-header="true"] > [data-calloria-mobile-menu="true"] button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    padding: 12px 13px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body[data-calloria-mobile-menu-open] {
+    overflow: hidden !important;
+    touch-action: pan-y;
+  }
+}
+
+@media (min-width: 901px) {
+  header[data-calloria-mobile-header="true"] .calloria-mobile-menu-toggle {
+    display: none !important;
+  }
+  header[data-calloria-mobile-header="true"] > [data-calloria-mobile-menu="true"] {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

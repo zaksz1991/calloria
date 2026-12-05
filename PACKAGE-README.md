@@ -1,7 +1,9 @@
-# FLOORSHIFT 3D v8.14.2 — Phone Navigation & Workspace Repair
+# FLOORSHIFT 3D v8.14.3 — Cross-page Header Navigation Repair
 
-This is a cumulative targeted update for the existing `zaksz1991/calloria` repository. It carries forward the v8.14.1 Vite mobile-layer registration and adds route-aware phone navigation/layout work for the simulator, Agent Desk, Performance & Career, Workforce and Customer Care.
+This cumulative targeted overlay carries forward the v8.14.2 mobile-layer activation and phone workspace work, then fixes a confirmed header selector mismatch: the runtime enhanced generic header navigation elements, but the shared CSS only styled a subset of named nav classes.
 
-It is not a complete copy of the repository. Replace the four files and add the test/fixture/docs listed in `INSTALL-GITHUB-v8.14.2.md`. Preserve `.git`, all unlisted source files, `public/assets/`, GLB models, database files, secrets and deployment settings.
+The overlay is not a full repository replacement. Merge the included Vite/mobile base with the exact v8.14.3 shared CSS/runtime and add the new regression fixture/test/documentation. Preserve `.git`, all unlisted code, `public/assets/`, GLB models, Supabase migrations/functions, `.env` files and Vercel settings.
 
-The mobile acceptance milestone remains open until all routes are visually and interactively tested on actual phone browsers.
+Package verification: 15 Node tests passed, JavaScript syntax passed, CSS parsed with zero errors, and a headless Chromium fixture passed at six viewport sizes (320, 360, 390, 430, 844 and 1100px widths). This browser run used a synthetic fixture, not the production pages or a physical handset.
+
+This release repairs navigation presentation and interaction. It does not claim the entire application is now mobile responsive. Full mobile route acceptance remains open.
