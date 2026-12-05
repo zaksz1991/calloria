@@ -1,0 +1,90 @@
+TAP version 13
+# [calloria-core-simulator-mobile-v8167] Core game shell and Three.js touch-control contracts validated for index.html; original game/workstation logic retained.
+# [calloria-core-simulator-mobile-v8167] Core game shell and Three.js touch-control contracts validated for index.html; original game/workstation logic retained.
+# Subtest: registers the v8.16.7 plugin after Voice Operations
+ok 1 - registers the v8.16.7 plugin after Voice Operations
+  ---
+  duration_ms: 7.615463
+  type: 'test'
+  ...
+# Subtest: validates the real core shell, game launch, main workflow, touch controls and base CSS contracts
+ok 2 - validates the real core shell, game launch, main workflow, touch controls and base CSS contracts
+  ---
+  duration_ms: 7.57251
+  type: 'test'
+  ...
+# Subtest: injects only one stylesheet/runtime pair into index.html
+ok 3 - injects only one stylesheet/runtime pair into index.html
+  ---
+  duration_ms: 3.460276
+  type: 'test'
+  ...
+# Subtest: rejects registration before Voice Operations
+ok 4 - rejects registration before Voice Operations
+  ---
+  duration_ms: 2.814993
+  type: 'test'
+  ...
+# Subtest: rejects duplicate plugin registration
+ok 5 - rejects duplicate plugin registration
+  ---
+  duration_ms: 1.422124
+  type: 'test'
+  ...
+# Subtest: rejects non-root Vite base
+ok 6 - rejects non-root Vite base
+  ---
+  duration_ms: 1.243377
+  type: 'test'
+  ...
+# Subtest: rejects an incorrect main Rollup entry
+ok 7 - rejects an incorrect main Rollup entry
+  ---
+  duration_ms: 1.62809
+  type: 'test'
+  ...
+# Subtest: rejects missing touch-interaction markup instead of silently attaching inert UI
+ok 8 - rejects missing touch-interaction markup instead of silently attaching inert UI
+  ---
+  duration_ms: 2.446113
+  type: 'test'
+  ...
+# Subtest: rejects missing world touch runtime contracts
+ok 9 - rejects missing world touch runtime contracts
+  ---
+  duration_ms: 1.882574
+  type: 'test'
+  ...
+# Subtest: rejects a missing or changed main workflow contract
+ok 10 - rejects a missing or changed main workflow contract
+  ---
+  duration_ms: 2.687889
+  type: 'test'
+  ...
+# Subtest: rejects missing base styles required by the touch HUD
+ok 11 - rejects missing base styles required by the touch HUD
+  ---
+  duration_ms: 2.629542
+  type: 'test'
+  ...
+# Subtest: rejects absent CSS or runtime assets
+ok 12 - rejects absent CSS or runtime assets
+  ---
+  duration_ms: 2.757721
+  type: 'test'
+  ...
+# Subtest: Vite config carries forward the quoted Authorization fix and registers the core plugin last
+ok 13 - Vite config carries forward the quoted Authorization fix and registers the core plugin last
+  ---
+  duration_ms: 0.3833
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.369595

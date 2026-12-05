@@ -1,0 +1,4 @@
+JavaScript syntax checks passed:
+- vite.config.js
+- build/calloria-core-simulator-mobile-v8167.mjs
+- public/calloria-core-simulator-mobile-v8167.js

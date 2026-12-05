@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CALLORIA Core Simulator Fixture</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body class="calloria-game-launch">
+<div class="app-shell calloria-shell">
+  <header class="topbar">
+    <a class="brand-lockup" href="/" aria-label="CALLORIA home"><div class="brand-mark"><span>C</span></div><div class="brand-copy"><div class="brand-name">CALLORIA</div><div class="brand-caption">EVERY CALL · EVERY CUSTOMER · EVERY CAREER</div></div></a>
+    <div class="topbar-center"><span id="headerStatus">CAREER ENTRY</span><span id="shiftClock">08:00:00</span></div>
+    <div class="profile-chip"><div class="profile-avatar">AP</div><div class="profile-copy"><strong>Applicant</strong><small>Candidate</small></div></div>
+  </header>
+  <aside class="sidebar" aria-label="Game navigation">
+    <div class="side-section-label">GAME MENU</div>
+    <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>Home</span></button>
+    <button class="nav-item" data-view="inbound"><span class="nav-icon">↙</span><span>Inbound</span><span class="nav-count">6</span></button>
+    <button class="nav-item" data-view="queue"><span class="nav-icon">☷</span><span>Queue</span></button>
+    <button class="nav-item" data-view="outbound"><span class="nav-icon">↗</span><span>Outbound</span></button>
+    <button class="nav-item" data-view="digital"><span class="nav-icon">✉</span><span>Digital</span></button>
+    <button class="nav-item" data-view="commitments"><span class="nav-icon">◷</span><span>Promises</span><span class="nav-count">0</span></button>
+    <button class="nav-item" data-view="agentHandover"><span class="nav-icon">⇄</span><span>Handover</span></button>
+    <button class="nav-item" data-view="customerIntel"><span class="nav-icon">◉</span><span>Customer lab</span></button>
+    <button class="nav-item" data-view="crm"><span class="nav-icon">▤</span><span>Cases</span></button>
+    <button class="nav-item" data-view="knowledge"><span class="nav-icon">◈</span><span>Intel</span></button>
+    <div class="side-section-label side-gap">CAREER</div>
+    <button class="nav-item" data-view="performance"><span class="nav-icon">⌁</span><span>Stats</span></button>
+    <button class="nav-item" data-view="career"><span class="nav-icon">♙</span><span>Career</span></button>
+    <div class="side-section-label side-gap">MANAGEMENT</div>
+    <button class="nav-item" data-view="qa"><span class="nav-icon">✓</span><span>Quality assurance</span></button>
+    <button class="nav-item" data-view="supervisor"><span class="nav-icon">⌂</span><span>Supervisor</span></button>
+    <button class="nav-item" data-view="promiseControl"><span class="nav-icon">⚑</span><span>Promise control</span></button>
+    <button class="nav-item" data-view="workforce"><span class="nav-icon">▦</span><span>People &amp; systems</span></button>
+    <button class="nav-item" data-view="organization"><span class="nav-icon">▣</span><span>Organisation</span></button>
+    <div class="sidebar-bottom"><a class="support-card" href="/customer-care"><strong>Customer Care</strong><small>RuffNeck products and guidance</small></a><div class="version-label">CALLORIA · BUILD 1.4.0</div></div>
+  </aside>
+  <main class="main-area">
+    <section class="world-panel" aria-label="CALLORIA 3D workplace">
+      <div id="worldCanvas" class="world-canvas"></div><div class="world-vignette"></div>
+      <section id="gameLaunchScreen" class="game-launch-screen">
+        <div class="game-launch-top"><a class="game-brand"><strong>CALLORIA</strong><small>THE CONTACT CENTRE CAREER SIMULATOR</small></a><div class="game-launch-account"><span class="guest-badge">GUEST PLAY AVAILABLE</span><a class="game-account-button">CUSTOMER CARE</a><button class="game-account-button">OPTIONAL ACCOUNT</button></div></div>
+        <div class="game-launch-copy"><span class="game-kicker">A LIVING CUSTOMER OPERATIONS WORLD</span><h1>Step inside.<br><em>Build your career.</em></h1><p>Explore a working contact centre, learn the role, serve customers and progress from new recruit to operations leader.</p><div class="game-launch-actions"><button id="launchPlayButton" class="game-primary-button"><span>PLAY NOW</span><b>↗</b></button><button id="launchDeskButton" class="game-secondary-button">OPERATIONS DESK</button></div><small class="guest-save-note">No registration required. Guest progress stays on this device.</small></div>
+        <div class="game-launch-footer"><div id="gameStatsBar" class="game-stats-bar"><div class="game-stat"><strong>18</strong><span>LIVE PLAYERS</span></div><div class="game-stat"><strong>240</strong><span>TOTAL PLAYERS</span></div><div class="game-stat"><strong>1,284</strong><span>GAME SESSIONS</span></div><div class="game-stat-status">LIVE SIMULATOR STATISTICS</div></div><aside id="gameSponsorSlot" class="game-sponsor-slot"><span class="sponsor-label">BRAND PARTNERSHIPS</span><strong>Company placements inside the CALLORIA world</strong><small>Approved company sponsorships may appear here.</small></aside></div>
+      </section>
+      <div class="world-title"><div class="eyebrow">IMMERSIVE CAREER SIMULATION</div><h1 id="worldHeading">Your next shift starts here.</h1><p id="worldSubheading">Enter a living contact centre and build a career.</p></div>
+      <div class="world-badge">CALLORIA OPERATIONS CENTRE</div>
+      <div class="world-controls">DRAG · EXPLORE THE FLOOR · SCROLL ZOOM</div>
+      <div class="world-action-bar"><button id="enterFloorButton" class="world-enter-btn">ENTER THE WORKPLACE ↗</button><span>EXPLORE · INTERACT · START YOUR CAREER</span></div>
+      <div id="immersiveHud" class="immersive-hud hidden">
+        <div class="immersive-topline"><div class="immersive-location"><span class="live-dot"></span><div><strong>CALLORIA · CUSTOMER OPERATIONS</strong><small>INTERACTIVE WORKPLACE SIMULATION</small></div></div><button id="exitFloorButton" class="immersive-exit">EXIT GAME <span>Esc</span></button></div>
+        <div class="immersive-bottomline"><div class="immersive-controls"><span>W A S D MOVE · SHIFT RUN · MOUSE LOOK · E INTERACT</span></div></div>
+        <div class="touch-controls" id="touchControls" aria-label="Touch game controls"><div class="touch-movement"><div class="touch-joystick" id="touchJoystick" role="group" aria-label="Movement joystick"><div class="touch-joystick-ring"></div><div class="touch-joystick-knob" id="touchStick"></div></div><span class="touch-control-caption">MOVE</span></div><div class="touch-look-caption" id="touchLookCaption">DRAG THE SCENE TO LOOK AROUND</div><div class="touch-actions"><button id="touchSprintButton" class="touch-game-button sprint">RUN</button><button id="touchInteractButton" class="touch-game-button interact" disabled><span>＋</span><small>USE</small></button></div></div>
+        <div id="stationHint" class="station-hint hidden"><span class="prompt-key">USE</span><span>Access <strong>Inbound station</strong></span></div>
+        <button id="mouseLookNote" class="mouse-look-note hidden">CLICK TO RESUME MOUSE LOOK</button>
+        <div id="stationPanel" class="station-panel hidden"><div class="station-panel-top"><div><span class="panel-kicker">AGENT WORKSTATION · STATION 01</span><h3>Choose an operation</h3></div><button type="button" class="station-close" aria-label="Close">×</button></div><p>Open a simulated service application. Your actions are recorded in this browser's local employment profile.</p><div class="station-grid"><button class="station-action primary"><span>↙</span><b>Inbound desk</b><small>Receive and resolve customer calls</small></button><button class="station-action"><span>↗</span><b>Outbound campaigns</b><small>Make authorised customer calls</small></button><button class="station-action"><span>✉</span><b>Digital support</b><small>Email, live chat and social</small></button><button class="station-action"><span>▤</span><b>CRM &amp; cases</b><small>Review customer records and cases</small></button><button class="station-action"><span>☷</span><b>Queue management</b><small>Priorities and wait times</small></button><button class="station-action"><span>⌂</span><b>Supervisor desk</b><small>Assistance and escalations</small></button><button class="station-action"><span>◈</span><b>Knowledge base</b><small>Approved service guidance</small></button></div></div>
+      </div>
+    </section>
+    <div class="content-wrap"><div class="page-heading"><div><div class="eyebrow">CAREER ENTRY</div><h2 id="pageTitle">Start your application</h2><p>Complete recruitment before starting agent operations.</p></div></div><section id="viewRoot" class="view-root"><section class="panel"><h3>Simulator operations desk</h3><p>Sample main workspace content.</p></section></section><footer class="app-footer">CALLORIA · SIMULATED ENVIRONMENT</footer></div>
+  </main>
+</div>
+<script>document.querySelector('#launchDeskButton').addEventListener('click',()=>document.body.classList.remove('calloria-game-launch'));document.querySelector('#exitFloorButton').addEventListener('click',()=>{document.body.classList.remove('calloria-game-playing','calloria-immersive');document.querySelector('#immersiveHud').classList.add('hidden');});document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>{document.querySelector('#pageTitle')?.replaceChildren(document.createTextNode(b.dataset.view));}));</script>
+</body></html>

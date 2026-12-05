@@ -1,0 +1,2480 @@
+{
+  "testSuite": "FLOORSHIFT 3D v8.16.7 Core Simulator Mobile",
+  "total": 353,
+  "passed": 353,
+  "failed": 0,
+  "results": [
+    {
+      "viewport": "phone-320",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "mobile-drawer-closed-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "mobile-backdrop-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "desk-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "drawer-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "drawer-in-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "backdrop-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "drawer-scrollable",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "drawer-nav-items-stack",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "drawer-nav-touch-targets",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "escape-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "escape-restores-focus-to-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "aria-collapsed-after-escape",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "backdrop-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "backdrop-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "navigation-selection-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "navigation-selection-does-not-block-original-action",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "document-no-horizontal-overflow-after-nav",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "touch-controls-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "joystick-minimum-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "sprint-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "interact-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "station-panel-above-control-strip",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "touch-keyboard-reminder-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "immersive-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-drawer-closed-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-backdrop-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "desk-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "drawer-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "drawer-in-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "backdrop-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "drawer-scrollable",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "drawer-nav-items-stack",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "drawer-nav-touch-targets",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "escape-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "escape-restores-focus-to-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "aria-collapsed-after-escape",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "backdrop-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "backdrop-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "navigation-selection-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "navigation-selection-does-not-block-original-action",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "document-no-horizontal-overflow-after-nav",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "touch-controls-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "joystick-minimum-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "sprint-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "interact-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "station-panel-above-control-strip",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "touch-keyboard-reminder-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "immersive-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-drawer-closed-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-backdrop-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "desk-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "drawer-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "drawer-in-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "backdrop-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "drawer-scrollable",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "drawer-nav-items-stack",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "drawer-nav-touch-targets",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "escape-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "escape-restores-focus-to-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "aria-collapsed-after-escape",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "backdrop-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "backdrop-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "navigation-selection-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "navigation-selection-does-not-block-original-action",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "document-no-horizontal-overflow-after-nav",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "touch-controls-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "joystick-minimum-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "sprint-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "interact-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "station-panel-above-control-strip",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "touch-keyboard-reminder-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "immersive-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-drawer-closed-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-backdrop-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "desk-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "drawer-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "drawer-in-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "backdrop-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "drawer-scrollable",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "drawer-nav-items-stack",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "drawer-nav-touch-targets",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "escape-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "escape-restores-focus-to-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "aria-collapsed-after-escape",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "backdrop-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "backdrop-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "navigation-selection-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "navigation-selection-does-not-block-original-action",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "document-no-horizontal-overflow-after-nav",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "touch-controls-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "joystick-minimum-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "sprint-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "interact-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "station-panel-above-control-strip",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "touch-keyboard-reminder-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "immersive-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-mobile-trigger-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-sidebar-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-sidebar-not-transformed",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-page-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "landscape-station-panel-content-scrollable",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "landscape-station-panel-scroll-reaches-end",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "touch-controls-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "joystick-minimum-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "sprint-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "interact-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "station-panel-above-control-strip",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "touch-keyboard-reminder-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "immersive-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "mobile-drawer-closed-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "mobile-backdrop-hidden-by-default",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "menu-aria-collapsed",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "desk-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "drawer-opens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "drawer-in-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "backdrop-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "menu-aria-expanded",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "drawer-scrollable",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "drawer-nav-items-stack",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "drawer-nav-touch-targets",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "escape-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "escape-restores-focus-to-menu",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "aria-collapsed-after-escape",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "backdrop-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "backdrop-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "navigation-selection-closes-drawer",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "navigation-selection-does-not-block-original-action",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "document-no-horizontal-overflow-after-nav",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "touch-controls-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "joystick-minimum-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "sprint-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "interact-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "station-panel-above-control-strip",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "touch-keyboard-reminder-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "immersive-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-760",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-mobile-trigger-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-sidebar-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-sidebar-not-transformed",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-page-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "touch-controls-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "joystick-minimum-touch-size",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "sprint-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "interact-touch-target",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "station-panel-above-control-strip",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "touch-keyboard-reminder-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "immersive-document-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-mobile-trigger-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-sidebar-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-sidebar-not-transformed",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-page-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-touch-controls-remain-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "mobile-runtime-ready",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "document-no-horizontal-overflow-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "launcher-primary-action-at-least-48px",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "launcher-account-container-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "launch-screen-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "menu-trigger-injected",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "menu-trigger-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "sidebar-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "underlying-floor-headings-hidden-during-launch",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "menu-trigger-breakpoint-after-launch",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-mobile-trigger-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-sidebar-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-sidebar-not-transformed",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-page-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "immersive-menu-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "immersive-canvas-fills-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "exit-game-control-visible",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "station-panel-contained-horizontally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "station-panel-scrolls-internally",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "station-panel-below-topline",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "station-panel-open-state-synced",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "station-hint-hidden-while-panel-open",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "world-canvas-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-touch-controls-remain-hidden",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "station-panel-close-state-cleared",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "station-hint-can-return-after-close",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "failures": []
+}

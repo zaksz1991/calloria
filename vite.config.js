@@ -45,6 +45,7 @@ import { calloriaOperationsIntelligenceMobileV8162Plugin } from './build/callori
 import { calloriaCustomerCareMobileV8164Plugin } from './build/calloria-customer-care-mobile-v8164.mjs';
 import { calloriaAssetInspectorMobileV8165Plugin } from './build/calloria-asset-inspector-mobile-v8165.mjs';
 import { calloriaVoiceOperationsMobileV8166Plugin } from './build/calloria-voice-operations-mobile-v8166.mjs';
+import { calloriaCoreSimulatorMobileV8167Plugin } from './build/calloria-core-simulator-mobile-v8167.mjs';
 
 export default defineConfig({
   base: '/',
@@ -118,7 +119,9 @@ export default defineConfig({
     // v8.16.5 adds a phone-first asset library/detail flow without changing GLB inspection logic.
     calloriaAssetInspectorMobileV8165Plugin(),
     // v8.16.6 adapts the authenticated Voice Operations console for phone/tablet use.
-    calloriaVoiceOperationsMobileV8166Plugin()
+    calloriaVoiceOperationsMobileV8166Plugin(),
+    // v8.16.7 makes the core game shell navigation and immersive 3D HUD touch-first.
+    calloriaCoreSimulatorMobileV8167Plugin()
   ],
   build: {
     outDir: 'dist',

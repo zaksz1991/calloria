@@ -1,3 +1,5 @@
-# v8.16.6 Browser Fixture Evidence
+# v8.16.7 evidence
 
-Screenshots were captured from the synthetic Playwright fixture used by `tests/run-browser-smoke-v8166.py`. The fixture reproduces the inspected Voice Console page structure and base CSS behavior for layout validation. It does not contain live call data and does not connect to Supabase or a telephony provider.
+The PNG files are Chromium screenshots from `tests/fixtures/core-simulator/`, a synthetic page built to reproduce the inspected core simulator structure and class names. The dark radial 3D background and station content in these images are fixture placeholders, not captures of the live Three.js canvas or actual production workstations.
+
+Screenshots cover 320px phone launch/menu/HUD states, short 844×390 landscape station sheet (including an internally scrolled state) and the restored 1280px desktop shell.

@@ -1,0 +1,13 @@
+FLOORSHIFT 3D v8.16.7 — Automated Test Results
+
+Node integration/regression tests: 13 passed, 0 failed.
+Chromium browser assertions: 353 passed, 0 failed.
+Viewport configurations: 9.
+CSS parsing: 11 top-level rules parsed, 0 syntax errors.
+JavaScript syntax: Vite config, Vite plugin and injected runtime all passed `node --check`.
+Document horizontal-overflow assertions: 0 failures.
+ZIP integrity: passed (verified after archive creation).
+
+Coverage includes 320/360/390/430px portrait phones, 844x390 landscape, 760/768px tablet, and 1024/1280px desktop. The 768px tablet browser context uses a coarse pointer to exercise touch HUD rules.
+
+Limitations: Chromium checks use synthetic fixtures based on inspected source contracts. They are not a production build, deployed-site test, GLB/WebGL render test, authenticated Supabase test or physical device test.
