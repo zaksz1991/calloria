@@ -104,7 +104,11 @@ if (body && root) {
       lastQuestionSignature = next;
       return;
     }
-    if (didAssessmentQuestionChange(lastQuestionSignature, next)) announce(next);
+    if (didAssessmentQuestionChange(lastQuestionSignature, next)) {
+      // v8.18.3 moves keyboard focus to the new question heading. That focus
+      // event already announces the heading, so avoid a duplicate live message.
+      if (root.dataset.calloriaKeyboardAdvance !== 'true') announce(next);
+    }
     if (next) lastQuestionSignature = next;
   }
 
@@ -151,7 +155,7 @@ if (body && root) {
       const after = questionSnapshot();
       if (didAssessmentQuestionChange(before, after)) {
         lastQuestionSignature = after;
-        announce(after);
+        if (root.dataset.calloriaKeyboardAdvance !== 'true') announce(after);
         return;
       }
       if (before && after && before === after) announce(validationFeedback());

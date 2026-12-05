@@ -1,21 +1,22 @@
-# CALLORIA v8.18.2 — Assessment Interaction Feedback
+# CALLORIA v8.18.3 — Assessment Keyboard Focus Management
 
-A cumulative mobile / assessment UX enhancement overlay for the existing CALLORIA application.
+A cumulative mobile and accessibility enhancement overlay for CALLORIA.
 
-## What it improves
+## New behaviour
 
-Candidates receive spoken status feedback when they select or clear an answer, when an identifiable question changes, and when an assessment fails to advance because visible validation feedback remains. The feature reuses the existing accessibility status region and does not take control of the assessment workflow.
+When a candidate activates the existing assessment advance control with a keyboard or assistive technology, and the current question actually changes, focus moves to the new question heading. Validation failures leave the current focus in place. The heading receives `tabindex="-1"`, so it can be focused programmatically without becoming another Tab stop.
 
-## Included cumulative layers
+The v8.18.2 status-announcement layer suppresses the duplicate question announcement during this keyboard focus transition, including its delayed confirmation. Validation announcements remain active. Mouse and touch activation do not trigger the focus transfer.
+
+## Cumulative features included
 
 - v8.17.6 mobile navigation and More destinations sheet.
-- v8.17.7 mobile assessment layout and answer controls.
-- v8.17.8 accessibility styling and status announcements, with the v8.17.9 CSS-import hotfix applied.
-- v8.18.1 virtual-keyboard and sticky assessment action-rail coordination.
-- v8.18.2 assessment answer / question / validation announcements.
+- v8.17.7 mobile assessment layout and touch targets.
+- v8.17.8 accessibility styling and status region, with the v8.17.9 CSS-import correction.
+- v8.18.1 virtual-keyboard / sticky action-rail coordination.
+- v8.18.2 assessment selection, question-change and validation feedback.
+- v8.18.3 keyboard focus transition between assessment questions.
 
-## Verification
+## Package scope
 
-The packaged regression suite contains 53 tests. All 53 passed in the package workspace. JavaScript syntax checks, local import checks, HTML duplicate-ID checks, stylesheet balance and ZIP integrity were also performed.
-
-This is not the complete CALLORIA application source: core application modules, `styles.css`, 3D models, GLB assets, environment files, package manifest and Vite configuration remain in the existing project and are not replaced by this overlay. The complete application build and live mobile/browser testing remain separate release gates.
+This is a cumulative enhancement overlay, not a complete replacement for the CALLORIA application. Core application modules, CRM/operations engines, 3D assets, base styles, package manifest, Vite configuration, deployment settings and credentials remain in the existing project. No new dependency, API, database migration, environment variable, storage write or network call is introduced.
