@@ -1,19 +1,15 @@
-# CALLORIA v8.18.7 — Mobile Navigation Modal Isolation
+# CALLORIA v8.18.8 — Mobile Modal Focus Containment
 
-This cumulative source overlay makes the mobile **More destinations** sheet behave as a modal for keyboard, pointer and assistive-technology users.
+This cumulative overlay hardens keyboard and assistive-technology focus behaviour in the mobile **More destinations** dialog.
 
-## Change
+## What changes
 
-When the sheet opens, CALLORIA temporarily isolates the background application shell, the mobile navigation dock, the skip link and toast host. It sets `inert` and `aria-hidden` on those regions while preserving their previous values. When the sheet closes, the exact prior state is restored before focus returns to the original trigger.
+When the dialog is open, any focus attempt that moves to a background application control is redirected back into the dialog. The remembered in-dialog control is used where it is still valid; otherwise focus moves to the first visible, enabled control. The Tab loop and focus guard share the same visibility rules, so disabled, hidden, inert, `aria-hidden`, negative-tabindex and CSS-hidden controls are not included as sequential focus stops.
 
-The overlay also prevents the document behind the sheet from scrolling while preserving vertical scrolling inside the sheet. The existing dialog focus trap, Escape handling, navigation search, result state and all 17 route identifiers are retained.
+The upgrade does not change business rules, recruitment scoring, customer records, work queues, permissions, authentication, Supabase, or external integrations.
 
-## Files
+## Package boundary
 
-- `index.html` — release marker and modal-isolation stylesheet reference.
-- `js/calloria-mobile-navigation-v8176.js` — modal background isolation lifecycle.
-- `js/calloria-mobile-modal-isolation-core-v8187.mjs` — reversible inert / ARIA state helper.
-- `calloria-mobile-modal-isolation-v8187.css` — modal scroll containment and reduced-motion handling.
-- `tests/` — cumulative regression suite plus v8.18.7 isolation tests.
+This is a cumulative overlay based on the v8.18.7 mobile-navigation enhancement chain. It updates the existing `index.html` release marker and mobile-navigation runtime, adds one small focus utility module and its regression tests, and retains the earlier mobile navigation, assessment and accessibility files present in the overlay chain.
 
-This is an overlay, not the complete CALLORIA application. It does not include the full simulator runtime, production dependency manifest, original base styles, GLB assets, backend, or deployment configuration.
+It is not a complete source snapshot of CALLORIA. Preserve all application files and assets not listed in the package. Do not treat focused tests as a full production build or live deployment.

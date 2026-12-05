@@ -62,14 +62,15 @@ test('navigation runtime creates labelled live search and filters only More-shee
   assert.match(runtime, /aria-live', 'polite'/);
   assert.match(runtime, /groupsHost\.querySelectorAll\('\.calloria-mobile-nav-item\[data-view\]'\)/);
   assert.match(runtime, /group\.hidden = !group\.querySelector/);
-  assert.match(runtime, /element\.closest\('\[hidden\]'\)/);
+  assert.match(runtime, /getDialogFocusableElements\(sheet\)/);
+  assert.match(runtime, /shouldContainDialogFocus\(sheet, event\.target\)/);
 });
 
 test('release page keeps all 17 route identifiers and advances the visible release label', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const matches = [...html.matchAll(/data-view="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(matches).size, 17);
-  assert.match(html, /CALLORIA · RELEASE v8\.18\.7/);
+  assert.match(html, /CALLORIA · RELEASE v8\.18\.8/);
   assert.doesNotMatch(html, /CALLORIA · RELEASE v8\.18\.3/);
 });
 

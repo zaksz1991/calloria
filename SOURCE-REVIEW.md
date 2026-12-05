@@ -1,28 +1,26 @@
-# Source Review — CALLORIA v8.18.7
+# Source Review — CALLORIA v8.18.8
 
-## Baseline
+## Reviewed baseline
 
-The v8.18.6 cumulative overlay was inspected, including its root `index.html`, mobile navigation runtime, modal DOM construction, focus trap, navigation inventory / search helpers, accessibility layer, stylesheets and regression tests.
+Reviewed the cumulative v8.18.7 overlay: mobile navigation runtime, mobile More dialog markup and focus trap, modal background isolation helper, mobile navigation inventory/search helpers, stylesheet references, release marker and all package regression tests.
 
-The mobile More sheet had `role="dialog"`, `aria-modal="true"`, Escape-to-close, focus restoration and a Tab focus trap. However, the background `.app-shell.calloria-shell`, mobile dock, skip link and toast host were not made inert or hidden from assistive technology for the dialog's lifetime. A visual backdrop alone does not provide that interaction isolation.
+## Confirmed gap
 
-## Change made
+The existing runtime trapped sequential Tab navigation but had no document-level `focusin` containment guard. Programmatic focus or other browser/application focus changes could therefore move focus to a background element while the mobile dialog remained open. The Tab list also used a narrower inline selector and did not account for `inert` ancestors or computed CSS visibility.
 
-- Added `js/calloria-mobile-modal-isolation-core-v8187.mjs`.
-- The helper snapshots each target's existing `inert` and `aria-hidden` state, applies background isolation, and returns an idempotent restoration function.
-- Updated `js/calloria-mobile-navigation-v8176.js` to isolate the actual existing application shell, injected skip link, dock and toast host when opening the More sheet.
-- The close path restores the exact captured state before focusing the previously active control.
-- Added `calloria-mobile-modal-isolation-v8187.css` to lock background document scrolling and constrain touch overscroll to the sheet.
-- Updated `index.html` to load the stylesheet and show release v8.18.7.
-- Added 11 focused unit / integration-contract assertions and updated cumulative release-marker tests.
+## Change
 
-## Compatibility / safety
+- Added one framework-free helper module for focus containment, eligibility and fallback resolution.
+- Added a guarded document-level `focusin` listener to the existing mobile navigation runtime.
+- Used a recursion flag while redirecting focus.
+- Reused the same visibility / eligibility rules for the Tab key loop.
+- Preserved the pre-existing modal isolation and close/restore lifecycle.
+- Updated the release marker and adjusted cumulative assertions to target the new marker and helper.
 
-- The dialog sheet itself is not made inert.
-- The five-item dock is isolated only while the modal is open; it is restored on every normal close path, including Escape, backdrop click, route selection and suppression during immersive / assessment states.
-- Previous application `inert` and `aria-hidden` values are not overwritten permanently.
-- No business data, scoring, recruitment state, customer records, permissions, API calls, Supabase settings or operational engines are changed.
+## Validation performed
 
-## Limits
+The cumulative package test suite passed: 121/121. Static syntax checks passed for 27 JS/MJS files. All 24 relative imports resolved. Seven top-level CSS files had balanced braces. The HTML contained 35 IDs with no duplicates.
 
-The package is an overlay based on the previous overlay chain, not a complete source snapshot. The full Vite project, browser runtime and device environment are not present in this workspace. The package tests are not a substitute for a full app build or real assistive-technology validation.
+## Limitations
+
+No complete production repository, full Vite configuration or browser harness is included in this overlay. No full application build, real browser focus simulation, assistive-technology audit, physical-device testing or deployment was performed. Focus behaviour is covered by pure-helper and source integration tests; actual runtime acceptance remains required in the deployed app.

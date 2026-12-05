@@ -1,45 +1,20 @@
-CHANGELOG-v8.18.4.md
-CHANGELOG-v8.18.5.md
-CHANGELOG-v8.18.6.md
-CHANGELOG-v8.18.7.md
-INSTALL-GITHUB-v8.18.6.md
-INSTALL-GITHUB-v8.18.7.md
-README.md
-SOURCE-REVIEW.md
-TEST-RESULTS-v8.18.6.txt
-TEST-RESULTS-v8.18.7.txt
-VERIFICATION-v8.18.6.md
-VERIFICATION-v8.18.7.md
-calloria-accessibility-v8178.css
-calloria-assessment-mobile-v8177.css
-calloria-mobile-modal-isolation-v8187.css
-calloria-mobile-nav-search-v8184.css
-calloria-mobile-navigation-v8176.css
-calloria-navigation-resilience-v8185.css
-calloria-navigation-search-state-v8186.css
-index.html
-js/calloria-accessibility-core-v8178.mjs
-js/calloria-accessibility-v8178.js
-js/calloria-assessment-focus-core-v8183.mjs
-js/calloria-assessment-focus-v8183.js
-js/calloria-assessment-interaction-core-v8182.mjs
-js/calloria-assessment-interaction-v8182.js
-js/calloria-assessment-mobile-core-v8177.mjs
-js/calloria-assessment-mobile-v8177.js
-js/calloria-assessment-viewport-v8181.js
-js/calloria-mobile-modal-isolation-core-v8187.mjs
-js/calloria-mobile-navigation-core-v8176.mjs
-js/calloria-mobile-navigation-search-core-v8184.mjs
-js/calloria-mobile-navigation-v8176.js
-js/calloria-navigation-inventory-core-v8185.mjs
-js/calloria-navigation-search-state-core-v8186.mjs
-tests/calloria-accessibility-v8178.test.mjs
-tests/calloria-assessment-focus-v8183.test.mjs
-tests/calloria-assessment-interaction-v8182.test.mjs
-tests/calloria-assessment-mobile-v8177.test.mjs
-tests/calloria-assessment-viewport-v8181.test.mjs
-tests/calloria-mobile-modal-isolation-v8187.test.mjs
-tests/calloria-mobile-navigation-search-v8184.test.mjs
-tests/calloria-mobile-navigation-v8176.test.mjs
-tests/calloria-navigation-resilience-v8185.test.mjs
-tests/calloria-navigation-search-state-v8186.test.mjs
+CALLORIA v8.18.8 — Mobile Modal Focus Containment
+
+Added:
+- js/calloria-mobile-modal-focus-core-v8188.mjs
+- tests/calloria-mobile-modal-focus-v8188.test.mjs
+- CHANGELOG-v8.18.8.md
+- README.md
+- INSTALL-GITHUB-v8.18.8.md
+- VERIFICATION-v8.18.8.md
+- TEST-RESULTS-v8.18.8.txt
+- PACKAGE-MANIFEST.txt
+
+Replaced:
+- index.html
+- js/calloria-mobile-navigation-v8176.js
+- Tests updated to assert the v8.18.8 release marker and shared focus utility.
+
+Cumulative files from prior v8.18.4–v8.18.7 overlays are retained. See the prior changelog and source review files in this package for the scope of those earlier changes.
+
+Not included: the full CALLORIA application, complete original assets, server-side services, .env files, Git metadata, Supabase credentials, Vercel configuration.

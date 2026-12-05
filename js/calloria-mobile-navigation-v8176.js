@@ -12,6 +12,11 @@ import {
 } from './calloria-navigation-inventory-core-v8185.mjs';
 import { buildNavigationEmptyState, shouldRestoreNavigationSearchFocus } from './calloria-navigation-search-state-core-v8186.mjs';
 import { isolateModalBackground } from './calloria-mobile-modal-isolation-core-v8187.mjs';
+import {
+  getDialogFocusableElements,
+  resolveDialogFocusTarget,
+  shouldContainDialogFocus
+} from './calloria-mobile-modal-focus-core-v8188.mjs';
 import { createMobileNavigationPlan } from './calloria-mobile-navigation-core-v8176.mjs';
 
 const sidebar = document.querySelector('.sidebar');
@@ -294,6 +299,29 @@ if (!sidebar) {
     });
   }
 
+  let lastDialogFocus = closeButton;
+  let redirectingDialogFocus = false;
+
+  sheet.addEventListener('focusin', (event) => {
+    if (event.target instanceof HTMLElement && sheet.contains(event.target)) {
+      lastDialogFocus = event.target;
+    }
+  });
+
+  // aria-modal and a Tab key handler do not stop scripts or browser UI from
+  // moving focus to a background control. Re-contain that focus immediately.
+  document.addEventListener('focusin', (event) => {
+    if (backdrop.hidden || redirectingDialogFocus || !shouldContainDialogFocus(sheet, event.target)) return;
+    event.stopPropagation();
+    const target = resolveDialogFocusTarget(sheet, lastDialogFocus) || closeButton;
+    redirectingDialogFocus = true;
+    try {
+      target.focus({ preventScroll: true });
+    } finally {
+      redirectingDialogFocus = false;
+    }
+  }, true);
+
   function openMore() {
     if (!backdrop.hidden) return;
     focusBeforeOpen = document.activeElement;
@@ -310,6 +338,7 @@ if (!sidebar) {
     backdrop.hidden = false;
     document.body.classList.add('calloria-mobile-more-open');
     moreButton.setAttribute('aria-expanded', 'true');
+    lastDialogFocus = closeButton;
     closeButton.focus({ preventScroll: true });
   }
 
@@ -328,6 +357,7 @@ if (!sidebar) {
         : moreButton;
       target.focus({ preventScroll: true });
     }
+    lastDialogFocus = closeButton;
   }
 
   let focusBeforeOpen = null;
@@ -388,8 +418,7 @@ if (!sidebar) {
       return;
     }
     if (event.key !== 'Tab') return;
-    const focusable = [...sheet.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), [tabindex]:not([tabindex="-1"])')]
-      .filter((element) => !element.hidden && !element.closest('[hidden]') && element.getAttribute('aria-hidden') !== 'true');
+    const focusable = getDialogFocusableElements(sheet);
     if (!focusable.length) {
       event.preventDefault();
       sheet.focus();
