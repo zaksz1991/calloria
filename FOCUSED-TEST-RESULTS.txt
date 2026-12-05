@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: index no longer contains the raw public-path ledger module reference
+ok 1 - index no longer contains the raw public-path ledger module reference
+  ---
+  duration_ms: 1.654194
+  type: 'test'
+  ...
+# Subtest: ledger source and engine are present at the relative import target
+ok 2 - ledger source and engine are present at the relative import target
+  ---
+  duration_ms: 0.301072
+  type: 'test'
+  ...
+# Subtest: main transform makes the ledger a dependency of the actual Vite main entry
+ok 3 - main transform makes the ledger a dependency of the actual Vite main entry
+  ---
+  duration_ms: 0.366014
+  type: 'test'
+  ...
+# Subtest: Vite bridge statically imports the ledger UI before main application code
+ok 4 - Vite bridge statically imports the ledger UI before main application code
+  ---
+  duration_ms: 0.978022
+  type: 'test'
+  ...
+# Subtest: Vite bridge adds outbound, digital and shift-close evidence events exactly once
+ok 5 - Vite bridge adds outbound, digital and shift-close evidence events exactly once
+  ---
+  duration_ms: 0.308043
+  type: 'test'
+  ...
+# Subtest: Vite bridge is idempotent and fails closed if a source anchor changes
+ok 6 - Vite bridge is idempotent and fails closed if a source anchor changes
+  ---
+  duration_ms: 0.732987
+  type: 'test'
+  ...
+# Subtest: HTML transform never adds a standalone raw ledger asset reference
+ok 7 - HTML transform never adds a standalone raw ledger asset reference
+  ---
+  duration_ms: 0.162798
+  type: 'test'
+  ...
+# Subtest: the Vite configuration registers the ledger after portability and before the integration gate
+ok 8 - the Vite configuration registers the ledger after portability and before the integration gate
+  ---
+  duration_ms: 0.366971
+  type: 'test'
+  ...
+# Subtest: shift evidence ledger records connected voice and inbound case outcomes once
+ok 9 - shift evidence ledger records connected voice and inbound case outcomes once
+  ---
+  duration_ms: 3.270592
+  type: 'test'
+  ...
+# Subtest: outbound attempts distinguish answered conversations from no-answer outcomes
+ok 10 - outbound attempts distinguish answered conversations from no-answer outcomes
+  ---
+  duration_ms: 0.439185
+  type: 'test'
+  ...
+# Subtest: digital email, live chat and social outcomes are separated from voice
+ok 11 - digital email, live chat and social outcomes are separated from voice
+  ---
+  duration_ms: 0.491428
+  type: 'test'
+  ...
+# Subtest: shift closure records adherence and prevents later interaction events
+ok 12 - shift closure records adherence and prevents later interaction events
+  ---
+  duration_ms: 0.329574
+  type: 'test'
+  ...
+# Subtest: export contains operational evidence but no raw contact, customer or case identifiers
+ok 13 - export contains operational evidence but no raw contact, customer or case identifiers
+  ---
+  duration_ms: 0.672107
+  type: 'test'
+  ...
+# Subtest: normalization rejects unknown versions and malformed ledgers
+ok 14 - normalization rejects unknown versions and malformed ledgers
+  ---
+  duration_ms: 0.118208
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176.826967

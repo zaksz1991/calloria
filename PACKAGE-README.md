@@ -1,5 +1,9 @@
-# FLOORSHIFT 3D v8.13.1 — targeted build hotfix
+# FLOORSHIFT 3D v8.13.2 — package contents
 
-This archive contains one full root-file replacement (`index.html`), one new regression test, and three release documents. It is a deliberately narrow overlay for repository baseline `659c498`, not a full app source archive.
+This is a targeted source overlay for the existing `zaksz1991/calloria` repository, not a full source snapshot.
 
-The existing v8.13 ledger module, engine, stylesheet, plugin and all application assets remain in the repository and are not duplicated here.
+Replace: `index.html`, `build/calloria-shift-performance-ledger-v813.mjs`, `tests/shift-performance-ledger-plugin-v813.test.mjs`.
+
+Add: `tests/shift-performance-ledger-entry-v8132.test.mjs`.
+
+Preserve every unlisted file and the existing `.git`, assets, configuration, Supabase files and Vercel settings.

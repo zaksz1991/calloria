@@ -11,24 +11,33 @@ const fixture = [
   pluginTest.SHIFT_END_ANCHOR
 ].join('\n');
 
-test('Vite bridge adds outbound, digital and shift-close evidence events exactly once', () => {
-  const transformed = pluginTest.transformMain({ error(message) { throw new Error(message); } }, fixture).code;
+function runTransform(source = fixture) {
+  return pluginTest.transformMain({ error(message) { throw new Error(message); } }, source);
+}
+
+test('Vite bridge statically imports the ledger UI before main application code', () => {
+  const transformed = runTransform().code;
   assert.match(transformed, new RegExp(pluginTest.MAIN_MARKER));
+  assert.equal(transformed.split(pluginTest.LEDGER_IMPORT).length - 1, 1);
+  assert.ok(transformed.indexOf(pluginTest.LEDGER_IMPORT) < transformed.indexOf(pluginTest.OUTBOUND_CASE_ANCHOR));
+});
+
+test('Vite bridge adds outbound, digital and shift-close evidence events exactly once', () => {
+  const transformed = runTransform().code;
   assert.equal((transformed.match(/calloria:game-outbound-case-saved/g) || []).length, 1);
   assert.equal((transformed.match(/calloria:game-digital-case-saved/g) || []).length, 1);
   assert.equal((transformed.match(/calloria:game-shift-ended/g) || []).length, 1);
 });
 
 test('Vite bridge is idempotent and fails closed if a source anchor changes', () => {
-  assert.equal(pluginTest.transformMain({ error(message) { throw new Error(message); } }, `/* ${pluginTest.MAIN_MARKER} */\n${fixture}`), null);
-  assert.throws(() => pluginTest.transformMain({ error(message) { throw new Error(message); } }, fixture.replace(pluginTest.SHIFT_END_ANCHOR, '')), /expected exactly one shift close event anchor/);
+  const transformed = runTransform().code;
+  assert.equal(runTransform(transformed), null);
+  assert.throws(() => runTransform(fixture.replace(pluginTest.SHIFT_END_ANCHOR, '')), /expected exactly one shift close event anchor/);
 });
 
-test('only the main index receives the local shift evidence module', () => {
+test('HTML transform never adds a standalone raw ledger asset reference', () => {
   const html = '<html><head></head><body><main></main></body></html>';
-  const main = pluginTest.transformIndexHtml(html, { path: '/index.html' });
-  assert.match(main, /shift-performance-ledger-v813\.mjs/);
-  assert.equal(pluginTest.transformIndexHtml(main, { path: '/index.html' }), main);
+  assert.equal(pluginTest.transformIndexHtml(html, { path: '/index.html' }), html);
   assert.equal(pluginTest.transformIndexHtml(html, { path: '/agent-desk.html' }), html);
 });
 
