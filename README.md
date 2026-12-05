@@ -1,9 +1,18 @@
-# FLOORSHIFT 3D / CALLORIA v8.15.3
+# FLOORSHIFT 3D / CALLORIA v8.15.4 — Knowledge Operations Mobile
 
-A targeted correction for the Case Desk / Customer 360 v8.15.2 Vite integration gate.
+A cumulative targeted overlay for the `knowledge-operations.html` staff workspace.
 
-**Required production change:** replace `build/calloria-case-crm-mobile-v8152.mjs` only. The plugin is already registered in the `vite.config.js` shown by the supplied Vercel log; do not replace that config for this correction.
+## Scope
+- Responsive staff navigation with a mobile menu button, Escape handling and focus restoration.
+- Mobile list-to-editor flow: record library first, selected record editor second, with a persistent return control.
+- Better small-screen layout for article, platform and service fields; source verification controls; review/publication actions; briefing forms and notices.
+- Desktop keeps the library and editor side by side and keeps normal staff navigation visible.
+- The v8.15.3 Case Desk build-gate correction is included, together with the v8.15.2 Case/CRM CSS and runtime assets required by the retained Vite registration.
 
-The bug was an incorrect validation assumption. `.case-editor` is created inside the Case Desk workbench when a case is selected; it is not part of the initial HTML. The corrected gate validates the marker in the workbench source.
+## No business-logic changes
+This package does not change Supabase, Edge Functions, authentication, role checks, draft validation, independent reviewer checks, publishing, retirement, announcement acknowledgement or customer-facing retrieval.
 
-See `BUILD-FAILURE-ANALYSIS-v8.15.3.md`, `INSTALL-GITHUB-v8.15.3.md` and `VERIFICATION-v8.15.3.md`.
+## Installation boundary
+Overlay only. Replace root `vite.config.js` and `build/calloria-case-crm-mobile-v8152.mjs`; add `build/calloria-knowledge-operations-mobile-v8154.mjs`; add/retain the listed public assets. Preserve all other repository files, prior mobile plugin files, `.git`, `public/assets`, GLBs, Supabase assets, environment variables and app source.
+
+See `INSTALL-GITHUB-v8.15.4.md` before applying.

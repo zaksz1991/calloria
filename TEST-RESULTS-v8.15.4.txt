@@ -1,0 +1,26 @@
+FLOORSHIFT 3D / CALLORIA v8.15.4
+
+Node suite:
+  25 tests passed
+  0 failed
+
+Chromium browser fixture suite:
+  103 checks passed
+  0 failed
+  Viewports: 320x740, 360x800, 390x844, 430x932, 844x390, 768x1024, 900x700, 1024x768, 1280x800
+
+CSS parser:
+  0 errors in calloria-knowledge-operations-mobile-v8154.css
+
+Syntax:
+  vite.config.js — passed
+  build/calloria-case-crm-mobile-v8152.mjs — passed
+  build/calloria-knowledge-operations-mobile-v8154.mjs — passed
+  public/calloria-knowledge-operations-mobile-v8154.js — passed
+
+ZIP integrity:
+  verified
+
+Limitations:
+  No full Vite production build, GitHub Actions, Vercel deployment, live authenticated test or physical-device test was performed.
+  Chromium browser checks use a synthetic fixture, not the deployed application.
