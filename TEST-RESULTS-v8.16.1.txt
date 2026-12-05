@@ -1,0 +1,11 @@
+FLOORSHIFT 3D v8.16.1 — TEST RESULTS
+
+Node plugin/integration tests: 14/14 passed.
+Chromium responsive viewport cases: 9/9 passed.
+Browser assertions: 178.
+Viewport set: 320x740, 360x800, 390x844, 430x932, 844x390, 768x1024, 900x900, 1024x768, 1280x800.
+CSS parser errors: 0.
+JavaScript syntax checks: passed.
+ZIP integrity: passed after packaging.
+
+Browser fixture is synthetic and source-shaped. Full repository Vite build, GitHub Actions, Vercel deployment, live Supabase Edge Function requests/status checks, and physical Android/iPhone testing were not performed.

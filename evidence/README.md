@@ -1,1 +1,1 @@
-Screenshots are captured from a synthetic Chromium fixture derived from the inspected Sales Desk HTML structure and workflow selectors. They are not screenshots of the live authenticated production app.
+Screenshots are captured from a synthetic Chromium fixture derived from the inspected Support Router HTML structure and workbench behavior. They are not screenshots of the live production application or Edge Function responses.

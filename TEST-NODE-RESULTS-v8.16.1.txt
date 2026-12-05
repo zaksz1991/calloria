@@ -1,0 +1,95 @@
+TAP version 13
+# [calloria-support-router-mobile-v8161] Guest Support Router and private status workflow validated; request, consent and redaction logic remain authoritative.
+# Subtest: v8.16.1 validates public support intake and private tracking contracts
+ok 1 - v8.16.1 validates public support intake and private tracking contracts
+  ---
+  duration_ms: 3.634217
+  type: 'test'
+  ...
+# Subtest: rejects a missing supportRouter build entry
+ok 2 - rejects a missing supportRouter build entry
+  ---
+  duration_ms: 0.852172
+  type: 'test'
+  ...
+# Subtest: rejects an incorrect supportRouter entry
+ok 3 - rejects an incorrect supportRouter entry
+  ---
+  duration_ms: 0.382343
+  type: 'test'
+  ...
+# Subtest: rejects duplicated or missing prior plugin integration
+ok 4 - rejects duplicated or missing prior plugin integration
+  ---
+  duration_ms: 0.630806
+  type: 'test'
+  ...
+# Subtest: rejects invalid plugin order
+ok 5 - rejects invalid plugin order
+  ---
+  duration_ms: 0.346069
+  type: 'test'
+  ...
+# Subtest: rejects a non-root Vite base
+ok 6 - rejects a non-root Vite base
+  ---
+  duration_ms: 0.268396
+  type: 'test'
+  ...
+# Subtest: rejects a missing public mobile stylesheet
+ok 7 - rejects a missing public mobile stylesheet
+  ---
+  duration_ms: 0.45077
+  type: 'test'
+  ...
+# Subtest: rejects missing consent markup
+ok 8 - rejects missing consent markup
+  ---
+  duration_ms: 2.452733
+  type: 'test'
+  ...
+# Subtest: rejects loss of private request status workbench handler
+ok 9 - rejects loss of private request status workbench handler
+  ---
+  duration_ms: 2.533107
+  type: 'test'
+  ...
+# Subtest: rejects removal of sensitive-data redaction engine
+ok 10 - rejects removal of sensitive-data redaction engine
+  ---
+  duration_ms: 2.349779
+  type: 'test'
+  ...
+# Subtest: injects stylesheet and runtime only into Support Router
+ok 11 - injects stylesheet and runtime only into Support Router
+  ---
+  duration_ms: 0.478341
+  type: 'test'
+  ...
+# Subtest: does not inject mobile assets into unrelated pages
+ok 12 - does not inject mobile assets into unrelated pages
+  ---
+  duration_ms: 3.340716
+  type: 'test'
+  ...
+# Subtest: HTML injection is idempotent
+ok 13 - HTML injection is idempotent
+  ---
+  duration_ms: 0.197984
+  type: 'test'
+  ...
+# Subtest: fixture preserves guest access and privacy language
+ok 14 - fixture preserves guest access and privacy language
+  ---
+  duration_ms: 0.11633
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137.125485

@@ -40,6 +40,7 @@ import { calloriaRoutingControlMobileV8157Plugin } from './build/calloria-routin
 import { calloriaVoicePracticeMobileV8158Plugin } from './build/calloria-voice-practice-mobile-v8158.mjs';
 import { calloriaOmnichannelInboxMobileV8159Plugin } from './build/calloria-omnichannel-inbox-mobile-v8159.mjs';
 import { calloriaSalesDeskMobileV8160Plugin } from './build/calloria-sales-desk-mobile-v8160.mjs';
+import { calloriaSupportRouterMobileV8161Plugin } from './build/calloria-support-router-mobile-v8161.mjs';
 
 export default defineConfig({
   base: '/',
@@ -103,7 +104,9 @@ export default defineConfig({
     // v8.15.9 makes the five transactional messaging inboxes work as mobile list/detail workspaces.
     calloriaOmnichannelInboxMobileV8159Plugin(),
     // v8.16.0 makes sales opportunity creation, pipeline selection and follow-up usable on phones.
-    calloriaSalesDeskMobileV8160Plugin()
+    calloriaSalesDeskMobileV8160Plugin(),
+    // v8.16.1 makes guest support intake, privacy notices and private case tracking usable on phones.
+    calloriaSupportRouterMobileV8161Plugin()
   ],
   build: {
     outDir: 'dist',

@@ -1,17 +1,18 @@
-# FLOORSHIFT 3D v8.16.0 — Sales Desk Mobile
+# FLOORSHIFT 3D v8.16.1 — Support Router Mobile
 
-A cumulative targeted overlay for the Sales Desk (`sales-desk.html`). It provides mobile Pipeline / New Opportunity / Detail views and responsive forms/actions while preserving original application logic.
+Targeted mobile upgrade for the public guest Support Router and private request-status page.
 
 ## Verified in this package
 
-- Node integration checks: 12/12 passed.
-- Chromium responsive viewport cases: 8/8 passed.
+- Node integration checks: 14/14 passed.
+- Chromium responsive viewport cases: 9/9 passed across 9 viewports.
+- Browser assertions: 178.
 - CSS parser errors: 0.
-- Node syntax checks: passed.
-- ZIP integrity: passed after packaging.
+- JavaScript syntax checks: passed.
+- ZIP integrity: passed.
 
-## Important boundary
+## Scope and limitation
 
-Browser tests use a synthetic fixture based on the inspected Sales Desk markup, selectors and workflow contract. They do not authenticate with Supabase or execute the live Edge Function. The full repository build, live deployment and physical mobile devices were not tested.
+This preserves the existing support routing workbench, request validation, privacy redaction, storage consent, and one-time status token. Browser checks use a synthetic fixture based on inspected source and do not execute the live Supabase Edge Function. The full app build, GitHub Actions, Vercel deployment and physical devices were not tested.
 
-See `INSTALL-GITHUB-v8.16.0.md` before applying. This is not a full repository replacement.
+See `INSTALL-GITHUB-v8.16.1.md` before applying. This is not a full repository replacement.

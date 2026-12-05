@@ -1,0 +1,96 @@
+/* CALLORIA / FLOORSHIFT 3D v8.16.1 — Support Router mobile-first layer.
+   Entry-scoped. Original validation, consent, privacy, route creation and status logic are unchanged. */
+.calloria-support-shell,.calloria-support-shell *{min-width:0}
+.calloria-support-shell :is(button,a,input,select,textarea){touch-action:manipulation}
+.calloria-support-shell :is(h1,h2,h3,p,small,strong,span,label,code){overflow-wrap:anywhere}
+.calloria-support-shell [hidden]{display:none!important}
+.calloria-support-menu-toggle,.calloria-support-quick-actions{display:none}
+.calloria-support-shell .platform-card{min-width:0}
+.calloria-support-shell .platform-card:focus-visible,.calloria-support-shell :is(button,a,input,select,textarea):focus-visible{outline:3px solid #8cebdd;outline-offset:2px}
+.calloria-support-shell .tracking-output code{overflow-wrap:anywhere;word-break:break-all;white-space:pre-wrap}
+.calloria-support-shell .tracking-output button{min-height:42px}
+@media(max-width:900px){
+  html:has(.calloria-support-shell){scroll-padding-top:80px}
+  body:has(.calloria-support-shell){overflow-x:hidden}
+  .calloria-support-shell{width:100%;max-width:900px;margin:0 auto;padding:0 12px 28px}
+  .calloria-support-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;min-height:62px}
+  .calloria-support-topbar .brand{min-width:0;gap:9px}
+  .calloria-support-topbar .brand-mark{height:35px;width:35px;flex:0 0 35px;border-radius:10px}
+  .calloria-support-topbar .brand b{font-size:12px;letter-spacing:.1em}
+  .calloria-support-topbar .brand small{font-size:8px;letter-spacing:.1em;line-height:1.35;overflow-wrap:anywhere}
+  .calloria-support-menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:82px;min-height:44px;padding:9px 12px;border:1px solid #35566a;border-radius:10px;background:#10283a;color:#e5f2f8;font:inherit;font-size:12px;font-weight:800}
+  .calloria-support-topbar nav.calloria-support-nav{display:none;grid-column:1/-1;grid-template-columns:minmax(0,1fr);width:100%;gap:7px;margin:0;padding:10px;border:1px solid #274357;border-radius:12px;background:#0a1b28}
+  .calloria-support-topbar nav.calloria-support-nav.is-calloria-support-open{display:grid}
+  .calloria-support-topbar nav.calloria-support-nav a{display:flex;align-items:center;min-height:44px;padding:9px 11px;border:1px solid #29475b;border-radius:9px;background:#102638;color:#d5e7f1;font-size:12px;line-height:1.35}
+  .calloria-support-shell .hero{max-width:unset;margin:0 auto 16px;padding:25px 2px 0;text-align:left}
+  .calloria-support-shell .hero h1{font-size:clamp(29px,8vw,39px);line-height:1.08;letter-spacing:-.035em;margin:9px 0}
+  .calloria-support-shell .hero p{font-size:13px;line-height:1.55;margin:0;max-width:62ch}
+  .calloria-support-shell .eyebrow{font-size:9px;letter-spacing:.13em;line-height:1.4}
+  .calloria-support-shell .trust-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:start;gap:6px;margin:13px 0 0}
+  .calloria-support-shell .trust-row span{display:flex;align-items:center;justify-content:center;min-height:34px;padding:7px 8px;font-size:9px;line-height:1.3;text-align:center;border-radius:9px}
+  .calloria-support-shell .trust-row span:last-child{grid-column:1/-1}
+  .calloria-support-quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0 0}
+  .calloria-support-quick-actions button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:45px;padding:9px 7px;border:1px solid #3b6a78;border-radius:10px;background:#123442;color:#dff8f5;font:inherit;font-size:11px;font-weight:800;text-align:center}
+  .calloria-support-quick-actions button:last-child{background:#10283a;border-color:#35546a;color:#d4e7f3}
+  .calloria-support-shell .content-grid{grid-template-columns:minmax(0,1fr);gap:11px;align-items:stretch}
+  .calloria-support-shell .panel{min-width:0;padding:14px;border-radius:14px}
+  .calloria-support-shell .section-head{align-items:flex-start;gap:8px;margin-bottom:12px}
+  .calloria-support-shell .section-head h2,.calloria-support-shell .side-column h2{font-size:18px;line-height:1.2;margin-top:5px}
+  .calloria-support-shell .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
+  .calloria-support-shell .platform-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:86px;padding:10px;border-radius:11px;text-align:left}
+  .calloria-support-shell .platform-card strong{font-size:12px;line-height:1.35}
+  .calloria-support-shell .platform-card small{font-size:9px;line-height:1.4;margin-top:5px}
+  .calloria-support-shell .form-stack{gap:11px}
+  .calloria-support-shell .form-stack label,.calloria-support-shell .track-form label{gap:6px;font-size:11px;line-height:1.4}
+  .calloria-support-shell :is(input,select,textarea){min-width:0;min-height:45px;padding:10px 11px;font-size:16px;line-height:1.4}
+  .calloria-support-shell textarea{min-height:116px;resize:vertical}
+  .calloria-support-shell .consent{display:grid!important;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:9px!important;font-size:10px!important;line-height:1.55!important}
+  .calloria-support-shell .consent input{width:20px;height:20px;min-height:20px;margin:1px 0 0;accent-color:#54d6be}
+  .calloria-support-shell .button{min-height:44px;padding:11px 12px;font-size:12px}
+  .calloria-support-shell #route-form>.button{min-height:50px;font-size:13px}
+  .calloria-support-shell .status{font-size:11px;line-height:1.5;min-height:18px}
+  .calloria-support-shell .side-column{grid-template-columns:minmax(0,1fr);gap:10px}
+  .calloria-support-shell .side-column p{font-size:11px;line-height:1.55}
+  .calloria-support-shell .self-service .button{margin:7px 0 10px}
+  .calloria-support-shell .selected-help{font-size:11px;line-height:1.55;padding:11px}
+  .calloria-support-shell .safety-panel p{margin:9px 0}
+  .calloria-support-shell .tracking-panel{margin-top:11px;padding:14px}
+  .calloria-support-shell .track-form{grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+  .calloria-support-shell .track-form .button{width:100%;min-height:48px}
+  .calloria-support-shell #track-reference{letter-spacing:.03em;text-transform:uppercase}
+  .calloria-support-shell #track-token{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;letter-spacing:.015em}
+  .calloria-support-shell .track-result{font-size:11px;line-height:1.6}
+  .calloria-support-shell .tracking-output{padding:12px;margin-top:10px;overflow:hidden}
+  .calloria-support-shell .tracking-output p{font-size:11px;line-height:1.55}
+  .calloria-support-shell .tracking-output code{display:block;max-width:100%;margin:8px 0;padding:9px;border:1px solid #315767;border-radius:8px;background:#071a25;font-size:11px;line-height:1.5}
+  .calloria-support-shell .tracking-output button{width:100%;min-height:44px}
+  .calloria-support-footer{display:flex;flex-direction:column;gap:8px;padding:17px 13px;font-size:10px;line-height:1.5}
+}
+@media(max-width:360px){
+  .calloria-support-shell{padding-left:9px;padding-right:9px}
+  .calloria-support-shell .panel{padding:12px}
+  .calloria-support-shell .hero{padding-top:21px}
+  .calloria-support-shell .hero h1{font-size:29px}
+  .calloria-support-shell .platform-grid{gap:7px}
+  .calloria-support-shell .platform-card{min-height:82px;padding:9px}
+  .calloria-support-shell .platform-card strong{font-size:11px}
+  .calloria-support-shell .trust-row span{font-size:8px;padding:6px}
+  .calloria-support-quick-actions button{font-size:10px}
+}
+@media(min-width:561px) and (max-width:900px){
+  .calloria-support-shell .side-column{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .calloria-support-shell .tracking-panel .track-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calloria-support-shell .tracking-panel .track-form .button{grid-column:1/-1}
+}
+@media(max-width:900px) and (orientation:landscape) and (max-height:520px){
+  .calloria-support-shell .hero{padding-top:16px}
+  .calloria-support-shell .hero h1{font-size:28px}
+  .calloria-support-shell .trust-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .calloria-support-shell .trust-row span:last-child{grid-column:auto}
+  .calloria-support-shell .platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:901px){
+  .calloria-support-menu-toggle,.calloria-support-quick-actions{display:none!important}
+  .calloria-support-topbar nav.calloria-support-nav{display:flex!important}
+}
+@media(prefers-reduced-motion:reduce){.calloria-support-shell *{scroll-behavior:auto!important;transition:none!important}}
