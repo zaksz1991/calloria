@@ -1,0 +1,34 @@
+FLOORSHIFT 3D / CALLORIA v8.15.1 TEST RESULTS
+
+Node command:
+  node --test tests/agent-desk-mobile-v8151.test.mjs
+
+Result:
+  9 tests passed
+  0 tests failed
+
+Browser fixture command:
+  python tests/run-browser-smoke.py
+
+Result:
+  166 checks passed
+  0 checks failed
+  8 viewports/orientations
+
+Viewport matrix:
+  320x740
+  360x800
+  390x844
+  430x932
+  844x390 (landscape)
+  768x1024 (tablet)
+  1024x768 (compact desktop)
+  1280x800 (desktop)
+
+Additional checks:
+  CSS parser: 0 errors
+  JavaScript syntax: all package JS/MJS checks passed
+  ZIP integrity: passed
+
+Fixture-only limitation:
+  The browser fixture simulates the live Agent Desk HTML structure. It is not the live Vercel page and does not execute the production Supabase/server workflow.

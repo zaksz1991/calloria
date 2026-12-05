@@ -1,0 +1,220 @@
+/* ======================================================================
+   CALLORIA / FLOORSHIFT 3D v8.15.1
+   Agent Desk: compact navigation and mobile manual-work-item composer.
+   Loaded only by agent-desk.html; business logic and desktop workbench stay intact.
+   ====================================================================== */
+
+.desk-shell .calloria-agent-nav-toggle[hidden] { display: none !important; }
+.desk-shell .topnav[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+  .desk-shell .topbar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 64px;
+    height: auto;
+    padding: 9px 0;
+  }
+
+  .desk-shell .brand { flex: 1 1 auto; min-width: 0; }
+  .desk-shell .brand > span:last-child { min-width: 0; }
+  .desk-shell .brand b { font-size: 13px; }
+  .desk-shell .brand small { font-size: 8px; white-space: nowrap; }
+
+  .desk-shell .calloria-agent-nav-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    min-height: 44px;
+    padding: 9px 13px;
+    border-color: var(--line);
+    background: #122334;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .desk-shell .topnav {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    left: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 7px;
+    max-height: min(72dvh, 560px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #0d1d2b;
+    box-shadow: 0 18px 42px #000b;
+  }
+
+  .desk-shell .topnav:not([hidden]) { display: grid; }
+  .desk-shell .topnav a,
+  .desk-shell .topnav button {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 11px;
+    border: 1px solid #263c50;
+    border-radius: 9px;
+    background: #122334;
+    color: #d8e5ef;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .desk-shell .topnav a:hover,
+  .desk-shell .topnav a:focus-visible { border-color: var(--cyan); color: var(--cyan); }
+  .desk-shell .topnav #sign-out:not([hidden]) { width: 100%; justify-content: center; }
+
+  /* Native dialog remains a dialog: only its mobile geometry and scrolling change. */
+  body > .modal[open] {
+    width: min(560px, calc(100vw - 14px));
+    max-width: none;
+    height: min(92dvh, 780px);
+    max-height: calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: auto;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .modal-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  .modal-form > * { flex-shrink: 0; }
+
+  .modal-form > .panel-head {
+    position: sticky;
+    top: calc(-12px - env(safe-area-inset-top));
+    z-index: 3;
+    flex: 0 0 auto;
+    margin: calc(-12px - env(safe-area-inset-top)) -14px 0;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+    border-bottom: 1px solid var(--line);
+    background: #0d1d2b;
+  }
+  .modal-form > .panel-head h2 { font-size: 18px; line-height: 1.3; }
+  .modal-form .icon-button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 25px;
+  }
+
+  .modal-form label {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .modal-form input,
+  .modal-form select,
+  .modal-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .modal-form textarea { min-height: 112px; resize: vertical; }
+  .modal-form .two-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .modal-form .modal-warning { flex: 0 0 auto; font-size: 11px; line-height: 1.55; }
+  .modal-form > .status { flex: 0 0 auto; overflow-wrap: anywhere; }
+  .modal-form > button[type="submit"] { display: none; }
+  body > .modal[open] { display: flex; flex-direction: column; }
+  .modal-form { height: auto; flex: 1 1 auto; }
+  .calloria-mobile-composer-footer {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 9px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: #0d1d2b;
+  }
+  .calloria-mobile-composer-footer > .status { min-height: 14px; overflow-wrap: anywhere; }
+  .calloria-mobile-composer-footer > button[type="submit"] { width: 100%; min-height: 54px; box-shadow: 0 6px 22px #0008; }
+}
+
+@media (max-width: 430px) {
+  .desk-shell .topnav { grid-template-columns: minmax(0, 1fr); }
+  .desk-shell .topnav a,
+  .desk-shell .topnav button { font-size: 13px; }
+}
+
+@media (max-width: 380px) {
+  .desk-shell .topbar { gap: 7px; }
+  .desk-shell .brand-mark { width: 34px; height: 34px; }
+  .desk-shell .brand small { letter-spacing: .05em; }
+  .desk-shell .calloria-agent-nav-toggle { min-width: 68px; padding-inline: 10px; }
+  body > .modal[open] { width: calc(100vw - 8px); height: calc(100dvh - 8px); border-radius: 12px; }
+  .modal-form { padding-inline: 11px; }
+  .modal-form > .panel-head { margin-inline: -11px; padding-inline: 11px; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .desk-shell .topnav { max-height: 66dvh; }
+  body > .modal[open] { height: calc(100dvh - 10px); }
+}
+
+@media (min-width: 901px) {
+  .desk-shell .calloria-agent-nav-toggle { display: none !important; }
+  .desk-shell .topnav { position: static; display: flex; max-height: none; overflow: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-shell .topnav,
+  .modal-form { scroll-behavior: auto; }
+}
+
+/* The restricted operations nav has many destinations. Let it wrap cleanly
+   on smaller desktop windows rather than pushing the viewport sideways. */
+@media (min-width: 901px) and (max-width: 1440px) {
+  .desk-shell .topbar {
+    height: auto;
+    min-height: 76px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .desk-shell .brand { flex: 0 0 auto; }
+  .desk-shell .topnav {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: calc(100% - 190px);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px 10px;
+  }
+  .desk-shell .topnav a { min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+}

@@ -1,0 +1,841 @@
+{
+  "version": "8.15.1",
+  "suite": "agent desk mobile navigation and composer",
+  "viewport_count": 8,
+  "checks": 166,
+  "passed": 166,
+  "failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "viewport": "phone-320",
+      "check": "document has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "mobile menu button is visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "navigation begins collapsed",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "navigation opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "expanded state is announced",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "navigation has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "opening navigation moves focus into menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "Escape closes navigation",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "Escape returns focus to menu button",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "activating a navigation link closes menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "page remains free of horizontal overflow after menu use",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "manual interaction dialog opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "dialog stays within viewport and safe-area bounds",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "composer uses a single-column scroll layout",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "long composer content scrolls inside the dialog",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "paired fields stack on mobile",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "input controls meet mobile touch and zoom sizing",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "mobile composer has a separate fixed action area",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "reparented submit button remains bound to the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "create action is visible before form scrolling",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "form content ends above the action area without overlap",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "create action stays stationary while form content scrolls",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "create action remains reachable at the bottom of a long form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "composer has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "reparented create action still submits the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "runtime produces no browser errors",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "document has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile menu button is visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "navigation begins collapsed",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "navigation opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "expanded state is announced",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "navigation has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "opening navigation moves focus into menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "Escape closes navigation",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "Escape returns focus to menu button",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "activating a navigation link closes menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "page remains free of horizontal overflow after menu use",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "manual interaction dialog opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "dialog stays within viewport and safe-area bounds",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "composer uses a single-column scroll layout",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "long composer content scrolls inside the dialog",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "paired fields stack on mobile",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "input controls meet mobile touch and zoom sizing",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile composer has a separate fixed action area",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "reparented submit button remains bound to the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "create action is visible before form scrolling",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "form content ends above the action area without overlap",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "create action stays stationary while form content scrolls",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "create action remains reachable at the bottom of a long form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "composer has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "reparented create action still submits the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "runtime produces no browser errors",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "document has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile menu button is visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "navigation begins collapsed",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "navigation opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "expanded state is announced",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "navigation has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "opening navigation moves focus into menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "Escape closes navigation",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "Escape returns focus to menu button",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "activating a navigation link closes menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "page remains free of horizontal overflow after menu use",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "manual interaction dialog opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "dialog stays within viewport and safe-area bounds",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "composer uses a single-column scroll layout",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "long composer content scrolls inside the dialog",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "paired fields stack on mobile",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "input controls meet mobile touch and zoom sizing",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile composer has a separate fixed action area",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "reparented submit button remains bound to the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "create action is visible before form scrolling",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "form content ends above the action area without overlap",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "create action stays stationary while form content scrolls",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "create action remains reachable at the bottom of a long form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "composer has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "reparented create action still submits the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "runtime produces no browser errors",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "document has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile menu button is visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "navigation begins collapsed",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "navigation opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "expanded state is announced",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "navigation has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "opening navigation moves focus into menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "Escape closes navigation",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "Escape returns focus to menu button",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "activating a navigation link closes menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "page remains free of horizontal overflow after menu use",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "manual interaction dialog opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "dialog stays within viewport and safe-area bounds",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "composer uses a single-column scroll layout",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "long composer content scrolls inside the dialog",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "paired fields stack on mobile",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "input controls meet mobile touch and zoom sizing",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile composer has a separate fixed action area",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "reparented submit button remains bound to the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "create action is visible before form scrolling",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "form content ends above the action area without overlap",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "create action stays stationary while form content scrolls",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "create action remains reachable at the bottom of a long form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "composer has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "reparented create action still submits the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "runtime produces no browser errors",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "document has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "mobile menu button is visible",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "navigation begins collapsed",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "navigation opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "expanded state is announced",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "navigation has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "opening navigation moves focus into menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "Escape closes navigation",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "Escape returns focus to menu button",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "activating a navigation link closes menu",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "page remains free of horizontal overflow after menu use",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "manual interaction dialog opens",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "dialog stays within viewport and safe-area bounds",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "composer uses a single-column scroll layout",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "long composer content scrolls inside the dialog",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "paired fields stack on mobile",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "input controls meet mobile touch and zoom sizing",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "mobile composer has a separate fixed action area",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "reparented submit button remains bound to the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "create action is visible before form scrolling",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "form content ends above the action area without overlap",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "create action stays stationary while form content scrolls",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "create action remains reachable at the bottom of a long form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "composer has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "reparented create action still submits the original form",
+      "passed": true
+    },
+    {
+      "viewport": "phone-landscape",
+      "check": "runtime produces no browser errors",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "document has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "mobile menu button is visible",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "navigation begins collapsed",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "navigation opens",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "expanded state is announced",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "navigation has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "opening navigation moves focus into menu",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "Escape closes navigation",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "Escape returns focus to menu button",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "activating a navigation link closes menu",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "page remains free of horizontal overflow after menu use",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "manual interaction dialog opens",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "dialog stays within viewport and safe-area bounds",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "composer uses a single-column scroll layout",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "long composer content scrolls inside the dialog",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "paired fields stack on mobile",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "input controls meet mobile touch and zoom sizing",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "mobile composer has a separate fixed action area",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "reparented submit button remains bound to the original form",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "create action is visible before form scrolling",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "form content ends above the action area without overlap",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "create action stays stationary while form content scrolls",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "create action remains reachable at the bottom of a long form",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "composer has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "reparented create action still submits the original form",
+      "passed": true
+    },
+    {
+      "viewport": "tablet",
+      "check": "runtime produces no browser errors",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop",
+      "check": "document has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop",
+      "check": "desktop menu toggle is hidden",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop",
+      "check": "desktop navigation remains visible",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop",
+      "check": "desktop navigation retains horizontal desktop layout",
+      "passed": true
+    },
+    {
+      "viewport": "compact-desktop",
+      "check": "runtime produces no browser errors",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "check": "document has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "check": "desktop menu toggle is hidden",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "check": "desktop navigation remains visible",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "check": "desktop navigation retains horizontal desktop layout",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "check": "runtime produces no browser errors",
+      "passed": true
+    }
+  ]
+}

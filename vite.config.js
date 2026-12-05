@@ -31,6 +31,7 @@ import { calloriaShiftPerformanceLedgerPluginV813 } from './build/calloria-shift
 import { calloriaMobileFirstRebuildPluginV814 } from './build/calloria-mobile-first-rebuild-v814.mjs';
 import { calloriaAssessmentMobileV8144Plugin } from './build/calloria-assessment-mobile-v8144.mjs';
 import { calloriaAgentDeskMobileV8150Plugin } from './build/calloria-agent-desk-mobile-v8150.mjs';
+import { calloriaAgentDeskMobileV8151Plugin } from './build/calloria-agent-desk-mobile-v8151.mjs';
 
 export default defineConfig({
   base: '/',
@@ -71,12 +72,14 @@ export default defineConfig({
     calloriaShiftPerformanceLedgerPluginV813(),
     // Fail configuration/build when a required suite plugin or application entry is missing.
     calloriaProductionIntegrationGatePluginV8(),
-    // v8.14 must be registered: it applies the shared mobile CSS/runtime to every HTML entry.
+    // v8.14 shared responsive layer for every HTML entry.
     calloriaMobileFirstRebuildPluginV814(),
-    // v8.14.4 applies a focused mobile layout to recruitment assessment and offer stages.
+    // v8.14.4 focused recruitment assessment and offer mobile layout.
     calloriaAssessmentMobileV8144Plugin(),
-    // v8.15 gives the employed-agent workbench a task-focused mobile workflow.
-    calloriaAgentDeskMobileV8150Plugin()
+    // v8.15.0 employed-agent workbench and queue-selection mobile flow.
+    calloriaAgentDeskMobileV8150Plugin(),
+    // v8.15.1 accessible Agent Desk nav and full-height manual-interaction composer.
+    calloriaAgentDeskMobileV8151Plugin()
   ],
   build: {
     outDir: 'dist',

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CALLORIA Agent Desk v8.15.1 Fixture</title>
+  <link rel="stylesheet" href="/tests/fixtures/agent-desk-v8151-base.css">
+  <link rel="stylesheet" href="/public/calloria-agent-desk-mobile-v8151.css">
+</head>
+<body>
+<div class="desk-shell">
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">C</span><span><b>CALLORIA</b><small>OMNICHANNEL OPERATIONS</small></span></a>
+    <nav class="topnav">
+      <a href="#command">Command Centre</a><a href="#knowledge">Knowledge</a><a href="#voice">Voice Operations</a>
+      <a href="#practice">Voice Practice</a><a href="#whatsapp">WhatsApp Inbox</a><a href="#sms">SMS Inbox</a>
+      <a href="#email">Email Inbox</a><a href="#chat">Live Chat Inbox</a><a href="#routing">Routing Control</a>
+      <a href="#sales">Sales Desk</a><a href="#workforce">Workforce</a><a href="#cases">Case Desk</a>
+      <a href="#customer">Customer 360</a><a href="#performance">Performance &amp; Career</a>
+      <a href="#care">Customer Care</a><a href="#simulator">Simulator</a>
+      <button id="sign-out" class="button quiet" type="button" hidden>Sign out</button><a href="#social">Social Inbox</a>
+    </nav>
+  </header>
+  <main>
+    <section id="workspace">
+      <div class="workspace-heading"><div><div class="eyebrow">RUFFNECK ENTERTAINMENT · CUSTOMER OPERATIONS</div><h1>Agent Desk</h1><p>Take ownership, handle the interaction, document the outcome and close the work correctly.</p></div><div class="staff-panel"><span>Agent Example</span><small>Agent · permitted departments</small></div></div>
+      <div class="metric-row"><article><span>Waiting</span><strong>12</strong></article><article><span>In progress</span><strong>03</strong></article><article><span>On hold</span><strong>01</strong></article><article><span>Escalated</span><strong>02</strong></article><article><span>Resolved in view</span><strong>08</strong></article></div>
+      <div class="desk-grid">
+        <aside class="queue-panel panel"><div class="panel-head"><div class="eyebrow">WORK DISTRIBUTION</div><h2>Interaction queue</h2></div><div class="queue-filters"><label>Department<select><option>All departments</option></select></label><label>Status<select><option>Open</option></select></label><label>Channel<select><option>All channels</option></select></label></div><div id="queue-list" class="queue-list"><button class="queue-card"><strong>Customer needs account assistance</strong><small>IN-001 · Voice · Customer Care</small></button></div><button id="new-item-button" class="button primary full" type="button">Create logged interaction</button></aside>
+        <section class="interaction-panel panel"><div id="item-content"><div class="item-title-row"><div><div class="eyebrow">WORK-10432</div><h2>Customer needs account assistance</h2><p>Inbound Voice · Opened today</p></div><span class="status-chip">Active</span></div><div class="item-info-grid"><div class="info-cell"><span>Department</span><strong>Customer Care</strong></div><div class="info-cell"><span>Priority</span><strong>Normal</strong></div></div><section class="summary-card"><h3>Interaction summary</h3><p>Customer is requesting help with a service account and needs clear guidance on the next step.</p></section></div></section>
+        <aside class="tools-panel panel"><h2>RuffNeck quick reference</h2><p>Verify current availability, pricing and account status.</p></aside>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="new-item-dialog" class="modal">
+    <form id="new-item-form" class="modal-form">
+      <div class="panel-head"><div><div class="eyebrow">MANUAL WORK ITEM</div><h2>Create logged interaction</h2></div><button class="icon-button" type="button" data-close="new-item-dialog" aria-label="Close">×</button></div>
+      <label>Department<select required><option>General Customer Care</option></select></label>
+      <div class="two-col"><label>Channel<select required><option>Voice</option><option>Email</option><option>Live chat</option></select></label><label>Direction<select><option>Inbound</option><option>Outbound</option></select></label></div>
+      <div class="two-col"><label>Priority<select><option>Normal</option><option>High</option></select></label><label>RuffNeck product<select><option>Not product-specific</option><option>RuffNeck Learn</option></select></label></div>
+      <label>Subject<input required maxlength="140" placeholder="Short description of the customer's request"></label>
+      <label>Non-sensitive summary<textarea required rows="3" placeholder="Describe the issue without personal identifiers or credentials."></textarea></label>
+      <div class="two-col"><label>Customer 360 CRM record ID (optional)<input placeholder="UUID only"></label><label>Existing Case Desk reference (optional)<input placeholder="CC-YYMMDD-XXXXXX"></label></div>
+      <p class="modal-warning">This creates a manual CALLORIA work record. Do not include credentials, payment data or unnecessary sensitive personal narratives. Verify all details before creating the record.</p>
+      <div class="status" id="new-item-status" role="status"></div>
+      <button id="new-submit" class="button primary full" type="submit">Create work item</button>
+    </form>
+  </dialog>
+<script src="/public/calloria-agent-desk-mobile-v8151.js"></script>
+<script>
+  document.querySelector('#new-item-button').addEventListener('click', () => document.querySelector('#new-item-dialog').showModal());
+  document.querySelector('[data-close="new-item-dialog"]').addEventListener('click', () => document.querySelector('#new-item-dialog').close());
+  document.querySelector('#new-item-form').addEventListener('submit', event => {
+    event.preventDefault();
+    document.body.dataset.formSubmitCount = String(Number(document.body.dataset.formSubmitCount || 0) + 1);
+  });
+</script>
+</body>
+</html>

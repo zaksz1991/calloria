@@ -1,31 +1,25 @@
-# CALLORIA v8.2 — Unified Workforce Cloud-History Integration
+# FLOORSHIFT 3D / CALLORIA v8.15.1
 
-## Purpose
+## Agent Desk mobile navigation and interaction composer
 
-v8.2 closes the integration gap between the v8.0.1 production gate and the v8.1 organisation workforce trend-history feature. It does not add another standalone dashboard or another independently registered Vite plugin.
+This is a targeted cumulative overlay for the existing CALLORIA repository. It adds two changes to `agent-desk.html` only:
 
-## What changed
+1. A compact mobile menu with an accessible expanded/collapsed state, keyboard Escape handling, focus return, outside-click closing and link-triggered closing.
+2. A mobile create-interaction dialog whose content scrolls independently from a separate action footer. The submit button remains associated with the original form and continues to use the existing submit handler. The form fields are stacked and sized for touch input.
 
-- Promotes the v8.1 organisation cloud-history plugin into the central `calloriaWorkforceDevelopmentSuitePluginsV8()` registration group.
-- Establishes one deterministic 11-plugin sequence: v7.22 through v7.31, followed by v8.1 cloud trend synchronisation.
-- Extends the production integration gate to require the cloud-history plugin exactly once and after v7.31.
-- Removes the separate v8.1 Vite registration so the same transformer cannot be registered twice.
-- Extends the V8 integration audit and install/build preflight to require the cloud plugin, engine, CSS, SQL migration and regression tests.
-- Retains the v8.0.1 import lexer repair and the existing 20 HTML entries plus the embeddable chat widget.
-- Preserves the v8.1 aggregate-only, explicit organisation sync workflow and its existing security model.
+The v8.15.1 runtime does not call Supabase, perform network requests, modify queue records, or change authentication, permissions, CRM, case references, field validation or work-item state. On desktop, the original navigation and in-form submit button are restored. The navigation also wraps on compact desktop widths to prevent page-wide horizontal overflow.
 
-## Cloud-history behavior retained
+## Package boundary
 
-- Browser-local history remains the default and remains available to guests.
-- Cloud synchronisation is explicit; it does not upload automatically.
-- Cloud operations require an authenticated user in an active CALLORIA organisation with `reports:read` permission.
-- The database RPC reconstructs the snapshot from an allow-list. Employee identifiers, customer information, case references, transcripts and narrative notes are not persisted.
-- Organisation history is limited to 90 aggregate snapshots.
+The package is not a complete repository. It replaces the root `vite.config.js` and adds the two new build/public assets. It assumes the existing repository retains all other source and plugin files, including the v8.15.0 Agent Desk mobile plugin and assets, shared mobile plugins, Vite entries, application JavaScript, CSS, models, Supabase functions, environment settings and `.git` directory.
 
-## Package type
+The included root Vite config is based on the current public `main` branch config inspected on 5 December 2026, with v8.15.1 registered after v8.15.0. Do not replace a newer local config without reconciling its additional changes.
 
-This is a cumulative **source overlay**, not a copy of the entire repository. It includes replacement integration/build files and the complete v8.1 cloud-history feature files. It deliberately does not replace existing 3D world modules, the app's HTML pages, `.git`, `public/assets/`, GLB models, or unrelated application modules.
+## Test evidence
 
-## Verification boundary
+- 9 Node plugin/integration tests passed.
+- 166 Chromium fixture checks passed across 8 viewport sizes/orientations.
+- CSS parsing and JavaScript syntax checks passed.
+- Browser fixture structure follows the current Agent Desk HTML, including the dialog being a sibling of `.desk-shell`, not a descendant.
 
-The packaged regression suite passes. The source overlay does not contain every original repository file or the full `node_modules` tree, so it cannot independently prove the full Vite build, actual browser rendering, live Supabase RLS, cross-device cloud sync or Vercel deployment. Those checks must run against the merged repository and configured Supabase project.
+The browser fixture is synthetic. It is not a live production page or full application build.

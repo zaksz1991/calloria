@@ -1,10 +1,10 @@
-# v8.15.0 evidence
+# v8.15.1 visual test evidence
 
-Screenshots in this folder were captured from the local synthetic Agent Desk fixture using Chromium at the named viewport dimensions:
+All images in this directory were captured from the local synthetic browser fixture. The fixture mirrors the current Agent Desk page structure and loads the v8.15.1 CSS and runtime; it is not a screenshot of the deployed Vercel app.
 
-- `agent-desk-selected_320x740.png` — narrow portrait phone, selected interaction state.
-- `agent-desk-selected_390x844.png` — standard portrait phone, selected interaction state.
-- `agent-desk-selected_844x390.png` — landscape phone, selected interaction state.
-- `agent-desk-selected_1280x800.png` — desktop three-column layout.
+- `phone-320-menu-closed.png` / `phone-320-menu-open.png`: collapsed and expanded mobile navigation.
+- `phone-320-composer-top.png` / `phone-320-composer-scrolled.png`: long manual interaction form before and after internal form scrolling, with a separate action footer.
+- `phone-390-*`, `phone-430-*`, `phone-landscape-*`, `tablet-*`: the same mobile checks at other viewport sizes.
+- `compact-desktop-desktop.png` / `desktop-desktop.png`: compact desktop wrapping and regular desktop workbench layout.
 
-The fixture reproduces current Agent Desk page structure and class names. Its queue items and interaction details are static test content. Images are not screenshots of the production CALLORIA application and do not prove Supabase or server-side actions.
+These images support the 166 local Chromium fixture checks. They do not establish physical-device compatibility or production deployment.
