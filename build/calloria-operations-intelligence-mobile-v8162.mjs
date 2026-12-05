@@ -44,11 +44,16 @@ const WORKBENCH_CONTRACTS=[
   "renderTable('oi-delivery-table'",
   "supabase.auth.signInWithPassword",
   "functions/v1/calloria-operations-intelligence",
-  'Authorization:`Bearer ${session.access_token}`',
   "$('oi-personal-banner').hidden=access.view!=='personal'",
   "setInterval(()=>{if(!document.hidden)refresh();},60000)",
   'Customer message content is excluded.'
 ];
+// Accept valid JavaScript object-property spellings: Authorization, 'Authorization', or "Authorization".
+// The token must still come from the authenticated Supabase session.
+const SESSION_BEARER_AUTHORIZATION = /(?:[\"']Authorization[\"']|Authorization)\s*:\s*`Bearer\s*\$\{\s*session\.access_token\s*\}`/;
+export function hasSessionBearerAuthorization(workbench){
+  return SESSION_BEARER_AUTHORIZATION.test(String(workbench));
+}
 const ENGINE_CONTRACTS=[
   'export function normaliseSnapshot',
   'export function formatCount',
@@ -83,6 +88,7 @@ export function calloriaOperationsIntelligenceMobileV8162Plugin(){
       for(const p of sources)if(!fs.existsSync(p)||!fs.statSync(p).isFile())throw new Error(`[${PLUGIN_NAME}] Required original source file is missing: ${p}.`);
       const workbench=fs.readFileSync(sources[1],'utf8');
       for(const c of WORKBENCH_CONTRACTS)if(!workbench.includes(c))throw new Error(`[${PLUGIN_NAME}] Existing aggregate reporting/auth workflow no longer satisfies contract: ${c}.`);
+      if(!hasSessionBearerAuthorization(workbench))throw new Error(`[${PLUGIN_NAME}] Existing aggregate reporting/auth workflow must send the signed-in session access token as an Authorization Bearer token (quoted or unquoted header key).`);
       const engine=fs.readFileSync(sources[2],'utf8');
       for(const c of ENGINE_CONTRACTS)if(!engine.includes(c))throw new Error(`[${PLUGIN_NAME}] Existing metrics engine no longer satisfies contract: ${c}.`);
       console.info(`[${PLUGIN_NAME}] Aggregate command centre, authentication, personal/team scope and privacy boundaries validated.`);
