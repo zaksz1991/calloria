@@ -106,8 +106,8 @@ test('mobile dialog stylesheet locks page scrolling only while dialog is open', 
   assert.match(css, /overscroll-behavior:\s*contain/);
 });
 
-test('index loads the isolation stylesheet and carries v8.18.9 marker', () => {
+test('index loads the isolation stylesheet and carries v8.19.0 marker', () => {
   const html = read('index.html');
   assert.match(html, /href="\/calloria-mobile-modal-isolation-v8187\.css"/);
-  assert.match(html, /CALLORIA\s*·\s*RELEASE v8\.18\.9/);
+  assert.match(html, /CALLORIA\s*·\s*RELEASE v8\.19\.0/);
 });

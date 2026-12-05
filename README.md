@@ -1,31 +1,35 @@
-# CALLORIA v8.18.9 — Mobile Gameplay HUD and Viewport
+# CALLORIA v8.19.0 — Gameplay HUD Layout Recovery
 
-A cumulative mobile/accessibility source overlay based on the v8.18.8 package, adding a VisualViewport-aware touch HUD layout for the immersive 3D workplace.
+A cumulative mobile/accessibility source overlay based on the v8.18.9 gameplay HUD package.
 
-## Main improvements
+## What changed
 
-- Safe-area-aware immersive header and touch dock.
-- Live viewport measurement when the browser's visible area changes.
-- Separate portrait, landscape and desktop viewport modes.
-- Scrollable station interaction panel above the touch dock.
-- Compact landscape controls without removing touch actions.
-- No replacement of the game input or simulation engines.
+- Hidden or zero-height touch controls now release their reserved bottom-screen space.
+- Hidden workstation panels no longer leave stale panel measurements behind.
+- Dock and panel CSS variables are set on every update, including `0px` states.
+- Overlay measurements are bounded to the current VisualViewport height.
+- Visibility checks include `hidden`, `.hidden`, `aria-hidden`, computed `display` and computed `visibility`.
+- Layout rechecks after browser page restore, tab visibility changes, fullscreen changes, viewport changes and observed element changes.
+- Existing joystick and game input handlers remain untouched.
 
 ## Included
 
-This release retains prior v8.18.4–v8.18.8 overlay assets, source modules, tests and release notes, plus the v8.18.9 files documented in `CHANGELOG-v8.18.9.md`.
+This package retains the previous v8.18.4–v8.18.9 overlay files, including their tests and documentation, and adds:
 
-## Important
+- `calloria-gameplay-layout-recovery-v8190.css`
+- `js/calloria-gameplay-layout-recovery-core-v8190.mjs`
+- `js/calloria-gameplay-layout-recovery-v8190.js`
+- `tests/calloria-gameplay-layout-recovery-v8190.test.mjs`
+- updated `index.html`
+- v8.19.0 release documentation and verification output
 
-This is not the full CALLORIA project. Merge the overlay into the existing application and preserve all unlisted files, models, configuration, secrets and database settings. The supplied tests are focused source-level regression tests; they do not establish a full Vite build, physical-device rendering or production deployment.
+## Integration boundary
+
+This is an overlay, not a full CALLORIA backup. Merge it into the existing project and preserve unlisted files, `public/assets/`, GLB models, environment files, Vercel/Supabase configuration and backend modules. The new stylesheet is loaded with an explicit root-level `<link>` in `index.html`; the runtime does not import a root stylesheet through a relative JavaScript import.
 
 ## Verification summary
 
-- Focused v8.18.9 tests: 16 passed, 0 failed.
-- Cumulative overlay suite: 137 passed, 0 failed.
-- 30 JavaScript/MJS syntax checks passed.
-- 35 HTML IDs are unique; no duplicates.
-- 16 relative imports were checked; none were missing.
-- Eight root CSS files passed brace-balance checks.
-
-The full Vite build and live device deployment are not claimed as verified.
+- Focused v8.19.0 tests: 14 passed, 0 failed.
+- Cumulative packaged overlay tests: 151 passed, 0 failed (`TEST-RESULTS-CUMULATIVE-v8.19.0.txt`).
+- JavaScript/MJS syntax, local imports, HTML duplicate IDs, CSS balance and ZIP integrity are reported in `VERIFICATION-v8.19.0.md`.
+- Full production Vite build, WebGL browser playtest, physical Android/iOS testing and deployment are not claimed as completed.

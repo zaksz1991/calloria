@@ -1,24 +1,24 @@
-CALLORIA v8.18.9 — Mobile Gameplay HUD and Viewport
+CALLORIA v8.19.0 — Gameplay HUD Layout Recovery
+
+Cumulative base: CALLORIA v8.18.9 overlay package
 
 Added:
-- calloria-gameplay-mobile-v8189.css
-- js/calloria-gameplay-mobile-core-v8189.mjs
-- js/calloria-gameplay-mobile-v8189.js
-- tests/calloria-gameplay-mobile-v8189.test.mjs
-- CHANGELOG-v8.18.9.md
+- calloria-gameplay-layout-recovery-v8190.css
+- js/calloria-gameplay-layout-recovery-core-v8190.mjs
+- js/calloria-gameplay-layout-recovery-v8190.js
+- tests/calloria-gameplay-layout-recovery-v8190.test.mjs
+- CHANGELOG-v8.19.0.md
 - README.md
-- INSTALL-GITHUB-v8.18.9.md
-- VERIFICATION-v8.18.9.md
-- TEST-RESULTS-v8.18.9.txt
-- PACKAGE-MANIFEST.txt
+- INSTALL-GITHUB-v8.19.0.md
+- SOURCE-REVIEW.md
+- VERIFICATION-v8.19.0.md
+- TEST-RESULTS-v8.19.0.txt
+- TEST-RESULTS-CUMULATIVE-v8.19.0.txt
+- SYNTAX-RESULTS-v8.19.0.txt
+- STATIC-RESULTS-v8.19.0.txt
 
 Replaced:
 - index.html
+- cumulative overlay test files with updated v8.19.0 visible-release assertions
 
-Cumulative files from CALLORIA v8.18.4 through v8.18.8 are retained. This is a source overlay package, not the full application repository. Keep all unlisted application files, game assets, environment settings and backend configuration.
-
-Verification artifacts:
-- TEST-RESULTS-v8.18.9.txt
-- TEST-RESULTS-CUMULATIVE-v8.18.9.txt
-- SYNTAX-RESULTS-v8.18.9.txt
-- STATIC-RESULTS-v8.18.9.txt
+The overlay intentionally does not include the full CALLORIA application, root styles.css, main.js, original server scripts, all v6-era integration files, public assets, GLB models, environment settings or backend configuration. Preserve those files in the target project.

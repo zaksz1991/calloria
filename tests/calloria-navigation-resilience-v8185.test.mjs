@@ -119,11 +119,11 @@ test('the actual navigation planner keeps newly registered routes reachable unde
   assert.deepEqual(plan.secondaryGroups.at(-1), { title: 'Other', views: ['lateAddedWorkspace'] });
 });
 
-test('release page preserves existing 17 destinations and advances to v8.18.9', async () => {
+test('release page preserves existing 17 destinations and advances to v8.19.0', async () => {
   const html = await read('index.html');
   const views = [...html.matchAll(/data-view="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(views).size, 17);
-  assert.match(html, /CALLORIA · RELEASE v8\.18\.9/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.0/);
   assert.doesNotMatch(html, /CALLORIA · RELEASE v8\.18\.5/);
 });
 

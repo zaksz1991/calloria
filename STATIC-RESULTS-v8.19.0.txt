@@ -1,0 +1,7 @@
+JavaScript local imports: 29 checked, 0 missing
+HTML IDs: 35 total, 0 duplicates
+Root CSS structural balance: 9 files checked, 9 balanced
+New v8.19.0 index references: 2 checked, 0 missing
+Full application-only references: not validated in this overlay; preserve the existing base application files.
+REF calloria-gameplay-layout-recovery-v8190.css: present
+REF js/calloria-gameplay-layout-recovery-v8190.js: present

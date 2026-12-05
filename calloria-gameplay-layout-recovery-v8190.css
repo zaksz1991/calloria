@@ -1,0 +1,21 @@
+/* CALLORIA v8.19.0 — clear stale mobile gameplay overlay offsets. */
+:root {
+  --calloria-gameplay-panel-available-height: 100dvh;
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  body.calloria-game-playing .station-panel,
+  body.calloria-immersive .station-panel {
+    max-height: var(--calloria-gameplay-panel-available-height, calc(100dvh - 160px)) !important;
+  }
+
+  html[data-calloria-gameplay-dock="hidden"] body.calloria-game-playing .station-hint,
+  html[data-calloria-gameplay-dock="hidden"] body.calloria-immersive .station-hint {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+  }
+
+  html[data-calloria-gameplay-dock="hidden"] body.calloria-game-playing .station-panel,
+  html[data-calloria-gameplay-dock="hidden"] body.calloria-immersive .station-panel {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+  }
+}

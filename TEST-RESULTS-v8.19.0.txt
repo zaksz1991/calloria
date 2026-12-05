@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: hidden touch dock releases all reserved height
+ok 1 - hidden touch dock releases all reserved height
+  ---
+  duration_ms: 1.212302
+  type: 'test'
+  ...
+# Subtest: zero-sized or invalid overlays never reserve layout space
+ok 2 - zero-sized or invalid overlays never reserve layout space
+  ---
+  duration_ms: 0.237479
+  type: 'test'
+  ...
+# Subtest: visible measurements are rounded upward without exceeding viewport
+ok 3 - visible measurements are rounded upward without exceeding viewport
+  ---
+  duration_ms: 0.185681
+  type: 'test'
+  ...
+# Subtest: layout snapshot returns zero dock and panel values when both are hidden
+ok 4 - layout snapshot returns zero dock and panel values when both are hidden
+  ---
+  duration_ms: 0.301826
+  type: 'test'
+  ...
+# Subtest: visible dock reduces available station panel space
+ok 5 - visible dock reduces available station panel space
+  ---
+  duration_ms: 0.259652
+  type: 'test'
+  ...
+# Subtest: panel height is capped to the available area above the dock
+ok 6 - panel height is capped to the available area above the dock
+  ---
+  duration_ms: 0.186893
+  type: 'test'
+  ...
+# Subtest: invalid viewport values remain bounded and non-negative
+ok 7 - invalid viewport values remain bounded and non-negative
+  ---
+  duration_ms: 0.239312
+  type: 'test'
+  ...
+# Subtest: runtime always writes dock and panel CSS variables to clear stale offsets
+ok 8 - runtime always writes dock and panel CSS variables to clear stale offsets
+  ---
+  duration_ms: 0.335076
+  type: 'test'
+  ...
+# Subtest: runtime treats hidden, aria-hidden and computed display states as not visible
+ok 9 - runtime treats hidden, aria-hidden and computed display states as not visible
+  ---
+  duration_ms: 0.597092
+  type: 'test'
+  ...
+# Subtest: runtime resynchronises after page restore, tab visibility and fullscreen changes
+ok 10 - runtime resynchronises after page restore, tab visibility and fullscreen changes
+  ---
+  duration_ms: 0.650944
+  type: 'test'
+  ...
+# Subtest: stylesheet releases station panel bottom gap when touch dock is hidden
+ok 11 - stylesheet releases station panel bottom gap when touch dock is hidden
+  ---
+  duration_ms: 0.349238
+  type: 'test'
+  ...
+# Subtest: index loads the recovery layer once after v8.18.9 gameplay HUD and advances release label
+ok 12 - index loads the recovery layer once after v8.18.9 gameplay HUD and advances release label
+  ---
+  duration_ms: 0.419795
+  type: 'test'
+  ...
+# Subtest: runtime leaves root CSS loading to the explicit index stylesheet link
+ok 13 - runtime leaves root CSS loading to the explicit index stylesheet link
+  ---
+  duration_ms: 0.371181
+  type: 'test'
+  ...
+# Subtest: runtime observes the parent immersive HUD so ancestor visibility changes trigger recovery
+ok 14 - runtime observes the parent immersive HUD so ancestor visibility changes trigger recovery
+  ---
+  duration_ms: 0.186311
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.446507
