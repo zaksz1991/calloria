@@ -1,0 +1,1129 @@
+{
+  "release": "8.16.5",
+  "scope": "Synthetic browser fixture matching the inspected Asset Inspector HTML structure; Three.js model loading is not part of this UI smoke test.",
+  "browser": "Chromium headless via Playwright",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 740,
+      "label": "phone-320"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "label": "phone-360"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "label": "phone-390"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "label": "phone-430"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "landscape-844"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "label": "tablet-768"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "label": "desktop-1024"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "label": "desktop-1280"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "label": "desktop-1920"
+    }
+  ],
+  "assertionCount": 153,
+  "passed": 153,
+  "failed": 0,
+  "results": [
+    {
+      "viewport": "phone-320",
+      "check": "mobile-breakpoint-class",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "detail-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "detail-opens-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "library-hidden-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "detail-visible-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "intro-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "summary-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "scan-status-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "back-control-receives-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "detail-aria-visible",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "library-aria-hidden",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "no-document-horizontal-overflow-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "preview-within-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "back-returns-to-library",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "selected-asset-focus-restored",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "detail-hidden-after-back",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "intro-restored-after-back",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "escape-returns-to-library",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "escape-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "no-horizontal-overflow-after-escape",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-320",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "mobile-breakpoint-class",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "detail-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "detail-opens-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "library-hidden-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "detail-visible-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "intro-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "summary-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "scan-status-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "back-control-receives-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "detail-aria-visible",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "library-aria-hidden",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "no-document-horizontal-overflow-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "preview-within-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "back-returns-to-library",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "selected-asset-focus-restored",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "detail-hidden-after-back",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "intro-restored-after-back",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "escape-returns-to-library",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "escape-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "no-horizontal-overflow-after-escape",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-360",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "mobile-breakpoint-class",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "detail-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "detail-opens-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "library-hidden-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "detail-visible-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "intro-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "summary-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "scan-status-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "back-control-receives-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "detail-aria-visible",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "library-aria-hidden",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "no-document-horizontal-overflow-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "preview-within-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "back-returns-to-library",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "selected-asset-focus-restored",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "detail-hidden-after-back",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "intro-restored-after-back",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "escape-returns-to-library",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "escape-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "no-horizontal-overflow-after-escape",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "rotation-to-tablet-restores-two-panel-layout",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "return-to-phone-resets-to-library-view",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-390",
+      "check": "responsive-resize-no-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "mobile-breakpoint-class",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "detail-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "detail-opens-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "library-hidden-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "detail-visible-after-select",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "intro-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "summary-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "scan-status-hidden-in-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "back-control-receives-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "detail-aria-visible",
+      "expected": "false",
+      "actual": "false",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "library-aria-hidden",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "no-document-horizontal-overflow-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "preview-within-viewport",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "back-returns-to-library",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "selected-asset-focus-restored",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "detail-hidden-after-back",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "intro-restored-after-back",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "escape-returns-to-library",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "escape-restores-focus",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "no-horizontal-overflow-after-escape",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "phone-430",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "detail-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-keeps-both-panels",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-does-not-switch-to-mobile-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "desktop-no-document-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "landscape-844",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "detail-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-keeps-both-panels",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-does-not-switch-to-mobile-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "desktop-no-document-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "detail-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-keeps-both-panels",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-does-not-switch-to-mobile-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "desktop-no-document-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1024",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "detail-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-keeps-both-panels",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-does-not-switch-to-mobile-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "desktop-no-document-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1280",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "mobile-breakpoint-class",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "library-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "detail-visible-initially",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "no-document-horizontal-overflow-initial",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "back-button-visible-initially",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "desktop-keeps-both-panels",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "desktop-does-not-switch-to-mobile-detail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "desktop-no-document-horizontal-overflow",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "toolbar-inside-preview-panel",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920",
+      "check": "report-grid-contained",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "failures": []
+}

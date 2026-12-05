@@ -1,0 +1,72 @@
+TAP version 13
+# [calloria-asset-inspector-mobile-v8165] GLB asset library, Three.js preview, sequential scan, technical reports and explicit approval workflow validated.
+# [calloria-asset-inspector-mobile-v8165] GLB asset library, Three.js preview, sequential scan, technical reports and explicit approval workflow validated.
+# Subtest: registers a unique post-plugin after Customer Care
+ok 1 - registers a unique post-plugin after Customer Care
+  ---
+  duration_ms: 5.159473
+  type: 'test'
+  ...
+# Subtest: validates page, workbench, loader, registry and original stylesheet contracts
+ok 2 - validates page, workbench, loader, registry and original stylesheet contracts
+  ---
+  duration_ms: 2.95479
+  type: 'test'
+  ...
+# Subtest: injects exactly one stylesheet and runtime only into asset-inspector.html
+ok 3 - injects exactly one stylesheet and runtime only into asset-inspector.html
+  ---
+  duration_ms: 0.343961
+  type: 'test'
+  ...
+# Subtest: rejects execution before Customer Care
+ok 4 - rejects execution before Customer Care
+  ---
+  duration_ms: 1.734418
+  type: 'test'
+  ...
+# Subtest: rejects duplicate plugin registration
+ok 5 - rejects duplicate plugin registration
+  ---
+  duration_ms: 5.336552
+  type: 'test'
+  ...
+# Subtest: rejects non-root Vite base paths
+ok 6 - rejects non-root Vite base paths
+  ---
+  duration_ms: 1.190932
+  type: 'test'
+  ...
+# Subtest: rejects an incorrect Rollup HTML entry
+ok 7 - rejects an incorrect Rollup HTML entry
+  ---
+  duration_ms: 1.335807
+  type: 'test'
+  ...
+# Subtest: rejects missing original GLB workflow source files
+ok 8 - rejects missing original GLB workflow source files
+  ---
+  duration_ms: 1.299917
+  type: 'test'
+  ...
+# Subtest: rejects missing Three.js approval/scan workflow contracts
+ok 9 - rejects missing Three.js approval/scan workflow contracts
+  ---
+  duration_ms: 1.697768
+  type: 'test'
+  ...
+# Subtest: updated Vite config carries the v8.16.3 auth validator correction and adds Asset Inspector last
+ok 10 - updated Vite config carries the v8.16.3 auth validator correction and adds Asset Inspector last
+  ---
+  duration_ms: 1.133328
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.413154

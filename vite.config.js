@@ -43,6 +43,7 @@ import { calloriaSalesDeskMobileV8160Plugin } from './build/calloria-sales-desk-
 import { calloriaSupportRouterMobileV8161Plugin } from './build/calloria-support-router-mobile-v8161.mjs';
 import { calloriaOperationsIntelligenceMobileV8162Plugin } from './build/calloria-operations-intelligence-mobile-v8162.mjs';
 import { calloriaCustomerCareMobileV8164Plugin } from './build/calloria-customer-care-mobile-v8164.mjs';
+import { calloriaAssetInspectorMobileV8165Plugin } from './build/calloria-asset-inspector-mobile-v8165.mjs';
 
 export default defineConfig({
   base: '/',
@@ -112,7 +113,9 @@ export default defineConfig({
     // v8.16.2 makes aggregate operations reporting, channel trends and risk tables usable on phones.
     calloriaOperationsIntelligenceMobileV8162Plugin(),
     // v8.16.4 makes the public Customer Care assistant, product directory and case controls usable on phones.
-    calloriaCustomerCareMobileV8164Plugin()
+    calloriaCustomerCareMobileV8164Plugin(),
+    // v8.16.5 adds a phone-first asset library/detail flow without changing GLB inspection logic.
+    calloriaAssetInspectorMobileV8165Plugin()
   ],
   build: {
     outDir: 'dist',

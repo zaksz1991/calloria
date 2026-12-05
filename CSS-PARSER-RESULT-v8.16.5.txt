@@ -1,0 +1,3 @@
+CSS file: public/calloria-asset-inspector-mobile-v8165.css
+Qualified rules: 74
+Parser errors: 0

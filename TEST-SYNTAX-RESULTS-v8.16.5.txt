@@ -1,0 +1,5 @@
+node --check build/calloria-asset-inspector-mobile-v8165.mjs: PASS
+node --check build/calloria-operations-intelligence-mobile-v8162.mjs: PASS
+node --check build/calloria-customer-care-mobile-v8164.mjs: PASS
+node --check public/calloria-asset-inspector-mobile-v8165.js: PASS
+node --check vite.config.js: PASS

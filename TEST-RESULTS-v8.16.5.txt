@@ -1,0 +1,9 @@
+Node integration tests: 10 passed, 0 failed.
+Chromium browser checks: 153 passed, 0 failed.
+Viewport labels: phone-320, phone-360, phone-390, phone-430, landscape-844, tablet-768, desktop-1024, desktop-1280, desktop-1920.
+Phone-to-tablet-to-phone resize transition: passed.
+Document horizontal-overflow failures: 0.
+CSS parser: 74 qualified rules, 0 errors.
+JavaScript syntax checks: all checked files passed.
+ZIP integrity: passed.
+Limitations: synthetic UI fixture; no real GLB loading, WebGL validation, complete Vite build, Vercel deployment, or physical-device testing.

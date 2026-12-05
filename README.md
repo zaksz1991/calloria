@@ -1,36 +1,22 @@
-# FLOORSHIFT 3D v8.16.4 — Customer Care Mobile Upgrade
+# FLOORSHIFT 3D v8.16.5 — Asset Inspector Mobile Upgrade
 
-A cumulative, targeted overlay for the public Customer Care page in the CALLORIA repository.
+A cumulative targeted overlay for `asset-inspector.html`.
 
-## Purpose
+The phone layout is a two-step workflow: **Asset Library → Selected Model**. The original Three.js GLB preview, model scanning, technical report and explicit workplace approval functions remain in the existing workbench. This release adds only the responsive layout and focus-aware navigation between the library and selected model.
 
-Make guest Customer Care usable on narrow phones by opening directly into the assistant, making the product/privacy directory an explicit secondary view, providing clear shortcuts for support-case creation and tracking, and improving the full-height case dialog and composer.
+## Included production files
 
-## Important carried-forward correction
+- `vite.config.js` — cumulative config with Asset Inspector plugin registration.
+- `build/calloria-asset-inspector-mobile-v8165.mjs` — page/source contract validation and page-specific asset injection.
+- `public/calloria-asset-inspector-mobile-v8165.css` — mobile/tablet responsive layout.
+- `public/calloria-asset-inspector-mobile-v8165.js` — progressive enhancement for library/detail navigation.
+- `build/calloria-operations-intelligence-mobile-v8162.mjs` — carries forward the v8.16.3 auth-validator correction.
+- `build/calloria-customer-care-mobile-v8164.mjs` — retains the previous Customer Care plugin in the cumulative config.
 
-This package also carries the v8.16.3 fix for the v8.16.2 Operations Intelligence build-gate false positive. The corrected Operations Intelligence plugin accepts quoted or unquoted `Authorization` object keys while still requiring the authenticated `session.access_token` Bearer header.
+## Installation
 
-## Package contents
+Follow `INSTALL-GITHUB-v8.16.5.md`. This package assumes v8.16.0–v8.16.4 layers are already installed. It is not a full repository replacement. Preserve all unlisted application files.
 
-- `vite.config.js` — updated cumulative Vite registration, with Customer Care plugin after Operations Intelligence.
-- `build/calloria-operations-intelligence-mobile-v8162.mjs` — corrected v8.16.3 auth-header validator.
-- `build/calloria-customer-care-mobile-v8164.mjs` — source contracts and page-scoped asset injection.
-- `public/calloria-customer-care-mobile-v8164.css` — responsive page and case-dialog styles.
-- `public/calloria-customer-care-mobile-v8164.js` — mobile navigation, Products & Privacy view, and quick action controls.
-- `tests/` — Node tests, production-structure fixtures, and Chromium fixture tests.
-- `evidence/` — screenshots from the synthetic responsive fixture.
+## Verification boundary
 
-## Scope boundary
-
-This is not a full repository replacement. It assumes the repository already contains the earlier v8.14–v8.16.2 layers and original CALLORIA sources. Preserve all unlisted files, `.git`, assets, GLB models, Supabase migrations/functions, environment variables and original workbench code.
-
-## Verification summary
-
-- Node tests: 16 passed.
-- Chromium fixture assertions: 82 passed across eight viewport sizes.
-- CSS parser: 0 errors.
-- JavaScript syntax checks: passed.
-- ZIP integrity: passed.
-- Full Vite production build / Vercel deployment: not performed from this isolated overlay workspace.
-
-See `VERIFICATION-v8.16.4.md` and `INSTALL-GITHUB-v8.16.4.md` before applying.
+See `VERIFICATION-v8.16.5.md`. Browser checks use a synthetic fixture; no real GLB transfer, WebGL model rendering, production build or deployment is claimed.
