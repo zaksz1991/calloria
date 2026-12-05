@@ -1,5 +1,5 @@
 /**
- * CALLORIA / FLOORSHIFT 3D v8.14.1
+ * CALLORIA / FLOORSHIFT 3D v8.14.2
  * Activates the shared mobile-first layer across every configured Vite HTML page.
  * The v8.14 assets existed in the repository but were not registered in vite.config.js.
  */
@@ -90,7 +90,7 @@ export function calloriaMobileFirstRebuildPluginV814() {
 }
 
 export const CALLORIA_MOBILE_FIRST_V8141 = Object.freeze({
-  version: '8.14.1',
+  version: '8.14.2',
   pluginName: PLUGIN_NAME,
   cssPath: CSS_PATH,
   runtimePath: RUNTIME_PATH,

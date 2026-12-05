@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Vite config registers the mobile integration exactly once after the production gate
+ok 1 - Vite config registers the mobile integration exactly once after the production gate
+  ---
+  duration_ms: 12.065373
+  type: 'test'
+  ...
+# Subtest: Vite HTML transform injects mobile CSS and runtime exactly once
+ok 2 - Vite HTML transform injects mobile CSS and runtime exactly once
+  ---
+  duration_ms: 0.688758
+  type: 'test'
+  ...
+# Subtest: phone dock preserves five primary views and expands the existing navigation tree
+ok 3 - phone dock preserves five primary views and expands the existing navigation tree
+  ---
+  duration_ms: 0.774519
+  type: 'test'
+  ...
+# Subtest: responsive rules target the actual simulator and staff workspace structures
+ok 4 - responsive rules target the actual simulator and staff workspace structures
+  ---
+  duration_ms: 1.76871
+  type: 'test'
+  ...
+# Subtest: keyboard viewport state and optional route-level mobile audit are implemented
+ok 5 - keyboard viewport state and optional route-level mobile audit are implemented
+  ---
+  duration_ms: 0.760842
+  type: 'test'
+  ...
+# Subtest: mobile form and interaction controls have a 44px-or-larger minimum target
+ok 6 - mobile form and interaction controls have a 44px-or-larger minimum target
+  ---
+  duration_ms: 0.877023
+  type: 'test'
+  ...
+# Subtest: existing product routes remain listed in the Vite multi-page input
+ok 7 - existing product routes remain listed in the Vite multi-page input
+  ---
+  duration_ms: 2.045815
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.06546

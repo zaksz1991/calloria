@@ -1,7 +1,7 @@
-# FLOORSHIFT 3D v8.14.1 — Mobile Layer Activation
+# FLOORSHIFT 3D v8.14.2 — Phone Navigation & Workspace Repair
 
-This package activates the existing v8.14 shared mobile layer in the current CALLORIA Vite application. The existing mobile plugin, CSS and runtime were present in the public repository, but the inspected Vite configuration did not register the plugin.
+This is a cumulative targeted update for the existing `zaksz1991/calloria` repository. It carries forward the v8.14.1 Vite mobile-layer registration and adds route-aware phone navigation/layout work for the simulator, Agent Desk, Performance & Career, Workforce and Customer Care.
 
-Use `INSTALL-GITHUB-v8.14.1.md`. Replace the complete `vite.config.js` and mobile plugin, merge the two public assets, and add the regression test. Preserve every unlisted source file, `.git`, Supabase/Vercel configuration and all 3D assets.
+It is not a complete copy of the repository. Replace the four files and add the test/fixture/docs listed in `INSTALL-GITHUB-v8.14.2.md`. Preserve `.git`, all unlisted source files, `public/assets/`, GLB models, database files, secrets and deployment settings.
 
-This is not a complete repository archive and does not certify the visual/touch quality of every page. Full browser and physical-device acceptance remains mandatory.
+The mobile acceptance milestone remains open until all routes are visually and interactively tested on actual phone browsers.

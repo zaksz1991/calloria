@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CALLORIA mobile layout fixture</title>
+<link rel="stylesheet" href="../../public/calloria-mobile-first-v814.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07121d;color:#edf4fb;font:14px system-ui}
+.app-shell.calloria-shell{min-height:100dvh}.topbar{height:60px}.sidebar{display:flex;gap:8px}.nav-item{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px}.main-area{padding:14px}.world-panel{min-height:220px;background:#193247}.content-wrap{padding:12px}
+.desk-shell{max-width:1600px;margin:auto;padding:0 22px 32px}.desk-shell .topbar{display:flex;align-items:center;justify-content:space-between;height:72px}.brand{display:flex;gap:8px}.topnav{display:flex;gap:10px}.desk-shell .metric-row{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:10px}.desk-grid{display:grid;grid-template-columns:300px minmax(420px,1fr) 280px;gap:12px}.panel{padding:16px;border:1px solid #345;border-radius:12px}.queue-list{max-height:560px;overflow:auto}.item-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.perf-shell,.wfm-shell,.care-shell{padding:0 20px}.perf-topbar,.wfm-topbar,.care-header{display:flex;align-items:center;justify-content:space-between;height:70px}.perf-nav,.wfm-nav,.header-meta{display:flex;gap:12px}.perf-metrics,.wfm-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.perf-columns,.wfm-grid,.care-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.perf-panel,.wfm-panel,.portfolio-panel,.assistant-panel{padding:18px;border:1px solid #345;border-radius:12px}.activity-buttons{display:flex;flex-wrap:wrap;gap:10px}.table-wrap{overflow:auto}.table-wrap table{min-width:740px}
+</style>
+</head>
+<body class="calloria-game-playing">
+<section id="fixture-simulator">
+  <div class="app-shell calloria-shell">
+    <header class="topbar"><a class="brand-lockup" href="/">CALLORIA</a><span>CAREER ENTRY</span></header>
+    <aside class="sidebar" aria-label="Game navigation">
+      <div class="side-section-label">GAME MENU</div>
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>Home</span></button>
+      <button class="nav-item" data-view="inbound"><span class="nav-icon">↙</span><span>Inbound</span></button>
+      <button class="nav-item" data-view="queue"><span class="nav-icon">☷</span><span>Queue</span></button>
+      <button class="nav-item" data-view="outbound"><span class="nav-icon">↗</span><span>Outbound</span></button>
+      <button class="nav-item" data-view="digital"><span class="nav-icon">✉</span><span>Digital</span></button>
+      <button class="nav-item" data-view="crm"><span class="nav-icon">▤</span><span>Cases</span></button>
+      <button class="nav-item" data-view="performance"><span class="nav-icon">⌁</span><span>Stats</span></button>
+      <div class="side-section-label">CAREER</div>
+      <div class="sidebar-bottom">Customer Care</div>
+    </aside>
+    <main class="main-area"><section class="world-panel"></section><div class="content-wrap"><h1>Agent operations</h1><div class="grid"></div></div></main>
+  </div>
+</section>
+<section id="fixture-agent" class="desk-shell" hidden>
+  <header class="topbar"><a class="brand" href="/"><b>CALLORIA</b><small>AGENT DESK</small></a><nav class="topnav"><a>Command Centre</a><a>Knowledge</a><a>Voice Operations</a><a>Email</a><a>Live Chat</a><a>Workforce</a><a>Performance</a></nav></header>
+  <main><div class="workspace-heading"><div><h1>Agent Desk</h1><p>Take ownership and resolve the interaction.</p></div><div class="staff-panel">Staff member</div></div>
+  <div class="metric-row"><article>Waiting</article><article>Active</article><article>On hold</article><article>Escalated</article><article>Resolved</article></div>
+  <div class="desk-grid"><section class="queue-panel panel"><h2>Interaction queue</h2><div class="queue-list"><div>Contact A</div><div>Contact B</div></div></section><section class="interaction-panel panel"><h2>Current customer</h2><div class="item-info-grid"><div>Account</div><div>Priority</div><div>Channel</div></div><button>Resolve case</button></section><section class="tools-panel panel"><h2>Knowledge</h2></section></div></main>
+</section>
+<script src="../../public/calloria-mobile-first-v814.js"></script>
+<script>
+const route=new URLSearchParams(location.search).get('route');
+if(route==='agent'){document.querySelector('#fixture-simulator').hidden=true;document.querySelector('#fixture-agent').hidden=false;document.body.className='';}
+</script>
+</body>
+</html>
