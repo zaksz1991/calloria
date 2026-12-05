@@ -1,7 +1,21 @@
-# CALLORIA v8.18.1 — Mobile Keyboard and Assessment Viewport
+# CALLORIA v8.18.2 — Assessment Interaction Feedback
 
-This focused overlay improves the recruitment assessment experience when a mobile on-screen keyboard is open. It measures the existing assessment action rail and the browser's VisualViewport, then moves the sticky Back / Next / Submit rail above a detected keyboard and reserves matching scroll clearance for questions and focused controls.
+A cumulative mobile / assessment UX enhancement overlay for the existing CALLORIA application.
 
-The coordinator activates only while CALLORIA's existing `calloria-mobile-assessment-ready` state is active and the viewport is at or below 760px. It clears its CSS measurements outside that state. It does not change assessment scoring, answer state, recruitment progression, navigation, application data, APIs, Supabase or dependencies.
+## What it improves
 
-This package is a targeted overlay, not a complete CALLORIA source snapshot.
+Candidates receive spoken status feedback when they select or clear an answer, when an identifiable question changes, and when an assessment fails to advance because visible validation feedback remains. The feature reuses the existing accessibility status region and does not take control of the assessment workflow.
+
+## Included cumulative layers
+
+- v8.17.6 mobile navigation and More destinations sheet.
+- v8.17.7 mobile assessment layout and answer controls.
+- v8.17.8 accessibility styling and status announcements, with the v8.17.9 CSS-import hotfix applied.
+- v8.18.1 virtual-keyboard and sticky assessment action-rail coordination.
+- v8.18.2 assessment answer / question / validation announcements.
+
+## Verification
+
+The packaged regression suite contains 53 tests. All 53 passed in the package workspace. JavaScript syntax checks, local import checks, HTML duplicate-ID checks, stylesheet balance and ZIP integrity were also performed.
+
+This is not the complete CALLORIA application source: core application modules, `styles.css`, 3D models, GLB assets, environment files, package manifest and Vite configuration remain in the existing project and are not replaced by this overlay. The complete application build and live mobile/browser testing remain separate release gates.

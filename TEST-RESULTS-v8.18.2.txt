@@ -1,0 +1,24 @@
+CALLORIA v8.18.2 — Focused Test Results
+
+Command:
+  node --test tests/*.test.mjs
+
+Tests: 53
+Pass: 53
+Fail: 0
+Skipped: 0
+
+Additional checks:
+  JavaScript / MJS syntax: PASS
+  Relative import resolution: PASS
+  HTML duplicate IDs: PASS (0 duplicates)
+  Script order: PASS
+  CSS brace balance: PASS
+  ZIP integrity: PASS
+
+Not run:
+  Complete application test suite
+  Full Vite production build
+  Real Android / iOS browser testing
+  TalkBack / VoiceOver testing
+  Live deployment

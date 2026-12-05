@@ -1,24 +1,26 @@
-# CALLORIA v8.18.1 — Source Review
+# Source Review — CALLORIA v8.18.2
 
-## Scope reviewed
+## Source baseline
 
-The v8.18.0-integrated main-page shell and assessment stylesheet were used as the base. The existing assessment detector remains the owner of the `calloria-mobile-assessment-ready` state and the existing action rail remains the source of Back / Next / Submit controls.
+The package was assembled from the saved v8.18.1 main-page shell and the previously prepared v8.17.6–v8.18.1 mobile / accessibility enhancement files available in the working project artifacts. The prior v8.17.9 fix is used for `js/calloria-accessibility-v8178.js`; that file no longer imports a CSS file that Vite cannot resolve. The stylesheet remains linked from `index.html`.
 
-## Change made
+## New implementation
 
-A separate viewport coordinator was added. It is deliberately presentation-only: it measures the current action rail, reads VisualViewport dimensions and applies three CSS custom properties to `#viewRoot`. The existing CSS consumes the keyboard inset for the sticky rail's bottom offset and uses measured scroll clearance for the view and question scroll areas.
+`js/calloria-assessment-interaction-v8182.js` listens passively for assessment response changes, custom radio selection clicks, identifiable question changes and advance-button clicks. It writes concise messages to the shared `#calloriaA11yLive` status region. It does not intercept form events or mutate answer/scoring state.
 
-The coordinator is gated by the existing assessment-ready body class and the 760px mobile breakpoint. It cleans up its measurements when the assessment UI closes or the viewport returns to desktop width. Resize, orientation, content changes, action-rail size changes and VisualViewport resize/scroll events trigger remeasurement.
+`js/calloria-assessment-interaction-core-v8182.mjs` contains deterministic text-normalisation and announcement helpers. It is independently tested.
 
-## Files
+## Integration order
 
-Replace:
-- `index.html`
-- `calloria-assessment-mobile-v8177.css`
+The main application runs first, followed by mobile navigation, the existing assessment detector, virtual-keyboard coordination, v8.18.2 interaction feedback and the existing accessibility runtime. The interaction feedback creates the same `#calloriaA11yLive` region early when needed; the accessibility runtime reuses it instead of creating a duplicate.
 
-Add:
-- `js/calloria-assessment-viewport-v8181.js`
-- `tests/calloria-assessment-viewport-v8181.test.mjs`
-- release documentation and test results.
+## Preserved boundaries
 
-No assessment scoring or application workflow source was changed.
+- No change to recruitment scoring, passing thresholds, attempt limits or offer decisions.
+- No change to CRM, contact-centre operations or 3D gameplay.
+- No new API, storage key, network request, Supabase migration, Edge Function, provider key or npm dependency.
+- No changes to `js/main.js`, `styles.css`, `package.json`, Vite configuration or 3D assets.
+
+## Limitation
+
+This review validates the enhancement overlay and its source contracts. It does not substitute for a full Vite build of the complete existing application or real assistive-technology / phone testing.

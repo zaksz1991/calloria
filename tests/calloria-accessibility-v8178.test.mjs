@@ -47,7 +47,7 @@ test('index includes accessibility styling and runtime after the existing featur
   assert.match(html, /src="\/js\/main\.js"/);
   assert.match(html, /src="\/js\/calloria-mobile-navigation-v8176\.js"/);
   assert.match(html, /src="\/js\/calloria-assessment-mobile-v8177\.js"/);
-  assert.match(html, /CALLORIA · RELEASE v8\.17\.8/);
+  assert.match(html, /CALLORIA · RELEASE v8\.18\.2/);
 });
 
 test('accessibility runtime provides skip navigation, status announcements and reduced-motion-aware scrolling', async () => {

@@ -1,0 +1,41 @@
+CALLORIA v8.18.2 — PACKAGE MANIFEST
+
+Release: Assessment Interaction Feedback
+Package type: Cumulative mobile / accessibility enhancement overlay
+
+Root files:
+  index.html
+  calloria-mobile-navigation-v8176.css
+  calloria-assessment-mobile-v8177.css
+  calloria-accessibility-v8178.css
+  CHANGELOG-v8.18.2.md
+  README.md
+  SOURCE-REVIEW.md
+  INSTALL-GITHUB-v8.18.2.md
+  VERIFICATION-v8.18.2.md
+  TEST-RESULTS-v8.18.2.txt
+
+Runtime modules:
+  js/calloria-mobile-navigation-core-v8176.mjs
+  js/calloria-mobile-navigation-v8176.js
+  js/calloria-assessment-mobile-core-v8177.mjs
+  js/calloria-assessment-mobile-v8177.js
+  js/calloria-accessibility-core-v8178.mjs
+  js/calloria-accessibility-v8178.js
+  js/calloria-assessment-viewport-v8181.js
+  js/calloria-assessment-interaction-core-v8182.mjs
+  js/calloria-assessment-interaction-v8182.js
+
+Regression tests:
+  tests/calloria-mobile-navigation-v8176.test.mjs
+  tests/calloria-assessment-mobile-v8177.test.mjs
+  tests/calloria-accessibility-v8178.test.mjs
+  tests/calloria-assessment-viewport-v8181.test.mjs
+  tests/calloria-assessment-interaction-v8182.test.mjs
+
+Non-included / retained in existing application:
+  Full app source and operational engines
+  styles.css and other existing page styles
+  package.json, lockfile and Vite configuration
+  public/assets and all GLB / 3D assets
+  environment files, deployment configuration and credentials
