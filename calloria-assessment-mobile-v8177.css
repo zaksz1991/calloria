@@ -1,5 +1,6 @@
-/* CALLORIA v8.17.7 — mobile assessment and candidate-test layout stabiliser.
-   All enhancements are scoped to an identified assessment surface. */
+/* CALLORIA v8.18.0 — assessment layout isolation.
+   Structural safeguards remain global; touch-first layout overrides are mobile-only.
+   Desktop assessment presentation is left to the application's existing styles. */
 
 body.calloria-mobile-assessment-ready,
 body.calloria-mobile-assessment-ready * {
@@ -23,120 +24,28 @@ body.calloria-mobile-assessment-ready #viewRoot :where(input, select, textarea) 
   font: inherit;
 }
 
-body.calloria-mobile-assessment-ready #viewRoot :where(button, [role="button"], input[type="submit"], input[type="button"]) {
-  min-height: 44px;
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  touch-action: manipulation;
-}
-
 body.calloria-mobile-assessment-ready #viewRoot :where(img, video, canvas, svg) {
   max-width: 100%;
 }
 
 body.calloria-mobile-assessment-ready .calloria-assessment-question {
   min-width: 0;
-  width: 100%;
+  max-width: 100%;
   overflow-wrap: anywhere;
   scroll-margin-top: 16px;
   scroll-margin-bottom: 110px;
 }
 
-body.calloria-mobile-assessment-ready .calloria-assessment-options {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  align-items: stretch;
-  gap: 10px;
-  width: 100%;
-  min-width: 0;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-option {
-  display: flex !important;
-  align-items: flex-start;
-  gap: 11px;
-  width: 100%;
-  min-width: 0;
-  min-height: 52px;
-  margin: 0;
-  padding: 13px 14px;
-  border: 1px solid rgba(95, 127, 139, .3);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .96);
-  color: #162b35;
-  line-height: 1.45;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-choice-input {
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  min-width: 20px;
-  margin: 2px 0 0;
-  accent-color: #137b74;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-option:has(input:checked) {
-  border-color: #16877e;
-  background: #e8f6f3;
-  box-shadow: inset 0 0 0 1px rgba(22, 135, 126, .18);
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-option:focus-within {
-  outline: 2px solid #16877e;
-  outline-offset: 2px;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-actions {
-  display: flex !important;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  min-width: 0;
-  max-width: 100%;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-action {
-  min-width: 104px;
-  min-height: 48px !important;
-  padding: 11px 16px;
-  border-radius: 11px;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: center;
-  cursor: pointer;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-action[data-calloria-assessment-action="advance"] {
-  min-width: 132px;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-action:focus-visible {
-  outline: 3px solid #16877e;
-  outline-offset: 3px;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-table-scroll {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-body.calloria-mobile-assessment-ready .calloria-assessment-table-scroll table {
-  width: 100%;
-  min-width: 520px;
-  border-collapse: collapse;
-}
-
+/* Keep the single-column answer cards and sticky action rail off desktop. */
 @media (max-width: 760px) {
+  body.calloria-mobile-assessment-ready #viewRoot :where(button, [role="button"], input[type="submit"], input[type="button"]) {
+    min-height: 48px;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+  }
+
   body.calloria-mobile-assessment-ready .content-wrap {
     width: 100%;
     min-width: 0;
@@ -171,19 +80,68 @@ body.calloria-mobile-assessment-ready .calloria-assessment-table-scroll table {
   }
 
   body.calloria-mobile-assessment-ready .calloria-assessment-question {
+    width: 100%;
     margin-inline: 0 !important;
     padding-inline: 0;
   }
 
   body.calloria-mobile-assessment-ready .calloria-assessment-options {
+    display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-option {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    margin: 0;
+    padding: 13px 14px;
+    border: 1px solid rgba(95, 127, 139, .3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .96);
+    color: #162b35;
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-choice-input {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin: 2px 0 0;
+    accent-color: #137b74;
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-option:has(input:checked) {
+    border-color: #16877e;
+    background: #e8f6f3;
+    box-shadow: inset 0 0 0 1px rgba(22, 135, 126, .18);
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-option:focus-within {
+    outline: 2px solid #16877e;
+    outline-offset: 2px;
   }
 
   body.calloria-mobile-assessment-ready .calloria-assessment-actions {
-    position: sticky;
-    z-index: 20;
-    bottom: 0;
-    justify-content: stretch;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
     width: 100%;
     margin-top: 16px;
     padding: 12px 0 max(12px, env(safe-area-inset-bottom));
@@ -191,6 +149,35 @@ body.calloria-mobile-assessment-ready .calloria-assessment-table-scroll table {
     background: linear-gradient(180deg, rgba(247, 250, 251, .82), rgba(247, 250, 251, .98) 24%);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-action {
+    min-width: 104px;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 11px 16px;
+    border-radius: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-action[data-calloria-assessment-action="advance"] {
+    min-width: 132px;
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-action:focus-visible {
+    outline: 3px solid #16877e;
+    outline-offset: 3px;
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-actions {
+    position: sticky;
+    z-index: 20;
+    bottom: 0;
   }
 
   body.calloria-mobile-assessment-ready .calloria-assessment-actions > * {
@@ -203,8 +190,18 @@ body.calloria-mobile-assessment-ready .calloria-assessment-table-scroll table {
     flex-basis: 52%;
   }
 
-  body.calloria-mobile-assessment-ready #viewRoot :where(button, [role="button"], input[type="submit"], input[type="button"]) {
-    min-height: 48px;
+  body.calloria-mobile-assessment-ready .calloria-assessment-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.calloria-mobile-assessment-ready .calloria-assessment-table-scroll table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
   }
 }
 

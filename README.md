@@ -1,9 +1,5 @@
-# CALLORIA v8.17.9 — Build hotfix
+# CALLORIA v8.18.0 — Assessment Layout Isolation
 
-A targeted repair for the v8.17.8 accessibility stylesheet import that caused the production Vite build to stop.
+This package fixes a desktop/mobile CSS scope leak in the recruitment assessment enhancement. The earlier assessment layer applied one-column answer groups and flex action wrappers at all viewport sizes. v8.18.0 keeps structural overflow protections globally and confines touch-first layout changes to screens up to 760px wide. Compact-phone and short-landscape fallbacks are retained.
 
-The accessibility stylesheet remains at the project root and remains linked from `index.html`. The invalid duplicate CSS import is removed from the runtime module. No gameplay or business workflow is changed.
-
-See `INSTALL-GITHUB-v8.17.9.md` before applying. This is a targeted hotfix overlay, not a full CALLORIA application archive.
-
-Verification in a merged v8.17.8 enhancement workspace: 38 focused regression tests passed; 10 JavaScript/MJS syntax checks passed; 4 local JS imports checked with 0 unresolved.
+The package includes two targeted application-file replacements (`index.html` and `calloria-assessment-mobile-v8177.css`), one regression test and release documentation. It is not a complete copy of the CALLORIA application. Apply only the files listed in `INSTALL-GITHUB-v8.18.0.md`.

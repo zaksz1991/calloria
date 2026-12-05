@@ -1,0 +1,15 @@
+CALLORIA v8.18.0 — Assessment Layout Isolation
+
+Command: node --test tests/calloria-assessment-layout-isolation-v8180.test.mjs
+Workspace: merged v8.17.9-integrated verification workspace
+
+Tests: 7
+Pass: 7
+Fail: 0
+Skipped: 0
+
+HTML structure scan: 35 IDs, 35 unique, 0 duplicates.
+Index comparison: exactly one content change from supplied v8.17.8 shell — visible release label updated to v8.18.0.
+ZIP integrity: verified after packaging.
+
+Full application build, full repository test suite, physical-device testing and production deployment: not run.

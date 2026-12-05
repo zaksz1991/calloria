@@ -1,17 +1,22 @@
-# Source review — CALLORIA v8.17.9
+# CALLORIA v8.18.0 — Source Review
 
-## Evidence reviewed
+## Observed issue
 
-The supplied Vercel build log shows that install preflight, navigation audit, v8 integration audit and the 52-test cumulative recovery suite passed. Vite then stopped because `js/calloria-accessibility-v8178.js` attempted to import `./calloria-accessibility-v8178.css`, while the stylesheet is stored at the repository root and linked by `index.html`.
+In the supplied v8.17.7 assessment stylesheet, answer options were set to a one-column CSS grid and option labels/action wrappers were set to flex layout outside the mobile media query. This meant the mobile presentation rules could also override the application's desktop assessment layout.
 
-## Root cause
+## Change made
 
-Relative imports inside `js/calloria-accessibility-v8178.js` resolve relative to the `js/` directory. The `./` CSS path therefore points to a non-existent file under `js/`. The existing mobile-navigation module demonstrates the root-relative pattern used elsewhere (`../...css`), while the HTML shell already includes a root stylesheet link.
+- Generic min-width and overflow safeguards remain at the base level.
+- Touch-first answer cards, single-column option groups, large controls, and the sticky action rail are now scoped to `max-width: 760px`.
+- The `max-width: 380px` compact-phone behaviour remains.
+- Short landscape screens retain the non-sticky action fallback.
+- Assessment detection, action classification and scoring code are not modified.
+- The main page release label is updated to v8.18.0; existing stylesheet and runtime references are retained.
 
-## Repair
+## Files
 
-The hotfix removes the redundant CSS import from the accessibility runtime. The existing HTML stylesheet link remains authoritative. No application feature or business logic is rewritten.
+- Replaced `calloria-assessment-mobile-v8177.css`.
+- Updated `index.html` for the release label only.
+- Added one focused CSS regression test.
 
-## Scope limitations
-
-This is a one-file source correction plus one regression test and documentation. It does not claim that a new Vercel build has been run or that a production deployment has succeeded.
+This is a targeted overlay, not a full application source archive.
