@@ -1,0 +1,11 @@
+FLOORSHIFT 3D / CALLORIA v8.15.3 — ONE-FILE HOTFIX
+
+Required replacement:
+  build/calloria-case-crm-mobile-v8152.mjs
+
+Optional updated regression test:
+  tests/case-crm-mobile-v8152.test.mjs
+
+This package is not a full repository and is not a full v8.15.2 overlay.
+Do not replace vite.config.js. The deployed Vercel log already shows the
+Case/CRM plugin is registered. Replace the existing plugin file only.

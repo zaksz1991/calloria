@@ -21,7 +21,9 @@ const MARKER = 'data-calloria-case-crm-mobile-v8152';
 const TARGETS = Object.freeze({
   'case-desk.html': {
     inputKey: 'caseDesk',
-    markup: ['class="desk-header"', 'class="desk-brand"', 'id="case-list"', 'id="case-detail-panel"', 'class="case-editor"'],
+    markup: ['class="desk-header"', 'class="desk-brand"', 'id="case-list"', 'id="case-detail-panel"'],
+    // The case editor is created only after a case is selected; it is not in the HTML shell.
+    renderedMarkup: ["'case-editor'"],
     stylesheet: 'styles/case-desk.css',
     script: 'js/case-desk-workbench.js'
   },
@@ -83,6 +85,17 @@ export function calloriaCaseCrmMobileV8152Plugin() {
             throw new Error(`[${PLUGIN_NAME}] Required existing source file is missing: ${sourcePath}.`);
           }
         }
+        // Validate dynamically rendered structures against their renderer source,
+        // not the static HTML shell. Case Desk builds .case-editor inside drawDetail().
+        if (Array.isArray(target.renderedMarkup) && target.renderedMarkup.length) {
+          const scriptPath = path.resolve(root, target.script);
+          const script = fs.readFileSync(scriptPath, 'utf8');
+          for (const marker of target.renderedMarkup) {
+            if (!script.includes(marker)) {
+              throw new Error(`[${PLUGIN_NAME}] ${target.script} is missing required dynamically rendered markup marker: ${marker}.`);
+            }
+          }
+        }
       }
 
       const publicDir = config.publicDir
@@ -94,7 +107,7 @@ export function calloriaCaseCrmMobileV8152Plugin() {
           throw new Error(`[${PLUGIN_NAME}] Required mobile asset is missing: ${assetPath}.`);
         }
       }
-      console.info(`[${PLUGIN_NAME}] Case Desk and Customer 360 mobile layer ready.`);
+      console.info(`[${PLUGIN_NAME}] Case Desk and Customer 360 mobile layer ready (v8.15.3 build-gate correction).`);
     },
     transformIndexHtml: {
       order: 'post',
@@ -120,7 +133,7 @@ export function calloriaCaseCrmMobileV8152Plugin() {
 }
 
 export const CALLORIA_CASE_CRM_MOBILE_V8152 = Object.freeze({
-  version: '8.15.2',
+  version: '8.15.3',
   pluginName: PLUGIN_NAME,
   cssFile: CSS_FILE,
   runtimeFile: RUNTIME_FILE,

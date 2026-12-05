@@ -1,32 +1,9 @@
-# FLOORSHIFT 3D / CALLORIA v8.15.2
+# FLOORSHIFT 3D / CALLORIA v8.15.3
 
-## Case Desk + Customer 360 mobile workflow
+A targeted correction for the Case Desk / Customer 360 v8.15.2 Vite integration gate.
 
-This is the next targeted mobile upgrade after Agent Desk v8.15.1.
+**Required production change:** replace `build/calloria-case-crm-mobile-v8152.mjs` only. The plugin is already registered in the `vite.config.js` shown by the supplied Vercel log; do not replace that config for this correction.
 
-### Main improvements
+The bug was an incorrect validation assumption. `.case-editor` is created inside the Case Desk workbench when a case is selected; it is not part of the initial HTML. The corrected gate validates the marker in the workbench source.
 
-- Case Desk: mobile navigation, focused case-detail mode, return-to-queue control, and full-width case handling controls.
-- Customer 360: mobile navigation, focused customer-profile mode, return-to-search control, single-column CRM sections, and phone-safe native dialogs.
-- Desktop keeps the original two-panel Case Desk and CRM layouts.
-- No Supabase, authentication, permission, business-rule or database changes.
-
-### Start here
-
-1. `INSTALL-GITHUB-v8.15.2.md`
-2. `VERIFICATION-v8.15.2.md`
-3. `CHANGELOG-v8.15.2.md`
-4. `docs/CASE-CRM-MOBILE-ACCEPTANCE-v8152.md`
-5. `TEST-RESULTS-v8.15.2.txt`
-
-### Files added
-
-- `build/calloria-case-crm-mobile-v8152.mjs`
-- `public/calloria-case-crm-mobile-v8152.css`
-- `public/calloria-case-crm-mobile-v8152.js`
-
-The root `vite.config.js` is updated to register this page-scoped layer after Agent Desk v8.15.1. It injects the new assets only on `case-desk.html` and `customer-360.html`.
-
-### Package status
-
-Cumulative targeted overlay, not a complete repository replacement. It retains v8.15.1 code/evidence and requires the previously installed v8.15.0/v8.14/core project files. Browser verification uses synthetic fixtures; production build/deployment and physical-device tests remain outstanding.
+See `BUILD-FAILURE-ANALYSIS-v8.15.3.md`, `INSTALL-GITHUB-v8.15.3.md` and `VERIFICATION-v8.15.3.md`.

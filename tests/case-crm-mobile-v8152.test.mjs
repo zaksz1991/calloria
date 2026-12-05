@@ -23,11 +23,11 @@ function fixtureConfig(names = pluginNames) {
   fs.mkdirSync(path.join(temp, 'public'), { recursive: true });
   fs.mkdirSync(path.join(temp, 'styles'), { recursive: true });
   fs.mkdirSync(path.join(temp, 'js'), { recursive: true });
-  fs.writeFileSync(path.join(temp, 'case-desk.html'), '<html><body><header class="desk-header"><a class="desk-brand"></a></header><div id="case-list"></div><section id="case-detail-panel"><form class="case-editor"></form></section></body></html>');
+  fs.writeFileSync(path.join(temp, 'case-desk.html'), '<html><body><header class="desk-header"><a class="desk-brand"></a></header><div id="case-list"></div><section id="case-detail-panel"><div class="empty-state"></div></section></body></html>');
   fs.writeFileSync(path.join(temp, 'customer-360.html'), '<html><body><header class="crm-header"><a class="brand"></a></header><div id="search-results"></div><div id="profile-content" hidden></div><form class="modal-form"></form></body></html>');
   fs.writeFileSync(path.join(temp, 'styles/case-desk.css'), '/* existing */');
   fs.writeFileSync(path.join(temp, 'styles/customer-360.css'), '/* existing */');
-  fs.writeFileSync(path.join(temp, 'js/case-desk-workbench.js'), '// existing');
+  fs.writeFileSync(path.join(temp, 'js/case-desk-workbench.js'), "const editor = node('form', undefined, 'case-editor');");
   fs.writeFileSync(path.join(temp, 'js/customer-360-workbench.js'), '// existing');
   fs.writeFileSync(path.join(temp, 'public', CALLORIA_CASE_CRM_MOBILE_V8152.cssFile), '/* fixture */');
   fs.writeFileSync(path.join(temp, 'public', CALLORIA_CASE_CRM_MOBILE_V8152.runtimeFile), '// fixture');
@@ -46,8 +46,8 @@ function fixtureConfig(names = pluginNames) {
   };
 }
 
-test('v8.15.2 metadata scopes the overlay to Case Desk and Customer 360', () => {
-  assert.equal(CALLORIA_CASE_CRM_MOBILE_V8152.version, '8.15.2');
+test('v8.15.3 metadata scopes the corrected overlay to Case Desk and Customer 360', () => {
+  assert.equal(CALLORIA_CASE_CRM_MOBILE_V8152.version, '8.15.3');
   assert.deepEqual(CALLORIA_CASE_CRM_MOBILE_V8152.targetEntries, ['case-desk.html', 'customer-360.html']);
 });
 
@@ -55,6 +55,26 @@ test('plugin validates both real HTML entry points, source styles/scripts, asset
   const { temp, config } = fixtureConfig();
   try { calloriaCaseCrmMobileV8152Plugin().configResolved(config); }
   finally { fs.rmSync(temp, { recursive: true, force: true }); }
+});
+
+
+test('plugin accepts Case Desk editor markup when it is generated dynamically by the workbench', () => {
+  const { temp, config } = fixtureConfig();
+  try {
+    const html = fs.readFileSync(path.join(temp, 'case-desk.html'), 'utf8');
+    const script = fs.readFileSync(path.join(temp, 'js/case-desk-workbench.js'), 'utf8');
+    assert.doesNotMatch(html, /case-editor/);
+    assert.match(script, /node\('form', undefined, 'case-editor'\)/);
+    assert.doesNotThrow(() => calloriaCaseCrmMobileV8152Plugin().configResolved(config));
+  } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+});
+
+test('plugin fails clearly when the dynamic Case Desk editor renderer is removed', () => {
+  const { temp, config } = fixtureConfig();
+  try {
+    fs.writeFileSync(path.join(temp, 'js/case-desk-workbench.js'), 'function drawDetail() {}');
+    assert.throws(() => calloriaCaseCrmMobileV8152Plugin().configResolved(config), /case-desk-workbench.js is missing required dynamically rendered markup marker/);
+  } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 });
 
 test('plugin rejects missing or duplicated predecessor plugins', () => {

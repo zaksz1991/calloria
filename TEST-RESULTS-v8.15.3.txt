@@ -1,0 +1,32 @@
+FLOORSHIFT 3D / CALLORIA v8.15.3 — BUILD-GATE CORRECTION TESTS
+
+Node command scope:
+- tests/case-crm-mobile-v8152.test.mjs
+- tests/agent-desk-mobile-v8151.test.mjs
+
+Result:
+- Passed: 21
+- Failed: 0
+
+New regression coverage:
+- Case Desk static HTML no longer needs to contain class="case-editor".
+- The plugin accepts the production pattern where the case editor is created by the JS renderer after case selection.
+- The plugin fails with a targeted error if the dynamic renderer marker is actually missing from the workbench source.
+- Existing Case/CRM plugin order, file-presence, root-base, transform/idempotence and asset protections remain passing.
+- Existing v8.15.1 Agent Desk regression tests remain passing.
+
+Chromium browser regression suite:
+- tests/run-browser-smoke-v8152.py
+- Passed: 164
+- Failed: 0
+- Viewports/pages and assertions are the existing synthetic v8.15.2 fixtures; the hotfix does not modify those page assets.
+
+Static checks:
+- node --check build/calloria-case-crm-mobile-v8152.mjs: passed
+- node --check public/calloria-case-crm-mobile-v8152.js: passed
+- node --check vite.config.js: passed
+- ZIP integrity: passed
+
+Not run:
+- Full npm/Vite production build (complete repository/dependencies unavailable in this workspace).
+- GitHub Actions, Vercel deployment, live authenticated integration, physical Android/iPhone.
