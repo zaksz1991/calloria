@@ -1,4 +1,3 @@
-import './calloria-accessibility-v8178.css';
 import {
   buildPageAnnouncement,
   chooseContentTarget,

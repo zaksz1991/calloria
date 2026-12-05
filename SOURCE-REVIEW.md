@@ -1,23 +1,17 @@
-# CALLORIA v8.17.8 — Source review
+# Source review — CALLORIA v8.17.9
 
-## Source basis
+## Evidence reviewed
 
-This package is cumulative from the prepared v8.17.7 source package in the current working set. It carries forward the v8.17.6 mobile navigation layer and v8.17.7 mobile assessment layer, then adds a small accessibility runtime, stylesheet and pure helper module.
+The supplied Vercel build log shows that install preflight, navigation audit, v8 integration audit and the 52-test cumulative recovery suite passed. Vite then stopped because `js/calloria-accessibility-v8178.js` attempted to import `./calloria-accessibility-v8178.css`, while the stylesheet is stored at the repository root and linked by `index.html`.
 
-## Change rationale
+## Root cause
 
-The carried-forward shell provides the main workspace (`#viewRoot`), the app's main region, a game launch surface, existing sidebar navigation, mobile navigation and dynamic view rendering. The new layer improves access to these existing surfaces for keyboard users and assistive technology without replacing their event handlers.
+Relative imports inside `js/calloria-accessibility-v8178.js` resolve relative to the `js/` directory. The `./` CSS path therefore points to a non-existent file under `js/`. The existing mobile-navigation module demonstrates the root-relative pattern used elsewhere (`../...css`), while the HTML shell already includes a root stylesheet link.
 
-## Implementation boundaries
+## Repair
 
-- Adds a keyboard-visible skip link and focuses the visible content surface.
-- Adds one polite status region and announces only concise active-view/heading text.
-- Does not steal focus during route changes.
-- Suppresses page announcements while the body is in launch, game-playing or immersive mode.
-- Uses CSS media features for reduced motion, increased contrast and forced colours.
-- Does not intercept Escape or alter existing dialog keyboard behaviour.
-- Does not modify scoring, recruitment, CRM, game state, routing logic, persistence or service integrations.
+The hotfix removes the redundant CSS import from the accessibility runtime. The existing HTML stylesheet link remains authoritative. No application feature or business logic is rewritten.
 
-## Limits
+## Scope limitations
 
-The full live application source and browser runtime were not part of this package's local source base. The adapter is wired to stable shell landmarks visible in the inherited index and needs browser and screen-reader acceptance testing against the integrated application. This is not a certification of WCAG conformance.
+This is a one-file source correction plus one regression test and documentation. It does not claim that a new Vercel build has been run or that a production deployment has succeeded.

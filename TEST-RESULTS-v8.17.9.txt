@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: announces active workspace and its page heading without repeating the route label
+ok 1 - announces active workspace and its page heading without repeating the route label
+  ---
+  duration_ms: 1.583819
+  type: 'test'
+  ...
+# Subtest: falls back to the active destination or a generic update
+ok 2 - falls back to the active destination or a generic update
+  ---
+  duration_ms: 0.115664
+  type: 'test'
+  ...
+# Subtest: chooses the visible content surface for skip navigation
+ok 3 - chooses the visible content surface for skip navigation
+  ---
+  duration_ms: 0.161042
+  type: 'test'
+  ...
+# Subtest: does not announce route changes while the application is in immersive gameplay
+ok 4 - does not announce route changes while the application is in immersive gameplay
+  ---
+  duration_ms: 0.122213
+  type: 'test'
+  ...
+# Subtest: normalises accessible names and strips zero-width characters
+ok 5 - normalises accessible names and strips zero-width characters
+  ---
+  duration_ms: 0.328884
+  type: 'test'
+  ...
+# Subtest: index includes accessibility styling and runtime after the existing feature modules
+ok 6 - index includes accessibility styling and runtime after the existing feature modules
+  ---
+  duration_ms: 4.988072
+  type: 'test'
+  ...
+# Subtest: accessibility runtime provides skip navigation, status announcements and reduced-motion-aware scrolling
+ok 7 - accessibility runtime provides skip navigation, status announcements and reduced-motion-aware scrolling
+  ---
+  duration_ms: 0.744468
+  type: 'test'
+  ...
+# Subtest: accessibility CSS supports focus visibility, contrast modes and reduced motion
+ok 8 - accessibility CSS supports focus visibility, contrast modes and reduced motion
+  ---
+  duration_ms: 2.667617
+  type: 'test'
+  ...
+# Subtest: previous navigation and mobile-assessment modules remain in the package
+ok 9 - previous navigation and mobile-assessment modules remain in the package
+  ---
+  duration_ms: 1.581505
+  type: 'test'
+  ...
+# Subtest: normalises whitespace and common action icon characters
+ok 10 - normalises whitespace and common action icon characters
+  ---
+  duration_ms: 1.294224
+  type: 'test'
+  ...
+# Subtest: classifies backward navigation controls
+ok 11 - classifies backward navigation controls
+  ---
+  duration_ms: 0.503606
+  type: 'test'
+  ...
+# Subtest: classifies forward and completion controls
+ok 12 - classifies forward and completion controls
+  ---
+  duration_ms: 0.445189
+  type: 'test'
+  ...
+# Subtest: does not misclassify unrelated buttons as assessment navigation
+ok 13 - does not misclassify unrelated buttons as assessment navigation
+  ---
+  duration_ms: 0.344207
+  type: 'test'
+  ...
+# Subtest: explicit assessment mode activates the mobile adapter without requiring markup heuristics
+ok 14 - explicit assessment mode activates the mobile adapter without requiring markup heuristics
+  ---
+  duration_ms: 0.211227
+  type: 'test'
+  ...
+# Subtest: assessment markers plus question content activate the adapter
+ok 15 - assessment markers plus question content activate the adapter
+  ---
+  duration_ms: 0.157907
+  type: 'test'
+  ...
+# Subtest: question cue, multiple choices and a navigation action activate the adapter
+ok 16 - question cue, multiple choices and a navigation action activate the adapter
+  ---
+  duration_ms: 0.223185
+  type: 'test'
+  ...
+# Subtest: isolated markers do not activate the adapter on unrelated pages
+ok 17 - isolated markers do not activate the adapter on unrelated pages
+  ---
+  duration_ms: 0.131768
+  type: 'test'
+  ...
+# Subtest: a single radio/checkbox input is not treated as an answer set
+ok 18 - a single radio/checkbox input is not treated as an answer set
+  ---
+  duration_ms: 0.556005
+  type: 'test'
+  ...
+# Subtest: finds the smallest safe ancestor with a complete answer set
+ok 19 - finds the smallest safe ancestor with a complete answer set
+  ---
+  duration_ms: 0.597547
+  type: 'test'
+  ...
+# Subtest: counts only recognised assessment action controls
+ok 20 - counts only recognised assessment action controls
+  ---
+  duration_ms: 0.254622
+  type: 'test'
+  ...
+# Subtest: index includes the assessment stylesheet and preserves the current app entry points
+ok 21 - index includes the assessment stylesheet and preserves the current app entry points
+  ---
+  duration_ms: 7.519054
+  type: 'test'
+  ...
+# Subtest: assessment runtime is loaded after the existing main and mobile navigation modules
+ok 22 - assessment runtime is loaded after the existing main and mobile navigation modules
+  ---
+  duration_ms: 1.748667
+  type: 'test'
+  ...
+# Subtest: runtime observes dynamic assessment content and body mode changes
+ok 23 - runtime observes dynamic assessment content and body mode changes
+  ---
+  duration_ms: 0.734804
+  type: 'test'
+  ...
+# Subtest: CSS stacks answer choices and creates touch-sized answer labels
+ok 24 - CSS stacks answer choices and creates touch-sized answer labels
+  ---
+  duration_ms: 0.698369
+  type: 'test'
+  ...
+# Subtest: CSS keeps assessment actions visible with safe-area handling on phones
+ok 25 - CSS keeps assessment actions visible with safe-area handling on phones
+  ---
+  duration_ms: 0.689236
+  type: 'test'
+  ...
+# Subtest: CSS restores ordinary document flow in short landscape screens
+ok 26 - CSS restores ordinary document flow in short landscape screens
+  ---
+  duration_ms: 0.678078
+  type: 'test'
+  ...
+# Subtest: keeps the five high-frequency destinations in the mobile dock
+ok 27 - keeps the five high-frequency destinations in the mobile dock
+  ---
+  duration_ms: 1.968046
+  type: 'test'
+  ...
+# Subtest: places every secondary CALLORIA destination in the More sheet
+ok 28 - places every secondary CALLORIA destination in the More sheet
+  ---
+  duration_ms: 0.183045
+  type: 'test'
+  ...
+# Subtest: preserves all current navigation destinations without omissions
+ok 29 - preserves all current navigation destinations without omissions
+  ---
+  duration_ms: 0.234823
+  type: 'test'
+  ...
+# Subtest: does not duplicate destinations when source navigation contains duplicates
+ok 30 - does not duplicate destinations when source navigation contains duplicates
+  ---
+  duration_ms: 0.179881
+  type: 'test'
+  ...
+# Subtest: retains future/unmapped destinations in an Other group
+ok 31 - retains future/unmapped destinations in an Other group
+  ---
+  duration_ms: 0.172079
+  type: 'test'
+  ...
+# Subtest: ignores malformed and empty destination entries safely
+ok 32 - ignores malformed and empty destination entries safely
+  ---
+  duration_ms: 0.176595
+  type: 'test'
+  ...
+# Subtest: secondary sections have unique destination ownership
+ok 33 - secondary sections have unique destination ownership
+  ---
+  duration_ms: 0.396535
+  type: 'test'
+  ...
+# Subtest: index adds the new runtime after the existing application runtime
+ok 34 - index adds the new runtime after the existing application runtime
+  ---
+  duration_ms: 6.578116
+  type: 'test'
+  ...
+# Subtest: mobile CSS removes the overflowing original sidebar and preserves assessment mode
+ok 35 - mobile CSS removes the overflowing original sidebar and preserves assessment mode
+  ---
+  duration_ms: 1.493223
+  type: 'test'
+  ...
+# Subtest: accessibility runtime does not import its root-level CSS from the wrong directory
+ok 36 - accessibility runtime does not import its root-level CSS from the wrong directory
+  ---
+  duration_ms: 3.966658
+  type: 'test'
+  ...
+# Subtest: index.html remains the single source of truth for the accessibility stylesheet
+ok 37 - index.html remains the single source of truth for the accessibility stylesheet
+  ---
+  duration_ms: 1.979273
+  type: 'test'
+  ...
+# Subtest: the accessibility runtime local helper import resolves from its js directory
+ok 38 - the accessibility runtime local helper import resolves from its js directory
+  ---
+  duration_ms: 0.875024
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 227.852907

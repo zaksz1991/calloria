@@ -1,9 +1,9 @@
-# CALLORIA — v8.17.8 Enhancement Package
+# CALLORIA v8.17.9 — Build hotfix
 
-Current enhancement package: **v8.17.8 Accessibility and Keyboard UX**.
+A targeted repair for the v8.17.8 accessibility stylesheet import that caused the production Vite build to stop.
 
-This cumulative package carries forward the v8.17.6 mobile navigation and v8.17.7 mobile assessment improvements, then adds keyboard skip navigation, concise workspace announcements, visible focus styling, contrast-mode support and reduced-motion handling.
+The accessibility stylesheet remains at the project root and remains linked from `index.html`. The invalid duplicate CSS import is removed from the runtime module. No gameplay or business workflow is changed.
 
-Start with `README-v8.17.8.md`, `INSTALL-GITHUB-v8.17.8.md`, `SOURCE-REVIEW.md` and `VERIFICATION-v8.17.8.md`.
+See `INSTALL-GITHUB-v8.17.9.md` before applying. This is a targeted hotfix overlay, not a full CALLORIA application archive.
 
-This package is an enhancement layer for the existing CALLORIA project, not a complete standalone backup of the whole application. Preserve all unlisted project files, assets, environment settings and database configuration.
+Verification in a merged v8.17.8 enhancement workspace: 38 focused regression tests passed; 10 JavaScript/MJS syntax checks passed; 4 local JS imports checked with 0 unresolved.
