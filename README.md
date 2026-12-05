@@ -1,22 +1,13 @@
-# CALLORIA v8.18.3 — Assessment Keyboard Focus Management
+# CALLORIA v8.18.4 — Searchable Mobile Navigation
 
-A cumulative mobile and accessibility enhancement overlay for CALLORIA.
+This cumulative enhancement adds a search field to the mobile **More destinations** sheet. Users can find a destination by visible label, accessible name or route identifier without scrolling through every group.
 
-## New behaviour
+## Included
+- Searchable 12-destination secondary navigation.
+- Accent- and case-insensitive matching.
+- Group headings hidden when no destination in that group matches.
+- Screen-reader announcement for match counts and no-results state.
+- Hidden results removed from keyboard focus order.
+- Existing route identifiers, five-item primary dock and desktop sidebar preserved.
 
-When a candidate activates the existing assessment advance control with a keyboard or assistive technology, and the current question actually changes, focus moves to the new question heading. Validation failures leave the current focus in place. The heading receives `tabindex="-1"`, so it can be focused programmatically without becoming another Tab stop.
-
-The v8.18.2 status-announcement layer suppresses the duplicate question announcement during this keyboard focus transition, including its delayed confirmation. Validation announcements remain active. Mouse and touch activation do not trigger the focus transfer.
-
-## Cumulative features included
-
-- v8.17.6 mobile navigation and More destinations sheet.
-- v8.17.7 mobile assessment layout and touch targets.
-- v8.17.8 accessibility styling and status region, with the v8.17.9 CSS-import correction.
-- v8.18.1 virtual-keyboard / sticky action-rail coordination.
-- v8.18.2 assessment selection, question-change and validation feedback.
-- v8.18.3 keyboard focus transition between assessment questions.
-
-## Package scope
-
-This is a cumulative enhancement overlay, not a complete replacement for the CALLORIA application. Core application modules, CRM/operations engines, 3D assets, base styles, package manifest, Vite configuration, deployment settings and credentials remain in the existing project. No new dependency, API, database migration, environment variable, storage write or network call is introduced.
+See `INSTALL-GITHUB-v8.18.4.md` for the GUI merge steps and acceptance checks, and `VERIFICATION-v8.18.4.md` for the exact verification boundary.

@@ -1,4 +1,6 @@
 import '../calloria-mobile-navigation-v8176.css';
+import '../calloria-mobile-nav-search-v8184.css';
+import { filterNavigationDestinations, buildNavigationSearchStatus } from './calloria-mobile-navigation-search-core-v8184.mjs';
 import { createMobileNavigationPlan } from './calloria-mobile-navigation-core-v8176.mjs';
 
 const sidebar = document.querySelector('.sidebar');
@@ -57,6 +59,31 @@ if (!sidebar) {
     closeButton.dataset.calloriaMobileClose = '';
     sheetHeader.append(closeButton);
     sheet.append(sheetHeader);
+
+    const searchRegion = document.createElement('div');
+    searchRegion.className = 'calloria-mobile-nav-search';
+    searchRegion.setAttribute('role', 'search');
+    searchRegion.setAttribute('aria-label', 'Find a workspace');
+    const searchLabel = document.createElement('label');
+    searchLabel.className = 'calloria-mobile-nav-search-label';
+    searchLabel.htmlFor = 'calloriaMobileNavigationSearch';
+    searchLabel.textContent = 'Find a workspace';
+    const searchInput = document.createElement('input');
+    searchInput.id = 'calloriaMobileNavigationSearch';
+    searchInput.className = 'calloria-mobile-nav-search-input';
+    searchInput.type = 'search';
+    searchInput.autocomplete = 'off';
+    searchInput.spellcheck = false;
+    searchInput.placeholder = 'Search destinations';
+    searchInput.setAttribute('aria-describedby', 'calloriaMobileNavigationSearchStatus');
+    const searchStatus = document.createElement('p');
+    searchStatus.id = 'calloriaMobileNavigationSearchStatus';
+    searchStatus.className = 'calloria-mobile-nav-search-status';
+    searchStatus.setAttribute('role', 'status');
+    searchStatus.setAttribute('aria-live', 'polite');
+    searchStatus.setAttribute('aria-atomic', 'true');
+    searchRegion.append(searchLabel, searchInput, searchStatus);
+    sheet.append(searchRegion);
 
     const groupsHost = document.createElement('div');
     groupsHost.className = 'calloria-mobile-more-groups';
@@ -136,10 +163,38 @@ if (!sidebar) {
       removeIds(clone);
     }
 
+    function applyDestinationFilter() {
+      const destinationButtons = [...groupsHost.querySelectorAll('.calloria-mobile-nav-item[data-view]')];
+      const entries = destinationButtons.map((button) => ({
+        view: button.dataset.view,
+        label: button.getAttribute('aria-label') || '',
+        text: button.textContent || ''
+      }));
+      const matchedViews = new Set(filterNavigationDestinations(entries, searchInput.value));
+      for (const button of destinationButtons) {
+        button.hidden = !matchedViews.has(button.dataset.view);
+      }
+      for (const group of groupsHost.querySelectorAll('.calloria-mobile-more-group')) {
+        group.hidden = !group.querySelector('.calloria-mobile-nav-item[data-view]:not([hidden])');
+      }
+      searchStatus.textContent = buildNavigationSearchStatus(
+        matchedViews.size,
+        destinationButtons.length,
+        searchInput.value
+      );
+    }
+
+    searchInput.addEventListener('input', applyDestinationFilter);
+    moreButton.addEventListener('click', () => {
+      searchInput.value = '';
+      applyDestinationFilter();
+    });
+
     function syncNavigation() {
       for (const [view, source] of sourceByView) {
         for (const clone of clonesByView.get(view) || []) syncClone(source, clone);
       }
+      applyDestinationFilter();
       const moreIsActive = plan.secondary.some((view) => sourceByView.get(view)?.classList.contains('active'));
       moreButton.classList.toggle('active', moreIsActive);
       if (moreIsActive) moreButton.setAttribute('aria-current', 'page');
@@ -216,8 +271,8 @@ if (!sidebar) {
         return;
       }
       if (event.key !== 'Tab') return;
-      const focusable = [...sheet.querySelectorAll('button:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')]
-        .filter((element) => !element.hidden);
+      const focusable = [...sheet.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), [tabindex]:not([tabindex="-1"])')]
+        .filter((element) => !element.hidden && !element.closest('[hidden]') && element.getAttribute('aria-hidden') !== 'true');
       if (!focusable.length) {
         event.preventDefault();
         sheet.focus();

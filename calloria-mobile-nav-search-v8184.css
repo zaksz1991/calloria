@@ -1,0 +1,57 @@
+/* CALLORIA v8.18.4 — searchable More destinations sheet. */
+.calloria-mobile-nav-search { display: none; }
+@media (max-width: 760px) {
+  .calloria-mobile-more-sheet .calloria-mobile-nav-search {
+    display: grid;
+    gap: 7px;
+    margin: 0 0 15px;
+    min-width: 0;
+  }
+
+  .calloria-mobile-nav-search-label {
+    color: #c3d9dc;
+    font: 700 11px/1.3 'DM Sans', sans-serif;
+    letter-spacing: .35px;
+  }
+
+  .calloria-mobile-nav-search-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid rgba(169, 220, 220, .3);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255, 255, 255, .08);
+    color: #f1fbf9;
+    font: 500 14px/1.3 'DM Sans', sans-serif;
+    color-scheme: dark;
+  }
+
+  .calloria-mobile-nav-search-input::placeholder { color: #9eb6bd; opacity: 1; }
+  .calloria-mobile-nav-search-input:focus-visible {
+    border-color: #71e0d0;
+    outline: 3px solid rgba(113, 224, 208, .4);
+    outline-offset: 2px;
+  }
+
+  .calloria-mobile-nav-search-status {
+    min-height: 16px;
+    margin: 0;
+    color: #a8c0c5;
+    font: 500 11px/1.4 'DM Sans', sans-serif;
+  }
+
+  .calloria-mobile-more-group[hidden],
+  .calloria-mobile-nav-item[hidden] { display: none !important; }
+}
+
+@media (max-width: 380px) {
+  .calloria-mobile-nav-search-input { min-height: 50px; font-size: 16px; }
+}
+
+@media (forced-colors: active) {
+  .calloria-mobile-nav-search-input { border: 1px solid FieldText; }
+  .calloria-mobile-nav-search-input:focus-visible { outline: 3px solid Highlight; }
+}

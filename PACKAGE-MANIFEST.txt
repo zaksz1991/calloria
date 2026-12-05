@@ -1,28 +1,28 @@
-CALLORIA v8.18.3 — PACKAGE MANIFEST
+CALLORIA v8.18.4 — PACKAGE MANIFEST
 
-Package type: Cumulative mobile / accessibility enhancement overlay
-Baseline: v8.18.2 overlay present in the prior working package
+Package type: Cumulative mobile navigation / accessibility overlay
+Baseline: v8.18.3 enhancement package
 
 Added:
-  js/calloria-assessment-focus-core-v8183.mjs
-  js/calloria-assessment-focus-v8183.js
-  tests/calloria-assessment-focus-v8183.test.mjs
-  CHANGELOG-ENTRY-v8.18.3.md
-  CHANGELOG-v8.18.3.md
-  INSTALL-GITHUB-v8.18.3.md
+  calloria-mobile-nav-search-v8184.css
+  js/calloria-mobile-navigation-search-core-v8184.mjs
+  tests/calloria-mobile-navigation-search-v8184.test.mjs
+  CHANGELOG-v8.18.4.md
+  INSTALL-GITHUB-v8.18.4.md
+  SOURCE-REVIEW.md
+  VERIFICATION-v8.18.4.md
+  TEST-RESULTS-v8.18.4.txt
 
 Updated:
-  index.html
-  js/calloria-assessment-interaction-v8182.js
-  existing release README / verification documents
+  index.html (release label)
+  js/calloria-mobile-navigation-v8176.js (search UI, filtering and hidden-item focus handling)
 
 Retained:
-  All previous v8.17.6–v8.18.2 overlay source modules and tests
-  Mobile navigation, assessment and accessibility stylesheets
+  v8.17.6–v8.18.3 mobile navigation, assessment and accessibility modules and tests
 
-Not included (remain in the existing application):
-  Core application source and operational engines
-  styles.css and other base stylesheets
-  package.json, lockfile and Vite configuration
+Not included:
+  Core app runtime and operational engines
+  Base styles.css and other application stylesheets
+  package.json / package-lock.json / Vite config
   public/assets, GLB files and 3D models
   environment files, credentials and deployment settings

@@ -1,25 +1,19 @@
-# Source Review — CALLORIA v8.18.3
+# Source Review — CALLORIA v8.18.4
 
 ## Baseline
-
-Built cumulatively from the local v8.18.2 enhancement package. Its root page shell, navigation, mobile assessment styling, accessibility styling, viewport coordinator, interaction announcer and previous tests are retained.
+Built cumulatively from the v8.18.3 package workspace, retaining the existing five-item dock, 12-item More menu, all 17 route identifiers, assessment mobile layout, keyboard viewport handling and accessibility support.
 
 ## New implementation
-
-`js/calloria-assessment-focus-v8183.js` observes the existing assessment-ready state and the `.calloria-assessment-question` elements. It records a pending transition only for native keyboard/assistive activation of the existing advance control. When the identifiable current question changes, focus moves to its heading (or the question container if no heading exists).
-
-`js/calloria-assessment-focus-core-v8183.mjs` provides deterministic signature and transition checks, independently covered by tests.
-
-The existing v8.18.2 interaction announcer checks the pending keyboard-advance marker and suppresses only the duplicate question live message during the focus-transfer window, including the existing delayed announcement check; it still announces validation failures when the question does not change.
+- `js/calloria-mobile-navigation-search-core-v8184.mjs` contains pure search normalisation, filtering and status-message helpers.
+- `js/calloria-mobile-navigation-v8176.js` now creates a labelled search control within the existing More dialog, filters the existing secondary navigation clones, hides empty groups and updates an accessible polite status region.
+- The focus trap excludes descendants of hidden groups and hidden destination buttons.
+- `calloria-mobile-nav-search-v8184.css` styles the search input only in the existing mobile navigation sheet and retains visible focus / forced-colour treatment.
+- `index.html` updates the release label. No additional HTML entry point or script entry was introduced; the runtime imports the new stylesheet and helper from the existing mobile-navigation module.
 
 ## Preserved boundaries
+- No route, permission, source sidebar, primary dock or desktop navigation changes.
+- No recruitment, scoring, assessment, CRM, workforce or 3D gameplay changes.
+- No dependencies, APIs, persistence, local storage, database migrations, Supabase or environment changes.
 
-- No change to assessment scoring, threshold, attempt count, offer logic or answer persistence.
-- No pointer/touch event interception.
-- No `preventDefault`, propagation suppression, network request or storage access.
-- No application API, provider, database, Supabase or environment changes.
-- No change to CRM, operations engines or 3D gameplay.
-
-## Limitation
-
-Tests cover pure transition rules and source integration contracts. They do not replace real keyboard, TalkBack/VoiceOver, phone, full application or production build testing.
+## Limitations
+Tests validate deterministic helper logic and source integration contracts. Full Vite production build, in-browser behavior, screen-reader experience, physical-device behavior and production deployment are not claimed.
