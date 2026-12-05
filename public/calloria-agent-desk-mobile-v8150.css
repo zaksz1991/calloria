@@ -1,0 +1,261 @@
+/* ======================================================================
+   CALLORIA / FLOORSHIFT 3D v8.15.0
+   Focused mobile workbench for the employed-agent operating loop.
+   Target: agent-desk.html only. Desktop styling remains intact.
+   ====================================================================== */
+
+.desk-shell .queue-panel,
+.desk-shell .interaction-panel,
+.desk-shell .tools-panel,
+.desk-shell .workspace-heading,
+.desk-shell .metric-row { min-width: 0; }
+
+.desk-shell .queue-card,
+.desk-shell .info-cell,
+.desk-shell .summary-card,
+.desk-shell .controls-card,
+.desk-shell .wrapup-card,
+.desk-shell .timeline-card,
+.desk-shell .knowledge-card { min-width: 0; }
+
+.desk-shell .queue-card strong,
+.desk-shell .queue-card small,
+.desk-shell .info-cell strong,
+.desk-shell .summary-card p,
+.desk-shell .event-row strong,
+.desk-shell .event-row small,
+.desk-shell .knowledge-card p { overflow-wrap: anywhere; }
+
+.calloria-agent-mobile-queue-back {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .desk-shell .desk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch;
+  }
+
+  .desk-shell .desk-grid > .queue-panel,
+  .desk-shell .desk-grid > .interaction-panel,
+  .desk-shell .desk-grid > .tools-panel {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .desk-shell .interaction-panel { min-height: 0; }
+  .desk-shell .tools-panel .knowledge-results { grid-template-columns: 1fr; }
+  .desk-shell .tools-panel .quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  html:has(.desk-shell) { scroll-padding-top: 82px; }
+  .desk-shell { padding: 0 12px calc(24px + env(safe-area-inset-bottom)); }
+  .desk-shell .topbar { min-height: 60px; }
+  .desk-shell > main { min-width: 0; }
+
+  .desk-shell .workspace-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    padding: 18px 0 14px;
+  }
+  .desk-shell .workspace-heading h1 { font-size: clamp(27px, 7vw, 34px); }
+  .desk-shell .workspace-heading p { margin: 7px 0 0; font-size: 13px; line-height: 1.5; }
+  .desk-shell .staff-panel { width: 100%; min-width: 0; padding: 11px 13px; }
+  .desk-shell .staff-panel span { font-size: 13px; }
+  .desk-shell .staff-panel small { line-height: 1.4; overflow-wrap: anywhere; }
+
+  .desk-shell .metric-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  .desk-shell .metric-row article { min-width: 0; padding: 11px 12px; }
+  .desk-shell .metric-row article:last-child { grid-column: 1 / -1; }
+  .desk-shell .metric-row span { font-size: 10px; }
+  .desk-shell .metric-row strong { margin-top: 4px; font-size: 23px; }
+
+  .desk-shell .desk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px;
+  }
+  .desk-shell .desk-grid > .queue-panel { order: 1; }
+  .desk-shell .desk-grid > .interaction-panel { order: 2; }
+  .desk-shell .desk-grid > .tools-panel { order: 3; }
+
+  .desk-shell .panel { padding: 13px; border-radius: 14px; }
+  .desk-shell .panel-head { align-items: center; gap: 9px; }
+  .desk-shell .panel-head h2 { font-size: 18px; line-height: 1.25; }
+  .desk-shell .panel-head .button { min-height: 44px; padding: 9px 11px; white-space: nowrap; }
+
+  .desk-shell .queue-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 14px 0 10px;
+  }
+  .desk-shell .queue-filters label:first-child { grid-column: 1 / -1; }
+  .desk-shell .queue-filters label { min-width: 0; gap: 5px; font-size: 10px; }
+  .desk-shell .queue-filters select {
+    min-width: 0;
+    min-height: 45px;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  /* Queue cards become a horizontal task selector instead of a tall list. */
+  .desk-shell .queue-list {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    margin: 0 0 12px;
+    padding: 2px 2px 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .desk-shell .queue-card {
+    flex: 0 0 min(82vw, 300px);
+    width: min(82vw, 300px);
+    min-width: min(82vw, 300px);
+    min-height: 132px;
+    padding: 12px;
+    scroll-snap-align: start;
+    text-align: left;
+  }
+  .desk-shell .queue-card strong { font-size: 13px; line-height: 1.4; }
+  .desk-shell .queue-card small { font-size: 10px; line-height: 1.45; }
+  .desk-shell .queue-card .queue-top { align-items: flex-start; flex-wrap: wrap; }
+  .desk-shell #new-item-button { min-height: 48px; }
+
+  /* After a queue selection, put the work item first and the queue behind it. */
+  body[data-calloria-agent-mobile-selected="true"] .desk-shell .desk-grid > .interaction-panel { order: 1; }
+  body[data-calloria-agent-mobile-selected="true"] .desk-shell .desk-grid > .queue-panel { order: 2; }
+  .desk-shell .calloria-agent-mobile-queue-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 13px;
+    border-color: var(--line);
+    background: #ffffff08;
+    color: var(--text);
+  }
+  .desk-shell .interaction-panel { scroll-margin-top: 76px; }
+
+  .desk-shell .item-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .desk-shell .item-title-row > div { flex: 1 1 190px; min-width: 0; }
+  .desk-shell .item-title-row h2 { margin: 7px 0; font-size: clamp(19px, 5vw, 23px); line-height: 1.23; overflow-wrap: anywhere; }
+  .desk-shell .item-title-row p { margin: 6px 0 0; font-size: 11px; line-height: 1.45; }
+  .desk-shell .status-chip { padding: 7px 9px; font-size: 9px; }
+
+  .desk-shell .item-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 14px 0;
+  }
+  .desk-shell .info-cell { padding: 9px; }
+  .desk-shell .info-cell span { font-size: 8px; line-height: 1.35; }
+  .desk-shell .info-cell strong { font-size: 10px; line-height: 1.4; }
+  .desk-shell .summary-card,
+  .desk-shell .controls-card,
+  .desk-shell .wrapup-card,
+  .desk-shell .timeline-card { margin-top: 10px; padding: 12px; }
+  .desk-shell .summary-card h3,
+  .desk-shell .controls-card h3,
+  .desk-shell .wrapup-card h3,
+  .desk-shell .timeline-card h3 { font-size: 14px; line-height: 1.35; }
+  .desk-shell .summary-card p { font-size: 13px; line-height: 1.6; }
+
+  .desk-shell .controls-card .panel-head { align-items: flex-start; flex-wrap: wrap; }
+  .desk-shell .controls-card .panel-head > div { min-width: 0; }
+  .desk-shell .control-buttons { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .desk-shell .control-buttons .button { width: 100%; min-height: 48px; padding: 12px; text-align: center; white-space: normal; }
+  .desk-shell .control-disclaimer { font-size: 10px; line-height: 1.5; }
+
+  .desk-shell .wrapup-card { padding-bottom: 14px; }
+  .desk-shell .wrapup-card .stack-form { display: grid; gap: 11px; margin-top: 12px; }
+  .desk-shell .wrapup-card label { font-size: 11px; line-height: 1.4; }
+  .desk-shell .wrapup-card select,
+  .desk-shell .wrapup-card textarea { width: 100%; min-width: 0; min-height: 48px; padding: 12px; font-size: 16px; }
+  .desk-shell .wrapup-card textarea { min-height: 112px; resize: vertical; }
+  .desk-shell .wrapup-card button[type="submit"] { width: 100%; min-height: 52px; position: sticky; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 6px 20px #0006; }
+  .desk-shell .event-list { gap: 5px; }
+  .desk-shell .event-row { gap: 9px; padding: 10px 0; }
+  .desk-shell .event-row strong { font-size: 11px; line-height: 1.4; }
+  .desk-shell .event-row small { font-size: 10px; line-height: 1.4; }
+
+  .desk-shell .tools-panel h2 { font-size: 19px; line-height: 1.3; }
+  .desk-shell .tools-panel > p { font-size: 11px; line-height: 1.55; }
+  .desk-shell .search-input { min-height: 48px; padding: 12px; font-size: 16px; }
+  .desk-shell .tools-panel .knowledge-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .desk-shell .knowledge-card { padding: 12px; }
+  .desk-shell .knowledge-card strong { font-size: 13px; line-height: 1.4; }
+  .desk-shell .knowledge-card p { font-size: 11px; line-height: 1.55; }
+  .desk-shell .knowledge-card a { display: inline-flex; align-items: center; min-height: 40px; }
+  .desk-shell .tools-panel .quick-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .desk-shell .quick-links a { display: flex; align-items: center; min-height: 44px; padding: 9px; font-size: 10px; line-height: 1.35; }
+  .desk-shell .safety-box { padding: 11px; }
+  .desk-shell .safety-box p { font-size: 10px; line-height: 1.55; }
+
+  .desk-shell .global-status { min-height: 24px; padding: 12px 2px; line-height: 1.4; overflow-wrap: anywhere; }
+  .desk-shell .modal {
+    width: calc(100% - 16px);
+    max-width: 560px;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: auto;
+    border-radius: 15px;
+  }
+  .desk-shell .modal-form { gap: 11px; padding: 16px; }
+  .desk-shell .modal-form input,
+  .desk-shell .modal-form select,
+  .desk-shell .modal-form textarea { min-height: 46px; min-width: 0; font-size: 16px; }
+  .desk-shell .modal-form .button { min-height: 50px; }
+}
+
+@media (max-width: 380px) {
+  .desk-shell { padding-inline: 10px; }
+  .desk-shell .metric-row article { padding: 10px; }
+  .desk-shell .metric-row strong { font-size: 21px; }
+  .desk-shell .queue-card { flex-basis: 76vw; width: 76vw; min-width: 76vw; }
+  .desk-shell .item-title-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .desk-shell .item-title-row > div { min-width: 0; }
+  .desk-shell .status-chip { justify-self: start; }
+  .desk-shell .item-info-grid { grid-template-columns: minmax(0, 1fr); }
+  .desk-shell .quick-links { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .desk-shell .workspace-heading { padding-top: 12px; }
+  .desk-shell .metric-row { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .desk-shell .metric-row article:last-child { grid-column: auto !important; }
+  .desk-shell .queue-card { flex-basis: min(44vw, 300px); width: min(44vw, 300px); min-width: min(44vw, 300px); }
+  .desk-shell .item-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1025px) {
+  .desk-shell .desk-grid { grid-template-columns: minmax(270px,330px) minmax(420px,1fr) minmax(250px,300px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-shell .queue-list { scroll-behavior: auto; }
+}

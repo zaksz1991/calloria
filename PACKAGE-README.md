@@ -1,23 +1,30 @@
-# FLOORSHIFT 3D v8.14.4 — Assessment Mobile Flow
+# FLOORSHIFT 3D / CALLORIA v8.15.0 — Cumulative Mobile Workflow Upgrade
 
-This package addresses one high-impact section of the mobile rebuild: recruitment aptitude questions, practical customer-call assessment, final answer review, employment offer and assessment-not-passed screens.
+This is a cumulative, targeted overlay package. It carries forward the v8.14.2 shared mobile and header-navigation work, the v8.14.4 recruitment assessment mobile flow, and adds the v8.15.0 employed-agent Agent Desk mobile workflow.
 
-## Main files
+## v8.15.0 addition
 
-- `vite.config.js` — complete Vite configuration with the v8.14.4 plugin registered after the production gate and shared mobile layer.
-- `build/calloria-assessment-mobile-v8144.mjs` — checks registration order and required files; injects the stylesheet into the simulator entry only.
-- `public/calloria-assessment-mobile-v8144.css` — responsive layout for the actual recruitment render classes.
-- `build/calloria-mobile-first-rebuild-v814.mjs`, `public/calloria-mobile-first-v814.css`, `public/calloria-mobile-first-v814.js` — carried-forward shared mobile layer.
-- `tests/` — Node regression tests, realistic assessment DOM fixtures and a Playwright/Chromium viewport test runner.
-- `evidence/` — screenshots from those DOM fixtures; the evidence note explains the limits of these screenshots.
+- `build/calloria-agent-desk-mobile-v8150.mjs` — Vite integration checks and Agent Desk-only asset injection.
+- `public/calloria-agent-desk-mobile-v8150.css` — phone/tablet queue, interaction, metadata, controls, wrap-up, activity and service-knowledge layouts.
+- `public/calloria-agent-desk-mobile-v8150.js` — focus navigation between a selected interaction and the queue; it does not change the workbench's business logic.
+- `tests/agent-desk-mobile-v8150.test.mjs` and the fixture/browser runner — integration, regression and responsive-layout coverage.
+- `docs/AGENT-DESK-MOBILE-ACCEPTANCE-v8150.md` — manual acceptance requirements.
+
+## Carried-forward v8.14 components
+
+- `build/calloria-mobile-first-rebuild-v814.mjs`
+- `public/calloria-mobile-first-v814.css`
+- `public/calloria-mobile-first-v814.js`
+- `build/calloria-assessment-mobile-v8144.mjs`
+- `public/calloria-assessment-mobile-v8144.css`
+- Previous regression suites, fixtures, evidence and acceptance documentation.
 
 ## Verification summary
 
-- Node regression tests: 22 passed, 0 failed.
-- Chromium layout checks: 35 passed, 0 failed across five assessment states and seven viewport sizes/orientations.
-- Recursive CSS declaration parsing: 0 syntax errors.
-- JavaScript syntax checks: passed for the modified Vite configuration and relevant plugin/runtime modules.
-- Full Vite production build: not run; a complete working repository checkout and its dependencies were not present in this package workspace.
-- Physical phone / live production route: not tested.
+- Node regression tests: 32 passed, 0 failed.
+- Chromium Agent Desk fixture checks: 8 passed, 0 failed across phone, landscape, tablet and desktop viewports.
+- New Agent Desk stylesheet parse: 0 syntax errors.
+- JavaScript syntax checks: passed.
+- Full Vite production build, GitHub Actions, Vercel deployment, live production route and physical-device testing: not performed.
 
-The mobile acceptance milestone remains open. This is a focused assessment-flow release, not a claim that every application route is now mobile-ready.
+This package does not certify the whole application as mobile responsive. It is not a full repository replacement. Follow `INSTALL-GITHUB-v8.15.0.md`; preserve all unlisted source files, `.git`, public assets/GLBs, Supabase configuration and environment settings.

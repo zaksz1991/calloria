@@ -1,0 +1,31 @@
+FLOORSHIFT 3D / CALLORIA v8.15.0 — TEST RESULTS
+
+Node regression suite
+- Command scope: Agent Desk v8.15.0, assessment v8.14.4, shared mobile v8.14.2 and header navigation v8.14.3 regression tests.
+- Result: 32 passed, 0 failed.
+
+Chromium layout and interaction fixture
+- Result: 8 passed, 0 failed.
+- 320×740 portrait: PASS
+- 360×800 portrait: PASS
+- 390×844 portrait: PASS
+- 430×932 portrait: PASS
+- 844×390 landscape: PASS
+- 768×1024 tablet: PASS
+- 1024×768 compact desktop: PASS
+- 1280×800 desktop: PASS
+- Document horizontal overflow: none at all eight viewports.
+- Selected-item layout, interaction/queue ordering, return-to-queue visibility, selected-card horizontal visibility (at least 95%), keyboard focus restoration, and selecting a second work item: passed in the fixture.
+
+Additional checks
+- JavaScript syntax checks: passed for the root Vite config and changed/new Vite plugin and runtime modules.
+- CSS parser: 0 parse errors in the new Agent Desk stylesheet.
+- ZIP integrity: verified after packaging.
+
+Not verified
+- Full Vite production build: not run; the full repository checkout and its dependencies were not available in this package workspace.
+- GitHub Actions and Vercel preview/production deployment: not run.
+- Live production route, real Supabase data/actions, and physical Android/iPhone: not tested.
+
+Interpretation
+The passed browser checks use a synthetic fixture built from the current Agent Desk page structure and renderer classes. They validate the responsive layout and focus-navigation helper in that fixture, not the deployed application or server-side workflow actions.

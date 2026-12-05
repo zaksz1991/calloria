@@ -1,5 +1,10 @@
-# Browser layout evidence — v8.14.4
+# v8.15.0 evidence
 
-These screenshots were captured by local Chromium / Playwright from synthetic HTML fixtures reproducing the assessment render class names and structure in the current `js/main.js` source. The test fixture includes the relevant base component styles and the v8.14.4 assessment stylesheet.
+Screenshots in this folder were captured from the local synthetic Agent Desk fixture using Chromium at the named viewport dimensions:
 
-They demonstrate the tested CSS layout at selected viewport sizes. They are **not screenshots from the deployed production site**, and do not replace real-route testing or physical Android/iPhone acceptance.
+- `agent-desk-selected_320x740.png` — narrow portrait phone, selected interaction state.
+- `agent-desk-selected_390x844.png` — standard portrait phone, selected interaction state.
+- `agent-desk-selected_844x390.png` — landscape phone, selected interaction state.
+- `agent-desk-selected_1280x800.png` — desktop three-column layout.
+
+The fixture reproduces current Agent Desk page structure and class names. Its queue items and interaction details are static test content. Images are not screenshots of the production CALLORIA application and do not prove Supabase or server-side actions.

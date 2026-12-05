@@ -1,0 +1,1858 @@
+[
+  {
+    "viewport": "320x740 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 320,
+      "height": 740,
+      "docWidth": 320,
+      "bodyWidth": 320,
+      "horizontalOverflow": false,
+      "queueWidth": 280,
+      "interactionWidth": 280,
+      "queueListHeight": 147.875,
+      "queueListScrollWidth": 752,
+      "queueListClientWidth": 254,
+      "queueListOverflowX": "auto",
+      "infoColumns": "123.5px 123.5px",
+      "selectedOrder": "1",
+      "backButtonVisible": true,
+      "minTargetHeight": 44,
+      "targetRects": [
+        {
+          "x": 33,
+          "y": 2442.7,
+          "right": 287,
+          "bottom": 2486.7,
+          "width": 254,
+          "height": 44
+        },
+        {
+          "x": 33,
+          "y": 2511.7,
+          "right": 156,
+          "bottom": 2555.7,
+          "width": 123,
+          "height": 44
+        },
+        {
+          "x": 164,
+          "y": 2511.7,
+          "right": 287,
+          "bottom": 2555.7,
+          "width": 123,
+          "height": 44
+        },
+        {
+          "x": 33,
+          "y": 2567.7,
+          "right": 276.2,
+          "bottom": 2705.6,
+          "width": 243.2,
+          "height": 137.9
+        },
+        {
+          "x": 33,
+          "y": 771.4,
+          "right": 156.5,
+          "bottom": 849.2,
+          "width": 123.5,
+          "height": 77.8
+        },
+        {
+          "x": 163.5,
+          "y": 771.4,
+          "right": 287,
+          "bottom": 849.2,
+          "width": 123.5,
+          "height": 77.8
+        },
+        {
+          "x": 33,
+          "y": 856.2,
+          "right": 156.5,
+          "bottom": 906,
+          "width": 123.5,
+          "height": 49.8
+        },
+        {
+          "x": 163.5,
+          "y": 856.2,
+          "right": 287,
+          "bottom": 906,
+          "width": 123.5,
+          "height": 49.8
+        },
+        {
+          "x": 33,
+          "y": 913,
+          "right": 156.5,
+          "bottom": 962.8,
+          "width": 123.5,
+          "height": 49.8
+        },
+        {
+          "x": 163.5,
+          "y": 913,
+          "right": 287,
+          "bottom": 962.8,
+          "width": 123.5,
+          "height": 49.8
+        },
+        {
+          "x": 33,
+          "y": 969.8,
+          "right": 156.5,
+          "bottom": 1033.6,
+          "width": 123.5,
+          "height": 63.8
+        },
+        {
+          "x": 163.5,
+          "y": 969.8,
+          "right": 287,
+          "bottom": 1033.6,
+          "width": 123.5,
+          "height": 63.8
+        },
+        {
+          "x": 46,
+          "y": 1393.8,
+          "right": 274,
+          "bottom": 1439.8,
+          "width": 228,
+          "height": 46
+        },
+        {
+          "x": 46,
+          "y": 1447.8,
+          "right": 274,
+          "bottom": 1493.8,
+          "width": 228,
+          "height": 46
+        },
+        {
+          "x": 46,
+          "y": 1501.8,
+          "right": 274,
+          "bottom": 1547.8,
+          "width": 228,
+          "height": 46
+        },
+        {
+          "x": 46,
+          "y": 1755.6,
+          "right": 274,
+          "bottom": 1807.6,
+          "width": 228,
+          "height": 52
+        },
+        {
+          "x": 33,
+          "y": 2958,
+          "right": 287,
+          "bottom": 3004,
+          "width": 254,
+          "height": 46
+        },
+        {
+          "x": 33,
+          "y": 3215.4,
+          "right": 287,
+          "bottom": 3259.4,
+          "width": 254,
+          "height": 44
+        },
+        {
+          "x": 33,
+          "y": 3266.4,
+          "right": 287,
+          "bottom": 3310.4,
+          "width": 254,
+          "height": 44
+        },
+        {
+          "x": 33,
+          "y": 3317.4,
+          "right": 287,
+          "bottom": 3361.4,
+          "width": 254,
+          "height": 44
+        },
+        {
+          "x": 33,
+          "y": 3368.4,
+          "right": 287,
+          "bottom": 3412.4,
+          "width": 254,
+          "height": 44
+        },
+        {
+          "x": 33,
+          "y": 3419.4,
+          "right": 287,
+          "bottom": 3463.4,
+          "width": 254,
+          "height": 44
+        },
+        {
+          "x": 33,
+          "y": 3470.4,
+          "right": 287,
+          "bottom": 3514.4,
+          "width": 254,
+          "height": 44
+        }
+      ],
+      "controlButtonWidths": [
+        228,
+        228,
+        228
+      ],
+      "workItemVisible": true,
+      "mobileDrawerToggle": true
+    },
+    "emptyState": {
+      "selected": "false",
+      "backHidden": true,
+      "interactionOrder": "2",
+      "queueOrder": "1"
+    },
+    "queueReturnTop": 82.4,
+    "selectedCardFocused": true,
+    "queueReturn": {
+      "focused": true,
+      "scrollLeft": 254,
+      "visibleRatio": 1
+    },
+    "secondSelection": {
+      "selected": "true",
+      "subject": "Customer cannot access RuffNeck Learn course",
+      "cardCount": 1,
+      "interactionTop": 154.8125
+    }
+  },
+  {
+    "viewport": "360x800 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 360,
+      "height": 800,
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "horizontalOverflow": false,
+      "queueWidth": 314.96875,
+      "interactionWidth": 314.96875,
+      "queueListHeight": 147.875,
+      "queueListScrollWidth": 843,
+      "queueListClientWidth": 289,
+      "queueListOverflowX": "auto",
+      "infoColumns": "140.984px 140.984px",
+      "selectedOrder": "1",
+      "backButtonVisible": true,
+      "minTargetHeight": 44,
+      "targetRects": [
+        {
+          "x": 35.5,
+          "y": 2322.7,
+          "right": 324.5,
+          "bottom": 2366.7,
+          "width": 289,
+          "height": 44
+        },
+        {
+          "x": 35.5,
+          "y": 2391.7,
+          "right": 176,
+          "bottom": 2435.7,
+          "width": 140.5,
+          "height": 44
+        },
+        {
+          "x": 184,
+          "y": 2391.7,
+          "right": 324.5,
+          "bottom": 2435.7,
+          "width": 140.5,
+          "height": 44
+        },
+        {
+          "x": 35.5,
+          "y": 2447.7,
+          "right": 309.1,
+          "bottom": 2585.6,
+          "width": 273.6,
+          "height": 137.9
+        },
+        {
+          "x": 35.5,
+          "y": 736,
+          "right": 176.5,
+          "bottom": 799.8,
+          "width": 141,
+          "height": 63.8
+        },
+        {
+          "x": 183.5,
+          "y": 736,
+          "right": 324.5,
+          "bottom": 799.8,
+          "width": 141,
+          "height": 63.8
+        },
+        {
+          "x": 35.5,
+          "y": 806.8,
+          "right": 176.5,
+          "bottom": 856.6,
+          "width": 141,
+          "height": 49.8
+        },
+        {
+          "x": 183.5,
+          "y": 806.8,
+          "right": 324.5,
+          "bottom": 856.6,
+          "width": 141,
+          "height": 49.8
+        },
+        {
+          "x": 35.5,
+          "y": 863.6,
+          "right": 176.5,
+          "bottom": 913.4,
+          "width": 141,
+          "height": 49.8
+        },
+        {
+          "x": 183.5,
+          "y": 863.6,
+          "right": 324.5,
+          "bottom": 913.4,
+          "width": 141,
+          "height": 49.8
+        },
+        {
+          "x": 35.5,
+          "y": 920.4,
+          "right": 176.5,
+          "bottom": 970.2,
+          "width": 141,
+          "height": 49.8
+        },
+        {
+          "x": 183.5,
+          "y": 920.4,
+          "right": 324.5,
+          "bottom": 970.2,
+          "width": 141,
+          "height": 49.8
+        },
+        {
+          "x": 48.5,
+          "y": 1288.7,
+          "right": 311.5,
+          "bottom": 1334.7,
+          "width": 263,
+          "height": 46
+        },
+        {
+          "x": 48.5,
+          "y": 1342.7,
+          "right": 311.5,
+          "bottom": 1388.7,
+          "width": 263,
+          "height": 46
+        },
+        {
+          "x": 48.5,
+          "y": 1396.7,
+          "right": 311.5,
+          "bottom": 1442.7,
+          "width": 263,
+          "height": 46
+        },
+        {
+          "x": 48.5,
+          "y": 1635.6,
+          "right": 311.5,
+          "bottom": 1687.6,
+          "width": 263,
+          "height": 52
+        },
+        {
+          "x": 35.5,
+          "y": 2838,
+          "right": 324.5,
+          "bottom": 2884,
+          "width": 289,
+          "height": 46
+        },
+        {
+          "x": 35.5,
+          "y": 3078.3,
+          "right": 324.5,
+          "bottom": 3122.3,
+          "width": 289,
+          "height": 44
+        },
+        {
+          "x": 35.5,
+          "y": 3129.3,
+          "right": 324.5,
+          "bottom": 3173.3,
+          "width": 289,
+          "height": 44
+        },
+        {
+          "x": 35.5,
+          "y": 3180.3,
+          "right": 324.5,
+          "bottom": 3224.3,
+          "width": 289,
+          "height": 44
+        },
+        {
+          "x": 35.5,
+          "y": 3231.3,
+          "right": 324.5,
+          "bottom": 3275.3,
+          "width": 289,
+          "height": 44
+        },
+        {
+          "x": 35.5,
+          "y": 3282.3,
+          "right": 324.5,
+          "bottom": 3326.3,
+          "width": 289,
+          "height": 44
+        },
+        {
+          "x": 35.5,
+          "y": 3333.3,
+          "right": 324.5,
+          "bottom": 3377.3,
+          "width": 289,
+          "height": 44
+        }
+      ],
+      "controlButtonWidths": [
+        263,
+        263,
+        263
+      ],
+      "workItemVisible": true,
+      "mobileDrawerToggle": true
+    },
+    "emptyState": {
+      "selected": "false",
+      "backHidden": true,
+      "interactionOrder": "2",
+      "queueOrder": "1"
+    },
+    "queueReturnTop": 82.3,
+    "selectedCardFocused": true,
+    "queueReturn": {
+      "focused": true,
+      "scrollLeft": 285,
+      "visibleRatio": 0.9985151342090234
+    },
+    "secondSelection": {
+      "selected": "true",
+      "subject": "Customer cannot access RuffNeck Learn course",
+      "cardCount": 1,
+      "interactionTop": 156.3125
+    }
+  },
+  {
+    "viewport": "390x844 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 390,
+      "height": 844,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "horizontalOverflow": false,
+      "queueWidth": 335.4375,
+      "interactionWidth": 335.4375,
+      "queueListHeight": 147.875,
+      "queueListScrollWidth": 922,
+      "queueListClientWidth": 309,
+      "queueListOverflowX": "auto",
+      "infoColumns": "151.219px 151.219px",
+      "selectedOrder": "1",
+      "backButtonVisible": true,
+      "minTargetHeight": 44,
+      "targetRects": [
+        {
+          "x": 40.3,
+          "y": 2288.6,
+          "right": 349.7,
+          "bottom": 2332.6,
+          "width": 309.4,
+          "height": 44
+        },
+        {
+          "x": 40.3,
+          "y": 2357.6,
+          "right": 191,
+          "bottom": 2401.6,
+          "width": 150.7,
+          "height": 44
+        },
+        {
+          "x": 199,
+          "y": 2357.6,
+          "right": 349.7,
+          "bottom": 2401.6,
+          "width": 150.7,
+          "height": 44
+        },
+        {
+          "x": 40.3,
+          "y": 2413.6,
+          "right": 340.3,
+          "bottom": 2551.5,
+          "width": 300,
+          "height": 137.9
+        },
+        {
+          "x": 40.3,
+          "y": 716.9,
+          "right": 191.5,
+          "bottom": 780.7,
+          "width": 151.2,
+          "height": 63.8
+        },
+        {
+          "x": 198.5,
+          "y": 716.9,
+          "right": 349.7,
+          "bottom": 780.7,
+          "width": 151.2,
+          "height": 63.8
+        },
+        {
+          "x": 40.3,
+          "y": 787.7,
+          "right": 191.5,
+          "bottom": 837.5,
+          "width": 151.2,
+          "height": 49.8
+        },
+        {
+          "x": 198.5,
+          "y": 787.7,
+          "right": 349.7,
+          "bottom": 837.5,
+          "width": 151.2,
+          "height": 49.8
+        },
+        {
+          "x": 40.3,
+          "y": 844.5,
+          "right": 191.5,
+          "bottom": 894.3,
+          "width": 151.2,
+          "height": 49.8
+        },
+        {
+          "x": 198.5,
+          "y": 844.5,
+          "right": 349.7,
+          "bottom": 894.3,
+          "width": 151.2,
+          "height": 49.8
+        },
+        {
+          "x": 40.3,
+          "y": 901.3,
+          "right": 191.5,
+          "bottom": 951.1,
+          "width": 151.2,
+          "height": 49.8
+        },
+        {
+          "x": 198.5,
+          "y": 901.3,
+          "right": 349.7,
+          "bottom": 951.1,
+          "width": 151.2,
+          "height": 49.8
+        },
+        {
+          "x": 53.3,
+          "y": 1269.7,
+          "right": 336.7,
+          "bottom": 1315.7,
+          "width": 283.4,
+          "height": 46
+        },
+        {
+          "x": 53.3,
+          "y": 1323.7,
+          "right": 336.7,
+          "bottom": 1369.7,
+          "width": 283.4,
+          "height": 46
+        },
+        {
+          "x": 53.3,
+          "y": 1377.7,
+          "right": 336.7,
+          "bottom": 1423.7,
+          "width": 283.4,
+          "height": 46
+        },
+        {
+          "x": 53.3,
+          "y": 1601.5,
+          "right": 336.7,
+          "bottom": 1653.5,
+          "width": 283.4,
+          "height": 52
+        },
+        {
+          "x": 40.3,
+          "y": 2803.9,
+          "right": 349.7,
+          "bottom": 2849.9,
+          "width": 309.4,
+          "height": 46
+        },
+        {
+          "x": 40.3,
+          "y": 3044.3,
+          "right": 191.5,
+          "bottom": 3088.3,
+          "width": 151.2,
+          "height": 44
+        },
+        {
+          "x": 198.5,
+          "y": 3044.3,
+          "right": 349.7,
+          "bottom": 3088.3,
+          "width": 151.2,
+          "height": 44
+        },
+        {
+          "x": 40.3,
+          "y": 3095.3,
+          "right": 191.5,
+          "bottom": 3139.3,
+          "width": 151.2,
+          "height": 44
+        },
+        {
+          "x": 198.5,
+          "y": 3095.3,
+          "right": 349.7,
+          "bottom": 3139.3,
+          "width": 151.2,
+          "height": 44
+        },
+        {
+          "x": 40.3,
+          "y": 3146.3,
+          "right": 191.5,
+          "bottom": 3190.3,
+          "width": 151.2,
+          "height": 44
+        },
+        {
+          "x": 198.5,
+          "y": 3146.3,
+          "right": 349.7,
+          "bottom": 3190.3,
+          "width": 151.2,
+          "height": 44
+        }
+      ],
+      "controlButtonWidths": [
+        283,
+        283,
+        283
+      ],
+      "workItemVisible": true,
+      "mobileDrawerToggle": true
+    },
+    "emptyState": {
+      "selected": "false",
+      "backHidden": true,
+      "interactionOrder": "2",
+      "queueOrder": "1"
+    },
+    "queueReturnTop": 82.3,
+    "selectedCardFocused": true,
+    "queueReturn": {
+      "focused": true,
+      "scrollLeft": 311,
+      "visibleRatio": 1
+    },
+    "secondSelection": {
+      "selected": "true",
+      "subject": "Customer cannot access RuffNeck Learn course",
+      "cardCount": 1,
+      "interactionTop": 157.0625
+    }
+  },
+  {
+    "viewport": "430x932 portrait",
+    "status": "PASS",
+    "metrics": {
+      "width": 430,
+      "height": 932,
+      "docWidth": 430,
+      "bodyWidth": 430,
+      "horizontalOverflow": false,
+      "queueWidth": 369.84375,
+      "interactionWidth": 369.84375,
+      "queueListHeight": 147.875,
+      "queueListScrollWidth": 922,
+      "queueListClientWidth": 344,
+      "queueListOverflowX": "auto",
+      "infoColumns": "168.422px 168.422px",
+      "selectedOrder": "1",
+      "backButtonVisible": true,
+      "minTargetHeight": 44,
+      "targetRects": [
+        {
+          "x": 43.1,
+          "y": 2263.8,
+          "right": 386.9,
+          "bottom": 2307.8,
+          "width": 343.8,
+          "height": 44
+        },
+        {
+          "x": 43.1,
+          "y": 2332.8,
+          "right": 211,
+          "bottom": 2376.8,
+          "width": 167.9,
+          "height": 44
+        },
+        {
+          "x": 219,
+          "y": 2332.8,
+          "right": 386.9,
+          "bottom": 2376.8,
+          "width": 167.9,
+          "height": 44
+        },
+        {
+          "x": 43.1,
+          "y": 2388.8,
+          "right": 343.1,
+          "bottom": 2526.6,
+          "width": 300,
+          "height": 137.9
+        },
+        {
+          "x": 43.1,
+          "y": 712.8,
+          "right": 211.5,
+          "bottom": 776.6,
+          "width": 168.4,
+          "height": 63.8
+        },
+        {
+          "x": 218.5,
+          "y": 712.8,
+          "right": 386.9,
+          "bottom": 776.6,
+          "width": 168.4,
+          "height": 63.8
+        },
+        {
+          "x": 43.1,
+          "y": 783.6,
+          "right": 211.5,
+          "bottom": 833.4,
+          "width": 168.4,
+          "height": 49.8
+        },
+        {
+          "x": 218.5,
+          "y": 783.6,
+          "right": 386.9,
+          "bottom": 833.4,
+          "width": 168.4,
+          "height": 49.8
+        },
+        {
+          "x": 43.1,
+          "y": 840.4,
+          "right": 211.5,
+          "bottom": 890.2,
+          "width": 168.4,
+          "height": 49.8
+        },
+        {
+          "x": 218.5,
+          "y": 840.4,
+          "right": 386.9,
+          "bottom": 890.2,
+          "width": 168.4,
+          "height": 49.8
+        },
+        {
+          "x": 43.1,
+          "y": 897.2,
+          "right": 211.5,
+          "bottom": 947,
+          "width": 168.4,
+          "height": 49.8
+        },
+        {
+          "x": 218.5,
+          "y": 897.2,
+          "right": 386.9,
+          "bottom": 947,
+          "width": 168.4,
+          "height": 49.8
+        },
+        {
+          "x": 56.1,
+          "y": 1244.8,
+          "right": 373.9,
+          "bottom": 1290.8,
+          "width": 317.8,
+          "height": 46
+        },
+        {
+          "x": 56.1,
+          "y": 1298.8,
+          "right": 373.9,
+          "bottom": 1344.8,
+          "width": 317.8,
+          "height": 46
+        },
+        {
+          "x": 56.1,
+          "y": 1352.8,
+          "right": 373.9,
+          "bottom": 1398.8,
+          "width": 317.8,
+          "height": 46
+        },
+        {
+          "x": 56.1,
+          "y": 1576.7,
+          "right": 373.9,
+          "bottom": 1628.7,
+          "width": 317.8,
+          "height": 52
+        },
+        {
+          "x": 43.1,
+          "y": 2762,
+          "right": 386.9,
+          "bottom": 2808,
+          "width": 343.8,
+          "height": 46
+        },
+        {
+          "x": 43.1,
+          "y": 3002.3,
+          "right": 211.5,
+          "bottom": 3046.3,
+          "width": 168.4,
+          "height": 44
+        },
+        {
+          "x": 218.5,
+          "y": 3002.3,
+          "right": 386.9,
+          "bottom": 3046.3,
+          "width": 168.4,
+          "height": 44
+        },
+        {
+          "x": 43.1,
+          "y": 3053.3,
+          "right": 211.5,
+          "bottom": 3097.3,
+          "width": 168.4,
+          "height": 44
+        },
+        {
+          "x": 218.5,
+          "y": 3053.3,
+          "right": 386.9,
+          "bottom": 3097.3,
+          "width": 168.4,
+          "height": 44
+        },
+        {
+          "x": 43.1,
+          "y": 3104.3,
+          "right": 211.5,
+          "bottom": 3148.3,
+          "width": 168.4,
+          "height": 44
+        },
+        {
+          "x": 218.5,
+          "y": 3104.3,
+          "right": 386.9,
+          "bottom": 3148.3,
+          "width": 168.4,
+          "height": 44
+        }
+      ],
+      "controlButtonWidths": [
+        318,
+        318,
+        318
+      ],
+      "workItemVisible": true,
+      "mobileDrawerToggle": true
+    },
+    "emptyState": {
+      "selected": "false",
+      "backHidden": true,
+      "interactionOrder": "2",
+      "queueOrder": "1"
+    },
+    "queueReturnTop": 82.4,
+    "selectedCardFocused": true,
+    "queueReturn": {
+      "focused": true,
+      "scrollLeft": 311,
+      "visibleRatio": 1
+    },
+    "secondSelection": {
+      "selected": "true",
+      "subject": "Customer cannot access RuffNeck Learn course",
+      "cardCount": 1,
+      "interactionTop": 158
+    }
+  },
+  {
+    "viewport": "844x390 landscape",
+    "status": "PASS",
+    "metrics": {
+      "width": 844,
+      "height": 390,
+      "docWidth": 844,
+      "bodyWidth": 844,
+      "horizontalOverflow": false,
+      "queueWidth": 776,
+      "interactionWidth": 776,
+      "queueListHeight": 147.875,
+      "queueListScrollWidth": 922,
+      "queueListClientWidth": 748,
+      "queueListOverflowX": "auto",
+      "infoColumns": "370.5px 370.5px",
+      "selectedOrder": "1",
+      "backButtonVisible": true,
+      "minTargetHeight": 44,
+      "targetRects": [
+        {
+          "x": 48,
+          "y": 1959.7,
+          "right": 796,
+          "bottom": 2004.7,
+          "width": 748,
+          "height": 45
+        },
+        {
+          "x": 48,
+          "y": 2029.7,
+          "right": 418,
+          "bottom": 2074.7,
+          "width": 370,
+          "height": 45
+        },
+        {
+          "x": 426,
+          "y": 2029.7,
+          "right": 796,
+          "bottom": 2074.7,
+          "width": 370,
+          "height": 45
+        },
+        {
+          "x": 48,
+          "y": 2086.7,
+          "right": 348,
+          "bottom": 2224.6,
+          "width": 300,
+          "height": 137.9
+        },
+        {
+          "x": 48,
+          "y": 519.4,
+          "right": 418.5,
+          "bottom": 569.2,
+          "width": 370.5,
+          "height": 49.8
+        },
+        {
+          "x": 425.5,
+          "y": 519.4,
+          "right": 796,
+          "bottom": 569.2,
+          "width": 370.5,
+          "height": 49.8
+        },
+        {
+          "x": 48,
+          "y": 576.2,
+          "right": 418.5,
+          "bottom": 626,
+          "width": 370.5,
+          "height": 49.8
+        },
+        {
+          "x": 425.5,
+          "y": 576.2,
+          "right": 796,
+          "bottom": 626,
+          "width": 370.5,
+          "height": 49.8
+        },
+        {
+          "x": 48,
+          "y": 633,
+          "right": 418.5,
+          "bottom": 682.8,
+          "width": 370.5,
+          "height": 49.8
+        },
+        {
+          "x": 425.5,
+          "y": 633,
+          "right": 796,
+          "bottom": 682.8,
+          "width": 370.5,
+          "height": 49.8
+        },
+        {
+          "x": 48,
+          "y": 689.8,
+          "right": 418.5,
+          "bottom": 739.6,
+          "width": 370.5,
+          "height": 49.8
+        },
+        {
+          "x": 425.5,
+          "y": 689.8,
+          "right": 796,
+          "bottom": 739.6,
+          "width": 370.5,
+          "height": 49.8
+        },
+        {
+          "x": 61,
+          "y": 975,
+          "right": 783,
+          "bottom": 1023,
+          "width": 722,
+          "height": 48
+        },
+        {
+          "x": 61,
+          "y": 1031,
+          "right": 783,
+          "bottom": 1079,
+          "width": 722,
+          "height": 48
+        },
+        {
+          "x": 61,
+          "y": 1087,
+          "right": 783,
+          "bottom": 1135,
+          "width": 722,
+          "height": 48
+        },
+        {
+          "x": 61,
+          "y": 1267.8,
+          "right": 783,
+          "bottom": 1319.8,
+          "width": 722,
+          "height": 52
+        },
+        {
+          "x": 48,
+          "y": 2445.9,
+          "right": 796,
+          "bottom": 2493.9,
+          "width": 748,
+          "height": 48
+        },
+        {
+          "x": 48,
+          "y": 2671.2,
+          "right": 418.5,
+          "bottom": 2715.2,
+          "width": 370.5,
+          "height": 44
+        },
+        {
+          "x": 425.5,
+          "y": 2671.2,
+          "right": 796,
+          "bottom": 2715.2,
+          "width": 370.5,
+          "height": 44
+        },
+        {
+          "x": 48,
+          "y": 2722.2,
+          "right": 418.5,
+          "bottom": 2766.2,
+          "width": 370.5,
+          "height": 44
+        },
+        {
+          "x": 425.5,
+          "y": 2722.2,
+          "right": 796,
+          "bottom": 2766.2,
+          "width": 370.5,
+          "height": 44
+        },
+        {
+          "x": 48,
+          "y": 2773.2,
+          "right": 418.5,
+          "bottom": 2817.2,
+          "width": 370.5,
+          "height": 44
+        },
+        {
+          "x": 425.5,
+          "y": 2773.2,
+          "right": 796,
+          "bottom": 2817.2,
+          "width": 370.5,
+          "height": 44
+        }
+      ],
+      "controlButtonWidths": [
+        722,
+        722,
+        722
+      ],
+      "workItemVisible": true,
+      "mobileDrawerToggle": true
+    },
+    "emptyState": {
+      "selected": "false",
+      "backHidden": true,
+      "interactionOrder": "2",
+      "queueOrder": "1"
+    },
+    "queueReturnTop": 82.3,
+    "selectedCardFocused": true,
+    "queueReturn": {
+      "focused": true,
+      "scrollLeft": 174,
+      "visibleRatio": 1
+    },
+    "secondSelection": {
+      "selected": "true",
+      "subject": "Customer cannot access RuffNeck Learn course",
+      "cardCount": 1,
+      "interactionTop": 157.171875
+    }
+  },
+  {
+    "viewport": "768x1024 tablet",
+    "status": "PASS",
+    "metrics": {
+      "width": 768,
+      "height": 1024,
+      "docWidth": 768,
+      "bodyWidth": 768,
+      "horizontalOverflow": false,
+      "queueWidth": 700,
+      "interactionWidth": 700,
+      "queueListHeight": 147.875,
+      "queueListScrollWidth": 922,
+      "queueListClientWidth": 672,
+      "queueListOverflowX": "auto",
+      "infoColumns": "332.5px 332.5px",
+      "selectedOrder": "1",
+      "backButtonVisible": true,
+      "minTargetHeight": 44,
+      "targetRects": [
+        {
+          "x": 48,
+          "y": 2153.5,
+          "right": 720,
+          "bottom": 2198.5,
+          "width": 672,
+          "height": 45
+        },
+        {
+          "x": 48,
+          "y": 2223.5,
+          "right": 380,
+          "bottom": 2268.5,
+          "width": 332,
+          "height": 45
+        },
+        {
+          "x": 388,
+          "y": 2223.5,
+          "right": 720,
+          "bottom": 2268.5,
+          "width": 332,
+          "height": 45
+        },
+        {
+          "x": 48,
+          "y": 2280.5,
+          "right": 348,
+          "bottom": 2418.4,
+          "width": 300,
+          "height": 137.9
+        },
+        {
+          "x": 48,
+          "y": 677.4,
+          "right": 380.5,
+          "bottom": 727.2,
+          "width": 332.5,
+          "height": 49.8
+        },
+        {
+          "x": 387.5,
+          "y": 677.4,
+          "right": 720,
+          "bottom": 727.2,
+          "width": 332.5,
+          "height": 49.8
+        },
+        {
+          "x": 48,
+          "y": 734.2,
+          "right": 380.5,
+          "bottom": 784,
+          "width": 332.5,
+          "height": 49.8
+        },
+        {
+          "x": 387.5,
+          "y": 734.2,
+          "right": 720,
+          "bottom": 784,
+          "width": 332.5,
+          "height": 49.8
+        },
+        {
+          "x": 48,
+          "y": 791,
+          "right": 380.5,
+          "bottom": 840.8,
+          "width": 332.5,
+          "height": 49.8
+        },
+        {
+          "x": 387.5,
+          "y": 791,
+          "right": 720,
+          "bottom": 840.8,
+          "width": 332.5,
+          "height": 49.8
+        },
+        {
+          "x": 48,
+          "y": 847.8,
+          "right": 380.5,
+          "bottom": 897.6,
+          "width": 332.5,
+          "height": 49.8
+        },
+        {
+          "x": 387.5,
+          "y": 847.8,
+          "right": 720,
+          "bottom": 897.6,
+          "width": 332.5,
+          "height": 49.8
+        },
+        {
+          "x": 61,
+          "y": 1153.8,
+          "right": 707,
+          "bottom": 1201.8,
+          "width": 646,
+          "height": 48
+        },
+        {
+          "x": 61,
+          "y": 1209.8,
+          "right": 707,
+          "bottom": 1257.8,
+          "width": 646,
+          "height": 48
+        },
+        {
+          "x": 61,
+          "y": 1265.8,
+          "right": 707,
+          "bottom": 1313.8,
+          "width": 646,
+          "height": 48
+        },
+        {
+          "x": 61,
+          "y": 1461.6,
+          "right": 707,
+          "bottom": 1513.6,
+          "width": 646,
+          "height": 52
+        },
+        {
+          "x": 48,
+          "y": 2639.7,
+          "right": 720,
+          "bottom": 2687.7,
+          "width": 672,
+          "height": 48
+        },
+        {
+          "x": 48,
+          "y": 2865,
+          "right": 380.5,
+          "bottom": 2909,
+          "width": 332.5,
+          "height": 44
+        },
+        {
+          "x": 387.5,
+          "y": 2865,
+          "right": 720,
+          "bottom": 2909,
+          "width": 332.5,
+          "height": 44
+        },
+        {
+          "x": 48,
+          "y": 2916,
+          "right": 380.5,
+          "bottom": 2960,
+          "width": 332.5,
+          "height": 44
+        },
+        {
+          "x": 387.5,
+          "y": 2916,
+          "right": 720,
+          "bottom": 2960,
+          "width": 332.5,
+          "height": 44
+        },
+        {
+          "x": 48,
+          "y": 2967,
+          "right": 380.5,
+          "bottom": 3011,
+          "width": 332.5,
+          "height": 44
+        },
+        {
+          "x": 387.5,
+          "y": 2967,
+          "right": 720,
+          "bottom": 3011,
+          "width": 332.5,
+          "height": 44
+        }
+      ],
+      "controlButtonWidths": [
+        646,
+        646,
+        646
+      ],
+      "workItemVisible": true,
+      "mobileDrawerToggle": true
+    },
+    "emptyState": {
+      "selected": "false",
+      "backHidden": true,
+      "interactionOrder": "2",
+      "queueOrder": "1"
+    },
+    "queueReturnTop": 82.1,
+    "selectedCardFocused": true,
+    "queueReturn": {
+      "focused": true,
+      "scrollLeft": 250,
+      "visibleRatio": 1
+    },
+    "secondSelection": {
+      "selected": "true",
+      "subject": "Customer cannot access RuffNeck Learn course",
+      "cardCount": 1,
+      "interactionTop": 158.171875
+    }
+  },
+  {
+    "viewport": "1024x768 compact desktop",
+    "status": "PASS",
+    "metrics": {
+      "width": 1024,
+      "height": 768,
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "horizontalOverflow": false,
+      "queueWidth": 976,
+      "interactionWidth": 976,
+      "queueListHeight": 306.390625,
+      "queueListScrollWidth": 940,
+      "queueListClientWidth": 940,
+      "queueListOverflowX": "auto",
+      "infoColumns": "308px 308px 308px",
+      "selectedOrder": "0",
+      "backButtonVisible": true,
+      "minTargetHeight": 32,
+      "targetRects": [
+        {
+          "x": 42,
+          "y": 494.4,
+          "right": 982,
+          "bottom": 534.4,
+          "width": 940,
+          "height": 40
+        },
+        {
+          "x": 42,
+          "y": 564.4,
+          "right": 982,
+          "bottom": 604.4,
+          "width": 940,
+          "height": 40
+        },
+        {
+          "x": 42,
+          "y": 634.4,
+          "right": 982,
+          "bottom": 674.4,
+          "width": 940,
+          "height": 40
+        },
+        {
+          "x": 42,
+          "y": 686.4,
+          "right": 982,
+          "bottom": 783.2,
+          "width": 940,
+          "height": 96.8
+        },
+        {
+          "x": 42,
+          "y": 1224.4,
+          "right": 350,
+          "bottom": 1276.4,
+          "width": 308,
+          "height": 52
+        },
+        {
+          "x": 358,
+          "y": 1224.4,
+          "right": 666,
+          "bottom": 1276.4,
+          "width": 308,
+          "height": 52
+        },
+        {
+          "x": 674,
+          "y": 1224.4,
+          "right": 982,
+          "bottom": 1276.4,
+          "width": 308,
+          "height": 52
+        },
+        {
+          "x": 42,
+          "y": 1284.4,
+          "right": 350,
+          "bottom": 1336.4,
+          "width": 308,
+          "height": 52
+        },
+        {
+          "x": 358,
+          "y": 1284.4,
+          "right": 666,
+          "bottom": 1336.4,
+          "width": 308,
+          "height": 52
+        },
+        {
+          "x": 674,
+          "y": 1284.4,
+          "right": 982,
+          "bottom": 1336.4,
+          "width": 308,
+          "height": 52
+        },
+        {
+          "x": 42,
+          "y": 1344.4,
+          "right": 350,
+          "bottom": 1396.4,
+          "width": 308,
+          "height": 52
+        },
+        {
+          "x": 358,
+          "y": 1344.4,
+          "right": 666,
+          "bottom": 1396.4,
+          "width": 308,
+          "height": 52
+        },
+        {
+          "x": 57,
+          "y": 1670.9,
+          "right": 191.5,
+          "bottom": 1712.9,
+          "width": 134.5,
+          "height": 42
+        },
+        {
+          "x": 199.5,
+          "y": 1670.9,
+          "right": 424.2,
+          "bottom": 1712.9,
+          "width": 224.7,
+          "height": 42
+        },
+        {
+          "x": 432.2,
+          "y": 1670.9,
+          "right": 528.6,
+          "bottom": 1712.9,
+          "width": 96.4,
+          "height": 42
+        },
+        {
+          "x": 57,
+          "y": 2035.3,
+          "right": 967,
+          "bottom": 2077.3,
+          "width": 910,
+          "height": 42
+        },
+        {
+          "x": 42,
+          "y": 2533.6,
+          "right": 982,
+          "bottom": 2577.6,
+          "width": 940,
+          "height": 44
+        },
+        {
+          "x": 42,
+          "y": 2733.6,
+          "right": 508,
+          "bottom": 2765.6,
+          "width": 466,
+          "height": 32
+        },
+        {
+          "x": 516,
+          "y": 2733.6,
+          "right": 982,
+          "bottom": 2765.6,
+          "width": 466,
+          "height": 32
+        },
+        {
+          "x": 42,
+          "y": 2773.6,
+          "right": 508,
+          "bottom": 2805.6,
+          "width": 466,
+          "height": 32
+        },
+        {
+          "x": 516,
+          "y": 2773.6,
+          "right": 982,
+          "bottom": 2805.6,
+          "width": 466,
+          "height": 32
+        },
+        {
+          "x": 42,
+          "y": 2813.6,
+          "right": 508,
+          "bottom": 2845.6,
+          "width": 466,
+          "height": 32
+        },
+        {
+          "x": 516,
+          "y": 2813.6,
+          "right": 982,
+          "bottom": 2845.6,
+          "width": 466,
+          "height": 32
+        }
+      ],
+      "controlButtonWidths": [
+        134,
+        225,
+        96
+      ],
+      "workItemVisible": true,
+      "mobileDrawerToggle": true
+    },
+    "emptyState": {
+      "selected": "false",
+      "backHidden": true,
+      "interactionOrder": "0",
+      "queueOrder": "0"
+    },
+    "queueReturnTop": 373.9,
+    "selectedCardFocused": null,
+    "queueReturn": null,
+    "secondSelection": {
+      "selected": "true",
+      "subject": "Customer cannot access RuffNeck Learn course",
+      "cardCount": 1,
+      "interactionTop": 979.796875
+    }
+  },
+  {
+    "viewport": "1280x800 desktop",
+    "status": "PASS",
+    "metrics": {
+      "width": 1280,
+      "height": 800,
+      "docWidth": 1280,
+      "bodyWidth": 1280,
+      "horizontalOverflow": false,
+      "queueWidth": 330,
+      "interactionWidth": 574,
+      "queueListHeight": 335.1875,
+      "queueListScrollWidth": 294,
+      "queueListClientWidth": 294,
+      "queueListOverflowX": "auto",
+      "infoColumns": "174px 174px 174px",
+      "selectedOrder": "0",
+      "backButtonVisible": true,
+      "minTargetHeight": 32,
+      "targetRects": [
+        {
+          "x": 42,
+          "y": 470.4,
+          "right": 336,
+          "bottom": 510.4,
+          "width": 294,
+          "height": 40
+        },
+        {
+          "x": 42,
+          "y": 540.4,
+          "right": 336,
+          "bottom": 580.4,
+          "width": 294,
+          "height": 40
+        },
+        {
+          "x": 42,
+          "y": 610.4,
+          "right": 336,
+          "bottom": 650.4,
+          "width": 294,
+          "height": 40
+        },
+        {
+          "x": 42,
+          "y": 662.4,
+          "right": 336,
+          "bottom": 788,
+          "width": 294,
+          "height": 125.6
+        },
+        {
+          "x": 386,
+          "y": 493.5,
+          "right": 560,
+          "bottom": 559.5,
+          "width": 174,
+          "height": 66
+        },
+        {
+          "x": 568,
+          "y": 493.5,
+          "right": 742,
+          "bottom": 559.5,
+          "width": 174,
+          "height": 66
+        },
+        {
+          "x": 750,
+          "y": 493.5,
+          "right": 924,
+          "bottom": 559.5,
+          "width": 174,
+          "height": 66
+        },
+        {
+          "x": 386,
+          "y": 567.5,
+          "right": 560,
+          "bottom": 619.5,
+          "width": 174,
+          "height": 52
+        },
+        {
+          "x": 568,
+          "y": 567.5,
+          "right": 742,
+          "bottom": 619.5,
+          "width": 174,
+          "height": 52
+        },
+        {
+          "x": 750,
+          "y": 567.5,
+          "right": 924,
+          "bottom": 619.5,
+          "width": 174,
+          "height": 52
+        },
+        {
+          "x": 386,
+          "y": 627.5,
+          "right": 560,
+          "bottom": 679.5,
+          "width": 174,
+          "height": 52
+        },
+        {
+          "x": 568,
+          "y": 627.5,
+          "right": 742,
+          "bottom": 679.5,
+          "width": 174,
+          "height": 52
+        },
+        {
+          "x": 401,
+          "y": 974.8,
+          "right": 535.5,
+          "bottom": 1016.8,
+          "width": 134.5,
+          "height": 42
+        },
+        {
+          "x": 543.5,
+          "y": 974.8,
+          "right": 768.2,
+          "bottom": 1016.8,
+          "width": 224.7,
+          "height": 42
+        },
+        {
+          "x": 776.2,
+          "y": 974.8,
+          "right": 872.6,
+          "bottom": 1016.8,
+          "width": 96.4,
+          "height": 42
+        },
+        {
+          "x": 401,
+          "y": 1354.2,
+          "right": 909,
+          "bottom": 1396.2,
+          "width": 508,
+          "height": 42
+        },
+        {
+          "x": 974,
+          "y": 544.7,
+          "right": 1238,
+          "bottom": 588.7,
+          "width": 264,
+          "height": 44
+        },
+        {
+          "x": 974,
+          "y": 777.7,
+          "right": 1102,
+          "bottom": 809.7,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "x": 1110,
+          "y": 777.7,
+          "right": 1238,
+          "bottom": 809.7,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "x": 974,
+          "y": 817.7,
+          "right": 1102,
+          "bottom": 849.7,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "x": 1110,
+          "y": 817.7,
+          "right": 1238,
+          "bottom": 849.7,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "x": 974,
+          "y": 857.7,
+          "right": 1102,
+          "bottom": 889.7,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "x": 1110,
+          "y": 857.7,
+          "right": 1238,
+          "bottom": 889.7,
+          "width": 128,
+          "height": 32
+        }
+      ],
+      "controlButtonWidths": [
+        134,
+        225,
+        96
+      ],
+      "workItemVisible": true,
+      "mobileDrawerToggle": true
+    },
+    "emptyState": {
+      "selected": "false",
+      "backHidden": true,
+      "interactionOrder": "0",
+      "queueOrder": "0"
+    },
+    "queueReturnTop": 349.9,
+    "selectedCardFocused": null,
+    "queueReturn": null,
+    "secondSelection": {
+      "selected": "true",
+      "subject": "Customer cannot access RuffNeck Learn course",
+      "cardCount": 1,
+      "interactionTop": 275.875
+    }
+  }
+]

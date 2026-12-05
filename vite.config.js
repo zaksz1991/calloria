@@ -30,6 +30,7 @@ import { calloriaWorkforceCloudRecoveryPortabilityPluginV809 } from './build/cal
 import { calloriaShiftPerformanceLedgerPluginV813 } from './build/calloria-shift-performance-ledger-v813.mjs';
 import { calloriaMobileFirstRebuildPluginV814 } from './build/calloria-mobile-first-rebuild-v814.mjs';
 import { calloriaAssessmentMobileV8144Plugin } from './build/calloria-assessment-mobile-v8144.mjs';
+import { calloriaAgentDeskMobileV8150Plugin } from './build/calloria-agent-desk-mobile-v8150.mjs';
 
 export default defineConfig({
   base: '/',
@@ -73,7 +74,9 @@ export default defineConfig({
     // v8.14 must be registered: it applies the shared mobile CSS/runtime to every HTML entry.
     calloriaMobileFirstRebuildPluginV814(),
     // v8.14.4 applies a focused mobile layout to recruitment assessment and offer stages.
-    calloriaAssessmentMobileV8144Plugin()
+    calloriaAssessmentMobileV8144Plugin(),
+    // v8.15 gives the employed-agent workbench a task-focused mobile workflow.
+    calloriaAgentDeskMobileV8150Plugin()
   ],
   build: {
     outDir: 'dist',
