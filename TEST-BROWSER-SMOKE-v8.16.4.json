@@ -1,0 +1,462 @@
+{
+  "version": "8.16.4",
+  "suite": "Customer Care mobile browser smoke",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 740,
+      "name": "phone-320"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "name": "phone-360"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "phone-390"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "name": "phone-430"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "name": "landscape-844"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "tablet-768"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "name": "desktop-1024"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "name": "desktop-1280"
+    }
+  ],
+  "assertions": 82,
+  "passed": 82,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "phone-320: no horizontal document overflow",
+      "passed": true,
+      "detail": "320x740"
+    },
+    {
+      "check": "phone-320: starts in chat-first mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: assistant is first and product panel is collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: mobile menu button is visible and touch-sized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: menu opens accessibly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: Escape closes menu and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: products/privacy view opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: Escape returns to assistant view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: private case tracker expands",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: case reference field fits viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: support dialog opens within viewport",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 6, 'width': 308, 'height': 728}"
+    },
+    {
+      "check": "phone-320: optional contact field remains hidden by default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: selected follow-up method reveals contact field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: clearing follow-up method hides contact field again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: consent statement remains in dialog scroll flow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: case submit control is reachable after form scroll",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-320: enquiry composer fits and uses mobile text size",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: no horizontal document overflow",
+      "passed": true,
+      "detail": "360x800"
+    },
+    {
+      "check": "phone-360: starts in chat-first mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: assistant is first and product panel is collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: mobile menu button is visible and touch-sized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: menu opens accessibly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: Escape closes menu and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: products/privacy view opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: Escape returns to assistant view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: private case tracker expands",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: case reference field fits viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: support dialog opens within viewport",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 6, 'width': 348, 'height': 788}"
+    },
+    {
+      "check": "phone-360: optional contact field remains hidden by default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: selected follow-up method reveals contact field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: clearing follow-up method hides contact field again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: consent statement remains in dialog scroll flow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: case submit control is reachable after form scroll",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-360: enquiry composer fits and uses mobile text size",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: no horizontal document overflow",
+      "passed": true,
+      "detail": "390x844"
+    },
+    {
+      "check": "phone-390: starts in chat-first mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: assistant is first and product panel is collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: mobile menu button is visible and touch-sized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: menu opens accessibly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: Escape closes menu and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: products/privacy view opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: Escape returns to assistant view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: private case tracker expands",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: case reference field fits viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: support dialog opens within viewport",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 6, 'width': 378, 'height': 832}"
+    },
+    {
+      "check": "phone-390: optional contact field remains hidden by default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: selected follow-up method reveals contact field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: clearing follow-up method hides contact field again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: consent statement remains in dialog scroll flow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: case submit control is reachable after form scroll",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-390: enquiry composer fits and uses mobile text size",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: no horizontal document overflow",
+      "passed": true,
+      "detail": "430x932"
+    },
+    {
+      "check": "phone-430: starts in chat-first mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: assistant is first and product panel is collapsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: mobile menu button is visible and touch-sized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: menu opens accessibly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: Escape closes menu and restores focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: products/privacy view opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: Escape returns to assistant view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: private case tracker expands",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: case reference field fits viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: support dialog opens within viewport",
+      "passed": true,
+      "detail": "{'x': 6, 'y': 53.90625, 'width': 418, 'height': 824.1875}"
+    },
+    {
+      "check": "phone-430: optional contact field remains hidden by default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: selected follow-up method reveals contact field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: clearing follow-up method hides contact field again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: consent statement remains in dialog scroll flow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: case submit control is reachable after form scroll",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone-430: enquiry composer fits and uses mobile text size",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "landscape-844: no horizontal document overflow",
+      "passed": true,
+      "detail": "844x390"
+    },
+    {
+      "check": "landscape-844: desktop keeps two-panel layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "landscape-844: mobile-only controls remain hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "tablet-768: no horizontal document overflow",
+      "passed": true,
+      "detail": "768x1024"
+    },
+    {
+      "check": "tablet-768: desktop keeps two-panel layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "tablet-768: mobile-only controls remain hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop-1024: no horizontal document overflow",
+      "passed": true,
+      "detail": "1024x768"
+    },
+    {
+      "check": "desktop-1024: desktop keeps two-panel layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop-1024: desktop portfolio content stays within its column",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop-1024: mobile-only controls remain hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop-1280: no horizontal document overflow",
+      "passed": true,
+      "detail": "1280x800"
+    },
+    {
+      "check": "desktop-1280: desktop keeps two-panel layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop-1280: desktop portfolio content stays within its column",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "desktop-1280: mobile-only controls remain hidden",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "scope_note": "Synthetic fixture reproduces the inspected customer-care page structure. It does not execute the production Supabase workbench or send live enquiries."
+}

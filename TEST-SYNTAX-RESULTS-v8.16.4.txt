@@ -1,0 +1,7 @@
+Node --check passed:
+- vite.config.js
+- build/calloria-operations-intelligence-mobile-v8162.mjs
+- build/calloria-customer-care-mobile-v8164.mjs
+- public/calloria-customer-care-mobile-v8164.js
+- tests/customer-care-mobile-v8164.test.mjs
+- tests/operations-intelligence-auth-contract-v8163.test.mjs

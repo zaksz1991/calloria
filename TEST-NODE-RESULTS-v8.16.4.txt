@@ -1,0 +1,108 @@
+TAP version 13
+# [calloria-customer-care-mobile-v8164] Public Customer Care enquiry, redaction, consent and private case workflows validated.
+# Subtest: registers the Customer Care plugin under its stable versioned name
+ok 1 - registers the Customer Care plugin under its stable versioned name
+  ---
+  duration_ms: 1.056499
+  type: 'test'
+  ...
+# Subtest: validates the current page structure, existing workbench and both engines
+ok 2 - validates the current page structure, existing workbench and both engines
+  ---
+  duration_ms: 3.781876
+  type: 'test'
+  ...
+# Subtest: rejects registration before Operations Intelligence mobile integration
+ok 3 - rejects registration before Operations Intelligence mobile integration
+  ---
+  duration_ms: 1.324991
+  type: 'test'
+  ...
+# Subtest: rejects a non-root Vite base because the injected assets use root URLs
+ok 4 - rejects a non-root Vite base because the injected assets use root URLs
+  ---
+  duration_ms: 2.824023
+  type: 'test'
+  ...
+# Subtest: rejects a missing customer-care entry key
+ok 5 - rejects a missing customer-care entry key
+  ---
+  duration_ms: 1.782509
+  type: 'test'
+  ...
+# Subtest: rejects a missing required customer-case consent element
+ok 6 - rejects a missing required customer-case consent element
+  ---
+  duration_ms: 2.911718
+  type: 'test'
+  ...
+# Subtest: rejects missing original customer-care workbench source
+ok 7 - rejects missing original customer-care workbench source
+  ---
+  duration_ms: 1.442813
+  type: 'test'
+  ...
+# Subtest: rejects if original workbench no longer handles guest redaction
+ok 8 - rejects if original workbench no longer handles guest redaction
+  ---
+  duration_ms: 1.621112
+  type: 'test'
+  ...
+# Subtest: rejects missing responsive plugin assets
+ok 9 - rejects missing responsive plugin assets
+  ---
+  duration_ms: 1.226107
+  type: 'test'
+  ...
+# Subtest: injects the stylesheet and runtime only into customer-care.html
+ok 10 - injects the stylesheet and runtime only into customer-care.html
+  ---
+  duration_ms: 0.507698
+  type: 'test'
+  ...
+# Subtest: does not duplicate assets when Vite transforms the page more than once
+ok 11 - does not duplicate assets when Vite transforms the page more than once
+  ---
+  duration_ms: 0.276889
+  type: 'test'
+  ...
+# [calloria-operations-intelligence-mobile-v8162] Aggregate command centre, authentication, personal/team scope and privacy boundaries validated.
+# Subtest: accepts the actual quoted Authorization header used by commit 984beda
+ok 12 - accepts the actual quoted Authorization header used by commit 984beda
+  ---
+  duration_ms: 1.138676
+  type: 'test'
+  ...
+# Subtest: accepts an unquoted Authorization object key
+ok 13 - accepts an unquoted Authorization object key
+  ---
+  duration_ms: 0.167156
+  type: 'test'
+  ...
+# Subtest: accepts double-quoted header key and formatting whitespace
+ok 14 - accepts double-quoted header key and formatting whitespace
+  ---
+  duration_ms: 0.117796
+  type: 'test'
+  ...
+# Subtest: rejects public API key, wrong session variable, and non-Bearer authorization
+ok 15 - rejects public API key, wrong session variable, and non-Bearer authorization
+  ---
+  duration_ms: 0.197511
+  type: 'test'
+  ...
+# Subtest: Vite configuration gate accepts production-style quoted header syntax
+ok 16 - Vite configuration gate accepts production-style quoted header syntax
+  ---
+  duration_ms: 6.836958
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.790622

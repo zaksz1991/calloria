@@ -1,0 +1,17 @@
+FLOORSHIFT 3D v8.16.4 test summary
+
+Node:
+- 16 passed
+- 0 failed
+- Includes 11 Customer Care plugin/contract tests and 5 v8.16.3 auth-gate regression tests.
+
+Chromium fixture browser:
+- 82 passed
+- 0 failed
+- 8 viewport sizes (320px, 360px, 390px, 430px, 844x390, 768x1024, 1024x768, 1280x800).
+
+CSS parser: 0 errors.
+JavaScript syntax: passed for root Vite config, both build plugins, mobile runtime and test modules.
+ZIP integrity: passed.
+
+The Vite production build, GitHub Actions, Vercel deployment, live Supabase workflows and physical devices were not tested.

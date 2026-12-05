@@ -42,6 +42,7 @@ import { calloriaOmnichannelInboxMobileV8159Plugin } from './build/calloria-omni
 import { calloriaSalesDeskMobileV8160Plugin } from './build/calloria-sales-desk-mobile-v8160.mjs';
 import { calloriaSupportRouterMobileV8161Plugin } from './build/calloria-support-router-mobile-v8161.mjs';
 import { calloriaOperationsIntelligenceMobileV8162Plugin } from './build/calloria-operations-intelligence-mobile-v8162.mjs';
+import { calloriaCustomerCareMobileV8164Plugin } from './build/calloria-customer-care-mobile-v8164.mjs';
 
 export default defineConfig({
   base: '/',
@@ -109,7 +110,9 @@ export default defineConfig({
     // v8.16.1 makes guest support intake, privacy notices and private case tracking usable on phones.
     calloriaSupportRouterMobileV8161Plugin(),
     // v8.16.2 makes aggregate operations reporting, channel trends and risk tables usable on phones.
-    calloriaOperationsIntelligenceMobileV8162Plugin()
+    calloriaOperationsIntelligenceMobileV8162Plugin(),
+    // v8.16.4 makes the public Customer Care assistant, product directory and case controls usable on phones.
+    calloriaCustomerCareMobileV8164Plugin()
   ],
   build: {
     outDir: 'dist',
