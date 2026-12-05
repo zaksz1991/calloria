@@ -1,0 +1,65 @@
+TAP version 13
+# [calloria-mobile-first-rebuild-v814] Mobile CSS/runtime activated for 20 HTML entries.
+# Subtest: v8.14 mobile plugin is imported exactly once by Vite
+ok 1 - v8.14 mobile plugin is imported exactly once by Vite
+  ---
+  duration_ms: 1.018968
+  type: 'test'
+  ...
+# Subtest: mobile plugin is registered once after the production integration gate
+ok 2 - mobile plugin is registered once after the production integration gate
+  ---
+  duration_ms: 0.563343
+  type: 'test'
+  ...
+# Subtest: all 20 configured HTML application entries are covered
+ok 3 - all 20 configured HTML application entries are covered
+  ---
+  duration_ms: 0.487595
+  type: 'test'
+  ...
+# Subtest: mobile CSS and runtime exist at their public-root URLs
+ok 4 - mobile CSS and runtime exist at their public-root URLs
+  ---
+  duration_ms: 0.526528
+  type: 'test'
+  ...
+# Subtest: the plugin refuses a configuration without the required HTML routes
+ok 5 - the plugin refuses a configuration without the required HTML routes
+  ---
+  duration_ms: 4.698776
+  type: 'test'
+  ...
+# Subtest: the plugin verifies the real Vite configuration shape and runs its own configuration gate
+ok 6 - the plugin verifies the real Vite configuration shape and runs its own configuration gate
+  ---
+  duration_ms: 18.833925
+  type: 'test'
+  ...
+# Subtest: HTML injection is idempotent when the markers already exist
+ok 7 - HTML injection is idempotent when the markers already exist
+  ---
+  duration_ms: 2.658279
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 122.883289
+
+Additional syntax checks:
+  - vite.config.js: passed (node --check)
+  - build/calloria-mobile-first-rebuild-v814.mjs: passed (node --check)
+  - public/calloria-mobile-first-v814.js: passed (node --check)
+  - public/calloria-mobile-first-v814.css: parsed; zero top-level syntax errors
+
+Not run:
+  - full repository tests
+  - Vite production build / post-build artifact audit
+  - Vercel deployment
+  - Playwright visual inspection or physical Android/iPhone tests
