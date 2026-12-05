@@ -1,0 +1,16 @@
+FLOORSHIFT 3D / CALLORIA v8.17.4 test results
+Node.js: v22.16.0
+
+New regression tests:
+- v8.17.4 publishes the exact failing test excerpt into the job summary: PASS
+- v8.17.4 publishes aggregate-only failures without claiming per-file failures: PASS
+- v8.17.4 redacts environment secrets from public job summaries: PASS
+
+Totals: 3 passed, 0 failed.
+
+Additional checks:
+- node --check diagnostic runner: PASS
+- node --check regression test: PASS
+- ZIP integrity: recorded separately after packaging.
+
+Scope: isolated fixture tests only. The complete repository test suite, full Vite build, GitHub Actions and Vercel deployment were not run in this environment.
