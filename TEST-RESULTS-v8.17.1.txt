@@ -1,0 +1,12 @@
+FLOORSHIFT 3D v8.17.1 — local diagnostic package verification
+Date: 2026-12-05
+Node: v22.16.0
+
+Isolated tests extracted from v8.17.0 overlay:
+- tests/organization-admin-class-token-contract-v8169.test.mjs
+- tests/supervisor-command-centre-mobile-v8170.test.mjs
+Result: 27 passed, 0 failed.
+
+The full repository Node test suite was not run in this workspace because the complete repository and dependencies were not available locally. Public GitHub Actions run 8.17 #81 and 8.16.9 #80 both report failure at the complete Node test suite step.
+
+Diagnostic runner syntax and behavior are verified in the package. It runs the npm test file set one file at a time, records per-file output, writes JSON/Markdown summaries, and exits non-zero if any file fails.
