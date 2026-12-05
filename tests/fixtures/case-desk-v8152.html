@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case Desk Mobile Fixture</title>
+<style>
+:root{color-scheme:dark;--line:#294254;--text:#edf5fb;--muted:#9bb0c1;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#07121d;color:var(--text)}button,input,select,textarea{font:inherit}.desk-shell{max-width:1540px;margin:auto;padding:0 28px}.desk-header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.desk-brand{font-weight:800;letter-spacing:.1em}.desk-brand span{display:block;font-size:9px;color:var(--muted)}.desk-header nav{display:flex;align-items:center;gap:18px;font-size:12px}.desk-header a{color:#c9dbe7;text-decoration:none}.desk-header button,.desk-title-row>button,.case-editor button{min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#123247;color:var(--text)}main{padding:25px 0}.desk-title-row{display:flex;justify-content:space-between;align-items:center;gap:18px}.desk-title-row h1{font-size:32px;margin:6px 0}.desk-title-row p,.case-meta{color:var(--muted)}.queue-toolbar{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(220px,1fr) auto;gap:12px;padding:15px;margin:18px 0;border:1px solid var(--line);border-radius:13px}.queue-toolbar label,.case-editor label{display:grid;gap:6px;font-size:11px}.queue-toolbar input,.queue-toolbar select,.case-editor input,.case-editor select,.case-editor textarea{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:8px;background:#091a27;color:var(--text)}#queue-count{padding-bottom:10px}.desk-grid{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr);gap:14px;min-height:500px}.queue-panel,.case-detail-panel{min-width:0;border:1px solid var(--line);border-radius:14px;background:#0d1d2b;overflow:hidden}.case-list{display:grid;gap:8px;padding:11px;max-height:68vh;overflow:auto}.case-card{width:100%;text-align:left;padding:13px;border:1px solid var(--line);border-radius:10px;background:#102638;color:var(--text)}.case-card strong,.case-card p,.case-card small{display:block}.case-card p{font-size:11px;line-height:1.4}.case-detail-panel{padding:20px;max-height:75vh;overflow:auto}.detail-header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px}.detail-header h2{margin:0 0 6px}.case-description,.private-contact,.timeline-item{padding:12px;margin:10px 0;border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere}.private-contact{display:grid;gap:5px}.private-contact strong{color:#ffe0a4}.case-editor{display:grid;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}.editor-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.case-editor textarea{min-height:80px}.case-editor button{background:#20bfd1;color:#04202a;font-weight:800}.empty-state{padding:24px;color:var(--muted)}footer{height:50px;border-top:1px solid var(--line)}
+</style>
+<link rel="stylesheet" href="../../public/calloria-case-crm-mobile-v8152.css">
+</head>
+<body>
+<div class="desk-shell">
+  <header class="desk-header">
+    <a class="desk-brand" href="#">CALLORIA <span>STAFF CASE DESK</span></a>
+    <nav><a href="#care">Customer Care</a><a href="#crm">Customer 360</a><a href="#home">Simulator</a><button id="sign-out" hidden>Sign out</button></nav>
+  </header>
+  <main>
+    <section class="desk-panel">
+      <div class="desk-title-row"><div><div>RUFFNECK ENTERTAINMENT · CUSTOMER OPERATIONS</div><h1>Support case queue</h1><p id="agent-identity">Authorised agent</p></div><button id="refresh-queue" type="button">Refresh queue</button></div>
+      <div class="queue-toolbar">
+        <label>Filter by status<select id="status-filter"><option>All active and recent cases</option><option>Received</option></select></label>
+        <label>Find case<input id="case-search" type="search" placeholder="Reference, product, subject or customer"></label>
+        <div id="queue-count">2 shown · 2 loaded</div>
+      </div>
+      <div class="desk-grid">
+        <section class="queue-panel" aria-label="Cases"><div id="case-list" class="case-list">
+          <button type="button" class="case-card"><strong>CC-261205-A1B2C3 · RECEIVED</strong><p>Customer cannot access their learning account after a password reset request.</p><span>RuffNeck Learn · HIGH PRIORITY</span><small>Created 5 Dec 2026, 09:12</small></button>
+          <button type="button" class="case-card"><strong>CC-261205-D4E5F6 · IN PROGRESS</strong><p>Payment reference does not appear in the service history.</p><span>RuffNeck Exchange</span><small>Created 5 Dec 2026, 09:32</small></button>
+        </div></section>
+        <section id="case-detail-panel" class="case-detail-panel" aria-label="Selected case"><div class="empty-state">Select a case from the queue to review its details.</div></section>
+      </div>
+      <div id="desk-status" role="status">Ready.</div>
+    </section>
+  </main>
+  <footer></footer>
+</div>
+<script>
+const list=document.querySelector('#case-list'), detail=document.querySelector('#case-detail-panel');
+list.addEventListener('click',e=>{const card=e.target.closest('.case-card');if(!card)return;list.querySelectorAll('.case-card').forEach(x=>x.classList.remove('active'));card.classList.add('active');detail.innerHTML=`<div class="detail-header"><div><h2>${card.querySelector('p').textContent}</h2><p>CC-261205-A1B2C3 · received · high</p></div><span class="pill">RuffNeck Learn</span></div><p class="case-meta">Department: Platform Support · Created 5 Dec 2026</p><div class="case-description">${card.querySelector('p').textContent}</div><div class="private-contact"><strong>CONFIDENTIAL CUSTOMER DETAILS</strong><span>Customer: Amina Yusuf</span><span>Preferred follow-up: email</span><span>Contact: a***@example.com</span></div><div class="timeline"><div class="timeline-item">CASE RECEIVED · Customer request captured.</div></div><form class="case-editor"><h3>CASE HANDLING &amp; CUSTOMER UPDATE</h3><div class="editor-row"><label>Case status<select><option>Received</option><option>In progress</option><option>Resolved</option></select></label><label>Responsible department<select><option>RuffNeck Products and Platform Support</option><option>General Customer Care</option></select></label></div><label>Customer-visible progress message<textarea required>Your support request has been received and is under review.</textarea></label><label>Internal case note (encrypted)<textarea></textarea></label><label><div><input type="checkbox" checked> Assign this case to me</div></label><button type="submit">Save case update</button></form>`;});
+detail.addEventListener('submit',e=>e.preventDefault());
+</script>
+<script type="module" src="../../public/calloria-case-crm-mobile-v8152.js" data-calloria-case-crm-mobile-v8152="runtime" data-calloria-mobile-page="case-desk"></script>
+</body></html>

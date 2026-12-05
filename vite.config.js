@@ -32,6 +32,7 @@ import { calloriaMobileFirstRebuildPluginV814 } from './build/calloria-mobile-fi
 import { calloriaAssessmentMobileV8144Plugin } from './build/calloria-assessment-mobile-v8144.mjs';
 import { calloriaAgentDeskMobileV8150Plugin } from './build/calloria-agent-desk-mobile-v8150.mjs';
 import { calloriaAgentDeskMobileV8151Plugin } from './build/calloria-agent-desk-mobile-v8151.mjs';
+import { calloriaCaseCrmMobileV8152Plugin } from './build/calloria-case-crm-mobile-v8152.mjs';
 
 export default defineConfig({
   base: '/',
@@ -79,7 +80,9 @@ export default defineConfig({
     // v8.15.0 employed-agent workbench and queue-selection mobile flow.
     calloriaAgentDeskMobileV8150Plugin(),
     // v8.15.1 accessible Agent Desk nav and full-height manual-interaction composer.
-    calloriaAgentDeskMobileV8151Plugin()
+    calloriaAgentDeskMobileV8151Plugin(),
+    // v8.15.2 adds mobile navigation and list/detail flows to Case Desk + Customer 360.
+    calloriaCaseCrmMobileV8152Plugin()
   ],
   build: {
     outDir: 'dist',

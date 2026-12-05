@@ -8,3 +8,7 @@ All images in this directory were captured from the local synthetic browser fixt
 - `compact-desktop-desktop.png` / `desktop-desktop.png`: compact desktop wrapping and regular desktop workbench layout.
 
 These images support the 166 local Chromium fixture checks. They do not establish physical-device compatibility or production deployment.
+
+## v8.15.2 evidence
+
+The `phone-*-case-selected.png`, `phone-*-customer-selected.png`, and `phone-*-customer-create-dialog.png` images are Chromium screenshots of synthetic fixture pages reproducing the inspected Case Desk / Customer 360 DOM and relevant layout patterns. They are not screenshots from the live Vercel deployment. The mobile dialog captures show the native CRM form and its persistent action area at the 320px viewport; selected-workspace captures show the return control and focused detail/profile state.

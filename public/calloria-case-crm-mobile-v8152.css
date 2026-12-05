@@ -1,0 +1,373 @@
+/* ======================================================================
+   CALLORIA / FLOORSHIFT 3D v8.15.2
+   Phone-first Case Desk + Customer 360 workflow.
+   Targeted to case-desk.html and customer-360.html only.
+   ====================================================================== */
+
+/* Shared accessible navigation controls. */
+.calloria-workspace-nav-toggle[hidden] { display: none !important; }
+.desk-header nav[hidden],
+.crm-header nav[hidden] { display: none !important; }
+.calloria-case-mobile-back,
+.calloria-customer-search-back { display: none; }
+
+@media (max-width: 900px) {
+  .desk-shell,
+  .crm-shell {
+    width: 100%;
+    max-width: 100%;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .desk-header,
+  .crm-header {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    min-width: 0;
+    height: auto;
+    min-height: 64px;
+    padding: 9px 0;
+  }
+
+  .desk-brand,
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .desk-brand { font-size: 14px; }
+  .brand { gap: 8px; }
+  .brand-mark { flex: 0 0 36px; width: 36px; height: 36px; }
+  .brand strong { font-size: 13px; }
+  .brand small { font-size: 8px; line-height: 1.3; }
+
+  .calloria-workspace-nav-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid #29485b;
+    border-radius: 9px;
+    background: #112a3b;
+    color: #e6f3fa;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .desk-header nav,
+  .crm-header nav {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    z-index: 70;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 7px;
+    max-height: min(72dvh, 560px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px;
+    border: 1px solid #294254;
+    border-radius: 13px;
+    background: #0d1c2a;
+    box-shadow: 0 18px 42px #000b;
+  }
+
+  .desk-header nav:not([hidden]),
+  .crm-header nav:not([hidden]) { display: grid; }
+  .desk-header nav a,
+  .desk-header nav button,
+  .crm-header nav a,
+  .crm-header nav button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #263e50;
+    border-radius: 9px;
+    background: #112638;
+    color: #e1edf4;
+    font-size: 13px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .desk-header nav #sign-out:not([hidden]),
+  .crm-header nav #sign-out:not([hidden]) { width: 100%; justify-content: center; }
+
+  /* CASE DESK: controls and queue cards use the full phone width. */
+  .desk-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .desk-title-row > button { width: 100%; min-height: 46px; }
+  .desk-title-row h1 { font-size: clamp(25px, 7vw, 32px); line-height: 1.14; }
+  .desk-title-row p { overflow-wrap: anywhere; }
+  .queue-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+    padding: 12px;
+  }
+  .queue-toolbar > div { grid-column: auto; }
+  .queue-toolbar input,
+  .queue-toolbar select,
+  .case-editor input,
+  .case-editor select,
+  .case-editor textarea,
+  .login-panel input {
+    min-height: 46px;
+    font-size: 16px;
+  }
+  #queue-count { padding: 0; line-height: 1.4; }
+  .desk-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; min-height: 0; }
+  .queue-panel,
+  .case-detail-panel { min-width: 0; width: 100%; }
+  .case-list {
+    max-height: min(43dvh, 380px);
+    padding: 9px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .case-card { min-height: 88px; padding: 13px; }
+  .case-card strong { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+  .case-card p { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+  .case-card small { display: block; margin-top: 7px; font-size: 10px; line-height: 1.4; }
+  .case-detail-panel {
+    max-height: none;
+    overflow: visible;
+    padding: 14px;
+  }
+  .detail-header { flex-direction: column; align-items: stretch; gap: 9px; }
+  .detail-header h2 { font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; }
+  .case-meta { margin-top: 9px; overflow-wrap: anywhere; }
+  .case-description { font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+  .private-contact { font-size: 12px; line-height: 1.5; }
+  .timeline-item { font-size: 12px; overflow-wrap: anywhere; }
+  .case-editor { gap: 12px; }
+  .case-editor label { min-width: 0; font-size: 12px; }
+  .case-editor textarea { min-height: 104px; }
+  .editor-row { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .case-editor button { width: 100%; min-height: 52px; font-size: 13px; }
+  .case-editor input[type="checkbox"] { width: 22px; min-height: 22px; }
+  .case-editor label > div { align-items: flex-start !important; flex-wrap: wrap; }
+  .calloria-case-mobile-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 13px;
+    padding: 10px 13px;
+    border: 1px solid #31566c;
+    border-radius: 9px;
+    background: #122b3c;
+    color: #dff3fa;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .desk-shell.calloria-case-selected .desk-title-row,
+  .desk-shell.calloria-case-selected .queue-toolbar { display: none; }
+  .desk-shell.calloria-case-selected .desk-grid { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+  .desk-shell.calloria-case-selected .queue-panel { display: none; }
+  .desk-shell.calloria-case-selected .case-detail-panel { display: block; }
+  .desk-shell.calloria-case-selected .calloria-case-mobile-back { display: inline-flex; }
+  #desk-status { overflow-wrap: anywhere; line-height: 1.5; }
+
+  /* CUSTOMER 360: customer search and selected profile become separate views. */
+  .crm-shell main { padding-top: 17px; }
+  .page-heading { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+  .page-heading h1 { font-size: clamp(27px, 7vw, 34px); line-height: 1.15; }
+  .staff-badge { max-width: 100%; overflow-wrap: anywhere; }
+  .crm-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .sidebar-card,
+  .profile-card { min-width: 0; width: 100%; padding: 13px; }
+  .sidebar-card { position: static; }
+  .search-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 13px 0; }
+  .search-form input { min-height: 48px; font-size: 16px; }
+  .search-form .button,
+  .sidebar-card > .button { width: 100%; min-height: 48px; }
+  .search-results { max-height: min(38dvh, 320px); overscroll-behavior: contain; }
+  .result-card { min-height: 66px; padding: 12px; }
+  .result-card strong { font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+  .result-card small { font-size: 11px; overflow-wrap: anywhere; }
+  .data-note { overflow-wrap: anywhere; }
+  .profile-card { min-height: 0; }
+  .profile-heading { flex-direction: column; gap: 10px; }
+  .profile-heading h2 { font-size: 23px; line-height: 1.2; overflow-wrap: anywhere; }
+  .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; max-width: 100%; }
+  .profile-id { max-width: 100%; overflow-wrap: anywhere; }
+  .profile-actions button,
+  .section-title > button { min-height: 44px; }
+  .profile-columns { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 10px 0; }
+  .subcard { min-width: 0; padding: 13px; margin-top: 11px; }
+  .section-title { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .section-title h2,
+  .section-title h3 { font-size: 15px; }
+  .detail-row { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .detail-row strong { text-align: left; overflow-wrap: anywhere; }
+  .consent-row,
+  .identity-row { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+  .consent-row > span:first-child { flex: 1 1 130px; }
+  .consent-action { min-width: 74px; min-height: 40px; }
+  .timeline-top { flex-direction: column; gap: 5px; }
+  .timeline-item p { overflow-wrap: anywhere; }
+  .recommendation-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .recommendation-actions .button { width: 100%; min-height: 46px; white-space: normal; line-height: 1.35; }
+  .recommendation-card { align-items: stretch; flex-direction: column; min-width: 0; }
+  .recommendation-card .button,
+  .recommendation-card a { width: 100%; min-height: 42px; white-space: normal; overflow-wrap: anywhere; }
+  .global-status { overflow-wrap: anywhere; }
+  .calloria-customer-search-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid #31566c;
+    border-radius: 9px;
+    background: #112a3b;
+    color: #e1f2f8;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .crm-shell.calloria-customer-selected .page-heading { display: none; }
+  .crm-shell.calloria-customer-selected .sidebar-card { display: none; }
+  .crm-shell.calloria-customer-selected .crm-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* All native Customer 360 dialogs become phone-sized work surfaces. */
+  body > dialog.modal[open] {
+    display: flex;
+    flex-direction: column;
+    width: calc(100vw - 12px);
+    max-width: none;
+    height: min(92dvh, 850px);
+    max-height: calc(100dvh - 10px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+  .modal-form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-height: 0;
+    max-height: 100%;
+    padding: calc(12px + env(safe-area-inset-top)) 13px calc(12px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-form > * { flex-shrink: 0; min-width: 0; }
+  .modal-heading {
+    position: sticky;
+    top: calc(-12px - env(safe-area-inset-top));
+    z-index: 3;
+    flex: 0 0 auto;
+    margin: calc(-12px - env(safe-area-inset-top)) -13px 0;
+    padding: calc(12px + env(safe-area-inset-top)) 13px 10px;
+    background: #0d1c2a;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-heading h2 { font-size: 19px; line-height: 1.25; }
+  .modal-form label { min-width: 0; font-size: 12px; line-height: 1.4; }
+  .modal-form input:not([type="checkbox"]),
+  .modal-form select,
+  .modal-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .modal-form textarea { min-height: 104px; }
+  .modal-form .check-row { display: flex; align-items: flex-start; gap: 10px; }
+  .modal-form .check-row input { flex: 0 0 22px; width: 22px; min-height: 22px; margin-top: 2px; }
+  .modal-form .check-row span { min-width: 0; line-height: 1.5; }
+  .modal-form .modal-warning { flex: 0 0 auto; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+  .modal-form .status { flex: 0 0 auto; min-height: 16px; overflow-wrap: anywhere; }
+  .modal-form > button[type="submit"],
+  .modal-form .verify-actions button { min-height: 52px; }
+  .modal-form > button[type="submit"] {
+    position: sticky;
+    bottom: calc(-12px - env(safe-area-inset-bottom));
+    z-index: 2;
+    width: 100%;
+    margin: auto -1px calc(-12px - env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 22px #02080d66;
+  }
+  .modal-form .verify-actions {
+    position: sticky;
+    bottom: calc(-12px - env(safe-area-inset-bottom));
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: auto 0 calc(-12px - env(safe-area-inset-bottom));
+    padding: 9px 0 2px;
+    background: #0d1c2a;
+  }
+}
+
+@media (max-width: 420px) {
+  .desk-shell,
+  .crm-shell { padding-left: 8px; padding-right: 8px; }
+  .desk-brand { font-size: 13px; }
+  .brand-mark { flex-basis: 33px; width: 33px; height: 33px; }
+  .brand strong { font-size: 12px; }
+  .calloria-workspace-nav-toggle { min-width: 66px; padding-inline: 9px; }
+  .case-detail-panel,
+  .sidebar-card,
+  .profile-card { padding: 11px; }
+  .case-card { padding: 11px; }
+  body > dialog.modal[open] { width: calc(100vw - 8px); height: calc(100dvh - 8px); border-radius: 11px; }
+  .modal-form { padding-left: 10px; padding-right: 10px; }
+  .modal-heading { margin-left: -10px; margin-right: -10px; padding-left: 10px; padding-right: 10px; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .case-list { max-height: 34dvh; }
+  .search-results { max-height: 30dvh; }
+  body > dialog.modal[open] { height: calc(100dvh - 8px); }
+}
+
+@media (min-width: 901px) {
+  .calloria-workspace-nav-toggle { display: none !important; }
+  .desk-header nav,
+  .crm-header nav { position: static; display: flex; max-height: none; overflow: visible; }
+  .calloria-case-mobile-back,
+  .calloria-customer-search-back { display: none !important; }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .desk-shell { padding-left: 16px; padding-right: 16px; }
+  .crm-shell { padding-left: 16px; padding-right: 16px; }
+  .desk-header nav,
+  .crm-header nav { flex-wrap: wrap; justify-content: flex-end; gap: 8px 12px; }
+  .crm-grid { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-list,
+  .search-results,
+  .modal-form { scroll-behavior: auto; }
+}

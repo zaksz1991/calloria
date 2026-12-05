@@ -1,0 +1,23 @@
+FLOORSHIFT 3D / CALLORIA v8.15.2 — TEST RESULTS
+
+Node integration/regression tests:
+- Command scope: tests/case-crm-mobile-v8152.test.mjs + tests/agent-desk-mobile-v8151.test.mjs
+- Passed: 19
+- Failed: 0
+- Coverage: plugin order, required page entries, required existing workbench sources, root base path, markup guardrails, idempotent page-only HTML injection, cumulative v8.15.1 regression, runtime/CSS scope.
+
+Chromium browser fixture checks:
+- Passed: 164
+- Failed: 0
+- Viewports: 320x740, 360x800, 390x844, 430x932, 844x390 landscape, 768x1024 tablet, 1024x768 compact desktop, 1440x900 desktop.
+- Pages: Case Desk and Customer 360.
+- Coverage: mobile menu, Escape/focus behavior, case selection and return, profile selection and return, dialog sizing and scrolling, sticky/reachable submit action, no horizontal overflow.
+
+Static checks:
+- New CSS parsed with tinycss2: 0 parse errors.
+- node --check: vite.config.js, new Vite plugin, new runtime and retained v8.15.1 JavaScript files passed.
+- ZIP integrity: passed after final package creation.
+
+Limitations:
+- Browser pages are synthetic fixtures based on inspected production DOM selectors and relevant baseline layouts.
+- No full Vite build, GitHub Actions, Vercel deployment, live production session, authenticated server integration or physical Android/iPhone testing was performed.
