@@ -1,9 +1,8 @@
-# FLOORSHIFT 3D v8.13.2 — package contents
+# FLOORSHIFT 3D v8.13.3
 
-This is a targeted source overlay for the existing `zaksz1991/calloria` repository, not a full source snapshot.
+Targeted source overlay: two files only.
 
-Replace: `index.html`, `build/calloria-shift-performance-ledger-v813.mjs`, `tests/shift-performance-ledger-plugin-v813.test.mjs`.
+- `build/calloria-mobile-responsive-repair-v6-10.mjs` — replace existing plugin.
+- `tests/mobile-native-first-person-compat-v8133.test.mjs` — add regression tests.
 
-Add: `tests/shift-performance-ledger-entry-v8132.test.mjs`.
-
-Preserve every unlisted file and the existing `.git`, assets, configuration, Supabase files and Vercel settings.
+This is not a full repository archive. It follows v8.13.2 and does not include the rest of the application source or assets.
