@@ -1,36 +1,38 @@
-# CALLORIA Unity 6 simulation acceptance — v8.20.24
+# CALLORIA Unity 6 simulation acceptance — v8.20.25
 
 | Test | Expected result |
 |---|---|
-| Applicant opens the floor | Orientation leads to Reception and recruitment, then Training & OJT preview. |
-| Applicant visits employee-only station 3 | Recruitment access gate runs before any practice scenario can start. |
-| Hired employee visits station 3 | Unity opens the Inbound Customer Care delayed-delivery practice scenario. |
-| Movement while practice is open | Player movement and workstation scanning are locked; practice inputs remain available. |
-| Turn 1 | Player chooses an identity-verification response before order details are disclosed. |
-| Turn 2 | Player responds to the customer's stated frustration with empathy and ownership. |
-| Turn 3 | Player chooses to investigate using verified order/CRM records rather than speculation. |
-| Turn 4 | Player explains verified status, avoids unsupported promises and agrees a realistic next update. |
-| Answer feedback | Each choice displays competency-specific coaching feedback and contributes 0–25 points. |
-| Result | A 0–100 score is displayed; 75 is the practice threshold, not a certification threshold. |
-| Repeat | Player can restart the scenario without retaining a prior result. |
-| Complete | Browser receives only the allow-listed scenario ID, bounded score and derived threshold flag. |
-| Existing workflow | After completion, CALLORIA opens the existing Inbound Customer Care HTML workflow panel. |
-| Business records | No live call, CRM case, saved QA record, OJT evidence, trainer sign-off, certification, XP, salary or employment state is created. |
-| Applicant route | Existing recruitment access restrictions remain in force. |
-| Employee orientation | Existing employee route still covers Customer Care, QA and Knowledge Guide. |
-| Fallback | Missing/invalid Unity manifest continues to use the existing Three.js workplace unless Unity is explicitly required. |
+| Applicant enters workplace | Applicant route remains available for orientation and recruitment/training-area preview. |
+| Applicant approaches station 3 or 4 | Employee-only access gate runs before inbound or outbound practice can start. |
+| Employee uses station 3 | Unity starts the four-turn delayed-delivery Inbound Customer Care practice. |
+| Employee uses station 4 | Unity starts the five-turn outbound service-recovery callback practice. |
+| Inbound exercise | Privacy/identity, empathy, verified investigation and resolution are assessed. |
+| Outbound opening | Employee identifies self and organisation, gives genuine callback purpose and asks whether time is convenient. |
+| Outbound privacy | No account or service detail is disclosed before approved identity verification. |
+| Outbound investigation | Confirmed service facts are separated from unknowns; no invented appointment time is allowed. |
+| Outbound offer | Optional status, price and terms are made clear without pressure or false claims. |
+| Outbound refusal | Refusal is honoured; pitch stops and contact preference is directed to the approved process. |
+| Feedback | Each decision displays a competency-specific coaching explanation. |
+| Scoring | Each practice scenario produces a bounded 0–100 score; 75 is a practice threshold only. |
+| Repeat | Player can repeat a scenario; scores are not retained as authoritative player records. |
+| Browser bridge | Only the two allow-listed scenario IDs and bounded score fields are forwarded. |
+| Completion navigation | Inbound returns to Inbound Customer Care; outbound returns to Outbound Campaigns. |
+| Access control | Non-hired applicant cannot launch either employee-only scenario. |
+| Movement | Player movement and station scanning pause while either exercise is open. |
+| Mobile | Touch movement/look and touch-based practice answers remain usable on a phone viewport. |
+| Business records | No telephony, CRM, customer profile, campaign activity, QA, OJT, trainer, certification, XP, salary or employment record is created. |
+| Fallback | Missing/invalid Unity Web player continues to use the existing Three.js workplace unless Unity is explicitly required. |
 
 ## Required Unity Editor checks
 
-- Open the project in Editor `6000.3.30f1` with Input System `1.20.2` resolved.
-- Confirm no C# compile errors or missing scripts.
-- Build the Web player using `CALLORIA → Build → Build Web Player for Vercel`.
-- Verify the generated `.loader.js`, `.data`, `.framework.js`, `.wasm` files and manifest.
-- Run desktop keyboard/mouse and Android/iOS touch acceptance.
-- Confirm station 3 starts the practice loop only for hired employees.
-- Confirm station 3 completion opens the existing inbound workflow and closing the practice returns movement control.
-- Confirm that refresh/re-entry does not create duplicate Unity instances or worlds.
+- Open with Editor `6000.3.30f1` and resolve Input System `1.20.2`.
+- Verify no C# compile errors or missing script references.
+- Build WebGL using `CALLORIA → Build → Build Web Player for Vercel`.
+- Verify all four WebGL player artifacts and the manifest.
+- Test employee and applicant access contexts.
+- Complete both practice scenarios using keyboard and touch inputs.
+- Verify correct operational panel routing after each completion.
+- Verify Unity exit/re-entry and the Three.js fallback.
+- Test on physical Android/iOS browsers as well as desktop browsers.
 
-## Not verified by package generation
-
-Unity C# compilation, WebGL player build, Vercel deployment, live desktop browser gameplay, physical mobile gameplay, and the full CALLORIA 373-file serial regression suite remain unverified. Node contract tests do not prove Unity runtime correctness.
+Unity C# compilation, WebGL build, live deployment, device QA and full CALLORIA repository CI are not proven by source-level contract tests.

@@ -8,6 +8,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private CalloriaStationMarker nearbyStation;
     private CalloriaOrientationMission orientationMission;
     private CalloriaInboundPractice inboundPractice;
+    private CalloriaOutboundPractice outboundPractice;
     private CalloriaStationMarker[] stationMarkers = System.Array.Empty<CalloriaStationMarker>();
     private Vector3 velocity;
     private float yaw;
@@ -37,6 +38,8 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         if (orientationMission == null) orientationMission = gameObject.AddComponent<CalloriaOrientationMission>();
         inboundPractice = GetComponent<CalloriaInboundPractice>();
         if (inboundPractice == null) inboundPractice = gameObject.AddComponent<CalloriaInboundPractice>();
+        outboundPractice = GetComponent<CalloriaOutboundPractice>();
+        if (outboundPractice == null) outboundPractice = gameObject.AddComponent<CalloriaOutboundPractice>();
     }
 
     public void SetContext(string name, string role, bool isHired, int playerLevel)
@@ -51,7 +54,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private void Update()
     {
         if (character == null || Time.timeScale <= 0f) return;
-        if (inboundPractice != null && inboundPractice.IsActive)
+        if ((inboundPractice != null && inboundPractice.IsActive) || (outboundPractice != null && outboundPractice.IsActive))
         {
             touchMove = Vector2.zero;
             touchSprinting = false;
@@ -269,6 +272,10 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         {
             inboundPractice.StartPractice();
         }
+        else if (nearbyStation.stationId == 4 && outboundPractice != null)
+        {
+            outboundPractice.StartPractice();
+        }
         nearbyStation.Interact();
     }
 
@@ -281,6 +288,11 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         if (inboundPractice != null && inboundPractice.IsActive)
         {
             inboundPractice.DrawOverlay(scale);
+            return;
+        }
+        if (outboundPractice != null && outboundPractice.IsActive)
+        {
+            outboundPractice.DrawOverlay(scale);
             return;
         }
         var panel = new Rect(18f * scale, 18f * scale, 310f * scale, 76f * scale);

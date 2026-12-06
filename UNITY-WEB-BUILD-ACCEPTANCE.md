@@ -1,4 +1,4 @@
-# CALLORIA Unity 6.3 LTS browser build acceptance — v8.20.24
+# CALLORIA Unity 6.3 LTS browser build acceptance — v8.20.25
 
 ## Build identity
 
@@ -6,7 +6,7 @@
 - Input package: `com.unity.inputsystem` `1.20.2`.
 - Target: Web / browser (Unity `BuildTarget.WebGL`).
 - Output: `public/unity/calloria/CALLORIA/`.
-- Product version: `8.20.24`.
+- Product version: `8.20.25`.
 - Compression: Disabled for the configured static hosting path; do not change without configuring and verifying correct response headers.
 
 ## Unity Editor acceptance
@@ -18,7 +18,7 @@
 | C# compile | No red compiler errors. |
 | Bootstrap | Runtime creates one CALLORIA world, bridge and player. |
 | Web build | Build menu generates loader JS, data, framework JS, WASM and manifest. |
-| Product metadata | Generated manifest says productVersion `8.20.24` and Editor 6000.3.x. |
+| Product metadata | Generated manifest says productVersion `8.20.25` and Editor 6000.3.x. |
 
 ## Runtime acceptance
 

@@ -1,22 +1,22 @@
-CALLORIA UNITY 6.3 LTS INBOUND PRACTICE v8.20.24
+CALLORIA UNITY 6.3 LTS OUTBOUND PRACTICE v8.20.25
 
-Executed in this packaging environment:
+Executed in packaging environment:
 - Node runtime: v22.16.0.
-- JavaScript syntax checks (all build/*.mjs, js/*.js, tests/*.mjs and replacements/vite.config.js): PASS.
-- Targeted integration and simulation contract tests: 32 passed, 0 failed.
-- Test groups: inbound practice 9; base Unity integration 9; orientation simulation 14.
-- Test runner: Node built-in test runner (`node --test tests/*.test.mjs`).
+- JavaScript syntax checks across build/, js/, tests/ and replacements/: PASS.
+- Unity package manifest JSON parse: PASS.
+- Targeted Node regression tests: 42 passed, 0 failed.
+- Test groups: inbound practice 9; outbound practice 10; Unity base integration 9; orientation simulation 14.
+- Unity package ZIP integrity: to be verified after archive creation.
 
-Not executed / not available here:
-- Unity C# compilation: not run; Unity Editor is not installed.
-- Unity Web player build: not run; compiled .loader.js/.data/.framework.js/.wasm output is not included.
-- Full CALLORIA 373-file serial regression suite: not run.
-- Full CALLORIA Vite production build: not run against the complete application repository.
-- Live Vercel deployment and physical desktop/mobile device QA: not run.
+Not executed / unavailable here:
+- Unity C# compilation; Unity Editor is not installed in this environment.
+- Unity WebGL player build and compiled browser runtime.
+- Full CALLORIA 373-file serial regression suite.
+- Full repository Vite production build or Vercel deployment.
+- Physical desktop/mobile gameplay QA.
 
 Authority boundary:
-- The inbound-practice result is ephemeral session feedback only.
-- The scenario does not connect to live telephony or create CRM, OJT, QA, certification, employment, salary or XP records.
-- CALLORIA's existing JavaScript business engines remain authoritative.
+- Inbound and outbound practice results are session-only simulated feedback.
+- No live contact, telephony, recording, CRM, customer profile, campaign outcome, persistent QA, OJT, trainer, certification, salary, XP or employment record is created.
 
-Release state: targeted Unity integration contracts pass; Unity compilation, browser-player runtime and full CALLORIA release gate remain unverified.
+Release status: targeted package checks pass; Unity C# compilation, WebGL build, physical-device QA and the full CALLORIA release gate remain unverified. This package does not clear the pre-existing CALLORIA Node regression failure.

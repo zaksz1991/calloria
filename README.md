@@ -1,51 +1,50 @@
-# CALLORIA Unity 6.3 LTS integration — v8.20.24
+# CALLORIA Unity 6.3 LTS integration — v8.20.25
 
-This is a targeted integration package for the existing CALLORIA repository. It is not a full repository replacement.
+Targeted overlay for the existing CALLORIA repository. This is not a full application repository replacement.
 
-## New in v8.20.24: in-world inbound customer-care practice
+## New in v8.20.25: in-world outbound service-follow-up practice
 
-A hired employee can walk to the Inbound Customer Care station (station 3) and launch a four-turn simulated delayed-delivery conversation inside the Unity workplace.
+The Unity 6 workplace now supports two employee-only practice exercises:
 
-The exercise covers:
+- Station 3 — Inbound Customer Care: delayed-delivery enquiry, four decisions.
+- Station 4 — Outbound Campaigns: permission-based service-recovery callback, five decisions.
 
-1. Identity verification and customer privacy.
-2. Empathy, acknowledgement and ownership.
-3. Evidence-based investigation using verified order/CRM information.
-4. A clear resolution, realistic update and next step.
+The new outbound practice teaches five competencies:
 
-Each decision receives immediate coaching feedback. The exercise has a 100-point practice rubric and a 75-point practice threshold. Players can repeat the scenario. Keyboard users can select answers with 1/2/3; touch users can tap the response buttons.
+1. Identify the caller, explain the real callback purpose and ask whether the time is convenient.
+2. Complete approved identity verification before disclosing account or service details.
+3. Separate confirmed service facts from unknowns and avoid invented appointment promises.
+4. Explain optional products, prices and terms transparently without implying that optional services are compulsory.
+5. Respect refusal, stop promotional persuasion and route the contact preference through the approved process.
 
-When completed, Unity sends a bounded result to the browser host. CALLORIA then opens its existing Inbound Customer Care workflow panel. The Unity score is session-only practice feedback. It is not a live customer interaction, saved QA score, CRM case, OJT evidence, trainer approval, certification, employment decision, salary or XP award. Existing JavaScript business engines remain authoritative.
+Each choice returns immediate coaching. Both exercises use a 0–100 session-only score and a 75-point practice threshold. Keyboard users select 1/2/3; touch users tap an answer. Players can repeat or return to the floor.
 
-## Included
+## Authority, privacy and safety boundaries
 
-- Complete Unity project source based on Unity 6.3 LTS `6000.3.30f1`.
-- Input System package `1.20.2`.
-- Runtime-generated 3D office floor, staff, stations, third-person movement and camera.
-- Applicant and employee floor-orientation route.
-- New inbound customer-care practice scenario and scoring rubric.
-- Browser bridge with allow-listed event types, scenario identity and numeric bounds.
-- Vite integration plugin, complete Vite configuration replacement and patch.
-- Node contract tests for the Unity host, source transform and simulation contracts.
-- Unity Web build menu for Vercel and Android APK output.
+These are simulated learning exercises. No real customer is contacted. No telephony session, recording, CRM case, customer profile, campaign result, saved QA score, OJT evidence, trainer approval, certification, employment change, salary or XP is created. Results are bounded practice-feedback events only. Existing CALLORIA JavaScript systems remain authoritative for production workflows and business records.
+
+## Files included
+
+- `build/calloria-unity6-integration-v82025.mjs` — Vite transform and Unity player build audit.
+- `js/calloria-unity6-host.js` and `js/calloria-unity6-host.css` — bounded browser bridge and responsive canvas shell.
+- `replacements/vite.config.js` — full Vite replacement carried forward from the v8.20.24 integration; review against newer repo changes before replacing.
+- `patches/vite.config.patch` — reference patch only; do not apply both it and the full replacement.
+- `unity/CALLORIA/` — Unity 6.3 LTS project source, Input System, workplace, player and practice scripts.
+- `tests/` — base integration, orientation, inbound practice and outbound practice contract tests.
 
 ## Apply
 
-Copy the package contents into the matching repository paths, replacing same-named files. The key files are:
+Copy the package files into the matching repository paths. Keep the `unity/CALLORIA/` directory structure intact. The `replacements/vite.config.js` file is complete for the repository snapshot it was derived from; compare it with the live repository config before replacing, to avoid losing newer plugin registrations or build entries.
 
-- `build/calloria-unity6-integration-v82024.mjs`
-- `js/calloria-unity6-host.js` and `js/calloria-unity6-host.css`
-- `replacements/vite.config.js` (complete Vite config replacement)
-- `patches/vite.config.patch` (reference patch only; do not apply both the patch and full replacement)
-- `unity/CALLORIA/` (Unity project source)
-- `tests/` (targeted Unity integration tests)
+## Build and test
 
-The package overlays the Unity 6 integration onto CALLORIA; it does not replace the full CALLORIA application repository. Review the provided Vite replacement against any newer application changes before replacing the live `vite.config.js`.
+1. Open `unity/CALLORIA` with Unity Editor `6000.3.30f1` and resolve Input System `1.20.2`.
+2. Check the Unity Console for compile errors.
+3. Use `CALLORIA → Build → Build Web Player for Vercel` to generate the actual WebGL files in `public/unity/calloria/`.
+4. Include the generated `CALLORIA.loader.js`, `.data`, `.framework.js`, `.wasm` files and `calloria-unity-config.json` in the web deployment.
+5. Run the package's targeted Node tests, then the complete CALLORIA serial regression suite and production build.
+6. Test both scenarios with an employee context on desktop and a physical mobile browser. Verify applicants cannot launch stations 3 or 4.
 
-## Build and release requirements
+## Verification boundary
 
-Open `unity/CALLORIA` with Unity Editor `6000.3.30f1` and install the matching Web Build Support module. Use `CALLORIA → Build → Build Web Player for Vercel` to generate the loader, data, framework and WASM player under `public/unity/calloria/`. The package intentionally contains no compiled Unity player.
-
-Run the included Node tests, the full CALLORIA serial regression suite and production build. Then test keyboard/mouse, touch controls, applicant access restrictions, employee-only practice access, scenario scoring, fallback to Three.js, and the Inbound Customer Care panel on real browsers and devices.
-
-Unity C# compilation, the Unity Web player build, physical-device QA, the complete repository regression suite and live Vercel deployment have not been run by the packaging environment. Do not claim commercial release readiness until those checks pass.
+Targeted JavaScript contract tests can be run in this packaging environment. Unity C# compilation, actual WebGL player generation, live browser execution, physical-device QA, full repository CI and Vercel deployment require the complete project and Unity Editor environment. No compiled player is included. Commercial release readiness is not claimed.

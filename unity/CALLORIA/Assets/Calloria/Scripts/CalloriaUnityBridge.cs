@@ -57,7 +57,8 @@ public sealed class CalloriaBridge : MonoBehaviour
 
     private static readonly string[] AllowedPracticeScenarios =
     {
-        "inbound-delayed-delivery-v1"
+        "inbound-delayed-delivery-v1",
+        "outbound-service-followup-v1"
     };
 
     private static readonly string[] AllowedSimulationEvents =
