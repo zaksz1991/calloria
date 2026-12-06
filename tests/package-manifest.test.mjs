@@ -91,6 +91,8 @@ test('npm preinstall verification script contract matches the build preflight ex
     'verify:build-manifest': 'node tools/calloria-build-preflight.mjs --manifest',
     'verify:build-artifacts': 'node tools/calloria-build-artifact-audit.mjs',
     'verify:integration': 'node tools/calloria-v8-integration-audit.mjs',
+    'verify:workforce-cloud-history': 'node --test tests/workforce-trend-cloud-sync-v801.test.mjs tests/workforce-trend-cloud-sync-v801-ui.test.mjs tests/workforce-trend-cloud-sync-v801-contract.test.mjs tests/workforce-trend-cloud-sync-v802.test.mjs tests/workforce-trend-cloud-sync-v803.test.mjs tests/workforce-trend-backup-v805.test.mjs',
+    'verify:workforce-cloud-health': 'node --test tests/workforce-trend-cloud-health-v806.test.mjs',
     'verify:workforce-backup': 'node --test tests/workforce-trend-backup-v805.test.mjs',
     'verify:workforce-cloud-remediation': 'node --test tests/workforce-trend-cloud-remediation-v807.test.mjs',
     'verify:workforce-cloud-recovery-progress': 'node --test tests/workforce-trend-cloud-recovery-progress-v808.test.mjs',

@@ -1,0 +1,3 @@
+The release replaces exactly these files:
+package.json
+tests/package-manifest.test.mjs

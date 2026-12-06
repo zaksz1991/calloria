@@ -1,0 +1,15 @@
+CALLORIA v8.20.9 — WORKFORCE AUDIT CONTRACT TEST RESULTS
+
+Node: v22.16.0
+
+PASS: node --test tests/package-manifest.test.mjs
+  tests: 7
+  pass: 7
+  fail: 0
+
+PASS: node --check tests/package-manifest.test.mjs
+PASS: package.json JSON parse
+PASS: verify:workforce-cloud-history exact command contract
+PASS: verify:workforce-cloud-health exact command contract
+
+Scope note: The full CALLORIA repository and integration audit were not available in this isolated patch workspace. The supplied Vercel log identifies the two missing script contracts repaired by this patch. Deployment confirmation is still required.
