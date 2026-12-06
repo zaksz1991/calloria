@@ -11,6 +11,12 @@
  *   the existing onStation/onNearestStation/enter/exit contract.
  * - Touch input is not treated as a low-performance device diagnosis.
  */
+import {
+  isPointerSlotAvailable,
+  isPointerOwner,
+  releasePointerOwner
+} from './calloria-pointer-ownership-core-v8196.mjs';
+
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const isInput = (target) => Boolean(target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT|BUTTON/.test(target.tagName)));
 
@@ -852,6 +858,8 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   const touchMove = { x: 0, y: 0, pointerId: null, sprinting: false };
   let immersive = false;
   let dragging = false;
+  let dragPointerId = null;
+  let sprintPointerId = null;
   let lastPointer = { x: 0, y: 0 };
   let nearestStation = null;
   let lastNearestId = null;
@@ -1080,6 +1088,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   }
   function setImmersive(value) {
     if (disposed) return;
+    forceResetPointerState();
     immersive = Boolean(value);
     host.closest('.world-panel')?.classList.toggle('is-immersive', immersive);
     document.body.classList.toggle('calloria-immersive', immersive);
@@ -1118,7 +1127,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   }
 
   listen(canvas, 'webglcontextlost', (event) => {
-    event.preventDefault(); contextLost = true; stopLoop(); keys.clear();
+    event.preventDefault(); contextLost = true; stopLoop(); keys.clear(); forceResetPointerState();
     showStatus('Graphics paused — restoring the 3D workplace…');
     callbacks.onRenderStatus?.({ state: 'context-lost' });
   });
@@ -1129,15 +1138,19 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     if (immersive) startLoop(); else renderStill();
   });
   listen(canvas, 'pointerdown', (event) => {
+    // One pointer owns camera drag at a time. A second finger can still own
+    // the movement joystick or sprint control independently.
+    if (!isPointerSlotAvailable(dragPointerId)) return;
     if (immersive && !coarsePointer && document.pointerLockElement !== canvas) {
       try { canvas.requestPointerLock?.(); } catch { /* Mouse drag remains available. */ }
     }
+    dragPointerId = event.pointerId;
     dragging = true; lastPointer = { x: event.clientX, y: event.clientY };
     try { canvas.setPointerCapture?.(event.pointerId); } catch { /* Pointer capture is optional. */ }
   });
   listen(canvas, 'pointermove', (event) => {
     if (immersive && document.pointerLockElement === canvas) return;
-    if (!dragging) return;
+    if (!dragging || !isPointerOwner(dragPointerId, event.pointerId)) return;
     const dx = event.clientX - lastPointer.x, dy = event.clientY - lastPointer.y;
     if (immersive) {
       player.yaw -= dx * (coarsePointer ? 0.0045 : 0.0038);
@@ -1150,7 +1163,11 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     }
     lastPointer = { x: event.clientX, y: event.clientY };
   });
-  const endDrag = () => { dragging = false; };
+  function endDrag(event) {
+    if (!isPointerOwner(dragPointerId, event.pointerId)) return;
+    dragPointerId = releasePointerOwner(dragPointerId, event.pointerId);
+    dragging = false;
+  }
   listen(canvas, 'pointerup', endDrag); listen(canvas, 'pointercancel', endDrag); listen(canvas, 'lostpointercapture', endDrag);
   listen(canvas, 'wheel', (event) => {
     if (immersive) return;
@@ -1173,12 +1190,16 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   });
   listen(document, 'keyup', (event) => keys.delete(event.code));
   listen(document, 'pointerlockchange', () => {
-    if (immersive && document.pointerLockElement !== canvas && !coarsePointer) callbacks.onPointerUnlock?.();
+    if (document.pointerLockElement === canvas) {
+      // Pointer-lock movement is handled at document level, not by drag capture.
+      if (dragPointerId !== null) endDrag({ pointerId: dragPointerId });
+    } else if (immersive && !coarsePointer) callbacks.onPointerUnlock?.();
   });
   listen(document, 'visibilitychange', () => {
-    if (document.hidden) { stopLoop(); keys.clear(); resetJoystick(); touchMove.sprinting = false; }
+    if (document.hidden) { stopLoop(); keys.clear(); forceResetPointerState(); }
     else if (immersive) startLoop(); else renderStill();
   });
+  listen(window, 'blur', () => { keys.clear(); forceResetPointerState(); });
 
   const joystick = document.getElementById('touchJoystick');
   const joystickKnob = document.getElementById('touchStick');
@@ -1196,23 +1217,53 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     touchMove.x = clamp(dx / radius, -1, 1); touchMove.y = clamp(dy / radius, -1, 1);
     if (joystickKnob) joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
   }
-  function resetJoystick() {
-    touchMove.x = 0; touchMove.y = 0; touchMove.pointerId = null;
+  function resetJoystick(eventPointerId, force = false) {
+    if (touchMove.pointerId === null) return;
+    if (!force && !isPointerOwner(touchMove.pointerId, eventPointerId)) return;
+    const owner = touchMove.pointerId;
+    touchMove.pointerId = releasePointerOwner(touchMove.pointerId, eventPointerId, force);
+    touchMove.x = 0; touchMove.y = 0;
     if (joystickKnob) joystickKnob.style.transform = 'translate(0px, 0px)';
+    if (force && owner !== null) {
+      try { if (joystick?.hasPointerCapture?.(owner)) joystick.releasePointerCapture(owner); } catch { /* Optional. */ }
+    }
+  }
+  function resetSprint(eventPointerId, force = false) {
+    if (sprintPointerId === null) return;
+    if (!force && !isPointerOwner(sprintPointerId, eventPointerId)) return;
+    const owner = sprintPointerId;
+    sprintPointerId = releasePointerOwner(sprintPointerId, eventPointerId, force);
+    touchMove.sprinting = false;
+    if (force && owner !== null) {
+      try { if (sprintButton?.hasPointerCapture?.(owner)) sprintButton.releasePointerCapture(owner); } catch { /* Optional. */ }
+    }
+  }
+  function forceResetPointerState() {
+    if (dragPointerId !== null) {
+      const owner = dragPointerId;
+      dragPointerId = releasePointerOwner(dragPointerId, owner, true);
+      dragging = false;
+      try { if (canvas?.hasPointerCapture?.(owner)) canvas.releasePointerCapture(owner); } catch { /* Optional. */ }
+    }
+    resetJoystick(null, true);
+    resetSprint(null, true);
   }
   listen(joystick, 'pointerdown', (event) => {
-    if (!immersive) return; event.preventDefault(); touchMove.pointerId = event.pointerId;
+    if (!immersive || !isPointerSlotAvailable(touchMove.pointerId)) return;
+    event.preventDefault(); touchMove.pointerId = event.pointerId;
     try { joystick.setPointerCapture?.(event.pointerId); } catch { /* Optional. */ }
     updateJoystick(event);
   });
-  listen(joystick, 'pointermove', (event) => { if (immersive && touchMove.pointerId === event.pointerId) updateJoystick(event); });
-  ['pointerup','pointercancel','lostpointercapture'].forEach((type) => listen(joystick, type, resetJoystick));
+  listen(joystick, 'pointermove', (event) => { if (immersive && isPointerOwner(touchMove.pointerId, event.pointerId)) updateJoystick(event); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach((type) => listen(joystick, type, (event) => resetJoystick(event.pointerId)));
   listen(sprintButton, 'pointerdown', (event) => {
-    if (immersive) { event.preventDefault(); touchMove.sprinting = true; try { sprintButton.setPointerCapture?.(event.pointerId); } catch { /* Optional. */ } }
+    if (!immersive || !isPointerSlotAvailable(sprintPointerId)) return;
+    event.preventDefault(); sprintPointerId = event.pointerId; touchMove.sprinting = true;
+    try { sprintButton.setPointerCapture?.(event.pointerId); } catch { /* Optional. */ }
   });
-  ['pointerup','pointercancel','lostpointercapture'].forEach((type) => listen(sprintButton, type, () => { touchMove.sprinting = false; }));
+  ['pointerup','pointercancel','lostpointercapture'].forEach((type) => listen(sprintButton, type, (event) => resetSprint(event.pointerId)));
   listen(interactButton, 'click', useNearestStation);
-  listen(window, 'pagehide', stopLoop);
+  listen(window, 'pagehide', () => { stopLoop(); forceResetPointerState(); });
   const visibilityObserver = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((entries) => {
     hostInView = entries.some((entry) => entry.isIntersecting);
     if (immersive && hostInView) startLoop();
