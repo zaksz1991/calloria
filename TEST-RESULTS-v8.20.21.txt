@@ -1,0 +1,17 @@
+CALLORIA v8.20.21 — FOCUSED TEST RESULTS
+
+Command groups executed in the package workspace:
+- tests/package-manifest.test.mjs
+- tests/calloria-preflight-contract-v82021.test.mjs
+- tests/build-preflight-v701.test.mjs
+- tests/npm-install-policy-v703.test.mjs
+
+Result: 31 passed, 0 failed.
+
+JavaScript-family syntax check:
+- 31 .js/.mjs/.cjs files checked
+- 0 syntax failures
+
+The local preflight tests create temporary `.nvmrc`, `.npmrc` and `vercel.json` project fixtures to model the root repository configuration. Those fixture files were removed after the checks and are not included as application replacements.
+
+Not run: complete repository npm test, full repository npm run check, full Vite build, GitHub Actions, Vercel deployment, physical-device tests.

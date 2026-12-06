@@ -44,9 +44,32 @@ test('production, development and preview commands retain the Vite contract', ()
   assert.equal(manifest.scripts.prebuild, 'node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs');
   assert.equal(manifest.scripts.postbuild, 'node tools/calloria-build-artifact-audit.mjs');
 });
-test('source-check script contains all required repository audits in order', () => {
-  assert.ok(commandContainsInOrder(manifest.scripts.check, ['node tools/calloria-build-preflight.mjs', '--manifest', 'node tools/calloria-navigation-integrity-audit.mjs', 'node tools/calloria-v8-integration-audit.mjs']));
+test('source-check script runs repository audits followed by the legacy syntax matrix', () => {
+  const required = [
+    'node tools/calloria-build-preflight.mjs --manifest',
+    'node tools/calloria-navigation-integrity-audit.mjs',
+    'node tools/calloria-v8-integration-audit.mjs',
+    'node --check js/agent-handover-engine.js',
+    'node --check js/agent-workload-engine.js',
+    'node --check js/campaign-operations-engine.js',
+    'node --check js/case-lifecycle-engine.js',
+    'node --check public/commitment-engine.js',
+    'node --check js/customer-continuity-engine.js',
+    'node --check js/digital-customer-behaviour-engine.js',
+    'node --check js/digital-live-queue-engine.js',
+    'node --check js/digital-sla-engine.js',
+    'node --check js/outbound-campaign-engine.js',
+    'node --check public/promise-control-engine.js',
+    'node --check js/supervisor-escalation-engine.js',
+    'node --check js/supervisor-handover-engine.js',
+    'node --check js/supervisor-queue-engine.js',
+    'node --check js/voice-customer-behaviour-engine.js',
+    'node --check js/social-inbox-workbench.js',
+  ];
+  assert.ok(commandContainsInOrder(manifest.scripts.check, required), 'check must run all source audits and syntax targets in the declared order');
+  assert.equal(manifest.scripts.check.split(' && ').length, required.length, 'check must not silently omit or duplicate matrix commands');
 });
+
 test('test command preloads the UMD loader before the serial Node test runner', () => {
   const parts = String(manifest.scripts.test ?? '').trim().split(/\s+/);
   assert.deepEqual(parts.slice(0, 5), ['node', '--import', 'tests/helpers/calloria-public-umd-loader-v82018.mjs', '--test', '--test-concurrency=1']);
@@ -99,3 +122,10 @@ test('v8.10, v8.11 and v8.12 handover commands match their integration contracts
   for (const [name, command] of Object.entries(expected)) assert.equal(manifest.scripts[name], command, `package.json scripts.${name} must match the v8 recovery integration contract`);
 });
 test('cumulative recovery bundle command executes the v8.12 chain audit', () => assert.ok(String(manifest.scripts['verify:workforce-cloud-recovery-bundle'] || '').includes('node tools/calloria-v812-recovery-integration-audit.mjs')));
+
+test('preflight enforces strict npm lifecycle and Vercel deployment configuration', () => {
+  assert.match(preflightSource, /Missing \.npmrc/);
+  assert.match(preflightSource, /strict-allow-scripts\s*=\s*true/);
+  assert.match(preflightSource, /vercel\.json buildCommand must be/);
+  assert.match(preflightSource, /vercel\.json outputDirectory must be/);
+});

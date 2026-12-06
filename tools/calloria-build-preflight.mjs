@@ -19,6 +19,31 @@ const warnings = [];
 const EXPECTED_PREBUILD = 'node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
 const UMD_TEST_LOADER = 'tests/helpers/calloria-public-umd-loader-v82018.mjs';
 const EXPECTED_TEST = `node --import ${UMD_TEST_LOADER} --test --test-concurrency=1 tests/*.test.mjs tests/commitment-engine-v69.test.cjs`;
+const REQUIRED_SYNTAX_CHECKS = [
+  'node --check js/agent-handover-engine.js',
+  'node --check js/agent-workload-engine.js',
+  'node --check js/campaign-operations-engine.js',
+  'node --check js/case-lifecycle-engine.js',
+  'node --check public/commitment-engine.js',
+  'node --check js/customer-continuity-engine.js',
+  'node --check js/digital-customer-behaviour-engine.js',
+  'node --check js/digital-live-queue-engine.js',
+  'node --check js/digital-sla-engine.js',
+  'node --check js/outbound-campaign-engine.js',
+  'node --check public/promise-control-engine.js',
+  'node --check js/supervisor-escalation-engine.js',
+  'node --check js/supervisor-handover-engine.js',
+  'node --check js/supervisor-queue-engine.js',
+  'node --check js/voice-customer-behaviour-engine.js',
+  'node --check js/social-inbox-workbench.js',
+] ;
+const EXPECTED_CHECK_PARTS = [
+  'node tools/calloria-build-preflight.mjs --manifest',
+  'node tools/calloria-navigation-integrity-audit.mjs',
+  'node tools/calloria-v8-integration-audit.mjs',
+  ...REQUIRED_SYNTAX_CHECKS
+];
+const EXPECTED_CHECK = EXPECTED_CHECK_PARTS.join(' && ');
 const DIAGNOSTIC_RUNNER = 'node tools/calloria-node-test-diagnostic-v8172.mjs';
 const PRODUCTION_WORKFLOWS = [
   '.github/workflows/calloria-production-build.yml',
@@ -63,7 +88,7 @@ if (pkg) {
     'verify:workforce-cloud-remediation': 'node --test tests/workforce-trend-cloud-remediation-v807.test.mjs',
     'verify:workforce-cloud-recovery-progress': 'node --test tests/workforce-trend-cloud-recovery-progress-v808.test.mjs',
     test: EXPECTED_TEST,
-    check: 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs'
+    check: EXPECTED_CHECK
   };
   for (const [name, expected] of Object.entries(expectedScripts)) {
     if (pkg.scripts?.[name] !== expected) failures.push(`package.json script "${name}" must be exactly: ${expected}`);
@@ -92,6 +117,19 @@ if (pkg) {
     const nvmMajor = nvmrc.match(/^(\d+)/)?.[1];
     if (!nvmMajor || nvmMajor !== engineMajor) failures.push(`.nvmrc (${nvmrc || 'empty'}) must match package.json engines.node (${pkg.engines?.node}).`);
   }
+}
+const npmrcPath = path.join(root, '.npmrc');
+if (!fs.existsSync(npmrcPath)) failures.push('Missing .npmrc (expected strict-allow-scripts=true).');
+else {
+  const npmrc = fs.readFileSync(npmrcPath, 'utf8');
+  if (!/^\s*strict-allow-scripts\s*=\s*true\s*$/mi.test(npmrc)) failures.push('.npmrc must set strict-allow-scripts=true.');
+  if (/^\s*ignore-scripts\s*=\s*true\s*$/mi.test(npmrc)) failures.push('.npmrc must not disable npm lifecycle scripts.');
+}
+const vercelConfig = readJson('vercel.json');
+if (vercelConfig) {
+  if (vercelConfig.installCommand !== 'npm install') failures.push('vercel.json installCommand must be "npm install".');
+  if (vercelConfig.buildCommand !== 'npm run build') failures.push('vercel.json buildCommand must be "npm run build".');
+  if (vercelConfig.outputDirectory !== 'dist') failures.push('vercel.json outputDirectory must be "dist".');
 }
 const viteConfigPath = path.join(root, 'vite.config.js');
 requireFile('vite.config.js', 'Vite production build configuration');
@@ -169,6 +207,6 @@ if (failures.length) {
   console.error('Restore the complete source tree and exact Node 22/dependency/CI contracts before retrying.');
   process.exitCode = 1;
 } else {
-  console.log(`CALLORIA ${mode} preflight passed: manifest, Node 22 pin, Vite imports, Rollup entries, npm esbuild approval, diagnostic runner, UMD test loader and both production CI workflows${mode === 'build' ? ', and installed package versions' : ''}.`);
+  console.log(`CALLORIA ${mode} preflight passed: manifest, Node 22 pin, Vite imports, Rollup entries, npm esbuild approval, strict install-script policy and resilient world transform are consistent; diagnostic runner, UMD test loader and both production CI workflows${mode === 'build' ? ', and installed package versions' : ''}.`);
   for (const warning of warnings) console.warn(`CALLORIA ${mode} preflight warning: ${warning}`);
 }
