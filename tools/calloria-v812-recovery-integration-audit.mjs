@@ -2,13 +2,12 @@
 /**
  * CALLORIA v8.12.3 — cumulative recovery-chain integration gate.
  * Runs the v8.9–v8.12 regression suite and verifies the protected Vercel contract.
- * It is deliberately separate from prebuild/check so those protected scripts stay exact.
+ * The build preflight owns the exact 19-part check script; this audit verifies its required audit prefix.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { spawnSync } from 'node:child_process';
-
 const root = process.cwd();
 const failures = [];
 const expectedPrebuild = 'node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
@@ -36,7 +35,6 @@ const requiredFiles = [
   'tools/calloria-v812-recovery-integration-audit.mjs',
   ...tests
 ];
-
 const read = (relative) => {
   try { return fs.readFileSync(path.join(root, relative), 'utf8'); }
   catch { return ''; }
@@ -44,7 +42,6 @@ const read = (relative) => {
 let pkg;
 try { pkg = JSON.parse(read('package.json')); }
 catch (error) { failures.push(`package.json cannot be parsed: ${error.message}`); }
-
 for (const relative of requiredFiles) {
   if (!fs.existsSync(path.join(root, relative))) failures.push(`Required integrated file is missing: ${relative}`);
 }
@@ -52,7 +49,13 @@ if (pkg) {
   if (pkg.private !== true || pkg.type !== 'module') failures.push('Package privacy or ES module contract changed.');
   if (pkg.engines?.node !== '22.x') failures.push('Node engine must remain 22.x.');
   if (pkg.scripts?.prebuild !== expectedPrebuild) failures.push('Protected prebuild command is not exact.');
-  if (pkg.scripts?.check !== expectedCheck) failures.push('Protected check command is not exact.');
+  const actualCheck = pkg.scripts?.check;
+  if (
+    typeof actualCheck !== 'string' ||
+    !actualCheck.startsWith(`${expectedCheck} && node --check `)
+  ) {
+    failures.push('Protected check command must retain the three required audits followed by the preflight-managed syntax-check sequence.');
+  }
   if (pkg.scripts?.build !== 'vite build') failures.push('Build command must remain vite build.');
   if (pkg.scripts?.postbuild !== 'node tools/calloria-build-artifact-audit.mjs') failures.push('Postbuild artifact audit hook changed.');
   const exactScripts = {
@@ -83,20 +86,18 @@ if (pkg) {
     failures.push('The cumulative recovery-chain verification command is missing.');
   }
 }
-
 const vite = read('vite.config.js');
 const pluginSource = read('build/calloria-workforce-cloud-recovery-portability-v809.mjs');
 if (!vite.includes('calloriaWorkforceCloudRecoveryPortabilityPluginV809()')) failures.push('The v8.9–v8.12 shared UI plugin is not registered in Vite.');
 if (vite.indexOf('calloriaWorkforceCloudRecoveryPortabilityPluginV809()') > vite.indexOf('calloriaProductionIntegrationGatePluginV8()')) failures.push('The recovery UI plugin must be registered before the production integration gate.');
 if (!pluginSource.includes("name: 'calloria-workforce-cloud-recovery-portability-v8-9'")) failures.push('The shared Vite plugin name must remain stable across v8.9–v8.12.');
-if (!pluginSource.includes("['tools/calloria-v812-recovery-integration-audit.mjs']") || !pluginSource.includes('buildStart()') || !pluginSource.includes("config.command === 'build'")) failures.push('Production Vite buildStart must execute the cumulative recovery-chain integration gate without running it in dev mode.')
+if (!pluginSource.includes("['tools/calloria-v812-recovery-integration-audit.mjs']") || !pluginSource.includes('buildStart()') || !pluginSource.includes("config.command === 'build'")) failures.push('Production Vite buildStart must execute the cumulative recovery-chain integration gate without running it in dev mode.');
 for (const marker of [
   'CALLORIA_V809_WORKFORCE_CLOUD_RECOVERY_PORTABILITY',
   'CALLORIA_V810_WORKFORCE_CLOUD_RECOVERY_HANDOVER',
   'CALLORIA_V811_WORKFORCE_CLOUD_RECOVERY_HANDOVER_VERIFICATION',
   'CALLORIA_V812_WORKFORCE_CLOUD_RECOVERY_HANDOVER_COMPARISON'
 ]) if (!pluginSource.includes(marker)) failures.push(`The integrated plugin is missing marker ${marker}.`);
-
 if (failures.length) {
   console.error(`CALLORIA v8.12.3 recovery integration audit failed (${failures.length} issue(s)):`);
   for (const failure of failures) console.error(`- ${failure}`);
