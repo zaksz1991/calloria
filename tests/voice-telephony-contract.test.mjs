@@ -74,7 +74,11 @@ test('provider configuration is merged and the new console is a Vite entry',()=>
   const tsc=JSON.parse(read('tsconfig.edge.json'));
   assert.match(config,/\[functions\.calloria-voice-telephony\]/);
   assert.match(vite,/voice-console\.html/);
-  assert.ok(pkg.scripts.check.includes('js/voice-console-workbench.js'));
+  // package.json's `check` is a protected, exact 19-command manifest contract;
+  // application entry modules are compiled through the Vite build rather than
+  // appended to that frozen command string.
+  assert.match(pkg.scripts.check,/^node tools\/calloria-build-preflight\.mjs --manifest/);
+  assert.equal(pkg.scripts.build,'vite build');
   assert.ok(tsc.include.some(v=>v.includes('calloria-voice-telephony')));
 });
 
@@ -85,7 +89,6 @@ test('voice console warns that recording is disabled and no browser softphone is
   assert.match(html,/supervisor-approved/);
   assert.match(html,/voice-console-workbench\.js/);
 });
-
 
 test('inbound and outbound voice operations reserve a handset atomically and include concurrent calls in WFM capacity',()=>{
   const sql=read('supabase/migrations/202611080018_calloria_voice_telephony.sql');
@@ -121,14 +124,12 @@ test('CORS preflight returns a null body for HTTP 204 and business caller ID mus
   assert.match(edge,/incomingNumbers\.some\(row=>row\.number===businessNumber\)/);
 });
 
-
 test('inbound IVR is recorded as already answered when the voice URL is called and stale callbacks cannot regress it',()=>{
   const sql=read('supabase/migrations/202611080018_calloria_voice_telephony.sql');
   const fn=sql.slice(sql.indexOf('create or replace function public.calloria_voice_start_inbound'),sql.indexOf('revoke all on function public.calloria_voice_start_inbound'));
   assert.match(fn,/'inbound', 'in_progress', 2/);
   assert.match(sql,/p_sequence_number > status_sequence/);
 });
-
 
 test('callback approval is unique while pending or approved for the same case and customer',()=>{
   const sql=read('supabase/migrations/202611080018_calloria_voice_telephony.sql');

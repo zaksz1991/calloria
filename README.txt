@@ -1,36 +1,27 @@
-CALLORIA v8.20.21 — Regression Harness / Contract Batch 1
+CALLORIA v8.20.21 — Regression Harness / Contract Batch 2
 
-TARGET
-  Existing repository: zaksz1991/calloria
-  Source baseline inspected: commit 4aaa7c5
-  Folder destination: repository-root/tests/
+Repository: zaksz1991/calloria
+Source baseline: public commit b59e83a (diagnostic run based on this deployed tree)
+Destination: existing repository root; preserve the included tests/ paths.
 
-CONTENTS
-  Ten complete replacement test files, all under tests/:
-  - calloria-ci-serial-test-gate-v8202.test.mjs
-  - calloria-node-test-diagnostic-v8172.test.mjs
-  - calloria-public-ci-failure-evidence-v8204.test.mjs
-  - calloria-v8173-test-contract.test.mjs
-  - calloria-v8174-public-diagnostic-summary.test.mjs
-  - calloria-v8175-summary-evidence.test.mjs
-  - calloria-v892-cloud-health-package-contract.test.mjs
-  - web-chat-contract.test.mjs
-  - workforce-cloud-plugin-v851-link.test.mjs
-  - workforce-trend-cloud-health-v806.test.mjs
+COMPLETE REPLACEMENT TEST FILES
+- tests/calloria-glb-staff-runtime.test.mjs
+- tests/calloria-in-world-workstation.test.mjs
+- tests/calloria-glb-workstation-coverage.test.mjs
+- tests/calloria-live-queue-v659.test.mjs
+- tests/calloria-mobile-responsive-repair-v6-10.test.mjs
+- tests/voice-telephony-contract.test.mjs
 
 SCOPE
-  1. Diagnostic fixture projects now create the required UMD loader path. The fixture loader is deliberately an empty ESM preload because those temporary fixtures contain only plain ESM/CJS tests; the actual production loader is not replaced.
-  2. Diagnostic-summary tests now check the summary heading emitted by the current runner while retaining failure evidence, aggregate-failure and redaction assertions.
-  3. The v8.17.3 preflight fixture now mirrors the current Node 22, npm, Vercel, UMD-loader and 19-part check contract.
-  4. The v8.9.2 package contract tests the exact current 19-part check command rather than the obsolete three-command version.
-  5. The web-chat build test accepts the current multiline Vite chunk naming callback without weakening the required widget name or output path.
-  6. Workforce cloud-plugin tests distinguish the plugin bundle version (8.8.0) from the health engine version (8.6.0). The health-check function remains explicitly tested for read-only, organisation-scoped database access.
-
-INSTALL
-  Extract this ZIP at the existing CALLORIA repository root and allow the files under tests/ to replace their matching files. No application source, package.json, lockfile, Vercel setting, Supabase migration, secret or environment variable is changed by this batch.
+- Rebuild the staff-GLB fixture from the current plugin's exported anchor constants. The old fixture did not contain the current standing-static-model branch and failed the plugin's strict pre-transform guard.
+- Rebuild the workstation avatar fixture from the four exported v2.5 transform anchors. The old fixture represented the earlier avatar implementation and was correctly rejected by the current guard.
+- Match the office coverage test to the current V2.9 marker and emitted station plan, not an obsolete `officeAssetPlan` token.
+- Keep historical v6.58/v6.59 continuity assertions in CHANGELOG.md. The release README is a v8.20.20 overlay and intentionally does not serve as a cumulative historical index.
+- Assert current visual-viewport / assessment-dock clearance behavior instead of obsolete scrollIntoView behavior.
+- Keep voice-console Vite entry, build hook and Edge Function checks without contradicting the protected exact package `check` command.
 
 VALIDATION BOUNDARY
-  - JavaScript syntax check: PASS for all 10 replacement test files.
-  - Full CALLORIA test execution: NOT RUN. The uploaded diagnostic archive contains test logs and summary data, not the full source tree and production UMD loader, so these replacement tests have not been run in the complete repository.
-  - This batch addresses a focused set of diagnosed harness/contract failures. It does not claim to resolve all 51 isolated failing test files or the 82 aggregate failing test cases.
-  - Keep the production test gate enabled. Do not skip or exclude failing test files to obtain a green result.
+All six replacement test files pass `node --check` syntax validation. The complete CALLORIA test suite was not run because this workspace contains the diagnostic archive and not the complete repository checkout plus installed dependencies. These replacements are source-contract updates; they do not skip tests or change runtime application code.
+
+INSTALL
+Extract at the CALLORIA repository root and replace only the matching files under tests/. Do not change package.json, application source, Supabase files, dependencies or Vercel settings for this batch. Commit to main, then rerun the full production workflow.

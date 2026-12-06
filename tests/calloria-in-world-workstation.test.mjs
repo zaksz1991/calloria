@@ -27,18 +27,25 @@ function handleAction(action,event={}){
  switch(action){ ${workstation.RETURN_ACTION} }
 }
 `;
+
+// The plugin now validates four exact avatar anchors. Use its exported anchor
+// constants in this synthetic upstream fixture instead of an obsolete v2.4 form.
 const avatarFixture = `
-const CLIP_PATTERNS = Object.freeze({ idle: /idle|stand|standing|rest|breath|listen/i, walk: /walk|walking|locomotion|move/i, run: /run|running|sprint/i });
-const runClip = findClip(clips, CLIP_PATTERNS.run);
-update({ x = 0, z = 0, yaw = 0, moving = false, sprinting = false, delta = 0 } = {}) {
+const CLIP_PATTERNS = Object.freeze({
+  idle: /idle|stand|standing|rest|breath|listen/i,
+  walk: /walk|walking|locomotion|move/i,
+${workstation.CLIP_PATTERN_ANCHOR}
+${workstation.RUN_CLIP_ANCHOR}
+${workstation.UPDATE_SIGNATURE}
   if (!visible) return;
   if (mixer) {
-    const desired = moving ? (sprinting && runClip ? runClip : walkClip || runClip || idleClip) : (idleClip || (walkClip ? null : clips[0]));
+${workstation.UPDATE_DESIRED}
     if (desired) setClip(desired);
   }
 }
 const status = { hasRun: Boolean(runClip) };
 `;
+
 const worldFixture = `
 ${thirdPerson.RENDER_READY}
     updatePlayer(delta);

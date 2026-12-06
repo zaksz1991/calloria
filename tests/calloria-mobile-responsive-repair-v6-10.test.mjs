@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { calloriaMobileResponsiveRepairPlugin, FIRST_PERSON_AVATAR_MODULE, MOBILE_REPAIR_MARKERS, __calloriaV8133Test as api } from '../build/calloria-mobile-responsive-repair-v6-10.mjs';
+import {
+  calloriaMobileResponsiveRepairPlugin,
+  FIRST_PERSON_AVATAR_MODULE,
+  MOBILE_REPAIR_MARKERS,
+  __calloriaV8133Test as api
+} from '../build/calloria-mobile-responsive-repair-v6-10.mjs';
+
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 
 test('mobile avatar adapter deliberately stays first-person and delegates desktop to the GLB avatar', () => {
@@ -58,11 +64,13 @@ test('mobile HTML helper injects its stylesheet and UI guard only on the game ro
   assert.equal(api.injectHtml(unrelated), unrelated);
 });
 
-test('assessment CTA guard preserves delegated actions without blocking native controls', () => {
+test('assessment mobile dock preserves delegated actions and dynamically reserves visible viewport space', () => {
   const runtime = read('../public/js/calloria-mobile-ui-guard-v6-10.js');
   assert.match(runtime, /assessment-next/);
   assert.match(runtime, /practical-next/);
-  assert.match(runtime, /scrollIntoView/);
+  assert.match(runtime, /visualViewport/);
+  assert.match(runtime, /scheduleDockClearanceMeasure/);
+  assert.match(runtime, /calloria-v611-assessment-dock-clearance/);
   assert.match(runtime, /MutationObserver/);
   assert.doesNotMatch(runtime, /stopImmediatePropagation|preventDefault\(\)/);
 });

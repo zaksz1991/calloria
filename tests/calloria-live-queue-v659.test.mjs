@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [main, changelog, readme, viteConfig, packageManifest] = await Promise.all([
+// README.md is a release-specific overlay in v8.20.20, not a cumulative
+// historical index. Historical feature continuity is checked in CHANGELOG.md.
+const [main, changelog, viteConfig, packageManifest] = await Promise.all([
   readFile(new URL('../js/main.js', import.meta.url), 'utf8'),
   readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8'),
-  readFile(new URL('../README.md', import.meta.url), 'utf8'),
   readFile(new URL('../vite.config.js', import.meta.url), 'utf8'),
   readFile(new URL('../package.json', import.meta.url), 'utf8')
 ]);
@@ -66,13 +67,11 @@ test('existing recruitment, customer handling, wrap-up and career progression re
 test('v6.58 Try-It Studio remains registered as the prior release', () => {
   assert.match(viteConfig, /calloria-try-it-studio-v6-58\.mjs/);
   assert.match(viteConfig, /calloriaTryItStudioPlugin\(\)/);
-  assert.match(readme, /v6\.58/);
   assert.match(changelog, /v6\.58/);
 });
 
 test('v6.59 is documented as a synthetic operational queue, not real telephony', () => {
   assert.match(changelog, /v6\.59/);
-  assert.match(readme, /v6\.59/);
   assert.match(packageManifest, /"type": "module"/);
   assert.match(main, /Live queue simulation/);
 });

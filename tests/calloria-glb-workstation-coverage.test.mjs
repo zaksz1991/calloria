@@ -18,7 +18,7 @@ test('current office runtime transforms with the mobile low-tier and headset-saf
   assert.ok(result?.code);
   assert.match(result.code, /safeTier === 'low' \? \[9, 10\]/);
   assert.match(result.code, /headsetStationIndexes: safeTier === 'low' \? \[10\]/);
-  assert.match(result.code, /officeAssetPlan/);
+  assert.match(result.code, /__CALLORIA_GLB_WORKSTATION_COVERAGE_V29__/);
 });
 
 test('balanced and high-tier coverage preserves station-count safety filtering', async () => {
