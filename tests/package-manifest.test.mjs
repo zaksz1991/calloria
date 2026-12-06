@@ -4,7 +4,6 @@ import { readFile } from 'node:fs/promises';
 
 const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const nodePin = (await readFile(new URL('../.nvmrc', import.meta.url), 'utf8')).trim();
-
 function commandContainsInOrder(command, fragments) {
   if (typeof command !== 'string') return false;
   let cursor = -1;
@@ -20,14 +19,12 @@ function parseVersion(value) {
   assert.ok(match, `Expected a complete semantic version, received: ${value}`);
   return match.slice(1).map(Number);
 }
-
 function compareVersions(left, right) {
   for (let index = 0; index < 3; index += 1) {
     if (left[index] !== right[index]) return left[index] - right[index];
   }
   return 0;
 }
-
 function assertPinnedNodeSatisfiesEngine(pin, range) {
   const pinned = parseVersion(pin);
   const majorRange = /^(\d+)\.x$/.exec(range);
@@ -50,7 +47,6 @@ test('manifest identifies the private ESM CALLORIA application', () => {
   assert.equal(manifest.private, true);
   assert.equal(manifest.type, 'module');
 });
-
 test('production, development and preview commands retain the Vite contract', () => {
   assert.equal(manifest.scripts.build, 'vite build');
   assert.equal(manifest.scripts.dev, 'vite --host 0.0.0.0');
@@ -67,7 +63,6 @@ test('production, development and preview commands retain the Vite contract', ()
     'node tools/calloria-build-artifact-audit.mjs'
   ]));
 });
-
 test('source-check script contains all required repository audits in order', () => {
   assert.ok(commandContainsInOrder(manifest.scripts.check, [
     'node tools/calloria-build-preflight.mjs', '--manifest',
@@ -75,22 +70,33 @@ test('source-check script contains all required repository audits in order', () 
     'node tools/calloria-v8-integration-audit.mjs'
   ]));
 });
-
 test('test command discovers both ESM and CommonJS test suites', () => {
   const parts = String(manifest.scripts.test ?? '').trim().split(/\s+/);
   assert.deepEqual(parts.slice(0, 2), ['node', '--test']);
   assert.ok(parts.includes('tests/*.test.mjs'), 'ESM test wildcard must remain enabled');
   assert.ok(parts.includes('tests/commitment-engine-v69.test.cjs'), 'CommonJS commitment tests must remain enabled');
 });
-
 test('Node runtime pin is compatible with the declared engine range', () => {
   assertPinnedNodeSatisfiesEngine(nodePin, manifest.engines.node);
 });
-
 test('Vite, Three.js and esbuild versions remain pinned with matching install approval', () => {
   assert.equal(manifest.devDependencies.vite, '6.4.5');
   assert.equal(manifest.dependencies.three, '0.170.0');
   const esbuildVersion = manifest.devDependencies.esbuild;
   assert.match(esbuildVersion, /^\d+\.\d+\.\d+$/);
   assert.equal(manifest.allowScripts?.[`esbuild@${esbuildVersion}`], true);
+});
+test('npm preinstall verification script contract matches the build preflight exactly', () => {
+  const expected = {
+    'verify:build-manifest': 'node tools/calloria-build-preflight.mjs --manifest',
+    'verify:build-artifacts': 'node tools/calloria-build-artifact-audit.mjs',
+    'verify:integration': 'node tools/calloria-v8-integration-audit.mjs',
+    'verify:workforce-backup': 'node --test tests/workforce-trend-backup-v805.test.mjs',
+    'verify:workforce-cloud-remediation': 'node --test tests/workforce-trend-cloud-remediation-v807.test.mjs',
+    'verify:workforce-cloud-recovery-progress': 'node --test tests/workforce-trend-cloud-recovery-progress-v808.test.mjs',
+    'verify:navigation': 'node tools/calloria-navigation-integrity-audit.mjs'
+  };
+  for (const [name, command] of Object.entries(expected)) {
+    assert.equal(manifest.scripts[name], command, `package.json scripts.${name} must match the preinstall contract`);
+  }
 });

@@ -12,9 +12,24 @@
     "dev": "vite --host 0.0.0.0",
     "preview": "vite preview --host 0.0.0.0",
     "check": "node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs",
-    "test": "node --test tests/*.test.mjs tests/commitment-engine-v69.test.cjs"
+    "test": "node --test tests/*.test.mjs tests/commitment-engine-v69.test.cjs",
+    "verify:build-manifest": "node tools/calloria-build-preflight.mjs --manifest",
+    "verify:build-artifacts": "node tools/calloria-build-artifact-audit.mjs",
+    "verify:integration": "node tools/calloria-v8-integration-audit.mjs",
+    "verify:navigation": "node tools/calloria-navigation-integrity-audit.mjs",
+    "verify:workforce-backup": "node --test tests/workforce-trend-backup-v805.test.mjs",
+    "verify:workforce-cloud-remediation": "node --test tests/workforce-trend-cloud-remediation-v807.test.mjs",
+    "verify:workforce-cloud-recovery-progress": "node --test tests/workforce-trend-cloud-recovery-progress-v808.test.mjs"
   },
-  "dependencies": { "@supabase/supabase-js": "2.119.0", "three": "0.170.0" },
-  "devDependencies": { "esbuild": "0.25.12", "vite": "6.4.5" },
-  "allowScripts": { "esbuild@0.25.12": true }
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "vite": "6.4.5"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
 }

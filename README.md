@@ -1,5 +1,5 @@
-# CALLORIA v8.20.7 — Resilient Manifest Contract
+# CALLORIA v8.20.8 — Install Preflight Contract Repair
 
-This release supersedes v8.20.6. It replaces the same stale test file, but avoids exact-string comparisons against long npm commands. The contract tests now check required command fragments and ordering, test-runner coverage of both ESM and CommonJS suites, and Node engine compatibility with `.nvmrc`.
+A two-file repair for the exact seven `package.json` script-contract errors in the supplied Vercel deployment log.
 
-The package includes a copy of the current public `package.json` and `.nvmrc` as a local verification fixture. Do not copy those fixture files over the live repository. Only `tests/package-manifest.test.mjs` is an installation target.
+Replace `package.json` and `tests/package-manifest.test.mjs` only. See `INSTALL-GUI-v8.20.8.md` before merging.
