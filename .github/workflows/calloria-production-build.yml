@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify-and-build:
-    name: Install, test and build production assets
+  node-tests:
+    name: Complete Node test suite (serial)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -27,19 +27,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-
       - name: Align npm with Vercel's npm 11 install-script policy
         run: |
           npm install --global npm@11
           node --version
           npm --version
-
-      - name: Install dependencies using the Vercel install command
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
-
-      - name: Run the complete Node test suite with aggregate and per-file diagnostics
+      - name: Run the complete serial Node test suite with diagnostics
         run: node tools/calloria-node-test-diagnostic-v8172.mjs
-
       - name: Upload Node test diagnostics even when tests fail
         if: always()
         uses: actions/upload-artifact@v7
@@ -49,8 +45,76 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Validate the restored build manifest and source graph
+  source-check:
+    name: Source manifest, navigation and integration checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up the repository Node version
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Align npm with Vercel's npm 11 install-script policy
+        run: npm install --global npm@11
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate build manifest and source graph
         run: npm run check
 
-      - name: Run the Vite production build and post-build artifact audit
+  production-build:
+    name: Build and audit production assets independently
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up the repository Node version
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Align npm with Vercel's npm 11 install-script policy
+        run: |
+          npm install --global npm@11
+          node --version
+          npm --version
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Vite production output and run post-build artifact audit
         run: npm run build
+      - name: Preserve successful production output for inspection
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: calloria-production-dist-${{ github.run_id }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  release-gate:
+    name: Summarise independent release checks
+    if: always()
+    needs: [node-tests, source-check, production-build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report check outcomes
+        env:
+          NODE_TESTS_RESULT: ${{ needs.node-tests.result }}
+          SOURCE_CHECK_RESULT: ${{ needs.source-check.result }}
+          PRODUCTION_BUILD_RESULT: ${{ needs.production-build.result }}
+        run: |
+          {
+            echo '# CALLORIA production release checks'
+            echo
+            echo "- Complete Node tests: ${NODE_TESTS_RESULT}"
+            echo "- Source checks: ${SOURCE_CHECK_RESULT}"
+            echo "- Production build: ${PRODUCTION_BUILD_RESULT}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$NODE_TESTS_RESULT" != "success" || "$SOURCE_CHECK_RESULT" != "success" || "$PRODUCTION_BUILD_RESULT" != "success" ]]; then
+            echo 'CALLORIA release gate failed. Review the independent job logs and artifacts.'
+            exit 1
+          fi
+          echo 'All CALLORIA production release checks passed.'

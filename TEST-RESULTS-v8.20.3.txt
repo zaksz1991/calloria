@@ -1,0 +1,80 @@
+CALLORIA v8.20.3 — LOCAL PACKAGE TEST RESULTS
+
+Runtime: Node.js v22.16.0
+
+Node test suite (package-local regression tests):
+- tests/calloria-ci-serial-test-gate-v8202.test.mjs
+- tests/calloria-independent-build-gate-v8203.test.mjs
+
+Result: 6 passed, 0 failed.
+
+The tests cover:
+- Serial test concurrency remains enabled.
+- Exact npm-test file discovery contract remains present.
+- A successful synthetic test run creates the diagnostic summary and aggregate log.
+- A synthetic failed test remains failed and is isolated by file.
+- Synthetic secret material is redacted from diagnostic logs.
+- Both production workflows separate Node tests, source checks and production builds.
+- Production build has no dependency on the Node test job.
+- Final release-gate summaries report independent job results.
+
+Other checks:
+- Node syntax checks: passed for runner and both test modules.
+- YAML parsing: passed for both workflow files.
+- Static job dependency checks: production-build has no `needs: node-tests` dependency.
+- ZIP integrity: passed.
+
+Not run:
+- Full CALLORIA npm test on the complete source tree.
+- Full npm run check on the complete source tree.
+- Vite production build, post-build audit or actual GLB catalogue check.
+- GitHub Actions run after installation.
+- Vercel production deployment or physical-device acceptance.
+
+Captured node --test reporter summary:
+TAP version 13
+# Subtest: production diagnostic runner pins cross-file test concurrency to one
+ok 1 - production diagnostic runner pins cross-file test concurrency to one
+  ---
+  duration_ms: 0.807756
+  type: 'test'
+  ...
+# Subtest: serial aggregate success produces summary and aggregate log
+ok 2 - serial aggregate success produces summary and aggregate log
+  ---
+  duration_ms: 254.446628
+  type: 'test'
+  ...
+# Subtest: serial aggregate failure stays red and isolates the individual failing file
+ok 3 - serial aggregate failure stays red and isolates the individual failing file
+  ---
+  duration_ms: 477.873946
+  type: 'test'
+  ...
+# Subtest: both release workflows run tests and production builds in separate independent jobs
+ok 4 - both release workflows run tests and production builds in separate independent jobs
+  ---
+  duration_ms: 1.791483
+  type: 'test'
+  ...
+# Subtest: source-check, release summary and build artifact retention remain present
+ok 5 - source-check, release summary and build artifact retention remain present
+  ---
+  duration_ms: 0.524803
+  type: 'test'
+  ...
+# Subtest: serial diagnostic runner preserves the package test file contract and strict failure exit
+ok 6 - serial diagnostic runner preserves the package test file contract and strict failure exit
+  ---
+  duration_ms: 0.283193
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 877.298715
