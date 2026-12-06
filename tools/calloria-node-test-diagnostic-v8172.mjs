@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 /**
- * CALLORIA Node test diagnostics — public job-summary evidence (v8.17.5).
+ * CALLORIA production Node-test diagnostics.
  *
- * Keeps the existing v8.17.2 aggregate-first gate and per-file isolation,
- * and adds bounded, redacted failure excerpts to GITHUB_STEP_SUMMARY.
- * The exit code remains non-zero whenever the aggregate suite fails.
+ * The production gate now runs the exact npm-test file set serially across
+ * files. This avoids hidden dependence on concurrent file scheduling while
+ * keeping every assertion active. If the serial aggregate fails, each file
+ * is rerun independently and detailed, redacted logs are written.
+ *
+ * The historical filename is retained because package preflight and both
+ * production workflows deliberately pin this path.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,12 +25,11 @@ if (!relativeOutput || relativeOutput.startsWith('..') || path.isAbsolute(relati
 }
 fs.rmSync(outputDir, { recursive: true, force: true });
 fs.mkdirSync(outputDir, { recursive: true });
-
 const startedAt = new Date().toISOString();
-const records = [];
 const aggregateLogPath = path.join(outputDir, 'aggregate-test-run.log');
 const summaryJsonPath = path.join(outputDir, 'summary.json');
 const summaryMarkdownPath = path.join(outputDir, 'summary.md');
+const SERIAL_CONCURRENCY = 1;
 
 function redact(value) {
   let result = String(value ?? '');
@@ -41,25 +44,6 @@ function redact(value) {
   return result;
 }
 
-function writeLog(filePath, title, result, durationMs) {
-  const stdout = redact(typeof result.stdout === 'string' ? result.stdout : '');
-  const stderr = redact(typeof result.stderr === 'string' ? result.stderr : '');
-  const error = result.error ? redact(result.error.message || result.error) : '';
-  const contents = [
-    title,
-    `Exit code: ${result.status ?? 'not available'}`,
-    `Signal: ${result.signal || 'none'}`,
-    `Duration: ${durationMs}ms`,
-    error ? `Spawn error: ${error}` : '',
-    '',
-    '--- STDOUT ---', stdout,
-    '--- STDERR ---', stderr,
-    ''
-  ].join('\n');
-  fs.writeFileSync(filePath, contents, 'utf8');
-  return { stdout, stderr, error: error || null, contents };
-}
-
 function runNodeTest(args, timeoutMs) {
   const started = Date.now();
   const result = spawnSync(process.execPath, args, {
@@ -70,10 +54,29 @@ function runNodeTest(args, timeoutMs) {
     env: process.env,
     windowsHide: true
   });
-  return { result, durationMs: Date.now() - started };
+  return { result, durationMs: Date.now() - started, args };
 }
 
-function tailExcerpt(stdout, stderr, error, { maxLines = 20, maxChars = 3600 } = {}) {
+function writeLog(filePath, title, execution) {
+  const { result, durationMs, args } = execution;
+  const stdout = redact(typeof result.stdout === 'string' ? result.stdout : '');
+  const stderr = redact(typeof result.stderr === 'string' ? result.stderr : '');
+  const error = result.error ? redact(result.error.message || result.error) : '';
+  const contents = [
+    title,
+    `Command: ${process.execPath} ${args.join(' ')}`,
+    `Exit code: ${result.status ?? 'not available'}`,
+    `Signal: ${result.signal || 'none'}`,
+    `Duration: ${durationMs}ms`,
+    error ? `Spawn error: ${error}` : '',
+    '', '--- STDOUT ---', stdout,
+    '--- STDERR ---', stderr, ''
+  ].join('\n');
+  fs.writeFileSync(filePath, contents, 'utf8');
+  return { stdout, stderr, error: error || null, contents };
+}
+
+function tailExcerpt(stdout, stderr, error, maxLines = 24, maxChars = 4200) {
   const combined = redact([stdout, stderr, error].filter(Boolean).join('\n').trim());
   if (!combined) return '(No test output was captured. See the linked diagnostic log.)';
   const lines = combined.split(/\r?\n/).slice(-maxLines);
@@ -83,39 +86,24 @@ function tailExcerpt(stdout, stderr, error, { maxLines = 20, maxChars = 3600 } =
 }
 
 function asMarkdownCode(excerpt) {
-  // Indented code keeps arbitrary test output from being interpreted as Markdown.
-  return excerpt.split(/\r?\n/).map((line) => `    ${line}`).join('\n');
-}
-
-function appendPublicFailureEvidence(markdown, aggregateExcerpt, failedRecords, aggregatePassed) {
-  const sections = [];
-  if (aggregatePassed) return markdown;
-  sections.push('## Failure evidence (redacted excerpts)', '');
-  if (failedRecords.length) {
-    let remainingChars = 10500;
-    for (const record of failedRecords) {
-      if (remainingChars <= 0) {
-        sections.push('_Additional failure excerpts are in the per-file log artifacts._', '');
-        break;
-      }
-      const excerpt = (record.failureExcerpt || '').slice(-Math.min(2600, remainingChars));
-      sections.push(`### ${record.file}`, '', asMarkdownCode(excerpt), '');
-      remainingChars -= excerpt.length;
-    }
-  } else {
-    sections.push('### Aggregate-only failure', '',
-      'Every test file passed in isolation, but the combined suite failed. This points to a possible order, concurrency, shared-state, or shared-resource interaction.', '',
-      asMarkdownCode(aggregateExcerpt || '(No aggregate output was captured; see aggregate-test-run.log.)'), '');
-  }
-  return `${markdown}\n${sections.join('\n')}\n`;
+  return String(excerpt).split(/\r?\n/).map((line) => `    ${line}`).join('\n');
 }
 
 function writeEarlyFailure(message) {
   fs.writeFileSync(aggregateLogPath, `${message}\n`, 'utf8');
   const summary = {
-    schemaVersion: 3, startedAt, finishedAt: new Date().toISOString(), node: process.version,
-    platform: process.platform, totalFiles: 0, aggregatePassed: false, aggregateExitCode: null,
-    isolationPerformed: false, results: [], missingRequired: [], error: message
+    schemaVersion: 4,
+    startedAt,
+    finishedAt: new Date().toISOString(),
+    node: process.version,
+    platform: process.platform,
+    concurrency: SERIAL_CONCURRENCY,
+    totalFiles: 0,
+    aggregatePassed: false,
+    aggregateExitCode: null,
+    isolationPerformed: false,
+    results: [],
+    error: message
   };
   fs.writeFileSync(summaryJsonPath, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
   const markdown = `# CALLORIA Node Test Diagnostics\n\n${message}\n`;
@@ -129,7 +117,7 @@ if (!fs.existsSync(testsRoot) || !fs.statSync(testsRoot).isDirectory()) {
   writeEarlyFailure(`Tests directory is missing: ${testsRoot}`);
 }
 
-// Exact expansion order for package.json: tests/*.test.mjs followed by the explicit CJS file.
+// Match package.json's file set exactly: tests/*.test.mjs, then the explicit CJS file.
 const mjsFiles = fs.readdirSync(testsRoot)
   .filter((name) => name.endsWith('.test.mjs'))
   .sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
@@ -139,7 +127,6 @@ const commitmentPath = path.join(testsRoot, commitmentFile);
 const missingRequired = [];
 if (fs.existsSync(commitmentPath)) testFiles.push(commitmentPath);
 else missingRequired.push(path.posix.join('tests', commitmentFile));
-
 if (testFiles.length === 0 || mjsFiles.length === 0 || missingRequired.length > 0) {
   const message = missingRequired.length
     ? `Required npm test file(s) are missing: ${missingRequired.join(', ')}`
@@ -147,17 +134,20 @@ if (testFiles.length === 0 || mjsFiles.length === 0 || missingRequired.length > 
   writeEarlyFailure(message);
 }
 
-console.log(`CALLORIA v8.17.5: running aggregate Node test suite across ${testFiles.length} files.`);
+console.log(`CALLORIA CI test gate: running ${testFiles.length} test files with cross-file concurrency=${SERIAL_CONCURRENCY}.`);
 const aggregateTimeout = Number(process.env.CALLORIA_AGGREGATE_TEST_TIMEOUT_MS || 600000);
-const aggregateRun = runNodeTest(['--test', ...testFiles], aggregateTimeout);
+const isolationTimeout = Number(process.env.CALLORIA_TEST_FILE_TIMEOUT_MS || 120000);
+const aggregateArgs = ['--test', `--test-concurrency=${SERIAL_CONCURRENCY}`, ...testFiles];
+const aggregateRun = runNodeTest(aggregateArgs, aggregateTimeout);
+const aggregateLog = writeLog(aggregateLogPath, `Serial aggregate Node test run (${testFiles.length} files; concurrency=${SERIAL_CONCURRENCY})`, aggregateRun);
 const aggregateResult = aggregateRun.result;
-const aggregateLog = writeLog(aggregateLogPath, `Aggregate Node test run (${testFiles.length} files)`, aggregateResult, aggregateRun.durationMs);
 const aggregatePassed = aggregateResult.status === 0 && !aggregateResult.error;
+const records = [];
+
 if (aggregatePassed) {
-  console.log(redact(aggregateResult.stdout || 'Aggregate test suite passed.'));
+  console.log(redact(aggregateResult.stdout || 'Serial aggregate test suite passed.'));
 } else {
-  console.error('Aggregate test suite failed. Running per-file isolation to identify failures.');
-  const isolationTimeout = Number(process.env.CALLORIA_TEST_FILE_TIMEOUT_MS || 120000);
+  console.error('Serial aggregate test suite failed. Running per-file isolation to identify failing files.');
   for (let index = 0; index < testFiles.length; index += 1) {
     const absolute = testFiles[index];
     const relative = path.posix.join('tests', path.basename(absolute));
@@ -165,8 +155,8 @@ if (aggregatePassed) {
     const logName = `${String(index + 1).padStart(3, '0')}-${safeName}.log`;
     const logPath = path.join(outputDir, logName);
     const isolatedRun = runNodeTest(['--test', '--test-reporter=spec', absolute], isolationTimeout);
+    const isolatedLog = writeLog(logPath, `Isolated Node test file: ${relative}`, isolatedRun);
     const isolatedResult = isolatedRun.result;
-    const isolatedLog = writeLog(logPath, `Isolated Node test file: ${relative}`, isolatedResult, isolatedRun.durationMs);
     const passed = isolatedResult.status === 0 && !isolatedResult.error;
     const record = {
       file: relative,
@@ -178,9 +168,7 @@ if (aggregatePassed) {
       spawnError: isolatedResult.error ? redact(isolatedResult.error.message || isolatedResult.error) : null,
       log: logName
     };
-    if (!passed) {
-      record.failureExcerpt = tailExcerpt(isolatedLog.stdout, isolatedLog.stderr, isolatedLog.error);
-    }
+    if (!passed) record.failureExcerpt = tailExcerpt(isolatedLog.stdout, isolatedLog.stderr, isolatedLog.error, 20, 3200);
     records.push(record);
     console.log(`[${index + 1}/${testFiles.length}] ${passed ? 'PASS' : 'FAIL'} ${relative} (${isolatedRun.durationMs}ms)`);
     if (!passed) console.error(record.failureExcerpt);
@@ -189,13 +177,14 @@ if (aggregatePassed) {
 
 const finishedAt = new Date().toISOString();
 const failed = records.filter((item) => !item.passed);
-const aggregateExcerpt = aggregatePassed ? '' : tailExcerpt(aggregateLog.stdout, aggregateLog.stderr, aggregateLog.error, { maxLines: 24, maxChars: 4200 });
+const aggregateExcerpt = aggregatePassed ? null : tailExcerpt(aggregateLog.stdout, aggregateLog.stderr, aggregateLog.error);
 const summary = {
-  schemaVersion: 3,
+  schemaVersion: 4,
   startedAt,
   finishedAt,
   node: process.version,
   platform: process.platform,
+  concurrency: SERIAL_CONCURRENCY,
   totalFiles: testFiles.length,
   aggregatePassed,
   aggregateExitCode: aggregateResult.status,
@@ -205,22 +194,26 @@ const summary = {
   isolationPerformed: !aggregatePassed,
   isolatedFilesPassed: aggregatePassed ? null : records.length - failed.length,
   isolatedFilesFailed: aggregatePassed ? null : failed.length,
-  aggregateFailureExcerpt: failed.length ? null : aggregateExcerpt || null,
+  aggregateFailureExcerpt: failed.length ? null : aggregateExcerpt,
   results: records
 };
 fs.writeFileSync(summaryJsonPath, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
 
-let markdown = [
+const markdown = [
   '# CALLORIA Node Test Diagnostics', '',
   `- Started: ${startedAt}`,
   `- Finished: ${finishedAt}`,
   `- Node: ${process.version}`,
   `- Test files discovered: ${testFiles.length}`,
-  `- Aggregate suite: ${aggregatePassed ? 'PASS' : 'FAIL'}`,
+  `- Cross-file concurrency: ${SERIAL_CONCURRENCY}`,
+  `- Aggregate serial suite: ${aggregatePassed ? 'PASS' : 'FAIL'}`,
   `- Aggregate exit code: ${aggregateResult.status ?? 'unknown'}`,
   `- Aggregate duration: ${aggregateRun.durationMs}ms`,
-  `- Per-file isolation performed: ${!aggregatePassed ? 'yes' : 'no'}`,
-  ...(aggregatePassed ? [] : [`- Isolated files passed: ${records.length - failed.length}`, `- Isolated files failed: ${failed.length}`]), '',
+  `- Per-file isolation performed: ${aggregatePassed ? 'no' : 'yes'}`,
+  ...(aggregatePassed ? [] : [
+    `- Isolated files passed: ${records.length - failed.length}`,
+    `- Isolated files failed: ${failed.length}`
+  ]), '',
   '## Aggregate log', '', '`aggregate-test-run.log`', '',
   ...(aggregatePassed ? [] : [
     '## Per-file isolation results', '',
@@ -228,13 +221,15 @@ let markdown = [
     ...records.map((item) => `| ${item.passed ? 'PASS' : 'FAIL'} | \`${item.file}\` | ${item.durationMs}ms | \`${item.log}\` |`), '',
     ...(failed.length
       ? ['## Failing test files', '', ...failed.map((item) => `- \`${item.file}\`: exit=${item.exitCode ?? 'unknown'}; signal=${item.signal || 'none'}; timeout=${item.timedOut}; ${item.spawnError || ''}`)]
-      : ['## Per-file isolation', '', 'All files passed separately. The failure occurs only in the aggregate suite, suggesting an order-, concurrency-, or shared-resource interaction.'])
-  ]), ''
+      : ['## Aggregate-only failure', '', 'Every file passed independently, but the serial aggregate failed. This indicates a cross-file ordering, shared-resource or suite-level setup interaction.'])
+  ]), '',
+  ...(aggregatePassed ? ['## Result', '', 'The complete repository test set passed with one test file running at a time.'] : [
+    '## Result', '', 'The complete serial test set failed. The CI step remains failed; inspect the isolated-file logs before making application-code changes.'
+  ])
 ].join('\n');
-markdown = appendPublicFailureEvidence(markdown, aggregateExcerpt, failed, aggregatePassed);
-fs.writeFileSync(summaryMarkdownPath, markdown, 'utf8');
+fs.writeFileSync(summaryMarkdownPath, `${markdown}\n`, 'utf8');
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`, 'utf8');
 
-console.log(`\nAggregate Node suite: ${aggregatePassed ? 'PASS' : 'FAIL'}.`);
+console.log(`\nSerial aggregate Node suite: ${aggregatePassed ? 'PASS' : 'FAIL'}.`);
 console.log(`Diagnostic reports: ${path.relative(root, outputDir)}`);
 if (!aggregatePassed) process.exitCode = 1;
