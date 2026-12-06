@@ -1,0 +1,10 @@
+CALLORIA v8.20.1 source checksums
+
+js/production-world.js
+926c2e5db987eab40e622d27811945488a647ef918ef6675e957f0e9d1432920
+
+js/calloria-route-recovery-core-v8201.mjs
+066891f94278afe67705078cb73d8565c8b3e155bf49d1aa62a6318f8059dc40
+
+tests/calloria-route-deviation-recovery-v8201.test.mjs
+8d3cc7032172ba9a96472615fe0bbdcfd1ef5a6f94d105326357e5438cd68588

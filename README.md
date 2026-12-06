@@ -1,25 +1,25 @@
-# CALLORIA v8.20.0 — Visible Workstation Route Trail
+# CALLORIA v8.20.1 — Off-Route Recovery
 
-This cumulative source overlay extends v8.19.9 with a visible floor-level route ribbon in the 3D workplace. The existing A* route planner still determines the collision-safe path; the new feature renders its remaining waypoints as a low-profile teal path on the floor.
+This cumulative source overlay extends v8.20.0 with route-deviation detection and controlled route recovery in the 3D workplace.
 
 ## User-facing change
 
-When the player enters the 3D workplace in immersive mode and a clear route to a workstation exists, CALLORIA draws the remaining route on the floor. The trail advances when the next waypoint changes, disappears when the destination is in interaction range, and is hidden when there is no route or immersive navigation is closed.
+When the player walks away from the active collision-safe route, CALLORIA measures their distance from the uncompleted route. Once the deviation reaches 0.95 metres and the 900 ms recovery cooldown has elapsed, the runtime recalculates an A* route from the player's current position to the workstation's safe approach point. The floor trail, arrow and distance then follow the replacement route.
 
-The existing direction arrow, distance, target label, route beacon, collision movement, joystick, sprint, multi-touch ownership and E / INTERACT behaviour remain in place. The trail is visual guidance only; it does not move the player or open a workstation automatically.
+Earlier, already-passed route segments are excluded from the deviation calculation. This prevents a player who has passed a turn from being considered on-route merely because they remain near an old segment. Existing movement remains manual; recovery does not teleport or steer the player.
 
 ## Package contents
 
-- `js/production-world.js` — updated 3D runtime; includes the carried-forward pointer, collision, waypoint and A* integrations plus the visible route ribbon.
-- `js/calloria-route-trail-core-v8200.mjs` — dependency-free route-ribbon geometry builder.
-- `tests/calloria-visible-route-trail-v8200.test.mjs` — focused geometry and runtime integration tests.
-- Prior v8.19.6–v8.19.9 support modules and regression tests.
-- Source review, installation steps, changelog and verification report.
+- `js/production-world.js` — updated runtime integrating throttled off-route recovery.
+- `js/calloria-route-recovery-core-v8201.mjs` — pure remaining-path distance and recovery policy helpers.
+- `tests/calloria-route-deviation-recovery-v8201.test.mjs` — focused unit and runtime integration tests.
+- Prior v8.19.6–v8.20.0 support modules and cumulative regression tests.
+- Installation, source review, changelog and verification records.
 
-## Requirements
+## Compatibility
 
-No additional npm dependency, environment variable, database migration, Supabase deployment or Vite plugin is required. The new module is imported directly by `js/production-world.js`.
+No new npm dependency, Vite plugin registration, database migration, environment variable, Supabase function or remote service is required. The new helper is imported directly by `js/production-world.js`.
 
 ## Verification boundary
 
-The included Node test suite, JavaScript syntax checks and local relative-import checks were run against this overlay. The complete application package/build configuration is not present in this overlay, so a full Vite production build, live WebGL rendering, physical Android/iOS testing and Vercel deployment have not been verified.
+All included Node tests, JavaScript syntax checks, relative import checks and archive integrity checks are executed against this overlay. The full application package/build configuration is not part of this source overlay, so a full Vite production build, live WebGL visual validation, physical Android/iOS testing and production deployment are not claimed.

@@ -20,6 +20,7 @@ import { movePlayerWithCollision } from './calloria-player-collision-core-v8197.
 import { getWayfindingCue } from './calloria-wayfinding-core-v8198.mjs';
 import { findCollisionAwareRoute, getRouteGuidance } from './calloria-route-planning-core-v8199.mjs';
 import { buildRouteRibbonGeometry } from './calloria-route-trail-core-v8200.mjs';
+import { getDistanceToRemainingRoute, shouldReplanForDeviation } from './calloria-route-recovery-core-v8201.mjs';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const isInput = (target) => Boolean(target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT|BUTTON/.test(target.tagName)));
@@ -1001,6 +1002,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   let wayfindingRoutePlanned = false;
   let wayfindingRouteStationId = null;
   let wayfindingRouteAnchor = null;
+  let wayfindingRouteLastPlannedAt = 0;
   const wayfindingRingGeometry = new THREE.TorusGeometry(0.56, 0.035, 8, 36);
   const wayfindingBeamGeometry = new THREE.CylinderGeometry(0.018, 0.085, 1.12, 12);
   const wayfindingOrbGeometry = new THREE.SphereGeometry(0.105, 12, 10);
@@ -1233,16 +1235,24 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
       wayfindingRoutePlanned = false;
       wayfindingRouteStationId = null;
       wayfindingRouteAnchor = null;
+      wayfindingRouteLastPlannedAt = 0;
       lastWayfindingSignature = '';
       return;
     }
 
-    // Re-plan only when the target changes or the player has materially moved.
-    // This avoids running A* on every animation frame on mobile devices.
+    // Re-plan when the target changes, the player has travelled materially,
+    // or lateral movement has taken them away from the active route. Deviation
+    // recovery is throttled so mobile devices do not run A* every render frame.
     const routeDrift = wayfindingRouteAnchor
       ? Math.hypot(player.x - wayfindingRouteAnchor.x, player.z - wayfindingRouteAnchor.z)
       : Infinity;
-    if (!wayfindingRoutePlanned || wayfindingRouteStationId !== cue.stationId || routeDrift >= 1.6) {
+    const previousGuidance = wayfindingRoute ? getRouteGuidance(player, wayfindingRoute) : null;
+    const routeDeviation = previousGuidance
+      ? getDistanceToRemainingRoute(player, wayfindingRoute, previousGuidance.pointIndex)
+      : null;
+    const now = performance.now();
+    const recoverOffRoute = shouldReplanForDeviation(routeDeviation, wayfindingRouteLastPlannedAt, now);
+    if (!wayfindingRoutePlanned || wayfindingRouteStationId !== cue.stationId || routeDrift >= 1.6 || recoverOffRoute) {
       wayfindingRoute = findCollisionAwareRoute(
         { x: player.x, z: player.z },
         { x: cue.x, z: cue.station.z + 2.18 },
@@ -1252,6 +1262,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
       wayfindingRoutePlanned = true;
       wayfindingRouteStationId = cue.stationId;
       wayfindingRouteAnchor = { x: player.x, z: player.z };
+      wayfindingRouteLastPlannedAt = now;
     }
     const routeGuidance = wayfindingRoute ? getRouteGuidance(player, wayfindingRoute) : null;
     const routeAvailable = Boolean(routeGuidance);
@@ -1263,7 +1274,6 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     wayfindingBeacon.scale.set(1, pulse, 1);
     wayfindingBeacon.rotation.y = performance.now() * 0.00035;
     wayfindingHud.hidden = false;
-    const now = performance.now();
     const routeState = cue.withinRange ? 'ready' : routeAvailable ? 'route' : 'blocked';
     const signature = `${cue.stationId}|${routeState}`;
     const stateChanged = signature !== lastWayfindingSignature;
