@@ -1,0 +1,18 @@
+asset_id,category,asset,source_or_policy,delivery_mode,declared_license,source_status,release_evidence_required
+staff-01,staff-character,OfficeLady,build/calloria-cc0-staff-glb-bundle-plugin.mjs,build-time bundled,CC0 1.0,Gobkit source pinned,Build manifest SHA256 and browser render
+staff-02,staff-character,Accountant,build/calloria-cc0-staff-glb-bundle-plugin.mjs,build-time bundled,CC0 1.0,Gobkit source pinned,Build manifest SHA256 and browser render
+staff-03,staff-character,Receptionist,build/calloria-cc0-staff-glb-bundle-plugin.mjs,build-time bundled,CC0 1.0,Gobkit source pinned,Build manifest SHA256 and browser render
+staff-04,staff-character,OfficeManager,build/calloria-cc0-staff-glb-bundle-plugin.mjs,build-time bundled,CC0 1.0,Gobkit source pinned,Build manifest SHA256 and browser render
+staff-05,staff-character,SalesRep,build/calloria-cc0-staff-glb-bundle-plugin.mjs,build-time bundled,CC0 1.0,Gobkit source pinned,Build manifest SHA256 and browser render
+office-chair-01,office-furniture,Office task chair,js/office-chair-policy.js,external runtime CDN,CC0 1.0 Universal,Configured; runtime success unverified,Vendor locally or retain SLA/fallback plus load evidence
+office-lobby-01,office-scene,Office lobby starter scene,js/cc0-office-lobby-policy.js,external runtime CDN,CC0 1.0 Universal,Configured; runtime success unverified,Vendor locally or retain SLA/fallback plus load evidence
+office-partition-01,office-architecture,Glazed department partition,js/cc0-glazed-department-partitions.js,external runtime CDN,CC0 1.0 Universal,Configured; selected placements only,Vendor locally or retain SLA/fallback plus load evidence
+office-greenery-01,office-decoration,Bird-of-paradise clump,js/cc0-lobby-greenery-integration.js,external runtime CDN,CC0 1.0 Universal,Configured; runtime success unverified,Vendor locally or retain SLA/fallback plus load evidence
+local-desk-01,office-furniture,Agent workstation desk,ASSET_GAP_REPORT.md,repository asset,Not established by reviewed record,Reported local; binary/license recheck required,Confirm binary path checksum source and license
+local-monitor-01,office-equipment,Workstation computer/monitor,ASSET_GAP_REPORT.md,repository asset,Not established by reviewed record,Reported local; binary/license recheck required,Confirm binary path checksum source and license
+local-reception-01,office-furniture,Reception desk,ASSET_GAP_REPORT.md,repository asset,Not established by reviewed record,Reported local; binary/license recheck required,Confirm binary path checksum source and license
+local-headset-01,office-equipment,Headset,ASSET_GAP_REPORT.md,repository asset,Not established by reviewed record,Reported local; binary/license recheck required,Confirm binary path checksum source and license
+missing-server-01,IT-equipment,Server rack and IT counter,ASSET_GAP_REPORT.md,primitive-or-missing,Not applicable,Gap,Acquire approved model and integrate/test
+missing-lounge-01,office-furniture,Staff lounge furniture,ASSET_GAP_REPORT.md,primitive-or-missing,Not applicable,Gap,Acquire approved sofa table kitchenette dispenser
+missing-training-01,office-furniture,Training room chairs and facilitator desk,ASSET_GAP_REPORT.md,primitive-or-missing,Not applicable,Gap,Acquire approved set and integrate/test
+missing-shell-01,office-architecture,Complete office shell HVAC ceiling and walls,ASSET_GAP_REPORT.md,primitive-or-missing,Not applicable,Gap,Visual design acceptance and approved asset plan
