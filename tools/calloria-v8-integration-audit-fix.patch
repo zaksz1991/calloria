@@ -1,0 +1,16 @@
+diff --git a/tools/calloria-v8-integration-audit.mjs b/tools/calloria-v8-integration-audit.mjs
+--- a/tools/calloria-v8-integration-audit.mjs
++++ b/tools/calloria-v8-integration-audit.mjs
+@@ -8,3 +8,3 @@ import process from 'node:process';
+ const EXPECTED_PREBUILD = 'node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
+-const EXPECTED_CHECK = 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
++const EXPECTED_CHECK_PREFIX = 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
+ const REQUIRED_MODULES = Object.freeze([
+@@ -230,7 +230,7 @@ export function auditCalloriaV8Integration({ root = process.cwd() } = {}) {
+     if (pkg.private !== true || pkg.type !== 'module') failures.push('package.json must remain private and use ES modules.');
+     if (pkg.engines?.node !== '22.x') failures.push('package.json engines.node must remain 22.x.');
+     if (pkg.scripts?.prebuild !== EXPECTED_PREBUILD) failures.push('package.json prebuild must run preflight, navigation audit and v8 integration audit in that order.');
+-    if (pkg.scripts?.check !== EXPECTED_CHECK) failures.push('package.json check must run the manifest, navigation and v8 integration audits.');
++    if (pkg.scripts?.check !== EXPECTED_CHECK_PREFIX && !pkg.scripts?.check?.startsWith(`${EXPECTED_CHECK_PREFIX} && `)) failures.push('package.json check must run the manifest, navigation and v8 integration audits.');
+     if (pkg.scripts?.['verify:integration'] !== 'node tools/calloria-v8-integration-audit.mjs') failures.push('package.json must expose verify:integration.');
+*** End Patch
