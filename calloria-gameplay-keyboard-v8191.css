@@ -1,0 +1,25 @@
+/* CALLORIA v8.19.1 — keep mobile workstation forms clear of the software keyboard. */
+@media (max-width: 760px), (pointer: coarse) {
+  html[data-calloria-gameplay-keyboard="open"] body.calloria-game-playing .touch-controls,
+  html[data-calloria-gameplay-keyboard="open"] body.calloria-immersive .touch-controls {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  html[data-calloria-gameplay-keyboard="open"] body.calloria-game-playing .station-hint,
+  html[data-calloria-gameplay-keyboard="open"] body.calloria-immersive .station-hint {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  html[data-calloria-gameplay-keyboard="open"] body.calloria-game-playing .station-panel,
+  html[data-calloria-gameplay-keyboard="open"] body.calloria-immersive .station-panel {
+    top: calc(env(safe-area-inset-top, 0px) + 48px) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+    max-height: max(120px, calc(var(--calloria-gameplay-visible-height, 100dvh) - env(safe-area-inset-top, 0px) - 74px)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-padding-block: 14px !important;
+  }
+}

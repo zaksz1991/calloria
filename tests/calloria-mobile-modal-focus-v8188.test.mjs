@@ -156,9 +156,9 @@ test('focus containment redirects background focus and avoids recursive focus ev
   assert.match(guard, /target\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
 });
 
-test('release marker advances to v8.19.0 without removing earlier runtime layers', () => {
+test('release marker advances to v8.19.1 without removing earlier runtime layers', () => {
   const html = read('index.html');
-  assert.match(html, /CALLORIA\s*·\s*RELEASE v8\.19\.0/);
+  assert.match(html, /CALLORIA\s*·\s*RELEASE v8\.19\.1/);
   for (const marker of [
     'calloria-mobile-navigation-v8176.js',
     'calloria-assessment-mobile-v8177.js',

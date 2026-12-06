@@ -1,24 +1,26 @@
-CALLORIA v8.19.0 — Gameplay HUD Layout Recovery
-
-Cumulative base: CALLORIA v8.18.9 overlay package
+CALLORIA v8.19.1 — Gameplay Keyboard-Aware Workstations
+Cumulative base: CALLORIA v8.19.0 Gameplay HUD Layout Recovery overlay
 
 Added:
-- calloria-gameplay-layout-recovery-v8190.css
-- js/calloria-gameplay-layout-recovery-core-v8190.mjs
-- js/calloria-gameplay-layout-recovery-v8190.js
-- tests/calloria-gameplay-layout-recovery-v8190.test.mjs
-- CHANGELOG-v8.19.0.md
+- calloria-gameplay-keyboard-v8191.css
+- js/calloria-gameplay-keyboard-core-v8191.mjs
+- tests/calloria-gameplay-keyboard-v8191.test.mjs
+- CHANGELOG-ENTRY-v8.19.1.md
+- CHANGELOG-v8.19.1.md
 - README.md
-- INSTALL-GITHUB-v8.19.0.md
+- INSTALL-GITHUB-v8.19.1.md
 - SOURCE-REVIEW.md
-- VERIFICATION-v8.19.0.md
-- TEST-RESULTS-v8.19.0.txt
-- TEST-RESULTS-CUMULATIVE-v8.19.0.txt
-- SYNTAX-RESULTS-v8.19.0.txt
-- STATIC-RESULTS-v8.19.0.txt
+- VERIFICATION-v8.19.1.md
+- TEST-RESULTS-v8.19.1.txt
+- TEST-RESULTS-CUMULATIVE-v8.19.1.txt
+- SYNTAX-RESULTS-v8.19.1.txt
+- STATIC-RESULTS-v8.19.1.txt
 
 Replaced:
 - index.html
-- cumulative overlay test files with updated v8.19.0 visible-release assertions
+- js/calloria-gameplay-layout-recovery-v8190.js
+- earlier overlay test files containing the visible release marker assertion
 
-The overlay intentionally does not include the full CALLORIA application, root styles.css, main.js, original server scripts, all v6-era integration files, public assets, GLB models, environment settings or backend configuration. Preserve those files in the target project.
+Preserved:
+- all files from cumulative v8.18.4–v8.19.0 mobile navigation, accessibility, assessment and gameplay overlays
+- all original application functionality outside the declared overlay boundary

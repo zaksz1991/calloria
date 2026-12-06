@@ -70,7 +70,7 @@ test('index includes the assessment stylesheet and preserves the current app ent
   assert.match(html, /src="\/js\/main\.js"/);
   assert.match(html, /src="\/js\/calloria-mobile-navigation-v8176\.js"/);
   assert.match(html, /src="\/js\/calloria-assessment-mobile-v8177\.js"/);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.0/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.1/);
 });
 
 test('assessment runtime is loaded after the existing main and mobile navigation modules', async () => {

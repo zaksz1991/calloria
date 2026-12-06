@@ -1,0 +1,7 @@
+JavaScript/MJS files syntax-checked: 35
+Relative imports checked: 31
+Missing relative imports: 0
+HTML IDs: 35 total; 35 unique; 0 duplicates
+Root CSS files checked: 10
+Unbalanced CSS files: 0
+Release stylesheet links: 1

@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: ordinary text, email, search and telephone inputs are editable
+ok 1 - ordinary text, email, search and telephone inputs are editable
+  ---
+  duration_ms: 0.804802
+  type: 'test'
+  ...
+# Subtest: textarea, contenteditable and textbox roles are recognised
+ok 2 - textarea, contenteditable and textbox roles are recognised
+  ---
+  duration_ms: 0.197838
+  type: 'test'
+  ...
+# Subtest: disabled and read-only fields do not request keyboard mode
+ok 3 - disabled and read-only fields do not request keyboard mode
+  ---
+  duration_ms: 0.120181
+  type: 'test'
+  ...
+# Subtest: non-text input controls are excluded from keyboard detection
+ok 4 - non-text input controls are excluded from keyboard detection
+  ---
+  duration_ms: 0.166742
+  type: 'test'
+  ...
+# Subtest: null and non-editable targets are rejected
+ok 5 - null and non-editable targets are rejected
+  ---
+  duration_ms: 0.089856
+  type: 'test'
+  ...
+# Subtest: desktop text editing does not suppress the gameplay dock
+ok 6 - desktop text editing does not suppress the gameplay dock
+  ---
+  duration_ms: 0.236827
+  type: 'test'
+  ...
+# Subtest: touch device with no focused editable field keeps the dock visible
+ok 7 - touch device with no focused editable field keeps the dock visible
+  ---
+  duration_ms: 0.161834
+  type: 'test'
+  ...
+# Subtest: minor visual viewport contraction is not mistaken for a keyboard
+ok 8 - minor visual viewport contraction is not mistaken for a keyboard
+  ---
+  duration_ms: 0.125168
+  type: 'test'
+  ...
+# Subtest: focused workstation text field plus a resized visual viewport opens keyboard mode
+ok 9 - focused workstation text field plus a resized visual viewport opens keyboard mode
+  ---
+  duration_ms: 0.263487
+  type: 'test'
+  ...
+# Subtest: keyboard mode remains active during focusout until viewport occlusion recovers
+ok 10 - keyboard mode remains active during focusout until viewport occlusion recovers
+  ---
+  duration_ms: 0.342396
+  type: 'test'
+  ...
+# Subtest: VirtualKeyboard API occlusion is supported when the visual viewport does not resize
+ok 11 - VirtualKeyboard API occlusion is supported when the visual viewport does not resize
+  ---
+  duration_ms: 0.156666
+  type: 'test'
+  ...
+# Subtest: keyboard height is capped so a minimum viewport remains available
+ok 12 - keyboard height is capped so a minimum viewport remains available
+  ---
+  duration_ms: 0.087822
+  type: 'test'
+  ...
+# Subtest: invalid or missing viewport dimensions remain finite and positive
+ok 13 - invalid or missing viewport dimensions remain finite and positive
+  ---
+  duration_ms: 0.088343
+  type: 'test'
+  ...
+# Subtest: runtime limits keyboard detection to editable fields inside stationPanel
+ok 14 - runtime limits keyboard detection to editable fields inside stationPanel
+  ---
+  duration_ms: 0.216085
+  type: 'test'
+  ...
+# Subtest: runtime schedules layout updates on focus and viewport changes
+ok 15 - runtime schedules layout updates on focus and viewport changes
+  ---
+  duration_ms: 0.191819
+  type: 'test'
+  ...
+# Subtest: runtime removes dock reservation and moves focused fields into view while keyboard is open
+ok 16 - runtime removes dock reservation and moves focused fields into view while keyboard is open
+  ---
+  duration_ms: 0.140361
+  type: 'test'
+  ...
+# Subtest: keyboard stylesheet hides game controls and keeps station form scrollable
+ok 17 - keyboard stylesheet hides game controls and keeps station form scrollable
+  ---
+  duration_ms: 0.165419
+  type: 'test'
+  ...
+# Subtest: index loads keyboard-aware stylesheet once and advances release marker
+ok 18 - index loads keyboard-aware stylesheet once and advances release marker
+  ---
+  duration_ms: 0.290848
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.295236

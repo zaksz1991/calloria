@@ -1,35 +1,28 @@
-# CALLORIA v8.19.0 — Gameplay HUD Layout Recovery
+# CALLORIA v8.19.1 — Gameplay Keyboard-Aware Workstations
 
-A cumulative mobile/accessibility source overlay based on the v8.18.9 gameplay HUD package.
+This cumulative mobile gameplay overlay builds on v8.19.0 and addresses form usability inside in-game workstations when a phone's software keyboard is open.
 
-## What changed
+## User-facing behaviour
 
-- Hidden or zero-height touch controls now release their reserved bottom-screen space.
-- Hidden workstation panels no longer leave stale panel measurements behind.
-- Dock and panel CSS variables are set on every update, including `0px` states.
-- Overlay measurements are bounded to the current VisualViewport height.
-- Visibility checks include `hidden`, `.hidden`, `aria-hidden`, computed `display` and computed `visibility`.
-- Layout rechecks after browser page restore, tab visibility changes, fullscreen changes, viewport changes and observed element changes.
-- Existing joystick and game input handlers remain untouched.
+When a candidate or employed player focuses a text field inside the in-game workstation panel on a touch device, CALLORIA checks whether the visible viewport is being reduced by a software keyboard. If detected, it hides the joystick/action dock and station hint, releases their reserved space, constrains the panel to the visible viewport and scrolls the focused field into view. When the keyboard closes, the dock and normal panel spacing return.
 
-## Included
+Detection is limited to editable controls inside `#stationPanel`; it does not change normal desktop keyboard controls or unrelated page forms. The runtime supports VisualViewport resizing and the browser VirtualKeyboard API when available.
 
-This package retains the previous v8.18.4–v8.18.9 overlay files, including their tests and documentation, and adds:
+## Included changes
 
-- `calloria-gameplay-layout-recovery-v8190.css`
-- `js/calloria-gameplay-layout-recovery-core-v8190.mjs`
-- `js/calloria-gameplay-layout-recovery-v8190.js`
-- `tests/calloria-gameplay-layout-recovery-v8190.test.mjs`
-- updated `index.html`
-- v8.19.0 release documentation and verification output
+- Keyboard detection helper with deterministic, unit-tested geometry.
+- Updated v8.19.0 gameplay layout recovery runtime.
+- Keyboard-aware station-panel stylesheet.
+- Updated `index.html` and release label.
+- Focused keyboard/workstation regression tests.
+- Retained v8.18.4–v8.19.0 overlay files, prior tests and release documentation.
 
 ## Integration boundary
 
-This is an overlay, not a full CALLORIA backup. Merge it into the existing project and preserve unlisted files, `public/assets/`, GLB models, environment files, Vercel/Supabase configuration and backend modules. The new stylesheet is loaded with an explicit root-level `<link>` in `index.html`; the runtime does not import a root stylesheet through a relative JavaScript import.
+This is an overlay, not a full CALLORIA application backup. Merge it into the existing project. Preserve unlisted application source, `public/assets/`, GLB files, environment files, Vercel/Supabase configuration, server/API modules and all existing game/CRM data.
 
-## Verification summary
+No dependency, database migration, API endpoint, provider secret, authentication or Supabase setting is changed.
 
-- Focused v8.19.0 tests: 14 passed, 0 failed.
-- Cumulative packaged overlay tests: 151 passed, 0 failed (`TEST-RESULTS-CUMULATIVE-v8.19.0.txt`).
-- JavaScript/MJS syntax, local imports, HTML duplicate IDs, CSS balance and ZIP integrity are reported in `VERIFICATION-v8.19.0.md`.
-- Full production Vite build, WebGL browser playtest, physical Android/iOS testing and deployment are not claimed as completed.
+## Verification boundary
+
+The packaged Node regression tests and static syntax/import checks cover the overlay source. They do not substitute for the full Vite production build, in-browser WebGL playtest, Android/iOS physical-device test or production deployment.

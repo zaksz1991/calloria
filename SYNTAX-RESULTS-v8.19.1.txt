@@ -1,0 +1,3 @@
+PASS — Node.js v22.16.0 syntax check
+35 JavaScript and MJS files checked across js/ and tests/
+Syntax errors: 0
