@@ -49,6 +49,7 @@ import { calloriaCoreSimulatorMobileV8167Plugin } from './build/calloria-core-si
 import { calloriaOrganizationAdminMobileV8168Plugin } from './build/calloria-organization-admin-mobile-v8168.mjs';
 import { calloriaSupervisorCommandCentreMobileV8170Plugin } from './build/calloria-supervisor-command-centre-mobile-v8170.mjs';
 import { calloriaUnity6IntegrationPlugin } from './build/calloria-unity6-integration-v82026.mjs';
+import { calloriaUnity6OjtEvidencePlugin } from './build/calloria-unity6-ojt-evidence-v82027.mjs';
 export default defineConfig({
   base: '/',
   publicDir: 'public',
@@ -129,7 +130,9 @@ export default defineConfig({
     // v8.17.0 adapts the integrated Supervisor Desk and Customer Promise Control views for phones.
     calloriaSupervisorCommandCentreMobileV8170Plugin(),
     // v8.20.26: Unity 6.3 LTS simulation adds digital live-chat support practice to inbound and outbound exercises.
-    calloriaUnity6IntegrationPlugin()
+    calloriaUnity6IntegrationPlugin(),
+    // v8.20.27 records bounded Unity practice attempts as supplemental employee OJT evidence.
+    calloriaUnity6OjtEvidencePlugin()
   ],
   build: {
     outDir: 'dist',

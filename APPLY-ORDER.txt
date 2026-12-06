@@ -1,30 +1,32 @@
-CALLORIA UNITY 6 DIGITAL SUPPORT v8.20.26 — APPLY ORDER
+CALLORIA v8.20.27 — APPLY ORDER
 
-1. Apply the Unity project overlay:
-   - Replace unity/CALLORIA/Assets/Calloria/Scripts/CalloriaPlayerController.cs.
-   - Replace unity/CALLORIA/Assets/Calloria/Scripts/CalloriaUnityBridge.cs.
-   - Add unity/CALLORIA/Assets/Calloria/Scripts/CalloriaDigitalSupportPractice.cs.
-   - Replace unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs.
-   - Preserve the existing inbound/outbound practice scripts, world scripts, package manifest and ProjectSettings.
+This is an incremental overlay on v8.20.26, not a whole repository replacement.
 
-2. Replace these repository files:
-   - build/calloria-unity6-integration-v82026.mjs
-   - js/calloria-unity6-host.js
-   - js/calloria-unity6-host.css (included unchanged for completeness)
+FILES TO ADD:
+1. build/calloria-unity6-ojt-evidence-v82027.mjs
+2. js/calloria-unity6-ojt-evidence-runtime.js
+3. tests/calloria-unity6-ojt-evidence-v82027.test.mjs
 
-3. Register the Vite integration exactly once. Choose one patch only:
-   - If Unity has not been integrated before: patches/vite.config.from-current-main.patch.
-   - If v8.20.25 Unity integration is present: patches/vite.config.from-v82025.patch.
-   Do not apply both. The Vite replacement file is a comparison reference, not an instruction to overwrite a newer config wholesale.
+VITE CONFIGURATION — CHOOSE ONE PATCH ONLY:
+A. If your current vite.config.js does not register calloriaUnity6IntegrationPlugin:
+   apply patches/vite.config.from-current-main.patch
+   This registers both v8.20.26 Unity integration and v8.20.27 OJT evidence bridge.
 
-4. Add/replace all included tests under tests/. They are named calloria-unity6-*-v82026.test.mjs.
+B. If calloriaUnity6IntegrationPlugin is already registered from v8.20.26:
+   apply patches/vite.config.from-v82026.patch
+   This registers only calloriaUnity6OjtEvidencePlugin after the existing Unity plugin.
 
-5. Run the targeted tests and then the full package test suite. The included results prove only the Node tests that were run in the packaging environment.
+DO NOT APPLY BOTH PATCHES.
 
-6. Open unity/CALLORIA with Unity Editor 6000.3.30f1. Resolve packages and confirm there are no C# compile errors. Test station 5 on keyboard/mouse and touch devices.
+PLUGIN ORDER:
+- calloriaOJTGLBActivationPlugin (existing OJT runtime injection)
+- calloriaUnity6IntegrationPlugin (Unity browser event bridge)
+- calloriaUnity6OjtEvidencePlugin (this package's post-order result recorder)
 
-7. Use CALLORIA > Build > Build Web Player for Vercel. Commit the generated public/unity/calloria player and manifest with the web changes. Verify the browser host can load the player over same-origin paths.
+KEEP THE REST OF THE REPOSITORY AND EXISTING VITE ENTRIES.
 
-8. Run the complete CALLORIA serial test gate, Vite production build, artifact audit, and deployed desktop/mobile smoke tests before release.
-
-Do not represent practice feedback as a real digital interaction, CRM case, QA outcome or onboarding evidence.
+After applying:
+- Run the package's 67 targeted Unity tests.
+- Run the full CALLORIA serial Node regression suite.
+- Run the full production build and asset audit.
+- Confirm the Unity Web player is deployed separately; this overlay does not produce it.

@@ -1,26 +1,24 @@
-# Unity 6 Digital Support Practice Acceptance — v8.20.26
+# Unity 6 simulation acceptance — v8.20.27
 
-## Expected player flow
+## Supplementary employee practice history
 
-1. Applicant cannot start station 5. The existing recruitment/employment gate must run before practice.
-2. A hired employee enters the 3D floor and approaches Digital Support (station 5).
-3. Pressing E or tapping USE opens the simulated live-chat exercise.
-4. Movement and sprint input remain disabled while the exercise is open.
-5. The player selects one of three responses at each of five decision turns.
-6. Each turn shows competency-specific feedback and updates an in-memory score.
-7. On the fifth turn, one allow-listed completion message is emitted with scenario ID, score, maximum score and a derived pass flag.
-8. The player can repeat the exercise or return to the floor.
-9. The web host validates the payload and returns to the existing Digital Support station workspace.
+- [x] Inbound, outbound and digital support scenarios are allow-listed.
+- [x] Completion results are accepted only with the `session-only-practice-feedback` authority marker.
+- [x] Only hired employees with onboarding status `in_progress` can save supplementary records.
+- [x] Score, maximum score and pass-threshold consistency are validated.
+- [x] Pass and unsuccessful attempts are retained for learning history.
+- [x] Attempt retention is bounded to 20 records.
+- [x] Immediate duplicate event deliveries are suppressed.
+- [x] Result records contain no customer transcript or free-text response.
+- [x] OJT overview presents attempt counts and latest/best practice scores.
+- [x] Four mandatory OJT progress flags are not modified.
+- [x] Supervised module evidence, trainer review, certification, workstation allocation and shift gate are unchanged.
+- [x] Live call, CRM, production QA, salary and incentive data remain untouched.
 
-## Safety / data acceptance
+## Still required before release
 
-- No live chat, email, social or other communication is sent.
-- No password, one-time code, full card number or payment security code is collected or stored.
-- No customer identity or transaction data is queried.
-- No CRM case, digital contact, SLA clock, QA review, OJT evidence, trainer approval, certification, salary, XP or employment state is created.
-- The browser accepts only the exact scenario ID and integer scores from 0 to 100 with `passed === (score >= 75)`.
-- An unknown scenario, malformed JSON, invalid maximum score or inconsistent pass flag is rejected.
-
-## Device acceptance still required
-
-Manual Unity Editor validation must check compact phone screens, landscape phones, tablets, keyboard/mouse, touch response buttons, safe-area clearance, WebGL memory and return-to-floor behaviour. Automated source tests do not replace Unity compilation or device testing.
+- [ ] Run the complete CALLORIA serial Node regression suite.
+- [ ] Run the complete repository Vite production build and post-build audits.
+- [ ] Generate and deploy the Unity WebGL player with Unity Editor 6000.3.x.
+- [ ] Test actual desktop and mobile browser integration on deployed URLs.
+- [ ] Confirm local profile persistence across reloads in the actual app; this overlay makes no claim of new cloud cross-device sync.

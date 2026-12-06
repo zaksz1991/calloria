@@ -1,4 +1,4 @@
-# CALLORIA Unity 6 simulation increment — v8.20.23
+# CALLORIA Unity 6 simulation increment — v8.20.25
 
 This is an overlay on top of the previous `calloria-unity6-integration-v82022` package. It adds a guided, playable floor-orientation loop to the Unity 6.3 LTS workplace simulation.
 
@@ -24,10 +24,10 @@ Copy the contents of this package into the matching existing repository paths, r
 - `unity/CALLORIA/Assets/Calloria/Scripts/CalloriaPlayerController.cs` — replacement.
 - `unity/CALLORIA/Assets/Calloria/Scripts/CalloriaUnityBridge.cs` — replacement.
 - `js/calloria-unity6-host.js` — replacement.
-- `build/calloria-unity6-integration-v82022.mjs` — replacement (the existing Vite import path remains unchanged).
+- `build/calloria-unity6-integration-v82025.mjs` — replacement (the existing Vite import path remains unchanged).
 - `tests/calloria-unity6-simulation-v82023.test.mjs` — new test.
 
-This overlay assumes the v8.20.22 integration kit is already installed, including its Vite plugin registration, Unity project, host CSS and Unity Web build menu. It does not replace `vite.config.js` or include a compiled Unity player.
+This overlay assumes the v8.20.25 integration kit is already installed, including its Vite plugin registration, Unity project, host CSS and Unity Web build menu. It does not replace `vite.config.js` or include a compiled Unity player.
 
 ## Verification
 

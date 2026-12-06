@@ -1,7 +1,18 @@
-CALLORIA Unity 6.3 LTS integration v8.20.26
+CALLORIA UNITY 6 + OJT SUPPLEMENT v8.20.27
 
-Adds an employee-only Digital Support live-chat practice scenario at Unity station 5.
-It extends the existing floor orientation, inbound delayed-delivery and outbound service-follow-up simulations.
-All practice scores are session-only and non-authoritative.
+Added:
+- Browser-side event bridge from Unity practice completion into employee onboarding profile.
+- Scenario allow-list: inbound delayed delivery, outbound service follow-up, digital account access.
+- Score validation: integer 0..100, max score 100, pass threshold 75.
+- Hired employee + onboarding status=in_progress eligibility only.
+- Local application profile history, latest 20, replay-window deduplication.
+- Separate OJT evidence summary card with latest/best score and attempt count per scenario.
 
-This is a source overlay, not a compiled Unity Web player or full CALLORIA repository replacement.
+Unchanged:
+- Required OJT progress flags: knowledge, logging, shadowing, supervised.
+- `evidence.supervised` and supervised trainer assessment.
+- Trainer attestations, certification, workstation allocation and shift-start gate.
+- Real customer, CRM, digital queue, SLA, production QA, pay and incentive records.
+- Unity 6.3 project and compiled Web player.
+
+No production release certification is made by this overlay.

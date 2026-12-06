@@ -1,4 +1,4 @@
-# CALLORIA Unity 6 guided floor-orientation acceptance — v8.20.23
+# CALLORIA Unity 6 guided floor-orientation acceptance — v8.20.25
 
 | Test | Expected result |
 |---|---|

@@ -1,47 +1,48 @@
-# CALLORIA Unity 6 Digital Support Simulation — v8.20.26
+# CALLORIA Unity 6 + OJT Practice History — v8.20.27
 
-This is an incremental Unity integration overlay built on the preceding v8.20.25 Unity 6 integration package. It adds a third interactive employee practice scenario at the existing **Digital Support** workstation (station 5).
+This package extends the v8.20.26 Unity 6.3 LTS workplace simulation. It connects the three existing in-world practice scenarios to the employee's CALLORIA onboarding profile as a separate, supplementary practice-history panel.
 
-## What is added
+## What changes
 
-The player can approach station 5 and complete a five-turn simulated live-chat exercise about a course-access issue after payment. The exercise covers:
+When a hired employee with onboarding status `in_progress` completes an allow-listed Unity practice scenario, the CALLORIA browser application validates the result and saves a small record in `state.onboarding.unityPracticeSessions`:
 
-1. Professional digital opening and acknowledgement.
-2. Identity protection, passwords and one-time verification codes.
-3. Focused diagnosis using permitted references and minimum necessary information.
-4. Knowledge-base use and truthful handling of a pending transaction.
-5. Case summary, approved CRM handover and a clear next update.
+- Inbound delayed-delivery customer care.
+- Outbound service follow-up.
+- Digital account-access support.
 
-Each response receives immediate coaching feedback. The five decisions contribute to a score out of 100. A score of 75 or more meets the practice threshold. The player can repeat the exercise or return to the workplace.
+Each record stores the scenario, channel, score, 75/100 practice threshold, result, completion timestamp, source and explicit non-production flags. Failed attempts are retained as coaching history. Only the latest 20 are kept. A short replay window prevents an immediate duplicate completion event from being recorded twice.
 
-## Important authority boundary
+The OJT overview displays the last/best result and attempt count for each practice scenario.
 
-This is a simulated learning exercise. It does not send email, live chat, social messages or customer notifications. It does not read or write real customer data. It does not create a CRM case, digital interaction, SLA event, QA record, OJT evidence, trainer sign-off, certification, XP or employment record. The completion event is allow-listed, bounded to 0–100 and explicitly labelled `session-only-practice-feedback`.
+## Important training and authority boundary
 
-The operational Digital Support panel remains the existing CALLORIA JavaScript application. The Unity practice does not replace the existing multichannel engine or the production CRM workflows.
+These are **supplementary practice-history records**, not official OJT module completions. They do not set any of the four required onboarding flags (`knowledge`, `logging`, `shadowing`, `supervised`), do not populate `evidence.supervised`, and do not unlock trainer review, certification, workstation allocation or an independent shift. The existing four-module OJT path and trainer attestations remain authoritative.
 
-## Included source
+The Unity scenarios remain synthetic. No live telephone call, email, chat, social message, production CRM case, production QA result, customer KPI, salary, incentive or customer data is created or changed. The saved record contains no customer transcript or free-text response.
 
-- `unity/CALLORIA/` — complete Unity project overlay for the v8.20.26 simulation, including the new C# practice component and updated player/bridge/editor scripts.
-- `build/calloria-unity6-integration-v82026.mjs` — Vite integration transform and Unity Web manifest validation.
-- `js/calloria-unity6-host.js` and CSS — browser host and message allow-list.
-- `tests/` — prior Unity integration/orientation/inbound/outbound tests, updated for v8.20.26, plus digital-support tests.
-- `patches/` — two mutually exclusive Vite patches, depending on whether the repository has the previous v8.20.25 Unity integration.
-- `replacements/vite.config.js` — reference snapshot only; do not blindly replace a newer Vite config with it.
+Records are saved inside the employee's existing CALLORIA application profile via its existing `saveState()` mechanism. This package does not claim that this new field is cloud-synchronised or available across devices.
 
-## Applying
+## Included files
 
-Read `APPLY-ORDER.txt`. Choose exactly one Vite patch:
+- `build/calloria-unity6-ojt-evidence-v82027.mjs` — post-order Vite transform for the main application module.
+- `js/calloria-unity6-ojt-evidence-runtime.js` — bounded result validation, local profile storage helper and safe OJT history renderer.
+- `tests/calloria-unity6-ojt-evidence-v82027.test.mjs` — validation, eligibility, retention, duplicate, rendering and transform tests.
+- `patches/vite.config.from-current-main.patch` — add both v8.20.26 Unity and v8.20.27 OJT evidence plugins when starting from the current repository Vite configuration without the Unity integration.
+- `patches/vite.config.from-v82026.patch` — add only the v8.20.27 plugin when v8.20.26 is already registered.
+- `replacements/vite.config.js` — full Vite configuration snapshot for review; do not blindly replace a newer configuration.
+- `unity/CALLORIA/` — carried-forward Unity 6.3 project source from v8.20.26.
 
-- Use `patches/vite.config.from-current-main.patch` if the repository Vite config has not yet registered the Unity integration.
-- Use `patches/vite.config.from-v82025.patch` if the preceding v8.20.25 integration is already registered.
+## Apply
 
-Do not apply both. Copy the included Unity project files into the matching `unity/CALLORIA/` Unity project. Replace the matching `build/` and `js/` files and add the new test file(s). Preserve unrelated application, Vite, Supabase, and Vercel files.
+1. Preserve the existing repository files.
+2. Add/replace the package's `build/calloria-unity6-ojt-evidence-v82027.mjs` and `js/calloria-unity6-ojt-evidence-runtime.js` at those exact repository paths.
+3. Add `tests/calloria-unity6-ojt-evidence-v82027.test.mjs` under `tests/`.
+4. Choose exactly one Vite patch. Use `from-current-main` only when the v8.20.26 Unity plugin has not yet been registered. Use `from-v82026` when it is already registered. Do not apply both.
+5. Keep `calloriaUnity6OjtEvidencePlugin()` after `calloriaUnity6IntegrationPlugin()` in Vite's plugin array. Both use post transforms; the OJT evidence bridge must run after the Unity message bridge and OJT runtime have been injected.
+6. Commit the overlay, run the targeted tests and then run the full serial CALLORIA regression suite and production build.
 
-## Unity version
-
-The project stays pinned to Unity `6000.3.30f1` and Input System `1.20.2`. The Editor menu generates the actual WebGL player in `public/unity/calloria/`. A compiled `.wasm` player is not included in this overlay.
+The `unity/CALLORIA/` folder is included as reference continuity from v8.20.26; this v8.20.27 web/OJT change does not modify the Unity C# project and does not require a new Unity WebGL player build.
 
 ## Validation boundary
 
-The supplied validation report covers JavaScript syntax, package JSON, targeted Node tests and ZIP integrity only. Unity C# compilation, Unity WebGL build, browser gameplay, physical mobile QA, the complete CALLORIA test suite, Vite production build and Vercel deployment have not been executed in this environment.
+The 67 Unity integration tests (including 15 new v8.20.27 OJT bridge tests) and Node syntax checks pass in the packaging environment. Both Vite patches pass `patch --dry-run` against their stated base configurations. The complete 373-file CALLORIA regression suite, full project Vite build, live browser deployment, physical mobile testing and Vercel deployment have not been run. The earlier production regression gate remains a separate release blocker.
