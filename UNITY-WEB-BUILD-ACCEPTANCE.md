@@ -1,4 +1,4 @@
-# CALLORIA Unity 6.3 LTS browser build acceptance — v8.20.30
+# CALLORIA Unity 6.3 LTS browser build acceptance — v8.20.31
 
 ## Build identity
 
@@ -6,7 +6,7 @@
 - Input package: `com.unity.inputsystem` `1.20.2`.
 - Target: Web / browser (`BuildTarget.WebGL`).
 - Output: `public/unity/calloria/CALLORIA/`.
-- Product version: `8.20.30`.
+- Product version: `8.20.31`.
 - Compression: disabled for the configured static-hosting path; do not change without verifying response MIME/encoding headers.
 
 ## Required browser modules
@@ -28,7 +28,7 @@ When upgrading an already-installed v8.20.27 Unity host, the Vite transform inse
 | C# compile | No red compiler errors, including WebGL `.jslib` entry points. |
 | Bootstrap | Creates exactly one CALLORIA world, bridge and player. |
 | Web build | Generates loader JS, data, framework JS, WASM and manifest. |
-| Player metadata | Generated manifest reports product version `8.20.30` and Unity `6000.3.x`. |
+| Player metadata | Generated manifest reports product version `8.20.31` and Unity `6000.3.x`. |
 
 ## Runtime acceptance
 
@@ -46,8 +46,10 @@ When upgrading an already-installed v8.20.27 Unity host, the Vite transform inse
 | Voice disposal | Exiting the world stops recognition and cancels speech synthesis. |
 | Voice transcript | Text is visible for correction and is not persisted after the practice session. |
 | QA calibration (station 7) | The employee classifies five behaviours in a fixed fictional call; both critical control failures must be identified. The result is supplementary calibration practice only. |
+| Workforce & career (station 8) | Five decisions test interval forecasting, skill-based capacity, fair adherence, intraday queue recovery and evidence-led development. Both employee-protection controls must be correct; result is supplementary practice only. |
 | Supervisor command (station 6) | The trainee makes five decisions on triage, privacy/security, handoff ownership, supervisor authority and employee coaching. Both critical controls must be correct; result is supplementary practice only. |
 | Other stations | Existing station panels and JavaScript operations remain accessible. |
+| Workforce authority | No live roster, attendance, break, schedule, adherence, performance, promotion, salary or payroll record is read or changed. |
 | Business authority | Simulator outputs do not create live contact, CRM, QA, required OJT, salary or certification records. |
 
 ## Release blockers

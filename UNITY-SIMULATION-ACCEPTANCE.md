@@ -1,4 +1,4 @@
-# CALLORIA Unity 6 simulation acceptance — v8.20.30
+# CALLORIA Unity 6 simulation acceptance — v8.20.31
 
 ## Voice roleplay booth
 
@@ -51,3 +51,13 @@
 - [x] Routes its bounded score through the existing session-only bridge and supplementary OJT practice history.
 - [x] Returns to the Supervisor Command workspace.
 - [x] Does not create live escalations, CRM cases, employee coaching records, production QA, required OJT or certification.
+
+
+## Workforce planning and shift control
+
+- [x] Adds a five-decision workforce planning exercise at existing station 8.
+- [x] Covers interval/channel demand, available skill capacity, fair schedule adherence, safe intraday recovery and evidence-led career development.
+- [x] Treats accurate adherence handling and employee-protective queue recovery as critical controls.
+- [x] Caps a result below the pass threshold if either critical employee-protection decision is missed.
+- [x] Routes bounded results through the session-only bridge and supplementary OJT practice history.
+- [x] Does not read or modify live rosters, schedules, breaks, attendance, performance, career, payroll or certification records.

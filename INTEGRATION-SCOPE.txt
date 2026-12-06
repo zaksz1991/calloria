@@ -1,27 +1,31 @@
-CALLORIA UNITY 6 SUPERVISOR ESCALATION & COACHING — v8.20.30
+CALLORIA UNITY 6 WORKFORCE PLANNING & SHIFT CONTROL — v8.20.31
 
 ADDED
-- Training-only supervisor escalation and coaching exercise at existing station 6.
-- Five decisions: triage, security/privacy, warm handoff/ownership, supervisor authority, employee coaching.
-- Two critical controls: OTP handling and unsupported commitments/overrides.
-- 100-point score; both critical controls required; missed critical control caps score at 74 to align with bridge pass threshold (75).
-- Explicit scenario allow-list and route to Supervisor Command workspace.
-- Supplementary employee OJT practice-history row, without required OJT completion.
+- Training-only workforce planning exercise at existing station 8 — Workforce & career.
+- Five decisions: demand forecasting, skills-based capacity, fair adherence, intraday recovery, evidence-led development.
+- Two critical controls: accurate/fair adherence handling and employee-protective intraday recovery.
+- 100-point score with pass threshold 75; score capped at 74 when a critical control is missed.
+- Explicit browser and C# scenario allow-list; station route and completion return path.
+- Supplementary employee OJT history row: WORKFORCE · SHIFT PLANNING.
 
 UPDATED
-- Existing Unity player controller, Unity browser bridge, browser host, main-source integration plugin, supplementary OJT scenario registry and Unity Editor product version.
-- Product version 8.20.30; Unity Editor remains 6000.3.30f1.
+- Unity PlayerController, Unity bridge, browser host, main-source integration plugin, supplementary OJT registry and Editor product version.
+- Product version 8.20.31; Unity Editor remains pinned to 6000.3.30f1.
+- Accumulated targeted test contracts updated to validate the current product metadata.
 
 RETAINED
-- Existing 11 other departments/stations, current Unity practice exercises, voice adapter, OJT history, current Vite plugin registrations and Three.js fallback.
+- Previous Unity 6 practice scenarios and their identifiers.
+- Existing station layout and all 12 departments/stations.
+- Existing Vite registrations for integration and supplementary OJT evidence plugins.
+- Three.js fallback and CALLORIA's authoritative JavaScript operations engines.
 
 AUTHORITY BOUNDARY
-- Fictional practice scenario only; no live customer or employee record is read.
-- No real supervisor action, escalation, CRM record, employee coaching record, production QA, OJT module completion, trainer approval, certification, KPI, salary or incentive is created or changed.
+- Fictional training snapshot only; no live employee, roster, schedule or attendance record is read.
+- No real forecast, staffing move, break change, attendance/adherence update, performance rating, career decision, payroll item, CRM contact, production QA, required OJT completion, trainer approval or certification is created or changed.
 
 NOT VERIFIED
-- Unity C# compilation and editor rendering.
+- Unity C# compilation and Editor scene rendering.
 - Unity WebGL build and generated player artifacts.
-- Physical desktop/mobile browser testing.
+- Physical desktop/mobile browser and touch testing.
 - Full CALLORIA repository regression gate and Vite production build after installation.
-- Production deployment and smoke test.
+- Production deployment and end-to-end smoke test.

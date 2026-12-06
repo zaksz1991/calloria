@@ -1,10 +1,10 @@
-CALLORIA UNITY 6 v8.20.30 — APPLY ORDER
+CALLORIA UNITY 6 v8.20.31 — APPLY ORDER
 
 PACKAGE TYPE
-Incremental source overlay based on the v8.20.29 Unity integration. Not a complete repository replacement.
+Incremental source overlay based on v8.20.30. Not a complete repository replacement.
 
 OVERLAY PATHS
-Copy matching content into the repository:
+Copy matching contents into the repository:
 - build/
 - js/
 - tests/
@@ -12,10 +12,10 @@ Copy matching content into the repository:
 - README.md
 - CHANGELOG.md
 - INTEGRATION-SCOPE.txt
-- UNITY-SUPERVISOR-PRACTICE-ACCEPTANCE.md
+- UNITY-WORKFORCE-PLANNING-ACCEPTANCE.md
 - VALIDATION-RESULTS.txt
 
-The principal complete replacement files are:
+PRINCIPAL COMPLETE REPLACEMENT FILES
 - build/calloria-unity6-integration-v82026.mjs
 - js/calloria-unity6-host.js
 - js/calloria-unity6-ojt-evidence-runtime.js
@@ -23,10 +23,12 @@ The principal complete replacement files are:
 - unity/CALLORIA/Assets/Calloria/Scripts/CalloriaUnityBridge.cs
 - unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs
 
-New Unity component:
-- unity/CALLORIA/Assets/Calloria/Scripts/CalloriaSupervisorEscalationPractice.cs
+NEW FILES
+- unity/CALLORIA/Assets/Calloria/Scripts/CalloriaWorkforcePlanningPractice.cs
+- tests/calloria-unity6-workforce-planning-v82031.test.mjs
 
-Do not delete unrelated assets or repository files. Unity may regenerate missing .meta files.
+TEST CONTRACT MAINTENANCE
+The accumulated tests under tests/ were updated where they assert the current Unity product version. Earlier scenario IDs and behavioural assertions remain intact.
 
 VITE
 No new Vite registration is required. Keep these existing registrations exactly once:
@@ -36,10 +38,10 @@ No new Vite registration is required. Keep these existing registrations exactly 
 UNITY BUILD
 1. Open unity/CALLORIA/ with Unity Editor 6000.3.30f1.
 2. Resolve Input System and Web Build Support.
-3. Confirm there are no C# compiler errors.
+3. Confirm the Unity Console reports no C# compiler errors.
 4. Use CALLORIA > Build > Build Web Player for Vercel.
-5. Confirm public/unity/calloria/calloria-unity-config.json reports productVersion 8.20.30 and all four player build artifacts exist.
+5. Confirm public/unity/calloria/calloria-unity-config.json reports productVersion 8.20.31 and all four player build artifacts exist.
 6. Commit generated Unity player output with this overlay.
 
 RELEASE GATE
-Run full Node regression suite, source checks, Vite production build, deployment HTTP/browser smoke tests and physical desktop/mobile tests. Targeted overlay tests are not a substitute for the full CALLORIA release gate.
+Run the full Node regression suite, source checks, Vite production build, deployment HTTP/browser smoke tests and physical desktop/mobile tests. The 112 targeted tests in this overlay are not a substitute for the full CALLORIA release gate.

@@ -115,8 +115,8 @@ test('supervisor result is not allowed to mutate production cases, CRM, real QA 
   assert.doesNotMatch(script, /PlayerPrefs|localStorage|SaveState|saveState|CreateCase|qaCount\s*\+\+|callsHandled\s*\+\+|CertificationEngine|CRMEngine/);
 });
 
-test('Unity editor and browser host metadata advance coherently to v8.20.30', () => {
-  assert.match(read('unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs'), /ProductVersion = "8\.20\.30"/);
-  assert.match(read('js/calloria-unity6-host.js'), /8\.20\.30/);
+test('Unity editor and browser host metadata advance coherently to v8.20.31', () => {
+  assert.match(read('unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs'), /ProductVersion = "8\.20\.31"/);
+  assert.match(read('js/calloria-unity6-host.js'), /8\.20\.31/);
   assert.match(read('unity/CALLORIA/ProjectSettings/ProjectVersion.txt'), /6000\.3\.30f1/);
 });

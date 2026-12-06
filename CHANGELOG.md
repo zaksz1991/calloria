@@ -1,21 +1,14 @@
-# Changelog — v8.20.30
+# Changelog
 
-## Added
-- Interactive supervisor escalation and employee-coaching practice at existing station 6.
-- Five operational decisions covering triage, payment/security controls, warm handoff, supervisor authority and constructive coaching.
-- Two critical controls with explicit fail-closed scoring.
-- Scenario result allow-listing across Unity bridge, browser host, main.js integration and supplementary OJT practice history.
-- Supervisor Command workspace return path after completion.
+## v8.20.31 — Unity workforce planning and shift control
 
-## Updated
-- Unity Editor build metadata and browser-host fallback product version to `8.20.30`.
-- Accumulated overlay regression tests to expect the current Unity product version.
+- Added a five-decision workforce planning and intraday shift-control exercise at existing station 8.
+- Added coverage of interval forecasting, skills-based allocation, fair adherence, queue recovery, and evidence-led career coaching.
+- Added two critical employee-protection controls and a 74-point cap when either is missed.
+- Added the scenario to the Unity C# bridge, browser allow-list, main-source station routing and supplementary OJT practice-history registry.
+- Advanced Unity product metadata and browser-host fallback to `8.20.31`; retained Unity Editor `6000.3.30f1`.
+- Preserved all previous Unity practice scenarios and the Three.js fallback.
 
-## Preserved
-- Unity 6.3 LTS editor pin (`6000.3.30f1`).
-- Existing inbound, outbound, digital support, voice roleplay, QA calibration, orientation and supplementary OJT functionality.
-- Three.js fallback and existing operational JavaScript workspaces.
+## Integrity boundary
 
-## Not claimed
-- No Unity C# compilation or WebGL build was performed here.
-- No live CRM, supervisor escalation, employee coaching record, production QA, required OJT or certification writes are performed by the new exercise.
+The new scenario is training-only. It creates no real workforce changes, attendance/adherence edits, schedules, payroll, employee assessments, OJT sign-offs or career decisions.

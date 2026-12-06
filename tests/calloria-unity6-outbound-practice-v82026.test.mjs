@@ -115,13 +115,13 @@ test('station 4 launches outbound practice and completion returns to the Outboun
   assert.match(transformed, /open3dStationPanel\(\{id:destination\.stationId,label:destination\.area\}\)/);
 });
 
-test('v8.20.30 Editor and host metadata stay aligned with Unity 6.3 LTS', () => {
+test('v8.20.31 Editor and host metadata stay aligned with Unity 6.3 LTS', () => {
   const editor = read('unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs');
   const plugin = read('build/calloria-unity6-integration-v82026.mjs');
   const host = read('js/calloria-unity6-host.js');
-  assert.match(editor, /ProductVersion = "8\.20\.30"/);
+  assert.match(editor, /ProductVersion = "8\.20\.31"/);
   assert.match(plugin, /calloria-unity6-integration-v82026/);
-  assert.match(host, /8\.20\.30/);
+  assert.match(host, /8\.20\.31/);
   assert.match(host, /outbound-service-followup-v1/);
   assert.match(read('unity/CALLORIA/ProjectSettings/ProjectVersion.txt'), /6000\.3\.30f1/);
 });

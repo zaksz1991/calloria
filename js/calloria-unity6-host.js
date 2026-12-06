@@ -6,7 +6,7 @@
   const MAX_PIXEL_RATIO = 1.5;
   const ALLOWED_MISSIONS = new Set(['candidate-floor-orientation', 'employee-floor-orientation']);
   const ALLOWED_SIMULATION_EVENTS = new Set(['orientation_started', 'orientation_step_completed', 'orientation_completed']);
-  const ALLOWED_PRACTICE_SCENARIOS = new Set(['inbound-delayed-delivery-v1', 'outbound-service-followup-v1', 'digital-support-account-access-v1', 'voice-inbound-roleplay-v1', 'qa-call-calibration-v1', 'supervisor-escalation-coaching-v1']);
+  const ALLOWED_PRACTICE_SCENARIOS = new Set(['inbound-delayed-delivery-v1', 'outbound-service-followup-v1', 'digital-support-account-access-v1', 'voice-inbound-roleplay-v1', 'qa-call-calibration-v1', 'supervisor-escalation-coaching-v1', 'workforce-planning-shift-control-v1']);
   let configPromise = null;
   let loaderPromise = null;
   let unityInstance = null;
@@ -125,7 +125,7 @@
           streamingAssetsUrl: safePath(config.streamingAssetsUrl || '/unity/calloria/CALLORIA/StreamingAssets', 'streamingAssetsUrl'),
           companyName: config.companyName || 'RuffNeck Entertainment',
           productName: config.productName || 'CALLORIA',
-          productVersion: config.productVersion || '8.20.30',
+          productVersion: config.productVersion || '8.20.31',
           matchWebGLToCanvasSize: true,
           devicePixelRatio: Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
         };
@@ -141,7 +141,7 @@
       } catch (error) {
         console.warn('CALLORIA Unity player context could not be applied:', error);
       }
-      emit('calloria:unity-ready', { unityVersion: config.unityVersion, productVersion: config.productVersion || '8.20.30' });
+      emit('calloria:unity-ready', { unityVersion: config.unityVersion, productVersion: config.productVersion || '8.20.31' });
       target.canvas.focus({ preventScroll: true });
       return true;
     })().catch((error) => {

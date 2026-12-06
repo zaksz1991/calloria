@@ -125,8 +125,8 @@ test('QA training code does not write real QA scorecards, CRM, contact, employme
   assert.doesNotMatch(script, /PlayerPrefs|localStorage|SaveState|saveState|CreateCase|qaCount\s*\+\+|callsHandled\s*\+\+|CertificationEngine|CRMEngine/);
 });
 
-test('Unity product metadata advances coherently to v8.20.30 on Unity 6.3 LTS', () => {
-  assert.match(read('unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs'), /ProductVersion = "8\.20\.30"/);
-  assert.match(read('js/calloria-unity6-host.js'), /8\.20\.30/);
+test('Unity product metadata advances coherently to v8.20.31 on Unity 6.3 LTS', () => {
+  assert.match(read('unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs'), /ProductVersion = "8\.20\.31"/);
+  assert.match(read('js/calloria-unity6-host.js'), /8\.20\.31/);
   assert.match(read('unity/CALLORIA/ProjectSettings/ProjectVersion.txt'), /6000\.3\.30f1/);
 });

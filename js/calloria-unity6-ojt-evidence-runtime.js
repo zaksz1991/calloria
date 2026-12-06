@@ -4,7 +4,8 @@ const SCENARIOS = Object.freeze({
   'digital-support-account-access-v1': Object.freeze({ label: 'Digital support', channel: 'LIVE CHAT' }),
   'voice-inbound-roleplay-v1': Object.freeze({ label: 'Voice roleplay', channel: 'VOICE · ROLEPLAY' }),
   'qa-call-calibration-v1': Object.freeze({ label: 'QA calibration', channel: 'QUALITY · CALIBRATION' }),
-  'supervisor-escalation-coaching-v1': Object.freeze({ label: 'Supervisor escalation & coaching', channel: 'SUPERVISOR · ESCALATION' })
+  'supervisor-escalation-coaching-v1': Object.freeze({ label: 'Supervisor escalation & coaching', channel: 'SUPERVISOR · ESCALATION' }),
+  'workforce-planning-shift-control-v1': Object.freeze({ label: 'Workforce planning & shift control', channel: 'WORKFORCE · SHIFT PLANNING' })
 });
 const MAX_RECORDS = 20;
 const PASS_THRESHOLD = 75;

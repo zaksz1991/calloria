@@ -1,23 +1,29 @@
-CALLORIA UNITY 6 SUPERVISOR ESCALATION & COACHING — v8.20.30
+CALLORIA UNITY 6 WORKFORCE PLANNING v8.20.31 — VALIDATION
 
-PASSED IN THIS PREPARATION ENVIRONMENT
-- Accumulated targeted Unity integration Node test suite: 100 passed, 0 failed.
-- New supervisor escalation/coaching contract suite: 10 passed, 0 failed.
-- JavaScript/MJS/CJS syntax checks for all build/, js/ and tests/ source files: passed.
-- Unity Packages/manifest.json parse: passed; all 6 existing dependencies retained, including Input System.
-- Unity Editor and browser-host product metadata: both 8.20.30.
-- Unity Editor project pin: 6000.3.30f1.
-- New scenario allow-list, station 6 interaction, route to Supervisor Command, bridge pass/fail consistency and supplementary OJT history tests: passed.
-- ZIP archive integrity: verified after package assembly.
+TARGETED NODE REGRESSION
+- 112 tests passed.
+- 0 failed, 0 skipped, 0 cancelled.
+- Includes 100 accumulated tests from the v8.20.30 overlay and 12 new workforce integration tests.
+- Command executed in the package: node --test tests/*.test.mjs
 
-NOT RUN / NOT VERIFIED
-- Unity Editor C# compilation: Unity Editor is not installed in this environment.
-- Unity WebGL build: not generated; no compiled .wasm player is included.
-- Actual in-Editor IMGUI rendering and choice button layout: not tested.
-- Physical desktop/mobile browser interaction testing: not run.
-- Full CALLORIA repository Node regression gate (separate 373-file production suite): not run.
-- CALLORIA Vite production build after applying this overlay: not run.
-- Vercel deployment and production HTTP/browser smoke test: not performed.
+STATIC INTEGRATION CHECKS
+- Main Vite transform exercised by Node tests: PASS.
+- Browser host scenario allow-list and score validation exercised: PASS.
+- Supplementary OJT evidence registry and rendering exercised: PASS.
+- C# bridge/player-controller source contracts exercised: PASS.
+- Package manifest JSON parse: PASS.
+- Project pinned Editor version check: PASS.
+- Source syntax checks: see package test output; all imported JS/MJS modules parsed and executed successfully.
+- ZIP integrity: PASS.
+
+NOT EXECUTED
+- Unity Editor C# compilation: NOT RUN (Unity Editor is not available in this environment).
+- Unity scene rendering/play mode: NOT RUN.
+- Unity WebGL player build / .wasm generation: NOT RUN.
+- Physical-device mobile testing: NOT RUN.
+- Full CALLORIA repository Node regression gate: NOT RUN.
+- Full Vite production build after overlay installation: NOT RUN.
+- Production deployment or live smoke testing: NOT RUN.
 
 RESULT
-The 100-test targeted suite validates source-level integration contracts, bridge allow-listing, scenario routing, score/pass consistency and supplementary practice-history recording. It does not establish C# compilation, actual Unity rendering, browser-player generation, the full CALLORIA release gate, deployment health or commercial release readiness.
+The targeted integration contracts pass. This does not establish successful Unity compilation, a working deployed Unity player, a green full-repository release gate or commercial release readiness.
