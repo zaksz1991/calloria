@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-
 const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const nodePin = (await readFile(new URL('../.nvmrc', import.meta.url), 'utf8')).trim();
 function commandContainsInOrder(command, fragments) {
@@ -13,7 +12,6 @@ function commandContainsInOrder(command, fragments) {
   }
   return true;
 }
-
 function parseVersion(value) {
   const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(value);
   assert.ok(match, `Expected a complete semantic version, received: ${value}`);
@@ -40,7 +38,6 @@ function assertPinnedNodeSatisfiesEngine(pin, range) {
   }
   assert.fail(`Unsupported Node engine range in manifest: ${range}`);
 }
-
 test('manifest identifies the private ESM CALLORIA application', () => {
   assert.equal(manifest.name, 'calloria-contact-centre-simulator');
   assert.equal(manifest.version, '0.3.0');
@@ -51,17 +48,9 @@ test('production, development and preview commands retain the Vite contract', ()
   assert.equal(manifest.scripts.build, 'vite build');
   assert.equal(manifest.scripts.dev, 'vite --host 0.0.0.0');
   assert.equal(manifest.scripts.preview, 'vite preview --host 0.0.0.0');
-  assert.ok(commandContainsInOrder(manifest.scripts.preinstall, [
-    'node tools/calloria-build-preflight.mjs', '--install'
-  ]));
-  assert.ok(commandContainsInOrder(manifest.scripts.prebuild, [
-    'node tools/calloria-build-preflight.mjs', '--build',
-    'node tools/calloria-navigation-integrity-audit.mjs',
-    'node tools/calloria-v8-integration-audit.mjs'
-  ]));
-  assert.ok(commandContainsInOrder(manifest.scripts.postbuild, [
-    'node tools/calloria-build-artifact-audit.mjs'
-  ]));
+  assert.equal(manifest.scripts.preinstall, 'node tools/calloria-build-preflight.mjs --install');
+  assert.equal(manifest.scripts.prebuild, 'node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs');
+  assert.equal(manifest.scripts.postbuild, 'node tools/calloria-build-artifact-audit.mjs');
 });
 test('source-check script contains all required repository audits in order', () => {
   assert.ok(commandContainsInOrder(manifest.scripts.check, [
@@ -86,7 +75,7 @@ test('Vite, Three.js and esbuild versions remain pinned with matching install ap
   assert.match(esbuildVersion, /^\d+\.\d+\.\d+$/);
   assert.equal(manifest.allowScripts?.[`esbuild@${esbuildVersion}`], true);
 });
-test('npm preinstall verification script contract matches the build preflight exactly', () => {
+test('npm preinstall verification script contract is exact', () => {
   const expected = {
     'verify:build-manifest': 'node tools/calloria-build-preflight.mjs --manifest',
     'verify:build-artifacts': 'node tools/calloria-build-artifact-audit.mjs',
@@ -101,4 +90,23 @@ test('npm preinstall verification script contract matches the build preflight ex
   for (const [name, command] of Object.entries(expected)) {
     assert.equal(manifest.scripts[name], command, `package.json scripts.${name} must match the preinstall contract`);
   }
+});
+test('v8.9 portability audit remains attached to its exact dedicated command', () => {
+  assert.equal(
+    manifest.scripts['verify:workforce-cloud-recovery-portability'],
+    'node --test tests/workforce-trend-cloud-recovery-portability-v809.test.mjs tests/calloria-v89-recovery-portability-integration.test.mjs && node tools/calloria-v89-recovery-portability-audit.mjs'
+  );
+});
+test('v8.10, v8.11 and v8.12 handover commands match their integration contracts', () => {
+  const expected = {
+    'verify:workforce-cloud-handover': 'node --test tests/workforce-trend-cloud-recovery-handover-v810.test.mjs tests/calloria-v810-recovery-handover-integration.test.mjs',
+    'verify:workforce-cloud-handover-verification': 'node --test tests/workforce-trend-cloud-recovery-handover-v811.test.mjs tests/calloria-v811-recovery-handover-verification-integration.test.mjs',
+    'verify:workforce-cloud-handover-comparison': 'node --test tests/workforce-trend-cloud-recovery-handover-comparison-v812.test.mjs tests/calloria-v812-recovery-handover-comparison-integration.test.mjs'
+  };
+  for (const [name, command] of Object.entries(expected)) {
+    assert.equal(manifest.scripts[name], command, `package.json scripts.${name} must match the v8 recovery integration contract`);
+  }
+});
+test('cumulative recovery bundle command executes the v8.12 chain audit', () => {
+  assert.ok(String(manifest.scripts['verify:workforce-cloud-recovery-bundle'] || '').includes('node tools/calloria-v812-recovery-integration-audit.mjs'));
 });

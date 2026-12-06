@@ -1,0 +1,30 @@
+CALLORIA v8.20.10 — FOCUSED TEST RESULTS
+
+Command:
+node --test tests/package-manifest.test.mjs
+
+Result:
+10 tests passed
+0 tests failed
+0 skipped
+
+Coverage:
+- Original private ESM package identity
+- Vite production/dev/preview scripts
+- Preinstall, prebuild and postbuild commands
+- Source-check ordering
+- ESM and CommonJS test discovery
+- Node pin compatibility with engines.node
+- Vite, Three.js, esbuild versions and esbuild script approval
+- Exact preinstall verification commands
+- Exact v8.9 portability test/audit command
+- Exact v8.10, v8.11 and v8.12 handover commands
+- Cumulative v8.12 recovery-bundle audit command
+
+Additional checks:
+- package.json JSON parse: passed
+- All five v8.12 recovery-chain script contracts: matched
+- ZIP integrity: passed
+
+Boundary:
+The complete v8.9–v8.12 regression chain, full repository test suite, Vite production build and postbuild asset audit were not run in this minimal overlay workspace. They run through the existing repository's production build gate after installation.

@@ -1,18 +1,21 @@
-# CALLORIA v8.20.9 — Workforce Audit Contract Repair
+# CALLORIA v8.20.10 — Recovery Chain Gate Repair
 
-This is the next targeted repair following the Vercel 2026-12-06 build log for commit `757e5b3`.
+## Root cause
 
-The install preflight now passes and the navigation audit passes. The remaining `prebuild` failure is the v8 integration audit requiring two package script entries that were not restored by v8.20.8:
+The deployment log shows that install preflight, navigation audit, and the main v8 integration audit now pass. Vite then starts and runs a second, older-but-still-required gate from `build/calloria-workforce-cloud-recovery-portability-v809.mjs`. That plugin invokes `tools/calloria-v812-recovery-integration-audit.mjs` during production `buildStart`.
 
-- `verify:workforce-cloud-history`
-- `verify:workforce-cloud-health`
+The v8.12 audit checks the complete v8.9–v8.12 workforce recovery chain. It found five missing package script contracts:
 
-This package adds the exact command strings required by `tools/calloria-v8-integration-audit.mjs` and extends `tests/package-manifest.test.mjs` to enforce both contracts.
+- `verify:workforce-cloud-handover`
+- `verify:workforce-cloud-handover-verification`
+- `verify:workforce-cloud-handover-comparison`
+- `verify:workforce-cloud-recovery-portability` (must include the v8.9 portability audit)
+- `verify:workforce-cloud-recovery-bundle` (must execute the v8.12 cumulative recovery audit)
 
-## Scope
+This is a separate gate from `tools/calloria-v8-integration-audit.mjs`; the earlier passing audit did not cover this older recovery-chain contract.
 
-Replace only:
-- `package.json`
-- `tests/package-manifest.test.mjs`
+## Fix
 
-No application runtime, database, credentials, environment variables, dependencies, Vite plugin registrations or workflow files are changed. This is a cumulative patch on top of the already-integrated v8.20.8 baseline, not a full repository replacement.
+Restore the exact package scripts required by `tools/calloria-v812-recovery-integration-audit.mjs` and `tools/calloria-v89-recovery-portability-audit.mjs`. Strengthen `tests/package-manifest.test.mjs` so these script contracts cannot silently disappear again.
+
+No workflow, Vite plugin, application runtime, database schema, dependency version, or environment variable is changed.
