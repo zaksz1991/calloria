@@ -1,0 +1,9 @@
+Provider or system,Service function,Personal data categories,Role (controller/processor/independent),Processing location,Sub-processors,Transfer mechanism / assessment,Contract/DPA reviewed,Retention setting verified,Security review owner,Evidence link,Status
+Vercel,Website hosting and deployment,Request metadata and possible platform logs,CONFIRM,CONFIRM,CONFIRM,CONFIRM,NO,NO,CONFIRM,CONFIRM,OPEN
+Supabase,Authentication/database/Edge Functions where enabled,Account identifiers and application records,CONFIRM,CONFIRM,CONFIRM,CONFIRM,NO,NO,CONFIRM,CONFIRM,OPEN
+Google Fonts,External font delivery and browser resource requests,Request/device metadata may be disclosed,CONFIRM,CONFIRM,CONFIRM,CONFIRM,NO,NO,CONFIRM,CONFIRM,OPEN
+Anonymous gameplay statistics,Usage events/random browser identifier,Gameplay events and pseudonymous/random identifier,CONFIRM,CONFIRM,CONFIRM,CONFIRM,NO,NO,CONFIRM,CONFIRM,OPEN
+Email/support provider,Only if a provider is active,Enquiry/contact data,CONFIRM,CONFIRM,CONFIRM,CONFIRM,NO,NO,CONFIRM,CONFIRM,NOT VERIFIED
+Monitoring/analytics/AI provider,Only if a provider is active,Event/error/content data,CONFIRM,CONFIRM,CONFIRM,CONFIRM,NO,NO,CONFIRM,CONFIRM,NOT VERIFIED
+Payment provider,Only if payment processing is enabled,Transaction metadata; card details should remain with the provider,CONFIRM,CONFIRM,CONFIRM,CONFIRM,NO,NO,CONFIRM,CONFIRM,NOT VERIFIED
+Organisation/customer environment,Customer/staff workspace data,Staff and organisational operational data,CONFIRM,CONFIRM,CONFIRM,CONFIRM,NO,NO,CONFIRM,CONFIRM,OPEN
