@@ -1,0 +1,45 @@
+name: CALLORIA production HTTP smoke
+
+'on':
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Production or preview deployment URL to inspect (HTTPS only)
+        required: false
+        type: string
+        default: https://calloria.vercel.app
+  schedule:
+    - cron: '17 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calloria-production-http-smoke
+  cancel-in-progress: false
+
+jobs:
+  production-http-smoke:
+    name: Verify live pages, static resources and GLB integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Test the smoke runner
+        run: node --test tests/calloria-production-http-smoke-v82014.test.mjs
+
+      - name: Verify the live Vercel deployment
+        env:
+          INPUT_BASE_URL: ${{ inputs.base_url }}
+        run: |
+          set -euo pipefail
+          TARGET_URL="${INPUT_BASE_URL:-https://calloria.vercel.app}"
+          node tools/calloria-production-http-smoke-v82014.mjs "--base-url=${TARGET_URL}"

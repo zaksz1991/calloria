@@ -1,0 +1,30 @@
+CALLORIA v8.20.14 — PRODUCTION HTTP SMOKE RUNNER TEST RESULTS
+
+Environment
+- Node.js v22.16.0
+- No npm dependencies added
+
+Focused regression tests
+- 13 passed
+- 0 failed
+
+Additional checks
+- Node syntax: smoke runner and test module passed.
+- Workflow YAML parsed successfully.
+- Package file-scope review: seven project files are intended for the repository; TEST-RESULTS and SOURCE-REVIEW are supporting package records.
+- ZIP integrity is verified after packaging.
+- Live production HTTP check was attempted from this environment but outbound network access failed; no live endpoint result is claimed.
+
+Coverage
+- 20 unique Vite HTML routes.
+- Source/deployed release identity and homepage label agreement.
+- HTTPS and same-origin resource checks.
+- HTML, CSS and JavaScript resource discovery.
+- Correct MIME type checks for deployed static resources.
+- Staff/office runtime transform diagnostics.
+- Complete five-model staff GLB manifest.
+- Source manifest and deployment diagnostics agreement.
+- GLB v2 header, declared length, manifest byte count and SHA-256 verification.
+- Transient HTTP retry rules; permanent 4xx failures are not retried.
+- Full mocked production smoke across all 20 routes, discovered dependencies, manifests and five GLBs.
+- Fail-closed behaviour for a missing production page.

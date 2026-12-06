@@ -1,0 +1,9 @@
+{
+  "product": "CALLORIA",
+  "releaseVersion": "v8.20.10",
+  "releaseLabel": "CALLORIA · RELEASE v8.20.10",
+  "certificationState": "PRE-CERTIFICATION",
+  "sourceRepository": "zaksz1991/calloria",
+  "productionDomain": "https://calloria.vercel.app",
+  "notice": "Release identity only. This record does not certify commercial readiness, legal compliance, production acceptance or service availability."
+}
