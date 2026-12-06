@@ -14,6 +14,9 @@ function createFailingFixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'calloria-public-diagnostics-'));
   const tests = path.join(root, 'tests');
   fs.mkdirSync(tests, { recursive: true });
+  const loader = path.join(tests, 'helpers', 'calloria-public-umd-loader-v82018.mjs');
+  fs.mkdirSync(path.dirname(loader), { recursive: true });
+  fs.writeFileSync(loader, 'export {};\n', 'utf8');
   fs.writeFileSync(path.join(tests, 'a.test.mjs'), [
     "import test from 'node:test';",
     "import assert from 'node:assert/strict';",

@@ -11,7 +11,6 @@ import {
 } from '../js/workforce-trend-cloud-health-engine-v806.js';
 import { WORKFORCE_TREND_CLOUD_CONFLICT_VERSION_V803 } from '../js/workforce-trend-cloud-sync-engine-v803.js';
 import { WORKFORCE_TREND_BACKUP_VERSION_V805 } from '../js/workforce-trend-backup-engine-v805.js';
-
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pluginSource = fs.readFileSync(path.join(root, 'build/calloria-workforce-trend-cloud-sync-v801.mjs'), 'utf8');
 const V731_MARKER = '/* CALLORIA_V731_WORKFORCE_TREND_HISTORY */';
@@ -30,12 +29,12 @@ function passingChecks() {
   ].map(([id, label]) => ({ id, label, status: 'passed', detail: 'Verified.' }));
 }
 
-test('v8.6 health engine and its predecessor dependencies are pinned', () => {
+test('v8.6 health engine and predecessor dependencies are pinned while the current plugin is v8.8', () => {
   assert.equal(WORKFORCE_TREND_CLOUD_HEALTH_VERSION_V806, '8.6.0');
   assert.equal(WORKFORCE_TREND_CLOUD_CONFLICT_VERSION_V803, '8.4.0');
   assert.equal(WORKFORCE_TREND_BACKUP_VERSION_V805, '8.5.0');
   const plugin = calloriaWorkforceTrendCloudSyncPluginV801();
-  assert.equal(plugin.version, '8.6.0');
+  assert.equal(plugin.version, '8.8.0');
   assert.equal(plugin.name, 'calloria-workforce-trend-cloud-sync-v8-1');
 });
 
@@ -74,7 +73,7 @@ test('health report rejects unknown/duplicate checks and bounds text and record 
   assert.equal(report.overall, 'incomplete');
 });
 
-test('the cloud plugin injects the read-only health panel and preserves existing recovery controls', () => {
+test('the cloud plugin injects the read-only health panel and preserves recovery controls', () => {
   const plugin = calloriaWorkforceTrendCloudSyncPluginV801();
   const source = [
     V731_MARKER,
@@ -108,7 +107,10 @@ test('the v8.6 health check is read-only and scopes both table reads to the acti
   assert.equal((body.match(/\.select\(/g) || []).length, 2);
   assert.doesNotMatch(body, /\.rpc\(|\.insert\(|\.upsert\(|\.update\(|\.delete\(/);
   assert.match(body, /getSession\(\)/);
-  assert.match(pluginSource, /does not insert, update, delete, synchronise, resolve conflicts or restore history/i);
+  // The full plugin also contains sync and restore actions. Assert the scoped
+  // health-report copy, while the function-body assertions above enforce that
+  // this particular diagnostic remains read-only.
+  assert.match(pluginSource, /Read-only diagnostic: suggested recovery steps are provided below/);
 });
 
 test('the plugin transform is idempotent and refuses a partially matching baseline', () => {

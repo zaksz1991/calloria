@@ -9,11 +9,21 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const runnerPath = path.resolve(here, '../tools/calloria-node-test-diagnostic-v8172.mjs');
 const runnerSource = fs.readFileSync(runnerPath, 'utf8');
+const UMD_LOADER = 'helpers/calloria-public-umd-loader-v82018.mjs';
+
+function writeFixtureLoader(testsRoot) {
+  const loaderPath = path.join(testsRoot, UMD_LOADER);
+  fs.mkdirSync(path.dirname(loaderPath), { recursive: true });
+  // These isolated fixtures contain only ESM/CJS Node tests, so an empty
+  // preload module is sufficient. Production still uses the real loader.
+  fs.writeFileSync(loaderPath, 'export {};\n', 'utf8');
+}
 
 function createFixture({ failing = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'calloria-ci-test-gate-'));
   const tests = path.join(root, 'tests');
   fs.mkdirSync(tests, { recursive: true });
+  writeFixtureLoader(tests);
   fs.writeFileSync(path.join(tests, 'a.test.mjs'), failing
     ? "import test from 'node:test'; import assert from 'node:assert/strict'; test('fails predictably', () => { console.log('password=fixture-secret-2026'); assert.equal(1, 2); });\n"
     : "import test from 'node:test'; import assert from 'node:assert/strict'; test('passes', () => assert.equal(1, 1));\n");

@@ -1,19 +1,36 @@
-CALLORIA V8.12.3 REGRESSION FIXES — COMPLETE REPLACEMENT FILES
+CALLORIA v8.20.21 — Regression Harness / Contract Batch 1
 
-Extract this ZIP into the CALLORIA project root, preserving the included paths.
-Replace these four complete files:
+TARGET
+  Existing repository: zaksz1991/calloria
+  Source baseline inspected: commit 4aaa7c5
+  Folder destination: repository-root/tests/
 
-  package.json
-  tests/calloria-v810-recovery-handover-integration.test.mjs
-  tests/calloria-v811-recovery-handover-verification-integration.test.mjs
-  tests/calloria-v812-recovery-handover-comparison-integration.test.mjs
+CONTENTS
+  Ten complete replacement test files, all under tests/:
+  - calloria-ci-serial-test-gate-v8202.test.mjs
+  - calloria-node-test-diagnostic-v8172.test.mjs
+  - calloria-public-ci-failure-evidence-v8204.test.mjs
+  - calloria-v8173-test-contract.test.mjs
+  - calloria-v8174-public-diagnostic-summary.test.mjs
+  - calloria-v8175-summary-evidence.test.mjs
+  - calloria-v892-cloud-health-package-contract.test.mjs
+  - web-chat-contract.test.mjs
+  - workforce-cloud-plugin-v851-link.test.mjs
+  - workforce-trend-cloud-health-v806.test.mjs
 
-What is corrected:
-- The three V8.10–V8.12 integration tests now accept the required check-script
-  prefix followed by the 16 Node syntax checks. The build preflight continues
-  to validate the complete 19-command check sequence.
-- The V8.9 portability verification script references the existing
-  tests/workforce-trend-cloud-recovery-portability-v809.test.mjs file.
+SCOPE
+  1. Diagnostic fixture projects now create the required UMD loader path. The fixture loader is deliberately an empty ESM preload because those temporary fixtures contain only plain ESM/CJS tests; the actual production loader is not replaced.
+  2. Diagnostic-summary tests now check the summary heading emitted by the current runner while retaining failure evidence, aggregate-failure and redaction assertions.
+  3. The v8.17.3 preflight fixture now mirrors the current Node 22, npm, Vercel, UMD-loader and 19-part check contract.
+  4. The v8.9.2 package contract tests the exact current 19-part check command rather than the obsolete three-command version.
+  5. The web-chat build test accepts the current multiline Vite chunk naming callback without weakening the required widget name or output path.
+  6. Workforce cloud-plugin tests distinguish the plugin bundle version (8.8.0) from the health engine version (8.6.0). The health-check function remains explicitly tested for read-only, organisation-scoped database access.
 
-Node 22, pinned dependencies, prebuild, build and postbuild contracts are kept.
-Do not replace any other files as part of this correction.
+INSTALL
+  Extract this ZIP at the existing CALLORIA repository root and allow the files under tests/ to replace their matching files. No application source, package.json, lockfile, Vercel setting, Supabase migration, secret or environment variable is changed by this batch.
+
+VALIDATION BOUNDARY
+  - JavaScript syntax check: PASS for all 10 replacement test files.
+  - Full CALLORIA test execution: NOT RUN. The uploaded diagnostic archive contains test logs and summary data, not the full source tree and production UMD loader, so these replacement tests have not been run in the complete repository.
+  - This batch addresses a focused set of diagnosed harness/contract failures. It does not claim to resolve all 51 isolated failing test files or the 82 aggregate failing test cases.
+  - Keep the production test gate enabled. Do not skip or exclude failing test files to obtain a green result.

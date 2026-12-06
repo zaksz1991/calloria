@@ -7,9 +7,33 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const replacementPreflight = path.resolve(here, '../tools/calloria-build-preflight.mjs');
-const expectedTestCommand = 'node --test tests/*.test.mjs tests/commitment-engine-v69.test.cjs';
-const runnerPath = 'tools/calloria-node-test-diagnostic-v8172.mjs';
+const projectRoot = path.resolve(here, '..');
+const replacementPreflight = path.resolve(projectRoot, 'tools/calloria-build-preflight.mjs');
+const runnerSource = path.resolve(projectRoot, 'tools/calloria-node-test-diagnostic-v8172.mjs');
+const UMD_LOADER = 'tests/helpers/calloria-public-umd-loader-v82018.mjs';
+const expectedTestCommand = `node --import ${UMD_LOADER} --test --test-concurrency=1 tests/*.test.mjs tests/commitment-engine-v69.test.cjs`;
+const requiredCheckParts = [
+  'node tools/calloria-build-preflight.mjs --manifest',
+  'node tools/calloria-navigation-integrity-audit.mjs',
+  'node tools/calloria-v8-integration-audit.mjs',
+  'node --check js/agent-handover-engine.js',
+  'node --check js/agent-workload-engine.js',
+  'node --check js/campaign-operations-engine.js',
+  'node --check js/case-lifecycle-engine.js',
+  'node --check public/commitment-engine.js',
+  'node --check js/customer-continuity-engine.js',
+  'node --check js/digital-customer-behaviour-engine.js',
+  'node --check js/digital-live-queue-engine.js',
+  'node --check js/digital-sla-engine.js',
+  'node --check js/outbound-campaign-engine.js',
+  'node --check public/promise-control-engine.js',
+  'node --check js/supervisor-escalation-engine.js',
+  'node --check js/supervisor-handover-engine.js',
+  'node --check js/supervisor-queue-engine.js',
+  'node --check js/voice-customer-behaviour-engine.js',
+  'node --check js/social-inbox-workbench.js'
+];
+const expectedCheckCommand = requiredCheckParts.join(' && ');
 const workflows = [
   '.github/workflows/calloria-production-build.yml',
   '.github/workflows/calloria-production-gate.yml'
@@ -18,7 +42,9 @@ const requiredFiles = [
   'tools/calloria-build-artifact-audit.mjs',
   'tools/calloria-navigation-integrity-audit.mjs',
   'tools/calloria-v8-integration-audit.mjs',
-  runnerPath,
+  'tools/calloria-node-test-diagnostic-v8172.mjs',
+  UMD_LOADER,
+  'tests/calloria-public-umd-loader-v82018.test.mjs',
   ...workflows,
   'build/calloria-workforce-development-suite-v8.mjs',
   'build/calloria-production-integration-gate-v8.mjs',
@@ -66,7 +92,7 @@ function validPackage() {
       'verify:workforce-cloud-remediation': 'node --test tests/workforce-trend-cloud-remediation-v807.test.mjs',
       'verify:workforce-cloud-recovery-progress': 'node --test tests/workforce-trend-cloud-recovery-progress-v808.test.mjs',
       test: expectedTestCommand,
-      check: 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs',
+      check: expectedCheckCommand,
       dev: 'vite --host 0.0.0.0',
       preview: 'vite preview --host 0.0.0.0',
       'verify:navigation': 'node tools/calloria-navigation-integrity-audit.mjs'
@@ -85,7 +111,7 @@ function validWorkflow() {
     'jobs:',
     '  verify:',
     '    steps:',
-    `      - run: node tools/calloria-node-test-diagnostic-v8172.mjs`,
+    '      - run: node tools/calloria-node-test-diagnostic-v8172.mjs',
     '      - name: Upload diagnostics',
     '        if: always()',
     '        uses: actions/upload-artifact@v7',
@@ -99,12 +125,18 @@ function createFixture(t) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'tools'), { recursive: true });
   fs.copyFileSync(replacementPreflight, path.join(root, 'tools/calloria-build-preflight.mjs'));
+  fs.copyFileSync(runnerSource, path.join(root, 'tools/calloria-node-test-diagnostic-v8172.mjs'));
   writeFile(root, 'package.json', `${JSON.stringify(validPackage(), null, 2)}\n`);
   writeFile(root, '.nvmrc', '22.16.0\n');
+  writeFile(root, '.npmrc', 'strict-allow-scripts=true\n');
+  writeFile(root, 'vercel.json', `${JSON.stringify({ installCommand: 'npm install', buildCommand: 'npm run build', outputDirectory: 'dist' }, null, 2)}\n`);
   writeFile(root, 'vite.config.js', `import { resolve } from 'node:path';\nexport default { build: { rollupOptions: { input: { main: resolve(process.cwd(), 'index.html') } } } };\n`);
   writeFile(root, 'index.html', '<!doctype html><title>fixture</title>');
+  writeFile(root, UMD_LOADER, 'export {};\n');
+  writeFile(root, 'tests/calloria-public-umd-loader-v82018.test.mjs', "import test from 'node:test'; import assert from 'node:assert/strict'; test('fixture loader file exists', () => assert.ok(true));\n");
   for (const file of requiredFiles) {
     if (file.endsWith('.yml')) writeFile(root, file, validWorkflow());
+    else if (file === UMD_LOADER || file === 'tests/calloria-public-umd-loader-v82018.test.mjs' || file === 'tools/calloria-node-test-diagnostic-v8172.mjs') continue;
     else writeFile(root, file);
   }
   return root;

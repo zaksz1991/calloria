@@ -10,12 +10,18 @@ const thisFile = fileURLToPath(import.meta.url);
 const repoRoot = path.resolve(path.dirname(thisFile), '..');
 const runner = path.join(repoRoot, 'tools', 'calloria-node-test-diagnostic-v8172.mjs');
 const fixtures = path.join(path.dirname(thisFile), 'fixtures', 'diagnostic-v8172');
+const UMD_LOADER = 'helpers/calloria-public-umd-loader-v82018.mjs';
 
 function makeFixtureRepo(fixtureNames) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'calloria-diagnostic-v8172-'));
-  fs.mkdirSync(path.join(temp, 'tests'), { recursive: true });
+  const testsRoot = path.join(temp, 'tests');
+  fs.mkdirSync(testsRoot, { recursive: true });
+  const loaderPath = path.join(testsRoot, UMD_LOADER);
+  fs.mkdirSync(path.dirname(loaderPath), { recursive: true });
+  // Fixture tests are plain ESM/CJS; they do not need the production UMD bridge.
+  fs.writeFileSync(loaderPath, 'export {};\n', 'utf8');
   for (const name of fixtureNames) {
-    fs.copyFileSync(path.join(fixtures, name), path.join(temp, 'tests', name));
+    fs.copyFileSync(path.join(fixtures, name), path.join(testsRoot, name));
   }
   return temp;
 }
@@ -71,7 +77,6 @@ test('v8.17.2 diagnostic runner isolates failed aggregate and identifies exact f
     fs.rmSync(temp, { recursive: true, force: true });
   }
 });
-
 
 test('both production workflows invoke diagnostics and upload artifacts without bypassing build gates', () => {
   const buildWorkflow = fs.readFileSync(path.join(repoRoot, '.github', 'workflows', 'calloria-production-build.yml'), 'utf8');

@@ -7,11 +7,9 @@ import { calloriaWorkforceTrendCloudSyncPluginV801 } from '../build/calloria-wor
 import { WORKFORCE_TREND_CLOUD_CONFLICT_VERSION_V803 } from '../js/workforce-trend-cloud-sync-engine-v803.js';
 import { WORKFORCE_TREND_BACKUP_VERSION_V805 } from '../js/workforce-trend-backup-engine-v805.js';
 import { WORKFORCE_TREND_CLOUD_HEALTH_VERSION_V806 } from '../js/workforce-trend-cloud-health-engine-v806.js';
-
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pluginPath = path.join(root, 'build/calloria-workforce-trend-cloud-sync-v801.mjs');
 const pluginSource = fs.readFileSync(pluginPath, 'utf8');
-
 const v731Import = "import { createWorkforceTrendSnapshot, normaliseWorkforceTrendHistory, appendWorkforceTrendSnapshot, compareWorkforceTrendSnapshots, workforceTrendHistoryCsv, WORKFORCE_TREND_HISTORY_LIMIT } from './workforce-trend-history-engine-v731.js';";
 const statusAnchor = '    <p class="wth-status" role="status" aria-live="polite">${escapeHTML(statusText)}</p>';
 
@@ -21,17 +19,17 @@ test('v8.6 cloud plugin retains the direct v8.4 durable conflict-review dependen
   assert.match(pluginSource, /WORKFORCE_TREND_CLOUD_CONFLICT_VERSION_V803 !== '8\.4\.0'/);
 });
 
-test('v8.5 backup engine and v8.6 diagnostics remain direct dependencies', () => {
+test('v8.5 backup and v8.6 health engines remain direct dependencies of the v8.8 cloud plugin', () => {
   assert.match(pluginSource, /from ['"]\.\.\/js\/workforce-trend-backup-engine-v805\.js['"]/);
   assert.equal(WORKFORCE_TREND_BACKUP_VERSION_V805, '8.5.0');
   const plugin = calloriaWorkforceTrendCloudSyncPluginV801();
   assert.equal(plugin.name, 'calloria-workforce-trend-cloud-sync-v8-1');
-  assert.equal(plugin.version, '8.6.0');
+  assert.equal(plugin.version, '8.8.0');
   assert.equal(WORKFORCE_TREND_CLOUD_HEALTH_VERSION_V806, '8.6.0');
   assert.match(pluginSource, /from ['"]\.\.\/js\/workforce-trend-cloud-health-engine-v806\.js['"]/);
 });
 
-test('cloud plugin still injects v8.3 conflict review, v8.5 backup and v8.6 health imports into main.js', () => {
+test('cloud plugin injects conflict review, backup and health imports into main.js', () => {
   const plugin = calloriaWorkforceTrendCloudSyncPluginV801();
   const source = [
     '/* CALLORIA_V731_WORKFORCE_TREND_HISTORY */',

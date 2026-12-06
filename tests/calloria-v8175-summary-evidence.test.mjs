@@ -9,14 +9,20 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const runnerSource = path.resolve(here, '../tools/calloria-node-test-diagnostic-v8172.mjs');
 const node = process.execPath;
+
 function fixtureRoot() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'calloria-v8175-'));
-  fs.mkdirSync(path.join(root, 'tests'), { recursive: true });
+  const tests = path.join(root, 'tests');
+  fs.mkdirSync(tests, { recursive: true });
   fs.mkdirSync(path.join(root, 'tools'), { recursive: true });
   fs.copyFileSync(runnerSource, path.join(root, 'tools/runner.mjs'));
-  fs.writeFileSync(path.join(root, 'tests', 'commitment-engine-v69.test.cjs'), "const test=require('node:test'); test('required cjs fixture',()=>{});\n");
+  const loader = path.join(tests, 'helpers/calloria-public-umd-loader-v82018.mjs');
+  fs.mkdirSync(path.dirname(loader), { recursive: true });
+  fs.writeFileSync(loader, 'export {};\n', 'utf8');
+  fs.writeFileSync(path.join(tests, 'commitment-engine-v69.test.cjs'), "const test=require('node:test'); test('required cjs fixture',()=>{});\n");
   return root;
 }
+
 function execute(root, testSource, env = {}) {
   fs.writeFileSync(path.join(root, 'tests', 'a-failure.test.mjs'), testSource);
   const stepSummary = path.join(root, 'step-summary.md');

@@ -12,13 +12,17 @@ const node = process.execPath;
 
 function makeFixture({ failing = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'calloria-v8174-'));
-  fs.mkdirSync(path.join(root, 'tests'), { recursive: true });
+  const tests = path.join(root, 'tests');
+  fs.mkdirSync(tests, { recursive: true });
   fs.mkdirSync(path.join(root, 'tools'), { recursive: true });
   fs.copyFileSync(runnerSource, path.join(root, 'tools/runner.mjs'));
-  fs.writeFileSync(path.join(root, 'tests', 'a-fixture.test.mjs'), failing
+  const loader = path.join(tests, 'helpers/calloria-public-umd-loader-v82018.mjs');
+  fs.mkdirSync(path.dirname(loader), { recursive: true });
+  fs.writeFileSync(loader, 'export {};\n', 'utf8');
+  fs.writeFileSync(path.join(tests, 'a-fixture.test.mjs'), failing
     ? "import test from 'node:test'; import assert from 'node:assert/strict'; test('fixture exposes the failed assertion', () => { assert.equal(2, 1, 'fixture assertion marker'); });\n"
     : "import test from 'node:test'; import assert from 'node:assert/strict'; test('fixture passes', () => assert.equal(2, 2));\n");
-  fs.writeFileSync(path.join(root, 'tests', 'commitment-engine-v69.test.cjs'), "const test = require('node:test'); const assert = require('node:assert/strict'); test('required CJS fixture passes', () => assert.equal(true, true));\n");
+  fs.writeFileSync(path.join(tests, 'commitment-engine-v69.test.cjs'), "const test = require('node:test'); const assert = require('node:assert/strict'); test('required CJS fixture passes', () => assert.equal(true, true));\n");
   return root;
 }
 
@@ -46,7 +50,7 @@ test('v8.17.4 publishes the exact failing test excerpt into the job summary', (t
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const { result, markdown, stepSummary, json } = runFixture(root);
   assert.equal(result.status, 1);
-  assert.match(markdown, /Failing test files/);
+  assert.match(markdown, /Failure evidence \(redacted excerpts\)/);
   assert.match(markdown, /a-fixture\.test\.mjs/);
   assert.match(markdown, /fixture exposes the failed assertion/);
   assert.match(markdown, /fixture assertion marker/);

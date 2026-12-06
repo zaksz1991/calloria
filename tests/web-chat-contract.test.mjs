@@ -81,10 +81,10 @@ test('Vite emits an embeddable stable widget URL and adds the live chat inbox pa
   const vite = read('vite.config.js');
   assert.match(vite, /liveChatInbox: resolve\(process\.cwd\(\), 'live-chat-inbox\.html'\)/);
   assert.match(vite, /calloriaChatWidget: resolve\(process\.cwd\(\), 'widgets\/calloria-chat\.js'\)/);
-  assert.match(vite, /chunk\.name === 'calloriaChatWidget' \? 'widgets\/calloria-chat\.js'/);
+  // The current Vite config formats the conditional over multiple lines.
+  assert.match(vite, /chunk\.name === 'calloriaChatWidget'\s*\?\s*'widgets\/calloria-chat\.js'/);
   for (const file of ['agent-desk.html','email-inbox.html','whatsapp-inbox.html']) assert.match(read(file), /live-chat-inbox\.html/);
 });
-
 
 test('public and staff message writes use a service-role-only atomic database function', () => {
   const handler = read('supabase/functions/calloria-web-chat/index.ts');
@@ -98,7 +98,6 @@ test('public and staff message writes use a service-role-only atomic database fu
   assert.match(sql, /revoke all on function public\.calloria_webchat_add_message\(uuid,text,text,text,uuid,text,boolean\) from public, anon, authenticated/);
   assert.match(sql, /grant execute on function public\.calloria_webchat_add_message\(uuid,text,text,text,uuid,text,boolean\) to service_role/);
 });
-
 
 test('visitor and staff replies retain idempotency IDs through retries and expose the complete capped history', () => {
   const widget = read('widgets/calloria-chat.js');
