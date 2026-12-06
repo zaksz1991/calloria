@@ -27,6 +27,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      - name: Align npm with Vercel's npm 11 install-script policy
+        run: |
+          npm install --global npm@11
+          node --version
+          npm --version
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run the complete serial Node test suite with diagnostics
@@ -52,6 +57,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      - name: Align npm with Vercel's npm 11 install-script policy
+        run: |
+          npm install --global npm@11
+          node --version
+          npm --version
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Check core JavaScript syntax and build contracts
@@ -69,6 +79,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      - name: Align npm with Vercel's npm 11 install-script policy
+        run: |
+          npm install --global npm@11
+          node --version
+          npm --version
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build production application

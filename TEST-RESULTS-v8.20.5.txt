@@ -1,0 +1,30 @@
+CALLORIA v8.20.5 — PACKAGE TEST RESULTS
+
+Runtime: Node.js 22.16.0
+
+Command:
+node --test \
+  tests/calloria-ci-serial-test-gate-v8202.test.mjs \
+  tests/calloria-independent-build-gate-v8203.test.mjs \
+  tests/calloria-public-ci-failure-evidence-v8204.test.mjs \
+  tests/calloria-ci-release-readiness-v8205.test.mjs
+
+Result: 11 passed, 0 failed.
+
+Coverage:
+- Aggregate Node test cross-file concurrency is explicitly pinned to one.
+- Exact repository test-file contract is preserved.
+- A deterministic failing test stays failed and is isolated to its file.
+- Secret redaction and bounded public failure excerpts are verified.
+- Both workflows run tests, source checks and production builds independently.
+- The final release gate requires all three jobs to succeed.
+- All six jobs use .nvmrc, npm 11 and consistent dependency-install commands.
+
+Additional checks:
+- JavaScript syntax checks passed for five JS/MJS source/test files.
+- YAML parsing passed for both production workflow files.
+- ZIP integrity passed.
+
+Not run:
+- Complete repository npm test, npm run check, Vite production build or post-build asset audit.
+- GitHub Actions after merge or Vercel deployment.
