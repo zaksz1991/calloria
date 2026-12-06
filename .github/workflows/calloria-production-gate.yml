@@ -2,11 +2,9 @@ name: CALLORIA production regression gate
 
 'on':
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Tests, Vite build and GLB delivery
+  node-tests:
+    name: Complete Node regression suite (serial)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -29,17 +27,17 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-
+      - name: Align npm with Vercel's npm 11 install-script policy
+        run: |
+          npm install --global npm@11
+          node --version
+          npm --version
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
-      - name: Check core JavaScript syntax and build contracts
-        run: npm run check
-      - name: Run regression tests with aggregate and per-file diagnostics
+      - name: Run the complete serial Node test suite with diagnostics
         env:
           NODE_OPTIONS: --require=./tools/calloria-umd-test-loader.cjs
         run: node tools/calloria-node-test-diagnostic-v8172.mjs
-
       - name: Upload regression diagnostics even when tests fail
         if: always()
         uses: actions/upload-artifact@v7
@@ -48,9 +46,49 @@ jobs:
           path: calloria-test-diagnostics/
           if-no-files-found: warn
           retention-days: 14
+  source-check:
+    name: Core source and integration checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up the repository Node version
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Align npm with Vercel's npm 11 install-script policy
+        run: |
+          npm install --global npm@11
+          node --version
+          npm --version
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check core JavaScript syntax and build contracts
+        run: npm run check
+  production-build:
+    name: Production build and GLB delivery audit (independent)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up the repository Node version
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Align npm with Vercel's npm 11 install-script policy
+        run: |
+          npm install --global npm@11
+          node --version
+          npm --version
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
       - name: Build production application
         run: npm run build
-      - name: Verify deployed GLB and inspector assets
+      - name: Verify required production output and GLB delivery
         shell: bash
         run: |
           set -euo pipefail
@@ -72,7 +110,39 @@ jobs:
           done
           glb_count=$(find dist/assets/models -type f -name '*.glb' | wc -l | tr -d ' ')
           if [[ "$glb_count" -lt 16 ]]; then
-            echo "::error::Expected at least 16 source GLB models in dist/assets/models; found $glb_count."
+            echo "::error::Expected at least 16 production GLB files; found $glb_count."
             exit 1
           fi
           echo "PASS GLB catalogue copied to production output ($glb_count files)."
+      - name: Preserve successful production output for inspection
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: calloria-regression-gate-dist-${{ github.run_id }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+  release-gate:
+    name: Summarise regression and build outcomes
+    if: always()
+    needs: [node-tests, source-check, production-build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report check outcomes
+        env:
+          NODE_TESTS_RESULT: ${{ needs.node-tests.result }}
+          SOURCE_CHECK_RESULT: ${{ needs.source-check.result }}
+          PRODUCTION_BUILD_RESULT: ${{ needs.production-build.result }}
+        run: |
+          {
+            echo '# CALLORIA production regression gate'
+            echo
+            echo "- Node regression suite: ${NODE_TESTS_RESULT}"
+            echo "- Source checks: ${SOURCE_CHECK_RESULT}"
+            echo "- Production build and GLB delivery: ${PRODUCTION_BUILD_RESULT}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$NODE_TESTS_RESULT" != "success" || "$SOURCE_CHECK_RESULT" != "success" || "$PRODUCTION_BUILD_RESULT" != "success" ]]; then
+            echo 'CALLORIA regression gate failed. Review the independent job logs and artifacts.'
+            exit 1
+          fi
+          echo 'All CALLORIA regression and build checks passed.'
