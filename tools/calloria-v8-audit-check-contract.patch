@@ -1,0 +1,9 @@
+--- a/tools/calloria-v8-integration-audit.mjs
++++ b/tools/calloria-v8-integration-audit.mjs
+@@
+-const EXPECTED_CHECK = 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
++const EXPECTED_CHECK_PREFIX = 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
+@@
+-    if (pkg.scripts?.check !== EXPECTED_CHECK) failures.push('package.json check must run the manifest, navigation and v8 integration audits.');
++    if (pkg.scripts?.check !== EXPECTED_CHECK_PREFIX && !pkg.scripts?.check?.startsWith(`${EXPECTED_CHECK_PREFIX} && `)) failures.push('package.json check must run the manifest, navigation and v8 integration audits.');
+*** End Patch
