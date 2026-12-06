@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: manifest identifies the private ESM CALLORIA application
+ok 1 - manifest identifies the private ESM CALLORIA application
+  ---
+  duration_ms: 0.976801
+  type: 'test'
+  ...
+# Subtest: production, development and preview commands retain the Vite contract
+ok 2 - production, development and preview commands retain the Vite contract
+  ---
+  duration_ms: 0.270653
+  type: 'test'
+  ...
+# Subtest: source-check script contains all required repository audits in order
+ok 3 - source-check script contains all required repository audits in order
+  ---
+  duration_ms: 0.234322
+  type: 'test'
+  ...
+# Subtest: test command discovers both ESM and CommonJS test suites
+ok 4 - test command discovers both ESM and CommonJS test suites
+  ---
+  duration_ms: 1.401118
+  type: 'test'
+  ...
+# Subtest: Node runtime pin is compatible with the declared engine range
+ok 5 - Node runtime pin is compatible with the declared engine range
+  ---
+  duration_ms: 0.457447
+  type: 'test'
+  ...
+# Subtest: Vite, Three.js and esbuild versions remain pinned with matching install approval
+ok 6 - Vite, Three.js and esbuild versions remain pinned with matching install approval
+  ---
+  duration_ms: 0.247155
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.058553

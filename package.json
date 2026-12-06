@@ -3,10 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "CALLORIA \u2014 multi-industry contact-centre career and operations simulator.",
-  "engines": {
-    "node": "22.x"
-  },
+  "engines": { "node": "22.x" },
   "scripts": {
     "preinstall": "node tools/calloria-build-preflight.mjs --install",
     "prebuild": "node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs",
@@ -14,32 +11,10 @@
     "postbuild": "node tools/calloria-build-artifact-audit.mjs",
     "dev": "vite --host 0.0.0.0",
     "preview": "vite preview --host 0.0.0.0",
-    "verify:build-manifest": "node tools/calloria-build-preflight.mjs --manifest",
-    "verify:build-artifacts": "node tools/calloria-build-artifact-audit.mjs",
     "check": "node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs",
-    "test": "node --test tests/*.test.mjs tests/commitment-engine-v69.test.cjs",
-    "verify:navigation": "node tools/calloria-navigation-integrity-audit.mjs",
-    "verify:integration": "node tools/calloria-v8-integration-audit.mjs",
-    "verify:workforce-cloud-history": "node --test tests/workforce-trend-cloud-sync-v801.test.mjs tests/workforce-trend-cloud-sync-v801-ui.test.mjs tests/workforce-trend-cloud-sync-v801-contract.test.mjs tests/workforce-trend-cloud-sync-v802.test.mjs tests/workforce-trend-cloud-sync-v803.test.mjs tests/workforce-trend-backup-v805.test.mjs",
-    "verify:workforce-backup": "node --test tests/workforce-trend-backup-v805.test.mjs",
-    "verify:workforce-cloud-remediation": "node --test tests/workforce-trend-cloud-remediation-v807.test.mjs",
-    "verify:workforce-cloud-recovery-progress": "node --test tests/workforce-trend-cloud-recovery-progress-v808.test.mjs",
-    "verify:workforce-cloud-recovery-portability": "node --test tests/workforce-trend-cloud-recovery-portability-v809.test.mjs tests/calloria-v89-recovery-portability-integration.test.mjs && node tools/calloria-v89-recovery-portability-audit.mjs",
-    "verify:workforce-cloud-health": "node --test tests/workforce-trend-cloud-health-v806.test.mjs",
-    "verify:workforce-cloud-handover": "node --test tests/workforce-trend-cloud-recovery-handover-v810.test.mjs tests/calloria-v810-recovery-handover-integration.test.mjs",
-    "verify:workforce-cloud-handover-verification": "node --test tests/workforce-trend-cloud-recovery-handover-v811.test.mjs tests/calloria-v811-recovery-handover-verification-integration.test.mjs",
-    "verify:workforce-cloud-handover-comparison": "node --test tests/workforce-trend-cloud-recovery-handover-comparison-v812.test.mjs tests/calloria-v812-recovery-handover-comparison-integration.test.mjs",
-    "verify:workforce-cloud-recovery-bundle": "node tools/calloria-v812-recovery-integration-audit.mjs"
+    "test": "node --test tests/*.test.mjs tests/commitment-engine-v69.test.cjs"
   },
-  "dependencies": {
-    "@supabase/supabase-js": "2.119.0",
-    "three": "0.170.0"
-  },
-  "devDependencies": {
-    "esbuild": "0.25.12",
-    "vite": "6.4.5"
-  },
-  "allowScripts": {
-    "esbuild@0.25.12": true
-  }
+  "dependencies": { "@supabase/supabase-js": "2.119.0", "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.25.12", "vite": "6.4.5" },
+  "allowScripts": { "esbuild@0.25.12": true }
 }
