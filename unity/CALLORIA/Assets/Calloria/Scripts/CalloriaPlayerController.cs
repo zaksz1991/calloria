@@ -11,6 +11,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private CalloriaOutboundPractice outboundPractice;
     private CalloriaDigitalSupportPractice digitalSupportPractice;
     private CalloriaVoiceRoleplay voiceRoleplay;
+    private CalloriaQaCalibrationPractice qaCalibrationPractice;
     private CalloriaStationMarker[] stationMarkers = System.Array.Empty<CalloriaStationMarker>();
     private Vector3 velocity;
     private float yaw;
@@ -46,6 +47,8 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         if (digitalSupportPractice == null) digitalSupportPractice = gameObject.AddComponent<CalloriaDigitalSupportPractice>();
         voiceRoleplay = GetComponent<CalloriaVoiceRoleplay>();
         if (voiceRoleplay == null) voiceRoleplay = gameObject.AddComponent<CalloriaVoiceRoleplay>();
+        qaCalibrationPractice = GetComponent<CalloriaQaCalibrationPractice>();
+        if (qaCalibrationPractice == null) qaCalibrationPractice = gameObject.AddComponent<CalloriaQaCalibrationPractice>();
     }
 
     public void SetContext(string name, string role, bool isHired, int playerLevel)
@@ -60,7 +63,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private void Update()
     {
         if (character == null || Time.timeScale <= 0f) return;
-        if ((inboundPractice != null && inboundPractice.IsActive) || (outboundPractice != null && outboundPractice.IsActive) || (digitalSupportPractice != null && digitalSupportPractice.IsActive) || (voiceRoleplay != null && voiceRoleplay.IsActive))
+        if ((inboundPractice != null && inboundPractice.IsActive) || (outboundPractice != null && outboundPractice.IsActive) || (digitalSupportPractice != null && digitalSupportPractice.IsActive) || (voiceRoleplay != null && voiceRoleplay.IsActive) || (qaCalibrationPractice != null && qaCalibrationPractice.IsActive))
         {
             touchMove = Vector2.zero;
             touchSprinting = false;
@@ -291,6 +294,11 @@ public sealed class CalloriaPlayerController : MonoBehaviour
             voiceRoleplay.StartPractice();
             return;
         }
+        else if (nearbyStation.stationId == 7 && qaCalibrationPractice != null)
+        {
+            qaCalibrationPractice.StartPractice();
+            return;
+        }
         nearbyStation.Interact();
     }
 
@@ -318,6 +326,11 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         if (voiceRoleplay != null && voiceRoleplay.IsActive)
         {
             voiceRoleplay.DrawOverlay(scale);
+            return;
+        }
+        if (qaCalibrationPractice != null && qaCalibrationPractice.IsActive)
+        {
+            qaCalibrationPractice.DrawOverlay(scale);
             return;
         }
         var panel = new Rect(18f * scale, 18f * scale, 310f * scale, 76f * scale);

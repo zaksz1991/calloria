@@ -2,7 +2,8 @@ const SCENARIOS = Object.freeze({
   'inbound-delayed-delivery-v1': Object.freeze({ label: 'Inbound customer care', channel: 'VOICE · INBOUND' }),
   'outbound-service-followup-v1': Object.freeze({ label: 'Outbound service follow-up', channel: 'VOICE · OUTBOUND' }),
   'digital-support-account-access-v1': Object.freeze({ label: 'Digital support', channel: 'LIVE CHAT' }),
-  'voice-inbound-roleplay-v1': Object.freeze({ label: 'Voice roleplay', channel: 'VOICE · ROLEPLAY' })
+  'voice-inbound-roleplay-v1': Object.freeze({ label: 'Voice roleplay', channel: 'VOICE · ROLEPLAY' }),
+  'qa-call-calibration-v1': Object.freeze({ label: 'QA calibration', channel: 'QUALITY · CALIBRATION' })
 });
 const MAX_RECORDS = 20;
 const PASS_THRESHOLD = 75;

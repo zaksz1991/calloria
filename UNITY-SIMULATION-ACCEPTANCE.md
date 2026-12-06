@@ -1,4 +1,4 @@
-# CALLORIA Unity 6 simulation acceptance — v8.20.28
+# CALLORIA Unity 6 simulation acceptance — v8.20.29
 
 ## Voice roleplay booth
 
@@ -30,3 +30,14 @@
 - [ ] Run the full CALLORIA regression suite and production build after applying the overlay.
 - [ ] Generate and deploy the actual Unity WebGL player.
 - [ ] Verify load performance, accessibility, memory use, mobile thermal/battery behaviour and Vercel response headers.
+
+
+## QA calibration workstation
+
+- [x] Adds a five-checkpoint QA calibration exercise to existing station 7.
+- [x] Uses a fictional fixed transcript; no actual call or customer data is accessed.
+- [x] Tests empathy, identity/data protection, evidence, promise accuracy and case ownership.
+- [x] Marks OTP solicitation and unsupported refund guarantees as critical failures.
+- [x] Uses transparent calibration scoring with 15-point penalties for missed critical controls.
+- [x] Routes bounded practice results to the existing supplementary OJT practice-history display.
+- [x] Does not create or alter production QA, CRM, live contact, required OJT, trainer sign-off or certification records.

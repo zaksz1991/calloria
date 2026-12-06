@@ -1,34 +1,29 @@
-CALLORIA UNITY 6 VOICE ROLEPLAY v8.20.28 — SCOPE
+CALLORIA UNITY 6 QA CALIBRATION v8.20.29 — SCOPE
 
 ADDED
-- Unity workstation station 12: Voice Roleplay Booth.
-- Four simulated inbound customer conversation turns.
-- Browser speech synthesis for synthetic customer speech, where supported.
-- Explicit, user-triggered browser speech recognition for employee responses, where supported.
-- Visible/editable speech transcript and text/mobile keyboard fallback.
-- Local phrase-checklist coaching score, 0–100, with 75 as the practice threshold.
-- Allow-listed supplementary practice-history event and display row.
-- Cleanup of recognition, synthesis and transcript on practice/world exit.
+- Training-only QA calibration exercise at the existing station 7 Quality Assurance workstation.
+- Five criteria covering empathy, privacy/security, evidence-based investigation, promise accuracy and case ownership.
+- Two critical-control findings: OTP solicitation and unsupported refund guarantee.
+- Transparent calibration scoring, critical-control penalty and explanatory feedback.
+- Allow-listed QA calibration result in the existing supplementary OJT practice-history display.
+- Result returns the employee to the existing Quality Assurance workspace.
 
 RETAINED
-- Earlier Unity 6 3D floor, player controls, workstation approach/interaction, orientation flow, inbound practice, outbound practice and digital-support practice.
-- Existing JavaScript operational workspaces and business engines.
-- Existing supplementary OJT history bridge from v8.20.27.
-- Three.js fallback until a compiled Unity Web player has been built and deployed.
+- Unity 6.3 LTS workplace and player controls.
+- Recruitment access gate for employee-only stations.
+- Inbound, outbound, digital-support and voice-roleplay exercises.
+- Existing browser voice adapter, supplementary practice history and JavaScript operational workspaces.
+- Three.js fallback until an actual Unity Web player is built and deployed.
 
-AUTHORITY AND PRIVACY
-- No audio recording or audio upload is implemented by this browser adapter.
-- Browser speech recognition may process microphone audio through its browser-selected provider; this is disclosed before use.
-- Microphone recognition starts only after explicit user action.
-- Transcript and employee free-text answer remain session-only and are cleared on exit.
-- The scenario score is a local phrase checklist, not semantic AI evaluation or human QA.
-- Practice history is supplementary only; it does not count as required OJT, supervised customer practice, certification, CRM work, QA, live contact, salary or incentive activity.
+AUTHORITY BOUNDARY
+- The contact is fictional and fixed; no real calls, recordings or customer records are accessed.
+- The score measures calibration accuracy, not the agent's QA result.
+- The event stores only a bounded scenario ID and score as supplementary training history.
+- No production QA, CRM, live-contact, required OJT, trainer sign-off, certification, KPI, salary or incentive record is created or changed.
 
 NOT VERIFIED
 - Unity C# compilation.
 - Unity WebGL compilation and generated browser player.
-- Physical microphone/speaker permissions and browser interoperability.
-- Physical Android/iOS usability.
-- Full CALLORIA regression suite.
-- Vite production build after overlay installation.
+- Physical desktop/mobile browser interaction testing.
+- Full CALLORIA regression suite and Vite production build after installation.
 - Vercel deployment and production smoke test.

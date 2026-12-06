@@ -1,7 +1,7 @@
-CALLORIA UNITY 6 VOICE ROLEPLAY v8.20.28 — APPLY ORDER
+CALLORIA UNITY 6 QA CALIBRATION v8.20.29 — APPLY ORDER
 
 PACKAGE TYPE
-Incremental overlay. Not a whole repository replacement.
+Incremental overlay based on the v8.20.28 Unity 6 integration. Not a whole repository replacement.
 
 SOURCE OVERLAY
 Copy matching paths from this package into the CALLORIA repository:
@@ -9,32 +9,27 @@ Copy matching paths from this package into the CALLORIA repository:
 - js/
 - tests/
 - unity/CALLORIA/
+- README.md, CHANGELOG.md, INTEGRATION-SCOPE.txt
 - UNITY-SIMULATION-ACCEPTANCE.md
 - UNITY-WEB-BUILD-ACCEPTANCE.md
-- README.md and CHANGELOG.md (documentation only)
+- UNITY-QA-CALIBRATION-ACCEPTANCE.md
+- VALIDATION-RESULTS.txt
 
-Do not delete unrelated repository files, Unity assets or user-created art. Replace matching files from this package. Allow Unity to regenerate missing .meta files after import.
+Do not delete unrelated repository files, Unity assets or user-created art. Replace matching files and allow Unity to regenerate missing .meta files.
 
-VITE REGISTRATION — CHOOSE ONE PATH ONLY
-A. Current main with no Unity plugin:
-   Apply patches/vite.config.from-current-main.patch.
-   Alternative: use replacements/vite.config.js only if the starting Vite file matches the documented current-main baseline exactly.
-   This adds the v8.20.26 Unity integration plugin and v8.20.27 OJT evidence plugin.
-
-B. Existing v8.20.26 Unity integration, without the v8.20.27 OJT evidence plugin:
-   Apply patches/vite.config.from-v82026.patch.
-   This adds only the OJT evidence plugin.
-
-C. Existing v8.20.27 installation:
-   Keep both Unity plugin registrations once. Do not re-register either plugin. Replace the updated integration plugin, browser host, voice runtime, OJT runtime and Unity source files from this package.
+VITE CONFIGURATION
+This overlay assumes the v8.20.28 integration is already registered. Keep both existing registrations exactly once:
+- calloriaUnity6IntegrationPlugin()
+- calloriaUnity6OjtEvidencePlugin()
+No additional plugin registration is needed. The existing integration plugin source is updated to route QA calibration completion to the Quality Assurance workspace.
 
 UNITY BUILD
 1. Open unity/CALLORIA/ with Unity Editor 6000.3.30f1.
 2. Install Web Build Support and resolve Input System 1.20.2.
 3. Resolve all C# compiler errors.
-4. In Unity, choose CALLORIA > Build > Build Web Player for Vercel.
-5. Confirm public/unity/calloria/calloria-unity-config.json and the Build loader, data, framework and WASM files exist.
-6. Commit the generated public/unity/calloria/ folder with the overlay.
+4. Use CALLORIA > Build > Build Web Player for Vercel.
+5. Confirm the manifest productVersion is 8.20.29 and the loader, data, framework and WASM player files exist under public/unity/calloria/.
+6. Commit generated player files with this overlay.
 
 RELEASE GATE
-Run all CALLORIA Node tests, source checks, Vite production build, deployment smoke tests, physical desktop/mobile browser checks and voice-permission tests. Do not treat the targeted Unity test suite as a substitute for the full application regression gate.
+Run all CALLORIA Node tests, source checks, Vite production build, deployment smoke tests and physical desktop/mobile browser checks. Do not treat this package's targeted tests as a substitute for the full repository regression gate.

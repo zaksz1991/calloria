@@ -105,7 +105,8 @@ window.addEventListener('calloria:unity-message',event=>{
       'inbound-delayed-delivery-v1':{stationId:3,area:'Inbound customer care',channel:'INBOUND'},
       'outbound-service-followup-v1':{stationId:4,area:'Outbound campaigns',channel:'OUTBOUND'},
       'digital-support-account-access-v1':{stationId:5,area:'Digital support',channel:'DIGITAL'},
-      'voice-inbound-roleplay-v1':{stationId:12,area:'Voice practice booth',channel:'VOICE'}
+      'voice-inbound-roleplay-v1':{stationId:12,area:'Voice practice booth',channel:'VOICE'},
+      'qa-call-calibration-v1':{stationId:7,area:'Quality assurance',channel:'QA'}
     };
     const destination=destinations[detail.scenarioId];
     if(!destination)return;
