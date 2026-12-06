@@ -1,0 +1,20 @@
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -48,7 +48,7 @@
+ import { calloriaCoreSimulatorMobileV8167Plugin } from './build/calloria-core-simulator-mobile-v8167.mjs';
+ import { calloriaOrganizationAdminMobileV8168Plugin } from './build/calloria-organization-admin-mobile-v8168.mjs';
+ import { calloriaSupervisorCommandCentreMobileV8170Plugin } from './build/calloria-supervisor-command-centre-mobile-v8170.mjs';
+-import { calloriaUnity6IntegrationPlugin } from './build/calloria-unity6-integration-v82025.mjs';
++import { calloriaUnity6IntegrationPlugin } from './build/calloria-unity6-integration-v82026.mjs';
+ export default defineConfig({
+   base: '/',
+   publicDir: 'public',
+@@ -128,7 +128,7 @@
+     calloriaOrganizationAdminMobileV8168Plugin(),
+     // v8.17.0 adapts the integrated Supervisor Desk and Customer Promise Control views for phones.
+     calloriaSupervisorCommandCentreMobileV8170Plugin(),
+-    // v8.20.25: Unity 6.3 LTS guided simulation plus inbound and outbound contact-practice scenarios.
++    // v8.20.26: Unity 6.3 LTS simulation adds digital live-chat support practice to inbound and outbound exercises.
+     calloriaUnity6IntegrationPlugin()
+   ],
+   build: {

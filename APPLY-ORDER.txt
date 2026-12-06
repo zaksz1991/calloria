@@ -1,12 +1,30 @@
-CALLORIA Unity 6 v8.20.25 — apply order
+CALLORIA UNITY 6 DIGITAL SUPPORT v8.20.26 — APPLY ORDER
 
-1. Copy `unity/CALLORIA/Assets/Calloria/Scripts/CalloriaOutboundPractice.cs` into the same Unity project path.
-2. Replace `CalloriaPlayerController.cs` and `CalloriaUnityBridge.cs` with the included full files.
-3. Replace `js/calloria-unity6-host.js` and `build/calloria-unity6-integration-v82025.mjs` with the included full files.
-4. Update the active Vite configuration to import and register `calloriaUnity6IntegrationPlugin()` exactly once. `replacements/vite.config.js` is a full snapshot from the previous integration; compare it with the current repository before using it as a full replacement. The patch is a reference change only. Do not apply both.
-5. Copy the included tests into the repository `tests/` directory.
-6. Run `node --test tests/*.test.mjs`.
-7. Open the Unity project with the pinned Editor, confirm C# compilation, build WebGL and test both employee scenarios on desktop and mobile.
-8. Run the full CALLORIA regression suite and production build before deployment.
+1. Apply the Unity project overlay:
+   - Replace unity/CALLORIA/Assets/Calloria/Scripts/CalloriaPlayerController.cs.
+   - Replace unity/CALLORIA/Assets/Calloria/Scripts/CalloriaUnityBridge.cs.
+   - Add unity/CALLORIA/Assets/Calloria/Scripts/CalloriaDigitalSupportPractice.cs.
+   - Replace unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs.
+   - Preserve the existing inbound/outbound practice scripts, world scripts, package manifest and ProjectSettings.
 
-The package is a Unity integration overlay, not a complete copy of the CALLORIA web repository. Do not overwrite newer Vite plugins or business logic with an older snapshot.
+2. Replace these repository files:
+   - build/calloria-unity6-integration-v82026.mjs
+   - js/calloria-unity6-host.js
+   - js/calloria-unity6-host.css (included unchanged for completeness)
+
+3. Register the Vite integration exactly once. Choose one patch only:
+   - If Unity has not been integrated before: patches/vite.config.from-current-main.patch.
+   - If v8.20.25 Unity integration is present: patches/vite.config.from-v82025.patch.
+   Do not apply both. The Vite replacement file is a comparison reference, not an instruction to overwrite a newer config wholesale.
+
+4. Add/replace all included tests under tests/. They are named calloria-unity6-*-v82026.test.mjs.
+
+5. Run the targeted tests and then the full package test suite. The included results prove only the Node tests that were run in the packaging environment.
+
+6. Open unity/CALLORIA with Unity Editor 6000.3.30f1. Resolve packages and confirm there are no C# compile errors. Test station 5 on keyboard/mouse and touch devices.
+
+7. Use CALLORIA > Build > Build Web Player for Vercel. Commit the generated public/unity/calloria player and manifest with the web changes. Verify the browser host can load the player over same-origin paths.
+
+8. Run the complete CALLORIA serial test gate, Vite production build, artifact audit, and deployed desktop/mobile smoke tests before release.
+
+Do not represent practice feedback as a real digital interaction, CRM case, QA outcome or onboarding evidence.

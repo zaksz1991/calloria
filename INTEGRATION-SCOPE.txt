@@ -1,16 +1,7 @@
-CALLORIA Unity 6.3 LTS integration v8.20.25
+CALLORIA Unity 6.3 LTS integration v8.20.26
 
-Included:
-- Existing Unity workplace, orientation and inbound customer-care practice carried forward.
-- New outbound service-recovery callback practice at station 4, five decision turns, immediate feedback and a 0–100 session-only score.
-- Inbound and outbound scenario IDs added to the native bridge and browser host allow-lists.
-- Employee-only access gate preserved before either exercise starts.
-- Correct completion routing to Inbound Customer Care or Outbound Campaigns operational workspace.
-- Updated Vite integration plugin, Vite config snapshot, tests, Unity Editor product version and acceptance documents.
+Adds an employee-only Digital Support live-chat practice scenario at Unity station 5.
+It extends the existing floor orientation, inbound delayed-delivery and outbound service-follow-up simulations.
+All practice scores are session-only and non-authoritative.
 
-Not included / not claimed:
-- Compiled Unity WebGL player (.loader.js, .data, .framework.js, .wasm).
-- Full CALLORIA application source repository.
-- Live outbound dialling, telephony, recordings, customer contact or campaign execution.
-- Persistent CRM, QA, OJT, trainer, certification, XP, salary or employment records from practice.
-- Unity C# compilation, WebGL build, physical device QA, full repository CI or commercial release certification.
+This is a source overlay, not a compiled Unity Web player or full CALLORIA repository replacement.

@@ -1,22 +1,22 @@
-CALLORIA UNITY 6.3 LTS OUTBOUND PRACTICE v8.20.25
+CALLORIA UNITY 6 DIGITAL SUPPORT v8.20.26
 
-Executed in packaging environment:
-- Node runtime: v22.16.0.
-- JavaScript syntax checks across build/, js/, tests/ and replacements/: PASS.
+Executed in the packaging environment:
+- Node.js: v22.16.0.
+- Targeted Unity integration regression suite: 52 passed, 0 failed.
+- JavaScript / MJS syntax checks across build/, js/, tests/ and replacements/: PASS.
 - Unity package manifest JSON parse: PASS.
-- Targeted Node regression tests: 42 passed, 0 failed.
-- Test groups: inbound practice 9; outbound practice 10; Unity base integration 9; orientation simulation 14.
-- Unity package ZIP integrity: to be verified after archive creation.
+- Vite patch applicability: PASS for both mutually exclusive alternatives (current main without Unity integration; existing v8.20.25 integration).
+- Scenario contract checks: inbound, outbound and digital-support allow-lists, employee gating, bounded score payload, session-only authority, station 5 routing and practice-to-workspace return: PASS.
 
-Not executed / unavailable here:
-- Unity C# compilation; Unity Editor is not installed in this environment.
-- Unity WebGL player build and compiled browser runtime.
-- Full CALLORIA 373-file serial regression suite.
-- Full repository Vite production build or Vercel deployment.
-- Physical desktop/mobile gameplay QA.
+Not executed in this environment:
+- Unity C# compilation (Unity Editor is not installed here).
+- Unity WebGL player build and actual browser runtime; no compiled .wasm player is included.
+- Hands-on desktop testing and physical Android/iOS device testing.
+- Complete CALLORIA serial Node regression suite (the separate 373-file production gate remains an outstanding blocker).
+- Full repository Vite production build, post-build artifact audit or Vercel deployment after application of this overlay.
 
 Authority boundary:
-- Inbound and outbound practice results are session-only simulated feedback.
-- No live contact, telephony, recording, CRM, customer profile, campaign outcome, persistent QA, OJT, trainer, certification, salary, XP or employment record is created.
+- Digital support practice is synthetic, unpersisted learning feedback only.
+- It does not create customer, CRM, digital queue, SLA, QA, OJT, trainer, certification, salary, XP or employment records.
 
-Release status: targeted package checks pass; Unity C# compilation, WebGL build, physical-device QA and the full CALLORIA release gate remain unverified. This package does not clear the pre-existing CALLORIA Node regression failure.
+Release status: incremental Unity source integration prepared. Unity compilation, browser player generation, physical-device QA, complete repository regression, production build and deployment remain unverified. This package does not establish commercial release readiness or clear the pre-existing CALLORIA production regression gate.

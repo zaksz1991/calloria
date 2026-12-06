@@ -9,6 +9,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private CalloriaOrientationMission orientationMission;
     private CalloriaInboundPractice inboundPractice;
     private CalloriaOutboundPractice outboundPractice;
+    private CalloriaDigitalSupportPractice digitalSupportPractice;
     private CalloriaStationMarker[] stationMarkers = System.Array.Empty<CalloriaStationMarker>();
     private Vector3 velocity;
     private float yaw;
@@ -40,6 +41,8 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         if (inboundPractice == null) inboundPractice = gameObject.AddComponent<CalloriaInboundPractice>();
         outboundPractice = GetComponent<CalloriaOutboundPractice>();
         if (outboundPractice == null) outboundPractice = gameObject.AddComponent<CalloriaOutboundPractice>();
+        digitalSupportPractice = GetComponent<CalloriaDigitalSupportPractice>();
+        if (digitalSupportPractice == null) digitalSupportPractice = gameObject.AddComponent<CalloriaDigitalSupportPractice>();
     }
 
     public void SetContext(string name, string role, bool isHired, int playerLevel)
@@ -54,7 +57,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private void Update()
     {
         if (character == null || Time.timeScale <= 0f) return;
-        if ((inboundPractice != null && inboundPractice.IsActive) || (outboundPractice != null && outboundPractice.IsActive))
+        if ((inboundPractice != null && inboundPractice.IsActive) || (outboundPractice != null && outboundPractice.IsActive) || (digitalSupportPractice != null && digitalSupportPractice.IsActive))
         {
             touchMove = Vector2.zero;
             touchSprinting = false;
@@ -276,6 +279,10 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         {
             outboundPractice.StartPractice();
         }
+        else if (nearbyStation.stationId == 5 && digitalSupportPractice != null)
+        {
+            digitalSupportPractice.StartPractice();
+        }
         nearbyStation.Interact();
     }
 
@@ -293,6 +300,11 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         if (outboundPractice != null && outboundPractice.IsActive)
         {
             outboundPractice.DrawOverlay(scale);
+            return;
+        }
+        if (digitalSupportPractice != null && digitalSupportPractice.IsActive)
+        {
+            digitalSupportPractice.DrawOverlay(scale);
             return;
         }
         var panel = new Rect(18f * scale, 18f * scale, 310f * scale, 76f * scale);
