@@ -1,30 +1,35 @@
-CALLORIA v8.19.2 — Accessible Button Movement
-Cumulative base: CALLORIA v8.19.1 Gameplay Keyboard-Aware Workstations overlay
+CALLORIA v8.19.3 — Touch Look Sensitivity
+Cumulative base: CALLORIA v8.19.2 Accessible Button Movement overlay
 
 Added:
-- calloria-gameplay-dpad-v8192.css
-- js/calloria-gameplay-dpad-core-v8192.mjs
-- js/calloria-gameplay-dpad-v8192.js
-- tests/calloria-gameplay-dpad-v8192.test.mjs
-- CHANGELOG-ENTRY-v8.19.2.md
-- CHANGELOG-v8.19.2.md
-- README.md
-- INSTALL-GITHUB-v8.19.2.md
+- build/calloria-gameplay-touch-look-plugin-v8193.js
+- js/calloria-gameplay-look-sensitivity-core-v8193.mjs
+- js/calloria-gameplay-look-sensitivity-v8193.js
+- calloria-gameplay-look-sensitivity-v8193.css
+- tests/calloria-gameplay-look-sensitivity-v8193.test.mjs
+- tests/fixtures/production-world-touch-look-v8193.js (test fixture only)
+- VITE-CONFIG-REGISTRATION-v8.19.3.md
+- CHANGELOG-ENTRY-v8.19.3.md
+- CHANGELOG-v8.19.3.md
 - SOURCE-REVIEW.md
-- VERIFICATION-v8.19.2.md
-- TEST-RESULTS-v8.19.2.txt
-- TEST-RESULTS-CUMULATIVE-v8.19.2.txt
-- SYNTAX-RESULTS-v8.19.2.txt
-- STATIC-RESULTS-v8.19.2.txt
+- VERIFICATION-v8.19.3.md
+- TEST-RESULTS-v8.19.3.txt
+- TEST-RESULTS-CUMULATIVE-v8.19.3.txt
+- SYNTAX-RESULTS-v8.19.3.txt
+- STATIC-RESULTS-v8.19.3.txt
 
 Replaced:
-- index.html
-- prior overlay test release-marker assertions (expected marker advanced to v8.19.2)
+- index.html (loads v8.19.3 CSS/runtime, updates release marker)
+- carried-forward release-marker assertions in previous overlay tests
+- current-facing README.md and package manifest
 
 Preserved:
-- all cumulative v8.18.4–v8.19.1 overlay assets and tests
-- original game engine, joystick/RUN/USE handlers and all unlisted application files
-- public assets, GLB models, backend, API, environment and deployment configuration
+- cumulative v8.17.6–v8.19.2 overlay modules, styles and regression tests
+- existing production-world.js; it is modified at build time by a guarded Vite plugin
+- original main.js, joystick/RUN/USE logic, public assets, GLB models, backend, APIs, environment and deployment configuration
+
+Required integration:
+- add one import and one plugin call to the existing vite.config.js as specified in VITE-CONFIG-REGISTRATION-v8.19.3.md
 
 Package boundary:
-- cumulative overlay, not full application source snapshot
+- cumulative source overlay, not a complete CALLORIA application snapshot

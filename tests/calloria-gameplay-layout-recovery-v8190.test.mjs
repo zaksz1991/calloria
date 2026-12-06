@@ -111,7 +111,7 @@ test('index loads the recovery layer once after v8.18.9 gameplay HUD and advance
   assert.equal((html.match(/calloria-gameplay-layout-recovery-v8190\.css/g) || []).length, 1);
   assert.equal((html.match(/calloria-gameplay-layout-recovery-v8190\.js/g) || []).length, 1);
   assert.match(html, /calloria-gameplay-mobile-v8189\.js[\s\S]*calloria-gameplay-layout-recovery-v8190\.js/);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.2/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.3/);
 });
 
 test('runtime leaves root CSS loading to the explicit index stylesheet link', () => {

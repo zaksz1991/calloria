@@ -186,7 +186,7 @@ test('index loads the optional D-pad CSS and runtime after the existing gameplay
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(html, /href="\/calloria-gameplay-dpad-v8192\.css"/);
   assert.match(html, /src="\/js\/calloria-gameplay-dpad-v8192\.js"/);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.2/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.3/);
   assert.ok(html.indexOf('calloria-gameplay-layout-recovery-v8190.js') < html.indexOf('calloria-gameplay-dpad-v8192.js'));
 });
 

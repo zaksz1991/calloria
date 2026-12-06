@@ -1,0 +1,9 @@
+CALLORIA v8.19.3 cumulative regression results
+
+Command: node --test tests/*.test.mjs
+Tests: 194
+Passed: 194
+Failed: 0
+Skipped: 0
+
+This is the cumulative overlay regression suite in this package workspace. It does not substitute for the full application suite or Vite production build.

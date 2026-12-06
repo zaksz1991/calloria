@@ -1,0 +1,8 @@
+CALLORIA v8.19.3 JavaScript syntax results
+
+Checked: 43 .js/.mjs files under js/, build/ and tests/
+Command: node --check on each file
+Passed: 43
+Failed: 0
+
+The transformed production-world source snapshot was also written as an ES module and passed node --check.

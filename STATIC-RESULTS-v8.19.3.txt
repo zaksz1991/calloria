@@ -1,0 +1,25 @@
+CALLORIA v8.19.3 static integration results
+
+HTML:
+- One doctype, one html root and one body.
+- 35 unique IDs; 0 duplicates.
+- New stylesheet reference appears exactly once.
+- New runtime module reference appears exactly once.
+- Visible release label is v8.19.3.
+
+Relative imports:
+- 36 relative imports checked in js/ and tests/.
+- 0 missing relative imports.
+- The Vite plugin emits its core import into js/production-world.js; that path resolves beside the renderer, not beside the plugin in build/.
+
+Renderer transform:
+- Available production-world.js Library source snapshot: 74,641 bytes.
+- SHA-256: 9e67aa9191fa070f72a523d525e6c977eed6b53f250ce3907a9d58ebdb94ed97
+- Touch-state, yaw and pitch source anchors each matched exactly once.
+- Transformed complete source passed node --check.
+
+CSS:
+- Touch-only scope, independent button pointer target, focus-visible state and reduced-motion rule present.
+
+Archive:
+- ZIP integrity checked after packaging.

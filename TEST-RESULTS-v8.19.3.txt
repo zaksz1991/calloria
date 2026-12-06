@@ -1,0 +1,9 @@
+CALLORIA v8.19.3 focused regression results
+
+Command: node --test tests/calloria-gameplay-look-sensitivity-v8193.test.mjs
+Tests: 13
+Passed: 13
+Failed: 0
+Skipped: 0
+
+Coverage: preset normalization, gain mapping, cycle order, device-local storage, storage failure, Vite plugin targeting, renderer transform, idempotence, fail-closed anchor handling, labelled runtime control, HTML registration, CSS hit-testing/focus and Vite registration documentation.

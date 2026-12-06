@@ -1,37 +1,13 @@
-# CALLORIA v8.19.2 — Accessible Button Movement
+# CALLORIA v8.19.3 — Touch Look Sensitivity
 
-This cumulative enhancement adds an optional four-direction button control mode to the existing mobile 3D workplace HUD.
+This cumulative mobile gameplay enhancement adds an optional touch camera-look sensitivity setting to the 3D first-person workplace.
 
-## Player experience
+- **Soft:** 0.70× camera look speed.
+- **Normal:** 1.00× default camera look speed.
+- **Fast:** 1.35× camera look speed.
 
-During an immersive touch-device shift, a **BUTTON MOVE** option appears above the existing movement joystick. Selecting it replaces the joystick with four large, labelled direction buttons:
+The setting is stored locally on the device. It changes only mobile/coarse-pointer look movement, not player walking speed or desktop mouse-look. The release preserves the preceding v8.17.6–v8.19.2 navigation, assessment, accessibility and gameplay overlays.
 
-- Forward
-- Left
-- Backward
-- Right
+**Important integration requirement:** register `calloriaGameplayTouchLookPlugin()` in the existing `vite.config.js` as described in `VITE-CONFIG-REGISTRATION-v8.19.3.md`. Do not replace the Vite configuration or remove existing plugins. The transform verifies exact renderer anchors and fails the build if the current source differs, avoiding a silent no-op or partial modification.
 
-Press and hold a direction for continuous movement. Two directions can be held simultaneously for diagonal movement. The **JOYSTICK** toggle restores the original drag control. Assistive-technology activations that arrive as click-only events receive a short movement pulse so a user is not required to perform a sustained drag gesture.
-
-## Input safety
-
-The new controller sends the same WASD key transitions that the existing 3D world already consumes. It does not change the world engine's movement implementation. It tracks each active input source independently and only releases a direction when its final source releases it. All held directions are cleared when the game exits, the page loses visibility or focus, a pointer is cancelled, a workstation text field takes focus, or the in-game software keyboard opens.
-
-## Files added or updated
-
-- `calloria-gameplay-dpad-v8192.css` — optional control layout and focus/pressed styling.
-- `js/calloria-gameplay-dpad-core-v8192.mjs` — deterministic multi-source key controller.
-- `js/calloria-gameplay-dpad-v8192.js` — touch HUD integration and existing WASD event bridge.
-- `tests/calloria-gameplay-dpad-v8192.test.mjs` — focused controller/integration regression tests.
-- `index.html` — loads the stylesheet/runtime and updates the visible release label.
-- Release documentation and verification records.
-
-## Integration boundary
-
-This is a cumulative overlay based on the supplied v8.19.1 overlay workspace. It is not a full copy of the CALLORIA application. Merge the included files into the current project and preserve all unlisted files, the original `js/main.js`, `js/production-world.js`, `public/assets/`, GLB files, `.git`, environment values, Vercel/Supabase configuration, APIs and backend functions.
-
-No database migration, dependency, environment variable, API, provider integration, authentication or persistence change is included.
-
-## Verification boundary
-
-The cumulative Node test suite, JavaScript syntax scan, local-import check, HTML ID scan, CSS brace scan and ZIP integrity check passed. This environment did not run the full Vite application build, a real browser WebGL session, Android/iOS hardware or assistive-technology device tests, or a production deployment. Those are not claimed as completed.
+This ZIP is a cumulative overlay, not a full application backup. Preserve the existing `js/main.js`, `js/production-world.js`, `public/assets/`, all GLBs, `.git`, environment configuration, Supabase setup, Vercel settings and every unlisted file.
