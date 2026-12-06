@@ -1,0 +1,13 @@
+CALLORIA homepage release identity correction
+
+File: index.html
+
+Find this exact existing line:
+  <div class="version-label">CALLORIA · RELEASE v8.19.5</div>
+
+Replace it with:
+  <div class="version-label">CALLORIA · RELEASE v8.20.10</div>
+
+Reason: public/calloria-release.json declares v8.20.10 and the production HTTP smoke
+requires the homepage label and deployed release manifest to match exactly.
+Do not change other HTML, scripts, game modules or release labels in other documents.

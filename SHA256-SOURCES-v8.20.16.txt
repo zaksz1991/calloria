@@ -1,0 +1,6 @@
+4fdb8ae2d63569ce5a5f6800f9d71b7514335ea62053b1cd7b5d0aceef713ba1  .github/workflows/calloria-production-http-smoke.yml
+ab13f66cfe7411df08db8cf5f529d3df64f64c45758e036fcc9662edc8f803c9  .github/workflows/calloria-glb-asset-optimization.yml
+df525d3db9a410c9ef755dec440cb4e415c061ec7eba924a2351521977b212d2  tools/calloria-production-http-smoke-v82014.mjs
+eea1ae3e1d51980bd9a34fba697044e38cdf4b03aac535760bf99ecb686795e4  public/calloria-release.json
+0fefb34dd10f9a212008ec1018af0c09abe4b1e0dc851c13d79d83c6c39ee8e0  tests/calloria-production-http-smoke-v82014.test.mjs
+ababbb3b6fe3036706d67c1d621e7acba1a1477cd067c7baef2fbb3e8136dc56  tests/calloria-glb-optimization-workflow-safety-v82015.test.mjs

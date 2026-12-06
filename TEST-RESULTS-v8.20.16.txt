@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: GLB asset push workflow is scoped to main and relevant asset/tool changes
+ok 1 - GLB asset push workflow is scoped to main and relevant asset/tool changes
+  ---
+  duration_ms: 2.397966
+  type: 'test'
+  ...
+# Subtest: manual optimization defaults to off
+ok 2 - manual optimization defaults to off
+  ---
+  duration_ms: 0.214925
+  type: 'test'
+  ...
+# Subtest: workflow keeps repository permissions read-only
+ok 3 - workflow keeps repository permissions read-only
+  ---
+  duration_ms: 0.158596
+  type: 'test'
+  ...
+# Subtest: every optimizer and promotion step requires explicit manual opt-in
+ok 4 - every optimizer and promotion step requires explicit manual opt-in
+  ---
+  duration_ms: 0.290885
+  type: 'test'
+  ...
+# Subtest: optimized assets remain review artifacts and do not enter public deployment files
+ok 5 - optimized assets remain review artifacts and do not enter public deployment files
+  ---
+  duration_ms: 0.209465
+  type: 'test'
+  ...
+# Subtest: workflow never commits or pushes generated assets to the repository
+ok 6 - workflow never commits or pushes generated assets to the repository
+  ---
+  duration_ms: 0.175081
+  type: 'test'
+  ...
+# Subtest: optimization CLI version is pinned and source models are read-only inputs
+ok 7 - optimization CLI version is pinned and source models are read-only inputs
+  ---
+  duration_ms: 0.155811
+  type: 'test'
+  ...
+# Subtest: production runtime is not misrepresented as using optimized candidates
+ok 8 - production runtime is not misrepresented as using optimized candidates
+  ---
+  duration_ms: 0.099612
+  type: 'test'
+  ...
+# Subtest: production route register covers all 20 Vite HTML entries exactly once
+ok 9 - production route register covers all 20 Vite HTML entries exactly once
+  ---
+  duration_ms: 0.917993
+  type: 'test'
+  ...
+# Subtest: release manifest is valid and visible homepage label must match it
+ok 10 - release manifest is valid and visible homepage label must match it
+  ---
+  duration_ms: 1.042572
+  type: 'test'
+  ...
+# Subtest: base URL accepts HTTPS only and strips a trailing slash
+ok 11 - base URL accepts HTTPS only and strips a trailing slash
+  ---
+  duration_ms: 0.359433
+  type: 'test'
+  ...
+# Subtest: HTML parser discovers same-origin asset files and ignores external/navigation links
+ok 12 - HTML parser discovers same-origin asset files and ignores external/navigation links
+  ---
+  duration_ms: 1.434628
+  type: 'test'
+  ...
+# Subtest: CSS parser discovers local url() and @import resources
+ok 13 - CSS parser discovers local url() and @import resources
+  ---
+  duration_ms: 0.508663
+  type: 'test'
+  ...
+# Subtest: JavaScript parser discovers bundled dynamic chunks only on the same origin
+ok 14 - JavaScript parser discovers bundled dynamic chunks only on the same origin
+  ---
+  duration_ms: 0.502811
+  type: 'test'
+  ...
+# Subtest: content-type guard accepts correct types and rejects HTML fallbacks for assets
+ok 15 - content-type guard accepts correct types and rejects HTML fallbacks for assets
+  ---
+  duration_ms: 1.364359
+  type: 'test'
+  ...
+# Subtest: staff diagnostics require complete five-model bundle and patched staff/office transforms
+ok 16 - staff diagnostics require complete five-model bundle and patched staff/office transforms
+  ---
+  duration_ms: 0.620819
+  type: 'test'
+  ...
+# Subtest: source manifest must be complete and byte-identical to generated deployment diagnostics
+ok 17 - source manifest must be complete and byte-identical to generated deployment diagnostics
+  ---
+  duration_ms: 0.941167
+  type: 'test'
+  ...
+# Subtest: GLB delivery check validates header, declared length, manifest size and SHA-256
+ok 18 - GLB delivery check validates header, declared length, manifest size and SHA-256
+  ---
+  duration_ms: 0.841627
+  type: 'test'
+  ...
+# Subtest: retry policy covers transient HTTP errors but not permanent client errors
+ok 19 - retry policy covers transient HTTP errors but not permanent client errors
+  ---
+  duration_ms: 0.300444
+  type: 'test'
+  ...
+# Subtest: full mocked production smoke checks 20 routes, referenced resources, diagnostics and all five GLBs
+ok 20 - full mocked production smoke checks 20 routes, referenced resources, diagnostics and all five GLBs
+  ---
+  duration_ms: 46.829921
+  type: 'test'
+  ...
+# Subtest: full mocked production smoke fails closed when a page is missing
+ok 21 - full mocked production smoke fails closed when a page is missing
+  ---
+  duration_ms: 3.184426
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238.808645
