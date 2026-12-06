@@ -1,23 +1,22 @@
-# CALLORIA v8.19.8 — Station Wayfinding
+# CALLORIA v8.19.9 — Obstacle-Aware Workstation Routing
 
-A focused 3D navigation upgrade for the existing CALLORIA workplace world.
+A focused navigation upgrade for the existing CALLORIA 3D contact-centre floor.
 
 ## What changes
 
-- Adds a nearest-workstation direction HUD with a live relative-direction arrow.
-- Shows the nearest agent station and an approach distance while in immersive gameplay.
-- Adds a restrained animated 3D beacon at the station's safe approach point.
-- Changes the HUD to an interaction-ready cue when the player enters the existing 2.9-unit interaction radius.
-- Preserves the existing `onNearestStation` and `onStation` callback contract. Station access is not automatic; the existing `E` key / INTERACT control is still required.
-- Adds a screen-reader announcement only when the target station or ready/approach state changes. The distance readout itself is not a live region.
-- HUD does not intercept joystick, sprint, camera or interact input and is hidden outside immersive mode.
-
-The runtime continues to use v8.19.6 pointer ownership and v8.19.7 swept collision helpers.
+- Replaces the direct-to-destination direction cue with an A* route computed against the same collision map used by player movement.
+- Guides the player around desks, chairs, reception counters and room partitions instead of pointing through obstacles.
+- Blocks diagonal corner-cutting and simplifies the route only where sampled line-of-sight checks remain collision-safe.
+- Routes to the safe standing position behind each workstation chair (`station.z + 2.18`), not into the chair collision footprint.
+- Changes the navigation arrow to the next route waypoint and displays `TURN LEFT`, `TURN RIGHT` or `GO STRAIGHT` with remaining route distance.
+- Moves the 3D destination beacon to the collision-safe route endpoint.
+- Replans only when the target workstation changes or the player moves at least 1.6 world units from the current route anchor. Failed plans are cached too, avoiding repeated A* work every frame.
+- Preserves existing joystick, sprint, camera look, collision movement, nearest-station callbacks and E / INTERACT workstation entry.
 
 ## Package boundary
 
-This is a cumulative source overlay, not a complete CALLORIA application or repository replacement. It contains the full `js/production-world.js` runtime replacement from the available v8.19.7 overlay base, its three required helper modules, focused regression tests and installation notes. It does not contain the rest of the project, `.git`, `public/assets/`, GLB assets, environment files or deployment configuration.
+This is a cumulative source overlay, not a complete CALLORIA application replacement. It contains the production 3D runtime replacement and all four local helper modules required by that runtime, including the v8.19.6–v8.19.8 helpers. It does not include the complete application, `.git`, `public/assets/`, GLB models, environment files, Supabase configuration or Vite project configuration.
 
 ## Verification boundary
 
-The bundled Node tests and syntax checks are local verification. They do not replace a full Vite production build, browser rendering test, physical Android/iOS test or Vercel deployment.
+The bundled tests cover the route planner, collision rules, twelve actual workstation locations, existing wayfinding and multi-touch behavior. They do not replace a full Vite production build, browser/WebGL test, physical Android/iOS test or Vercel deployment.

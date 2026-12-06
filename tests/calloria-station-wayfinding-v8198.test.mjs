@@ -114,8 +114,8 @@ test('runtime provides an accessible HUD and 3D beacon that do not intercept con
   assert.match(source, /pointer-events:none/);
   assert.match(source, /new THREE\.TorusGeometry\(0\.56, 0\.035, 8, 36\)/);
   assert.match(source, /wayfindingRing\.rotation\.x = -Math\.PI \/ 2/);
-  assert.match(source, /wayfindingBeacon\.position\.set\(cue\.x, 0, cue\.z\)/);
-  assert.match(source, /wayfindingArrow\.style\.transform = `rotate\(\$\{cue\.bearingDegrees\}deg\)`/);
+  assert.match(source, /wayfindingBeacon\.position\.set\(beaconTarget\.x, 0, beaconTarget\.z\)/);
+  assert.match(source, /wayfindingArrow\.style\.transform = `rotate\(\$\{bearing\}deg\)`/);
 });
 
 test('wayfinding hides outside immersive mode and is disposed with the runtime', () => {

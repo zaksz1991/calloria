@@ -18,6 +18,7 @@ import {
 } from './calloria-pointer-ownership-core-v8196.mjs';
 import { movePlayerWithCollision } from './calloria-player-collision-core-v8197.mjs';
 import { getWayfindingCue } from './calloria-wayfinding-core-v8198.mjs';
+import { findCollisionAwareRoute, getRouteGuidance } from './calloria-route-planning-core-v8199.mjs';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const isInput = (target) => Boolean(target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT|BUTTON/.test(target.tagName)));
@@ -982,6 +983,10 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   // A single restrained beacon marks the currently nearest safe workstation approach point.
   // It is visual guidance only; station access still requires the normal interaction callback.
   const wayfindingBeacon = new THREE.Group();
+  let wayfindingRoute = null;
+  let wayfindingRoutePlanned = false;
+  let wayfindingRouteStationId = null;
+  let wayfindingRouteAnchor = null;
   const wayfindingRingGeometry = new THREE.TorusGeometry(0.56, 0.035, 8, 36);
   const wayfindingBeamGeometry = new THREE.CylinderGeometry(0.018, 0.085, 1.12, 12);
   const wayfindingOrbGeometry = new THREE.SphereGeometry(0.105, 12, 10);
@@ -1175,27 +1180,59 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     if (!immersive || !cue) {
       wayfindingHud.hidden = true;
       wayfindingBeacon.visible = false;
+      wayfindingRoute = null;
+      wayfindingRoutePlanned = false;
+      wayfindingRouteStationId = null;
+      wayfindingRouteAnchor = null;
       lastWayfindingSignature = '';
       return;
     }
-    wayfindingBeacon.visible = true;
-    wayfindingBeacon.position.set(cue.x, 0, cue.z);
+
+    // Re-plan only when the target changes or the player has materially moved.
+    // This avoids running A* on every animation frame on mobile devices.
+    const routeDrift = wayfindingRouteAnchor
+      ? Math.hypot(player.x - wayfindingRouteAnchor.x, player.z - wayfindingRouteAnchor.z)
+      : Infinity;
+    if (!wayfindingRoutePlanned || wayfindingRouteStationId !== cue.stationId || routeDrift >= 1.6) {
+      wayfindingRoute = findCollisionAwareRoute(
+        { x: player.x, z: player.z },
+        { x: cue.x, z: cue.station.z + 2.18 },
+        collisionWorld,
+        { cellSize: 0.25, maxSnapDistance: 2.5, maxExpanded: 16000 }
+      );
+      wayfindingRoutePlanned = true;
+      wayfindingRouteStationId = cue.stationId;
+      wayfindingRouteAnchor = { x: player.x, z: player.z };
+    }
+    const routeGuidance = wayfindingRoute ? getRouteGuidance(player, wayfindingRoute) : null;
+    const routeAvailable = Boolean(routeGuidance);
+    const beaconTarget = wayfindingRoute?.goal || { x: cue.x, z: cue.z };
+    wayfindingBeacon.visible = routeAvailable;
+    if (routeAvailable) wayfindingBeacon.position.set(beaconTarget.x, 0, beaconTarget.z);
     const pulse = 1 + Math.sin(performance.now() * 0.004) * 0.045;
     wayfindingBeacon.scale.set(1, pulse, 1);
     wayfindingBeacon.rotation.y = performance.now() * 0.00035;
     wayfindingHud.hidden = false;
     const now = performance.now();
-    const signature = `${cue.stationId}|${cue.withinRange ? 'ready' : 'approach'}`;
+    const routeState = cue.withinRange ? 'ready' : routeAvailable ? 'route' : 'blocked';
+    const signature = `${cue.stationId}|${routeState}`;
     const stateChanged = signature !== lastWayfindingSignature;
     if (!stateChanged && now - lastWayfindingPaint < 120) return;
     lastWayfindingSignature = signature;
-    if (stateChanged) wayfindingAnnouncement.textContent = cue.withinRange ? `${cue.stationLabel} is in range. Press E or Interact to enter.` : `Navigation target: ${cue.stationLabel}.`;
+    if (stateChanged) {
+      wayfindingAnnouncement.textContent = cue.withinRange
+        ? `${cue.stationLabel} is in range. Press E or Interact to enter.`
+        : routeAvailable ? `Clear route to ${cue.stationLabel}. ${routeGuidance.direction}.` : `No clear route found to ${cue.stationLabel}.`;
+    }
     lastWayfindingPaint = now;
-    wayfindingState.textContent = cue.withinRange ? 'WORKSTATION IN RANGE' : 'NEAREST WORKSTATION';
+    wayfindingState.textContent = cue.withinRange ? 'WORKSTATION IN RANGE' : routeAvailable ? 'CLEAR ROUTE TO WORKSTATION' : 'ROUTE UNAVAILABLE';
     wayfindingLabel.textContent = cue.stationLabel;
-    wayfindingDistance.textContent = cue.withinRange ? 'Ready to interact' : `${cue.distanceDisplay.toFixed(1)} away`;
-    wayfindingAction.textContent = cue.withinRange ? 'PRESS E / INTERACT' : 'APPROACH';
-    wayfindingArrow.style.transform = `rotate(${cue.bearingDegrees}deg)`;
+    wayfindingDistance.textContent = cue.withinRange
+      ? 'Ready to interact'
+      : routeAvailable ? `${routeGuidance.remainingDistance.toFixed(1)} m route` : 'Use another aisle';
+    wayfindingAction.textContent = cue.withinRange ? 'PRESS E / INTERACT' : routeAvailable ? routeGuidance.direction : 'ROUTE BLOCKED';
+    const bearing = cue.withinRange ? cue.bearingDegrees : routeGuidance?.bearingDegrees ?? cue.bearingDegrees;
+    wayfindingArrow.style.transform = `rotate(${bearing}deg)`;
   }
 
   listen(canvas, 'webglcontextlost', (event) => {
