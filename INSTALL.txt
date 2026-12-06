@@ -1,0 +1,17 @@
+CALLORIA v8.12.3 cumulative recovery-suite correction
+
+This is a TARGETED FOUR-FILE REPLACEMENT BUNDLE, not a complete application source archive.
+It is built against the deployed source commit 4aaa7c5.
+
+Replace these files at the repository root, preserving the folders:
+
+1. package.json
+2. tests/calloria-v810-recovery-handover-integration.test.mjs
+3. tests/calloria-v811-recovery-handover-verification-integration.test.mjs
+4. tests/calloria-v812-recovery-handover-comparison-integration.test.mjs
+
+Corrections:
+- The three older integration tests now assert that `check` consists of the required three-audit prefix followed by the separately declared `verify:syntax` command. The build preflight remains the authority for the complete exact 19-command contract.
+- The v8.9 portability verification script now points to the actual `workforce-trend-cloud-recovery-portability-v809.test.mjs` test file, matching the v8.9 audit and cumulative recovery gate.
+
+No application runtime files, dependencies, engine versions, Vite hooks, or database migrations are changed.
