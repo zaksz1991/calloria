@@ -1,0 +1,14 @@
+CALLORIA v8.20.11 documentation checks
+
+PASS: README has links to both new docs and existing asset gap/provenance files.
+PASS: README states simulation/no real customer data or calls.
+PASS: README warns not to submit sensitive customer/payment credentials.
+PASS: README distinguishes simulated channels from connected external provider state.
+PASS: README distinguishes guest local progress from optional account/cloud features.
+PASS: README avoids claiming job guarantee, accreditation, SOC 2, ISO 27001, NDPA/GDPR certification or uptime SLA.
+PASS: Installation scope is exactly README.md replacement plus two Markdown additions.
+PASS: No executable source, package manifest, workflow, database migration or secret included.
+
+Documentation checks: 8 passed, 0 failed.
+Full app tests/build/deployment/device acceptance: NOT RUN.
+Commercial certification: NOT GRANTED.
