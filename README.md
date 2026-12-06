@@ -1,5 +1,7 @@
-# CALLORIA v8.20.13 — Asset provenance reconciliation
+# CALLORIA v8.20.15 — GLB Asset Workflow Safety
 
-This release reconciles the stale 3D asset gap report with current runtime integration source, documents the CC0 staff/office model sources, adds a structured asset register, and introduces regression checks for asset provenance claims.
+This is a focused overlay for the existing CALLORIA repository.
 
-It is not a 3D asset acquisition or runtime implementation release. Remote runtime models remain external dependencies and must be proven to load/render in production.
+It makes the GLB asset workflow read-only by default. Push events audit source GLBs only. Manual optimization is opt-in and produces review artifacts outside the deployed `public/` tree. The workflow no longer writes generated assets back to `main`.
+
+See `docs/GLB-ASSET-OPTIMIZATION-POLICY-v8.20.15.md` for scope and the release process.

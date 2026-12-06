@@ -1,0 +1,5 @@
+import { calloriaGLBWorldPlugin } from './build/calloria-glb-world-plugin.js';
+import { calloriaMeshoptRuntimePlugin } from './build/calloria-meshopt-runtime-plugin.js';
+import { calloriaStaticGLBStaffPlugin } from './build/calloria-static-glb-staff-plugin.mjs';
+// This fixture records the current baseline: no optimized runtime plugin import or registration.
+plugins: [calloriaGLBWorldPlugin(), calloriaMeshoptRuntimePlugin(), calloriaStaticGLBStaffPlugin()]

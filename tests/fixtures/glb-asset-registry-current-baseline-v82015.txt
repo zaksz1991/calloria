@@ -1,0 +1,1 @@
+export const GLB_ASSET_BASE = '/assets/models/';

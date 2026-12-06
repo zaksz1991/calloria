@@ -1,0 +1,11 @@
+ab13f66cfe7411df08db8cf5f529d3df64f64c45758e036fcc9662edc8f803c9  .github/workflows/calloria-glb-asset-optimization.yml
+d295e30073385e10578b866f4dda806752de6634029228e335e5bfa51bc9c537  CHANGELOG-ENTRY-v8.20.15.md
+efc81717932f4428b742d2bac06b8f92fa84eca36c279c4157f8a4b5017d92ce  INSTALL-GUI-v8.20.15.md
+4c1809c428ac4ed55b28055ced747b192fb4fd4df8a93beffa0acc5244fecc19  README.md
+b607585197ee1cdfd7c8e97def669c02f1070fb052750401fc61c86870437d38  SOURCE-REVIEW-v8.20.15.md
+92e446bf6a51263fa13ac18ff7a45e717de810233a9ee94e60dd03c131bbe910  TEST-RESULTS-v8.20.15.txt
+923c872e4e5b67ea6995637e72efa3c697a759782576eb703a28193e8b7aee43  VERIFICATION-v8.20.15.md
+5c4b45a43cb8936d9f128aaff27e9b4bfa08a8761a3f4b8913d63e64685bb7dc  docs/GLB-ASSET-OPTIMIZATION-POLICY-v8.20.15.md
+ababbb3b6fe3036706d67c1d621e7acba1a1477cd067c7baef2fbb3e8136dc56  tests/calloria-glb-optimization-workflow-safety-v82015.test.mjs
+51d6319cb22b860e2af24ac3ca427315f80cd5a7ea91aadbe770a554808d1b0d  tests/fixtures/glb-asset-registry-current-baseline-v82015.txt
+ce5a50cbbcf949535ef117891cd8a6a2145e280a9e690ba0cece5bace1786058  tests/fixtures/vite-config-current-baseline-v82015.txt

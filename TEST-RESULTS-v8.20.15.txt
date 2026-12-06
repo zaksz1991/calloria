@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: GLB asset push workflow is scoped to main and relevant asset/tool changes
+ok 1 - GLB asset push workflow is scoped to main and relevant asset/tool changes
+  ---
+  duration_ms: 2.262554
+  type: 'test'
+  ...
+# Subtest: manual optimization defaults to off
+ok 2 - manual optimization defaults to off
+  ---
+  duration_ms: 0.193036
+  type: 'test'
+  ...
+# Subtest: workflow keeps repository permissions read-only
+ok 3 - workflow keeps repository permissions read-only
+  ---
+  duration_ms: 0.158306
+  type: 'test'
+  ...
+# Subtest: every optimizer and promotion step requires explicit manual opt-in
+ok 4 - every optimizer and promotion step requires explicit manual opt-in
+  ---
+  duration_ms: 0.18605
+  type: 'test'
+  ...
+# Subtest: optimized assets remain review artifacts and do not enter public deployment files
+ok 5 - optimized assets remain review artifacts and do not enter public deployment files
+  ---
+  duration_ms: 0.657829
+  type: 'test'
+  ...
+# Subtest: workflow never commits or pushes generated assets to the repository
+ok 6 - workflow never commits or pushes generated assets to the repository
+  ---
+  duration_ms: 0.182407
+  type: 'test'
+  ...
+# Subtest: optimization CLI version is pinned and source models are read-only inputs
+ok 7 - optimization CLI version is pinned and source models are read-only inputs
+  ---
+  duration_ms: 0.155402
+  type: 'test'
+  ...
+# Subtest: production runtime is not misrepresented as using optimized candidates
+ok 8 - production runtime is not misrepresented as using optimized candidates
+  ---
+  duration_ms: 0.169986
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103.23847
