@@ -127,6 +127,7 @@ public sealed class CalloriaWorldController : MonoBehaviour
         BuildStation(9, "Knowledge & service guide", new Vector3(26f, 0f, 15f), 11);
         BuildStation(10, "Customer insight lab", new Vector3(-18f, 0f, 24f), 12);
         BuildStation(11, "RuffNeck platform support", new Vector3(18f, 0f, 24f), 13);
+        BuildStation(12, "Voice roleplay booth", new Vector3(0f, 0f, 24f), 14);
     }
 
     private void BuildStation(int id, string label, Vector3 centre, int seed)

@@ -1,55 +1,60 @@
-# CALLORIA Unity 6.3 LTS browser build acceptance — v8.20.26
+# CALLORIA Unity 6.3 LTS browser build acceptance — v8.20.28
 
 ## Build identity
 
 - Editor: Unity 6.3 LTS `6000.3.30f1`.
 - Input package: `com.unity.inputsystem` `1.20.2`.
-- Target: Web / browser (Unity `BuildTarget.WebGL`).
+- Target: Web / browser (`BuildTarget.WebGL`).
 - Output: `public/unity/calloria/CALLORIA/`.
-- Product version: `8.20.26`.
-- Compression: Disabled for the configured static hosting path; do not change without configuring and verifying correct response headers.
+- Product version: `8.20.28`.
+- Compression: disabled for the configured static-hosting path; do not change without verifying response MIME/encoding headers.
+
+## Required browser modules
+
+The transformed simulator page must load these modules in order before `/js/main.js`:
+
+1. `/js/calloria-unity6-voice-runtime-v82028.js` (browser speech adapter).
+2. `/js/calloria-unity6-host.js` (Unity loader and host bridge).
+3. `/js/main.js` (existing CALLORIA application).
+
+When upgrading an already-installed v8.20.27 Unity host, the Vite transform inserts the voice runtime ahead of the existing host script and remains idempotent.
 
 ## Unity Editor acceptance
 
 | Area | Required result |
 |---|---|
-| Project import | Opens with the pinned Editor and resolves the Input System package. |
+| Project import | Opens in the pinned Editor and resolves Input System package. |
 | Input configuration | Input System Package (New) or Both is active. |
-| C# compile | No red compiler errors. |
-| Bootstrap | Runtime creates one CALLORIA world, bridge and player. |
-| Web build | Build menu generates loader JS, data, framework JS, WASM and manifest. |
-| Product metadata | Generated manifest says productVersion `8.20.26` and Editor 6000.3.x. |
+| C# compile | No red compiler errors, including WebGL `.jslib` entry points. |
+| Bootstrap | Creates exactly one CALLORIA world, bridge and player. |
+| Web build | Generates loader JS, data, framework JS, WASM and manifest. |
+| Player metadata | Generated manifest reports product version `8.20.28` and Unity `6000.3.x`. |
 
 ## Runtime acceptance
 
 | Test | Required result |
 |---|---|
-| Play start | Unity loads only after the user selects Play. |
+| Play start | Unity loads only after explicit Play selection. |
 | Desktop movement | WASD/arrows move; right mouse drag looks; Shift runs; E interacts. |
-| Mobile movement | Left-side touch moves; right-side touch looks; RUN and USE areas work without accidental page scrolling. |
-| Candidate floor route | Reception → Training & OJT preview. |
-| Candidate access | Candidate can preview training but employee training records remain locked until offer acceptance. |
-| Employee floor route | Training & OJT → Inbound customer care → QA → Knowledge & service guide. |
-| Route order | Correct current stop advances the tour; another station does not skip an objective. |
-| Guidance | Mission panel shows current stop, direction, approximate distance and nearby USE prompt. |
-| Inbound Customer Care (station 3) | A hired employee starts the Unity delayed-delivery practice loop; the HTML inbound workflow panel opens after the practice result. |
-| Outbound Campaigns (station 4) | A hired employee starts the Unity service-follow-up practice loop; the outbound workspace opens after the practice result. |
-| Digital Support (station 5) | A hired employee starts the Unity live-chat account-access practice loop; the Digital Support workspace opens after the practice result. |
-| Other operational stations | Interacting with QA, knowledge and other permitted stations still opens the existing CALLORIA station panel and JavaScript workflows. |
-| Employment context | Current hired/not-hired status from JavaScript selects the correct route. |
-| Event validation | Only allow-listed orientation and the three known practice scenarios with bounded fields are forwarded by the browser host. |
-| Business authority | Unity practice creates no live call, employment, OJT evidence, certification, salary, saved QA score or CRM record. |
-| Exit/re-entry | Unity pauses and resumes without duplicate worlds or player instances. |
-| Fallback | Missing manifest falls back to Three.js unless Unity release enforcement is explicitly enabled. |
-| Device checks | Test current desktop Chrome/Edge, Android Chrome and iOS Safari on physical devices. |
+| Mobile movement | Left touch moves; right touch looks; Run and Use controls remain usable. |
+| Inbound (station 3) | Choice-based delayed-delivery practice completes and routes to existing inbound workflow. |
+| Outbound (station 4) | Choice-based service-follow-up practice completes and routes to existing outbound workspace. |
+| Digital support (station 5) | Course/account access practice completes and routes to Digital Support. |
+| Voice roleplay (station 12) | Synthetic customer speaks; employee can use speech recognition where supported or type a response. |
+| Voice consent | No recognition begins before the explicit Start Listening action. |
+| Voice permissions | Denial/unsupported state leaves text entry available. |
+| Voice disposal | Exiting the world stops recognition and cancels speech synthesis. |
+| Voice transcript | Text is visible for correction and is not persisted after the practice session. |
+| Other stations | Existing station panels and JavaScript operations remain accessible. |
+| Business authority | Simulator outputs do not create live contact, CRM, QA, required OJT, salary or certification records. |
 
-## Commercial-release blockers
+## Release blockers
 
-- Unity Editor C# compilation has not been run in this packaging environment.
-- The actual browser player has not been built; no compiled WASM player is supplied.
-- Browser/WebGL rendering, memory, initial-load size, runtime stability and mobile thermal/battery behavior are unverified.
-- Full CALLORIA Node suite, production build and Vercel deployment have not been run with this package applied.
-- Procedural office and staff geometry are greybox placeholders, not final art assets.
-- The inbound, outbound and digital exercises are choice-based practice simulations; live voice/digital telephony and persistent scored OJT are not part of these increments.
+- Unity Editor C# compilation and actual WebGL player build have not been run in this environment.
+- Actual microphone/speaker behaviour has not been tested on physical browsers or devices.
+- Speech recognition availability varies by browser and device; text entry is the fallback. Browser/provider speech processing may require network service.
+- The scoring heuristic is a local phrase checklist, not natural-language understanding, AI QA or human trainer judgement.
+- Full CALLORIA regression suite, Vite production build, deployed browser QA and Vercel deployment remain unverified.
+- The office/staff geometry remains procedural greybox content, not final production art.
 
-Do not describe the Unity build as compiled, deployed or commercially certified until the required acceptance checks pass.
+Do not describe the Unity player as compiled, deployed or commercially certified until the required acceptance checks pass.

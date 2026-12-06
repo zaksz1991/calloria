@@ -114,13 +114,13 @@ test('station 5 launches digital practice and the completion route returns to Di
   assert.match(transformed, /open3dStationPanel\(\{id:destination\.stationId,label:destination\.area\}\)/);
 });
 
-test('Unity build metadata is aligned to v8.20.26 and the pinned Unity 6.3 LTS editor', () => {
+test('Unity build metadata is aligned to v8.20.28 and the pinned Unity 6.3 LTS editor', () => {
   const editor = read('unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs');
   const plugin = read('build/calloria-unity6-integration-v82026.mjs');
   const host = read('js/calloria-unity6-host.js');
-  assert.match(editor, /ProductVersion = "8\.20\.26"/);
+  assert.match(editor, /ProductVersion = "8\.20\.28"/);
   assert.match(plugin, /calloria-unity6-integration-v82026/);
-  assert.match(host, /8\.20\.26/);
+  assert.match(host, /8\.20\.28/);
   assert.match(host, /digital-support-account-access-v1/);
   assert.match(read('unity/CALLORIA/ProjectSettings/ProjectVersion.txt'), /6000\.3\.30f1/);
 });

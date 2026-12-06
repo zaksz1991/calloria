@@ -1,11 +1,19 @@
 # Changelog
 
-## v8.20.27 — Unity 6 supplementary OJT practice history
+## v8.20.28 — Unity voice roleplay
 
-- Captures completion results from the three allow-listed Unity practice scenarios for hired employees whose onboarding remains in progress.
-- Saves bounded, transcript-free attempt records to `state.onboarding.unityPracticeSessions` through the existing application save path.
-- Retains at most 20 attempts and suppresses immediate duplicate completion events.
-- Displays per-channel attempt count, best score and latest threshold outcome in the OJT overview.
-- Keeps the four mandatory OJT modules, trainer approval, workstation allocation and shift gate unchanged.
-- Explicitly excludes live contact, CRM, QA, customer KPI, salary and incentive data.
-- Adds 15 focused OJT evidence bridge tests; combined carried-forward Unity suite: 67 passing.
+- Added a dedicated Voice Roleplay Booth at Unity station 12.
+- Added a four-turn synthetic inbound customer scenario for account access and course-payment enquiries.
+- Added optional browser speech synthesis for customer prompts and explicitly user-initiated speech recognition for employee responses.
+- Added transcript review/editing and text/mobile-keyboard fallbacks.
+- Added a WebGL `.jslib` voice adapter and a browser runtime loaded before the Unity host.
+- Extended the allow-listed practice-result bridge and supplementary OJT-history display for `voice-inbound-roleplay-v1`.
+- Updated Unity build metadata to product version `8.20.28`.
+- Added tests for microphone consent, browser voice fallback, transcript handling, teardown, station routing and authority boundaries.
+
+### Not included / not claimed
+
+- No compiled Unity Web player is included.
+- No audio or transcript persistence is implemented.
+- No live telephony, CRM, production QA, required OJT completion, trainer sign-off or certification is created.
+- No Unity Editor compile, physical-device voice test, full CALLORIA regression run or Vercel deployment was performed.

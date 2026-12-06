@@ -34,7 +34,7 @@ function makeUnityBuild(root, dist = false) {
     streamingAssetsUrl: '/unity/calloria/CALLORIA/StreamingAssets',
     companyName: 'RuffNeck Entertainment',
     productName: 'CALLORIA',
-    productVersion: '8.20.26',
+    productVersion: '8.20.28',
     compression: 'disabled'
   };
   if (!dist) {
@@ -71,6 +71,13 @@ test('index transform installs the Unity host before the existing CALLORIA main 
   assert.ok(transformed.indexOf('/js/calloria-unity6-host.js') < transformed.indexOf('/js/main.js'));
   assert.match(transformed, /calloria-unity6-host\.css/);
   assert.match(transformed, /<script type=\"module\" src=\"\/js\/calloria-unity6-host\.js\"><\/script>/);
+  assert.equal(transformCalloriaIndexHtml(transformed), transformed);
+});
+
+test('index transform upgrades an already-installed Unity host by loading the voice runtime before the host', () => {
+  const html = '<html><body><div id="worldCanvas"></div><link rel="stylesheet" href="/js/calloria-unity6-host.css" /><script type="module" src="/js/calloria-unity6-host.js"></script><script type="module" src="/js/main.js"></script></body></html>';
+  const transformed = transformCalloriaIndexHtml(html);
+  assert.ok(transformed.indexOf('/js/calloria-unity6-voice-runtime-v82028.js') < transformed.indexOf('/js/calloria-unity6-host.js'));
   assert.equal(transformCalloriaIndexHtml(transformed), transformed);
 });
 

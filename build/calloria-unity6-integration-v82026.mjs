@@ -104,7 +104,8 @@ window.addEventListener('calloria:unity-message',event=>{
     const destinations={
       'inbound-delayed-delivery-v1':{stationId:3,area:'Inbound customer care',channel:'INBOUND'},
       'outbound-service-followup-v1':{stationId:4,area:'Outbound campaigns',channel:'OUTBOUND'},
-      'digital-support-account-access-v1':{stationId:5,area:'Digital support',channel:'DIGITAL'}
+      'digital-support-account-access-v1':{stationId:5,area:'Digital support',channel:'DIGITAL'},
+      'voice-inbound-roleplay-v1':{stationId:12,area:'Voice practice booth',channel:'VOICE'}
     };
     const destination=destinations[detail.scenarioId];
     if(!destination)return;
@@ -121,12 +122,18 @@ window.addEventListener('calloria:unity-message',event=>{
 export function transformCalloriaIndexHtml(html) {
   if (typeof html !== 'string') throw new TypeError('CALLORIA Unity 6 integration expects HTML text.');
   if (!html.includes('id="worldCanvas"')) return html;
-  if (html.includes('/js/calloria-unity6-host.js')) return html;
+  const voiceRuntimeTag = '<script type="module" src="/js/calloria-unity6-voice-runtime-v82028.js"></script>';
+  const hostTag = '<script type="module" src="/js/calloria-unity6-host.js"></script>';
+  if (html.includes('/js/calloria-unity6-host.js')) {
+    if (html.includes('/js/calloria-unity6-voice-runtime-v82028.js')) return html;
+    if (!html.includes(hostTag)) throw new Error('[CALLORIA Unity 6] Existing Unity host tag changed. Refusing to insert the voice runtime out of order.');
+    return html.replace(hostTag, `${voiceRuntimeTag}\n  ${hostTag}`);
+  }
   const mainTag = '<script type="module" src="/js/main.js"></script>';
   if (!html.includes(mainTag)) {
     throw new Error('[CALLORIA Unity 6] index.html main.js script anchor changed. Refusing to omit the runtime host.');
   }
-  const hostTags = '<link rel="stylesheet" href="/js/calloria-unity6-host.css" />\n  <script type="module" src="/js/calloria-unity6-host.js"></script>\n  ';
+  const hostTags = '<link rel="stylesheet" href="/js/calloria-unity6-host.css" />\n  <script type="module" src="/js/calloria-unity6-voice-runtime-v82028.js"></script>\n  <script type="module" src="/js/calloria-unity6-host.js"></script>\n  ';
   return html.replace(mainTag, `${hostTags}${mainTag}`);
 }
 

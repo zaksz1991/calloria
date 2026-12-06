@@ -1,36 +1,20 @@
-CALLORIA UNITY 6 + OJT SUPPLEMENT v8.20.27
+CALLORIA UNITY 6 VOICE ROLEPLAY v8.20.28 — VALIDATION RESULTS
 
-EXECUTED IN THE PACKAGING ENVIRONMENT
-- Node.js: v22.16.0.
-- Combined carried-forward Unity integration test suite: 67 passed, 0 failed.
-- New v8.20.27 OJT supplement tests: 15 passed, 0 failed.
-- JavaScript/MJS syntax checks across build/, js/, tests/ and replacements/: 11 files PASS.
-- Complete replacement Vite configuration syntax check: PASS.
-- Unity project package manifest JSON parse: PASS.
-- Vite replacement contains the v8.20.27 OJT plugin registration: PASS.
-- Vite patch dry-run from current main without Unity integration: PASS.
-- Vite patch dry-run from the existing v8.20.26 configuration: PASS.
-- Transform composition test (v8.20.26 Unity bridge followed by v8.20.27 OJT bridge): PASS.
-- ZIP archive integrity: verified after archive creation.
+PASSED IN THIS PREPARATION ENVIRONMENT
+- Targeted accumulated Unity integration test suite: 79 passed, 0 failed.
+- JavaScript/MJS syntax checks in build/, js/, tests/ and replacements/: passed.
+- Unity Packages/manifest.json parse: passed (6 dependencies).
+- Vite patch dry-run from the current-main baseline: passed.
+- Vite patch dry-run from the existing v8.20.26 Unity integration baseline: passed.
+- ZIP archive integrity: to be checked after package assembly.
 
-BEHAVIOUR VALIDATED
-- Only the three allow-listed Unity practice scenarios are stored.
-- Storage requires a hired employee with onboarding status in_progress.
-- Only trusted, bounded 0..100 results using a 100-point maximum and consistent 75-point threshold are accepted.
-- Passing and unsuccessful attempts are saved as training-only supplementary history.
-- Maximum 20 records; immediate duplicate event replay is suppressed.
-- Invalid or malformed historical records are excluded from the OJT history display.
-- The OJT card displays per-scenario attempts, best score and latest result.
-- Required OJT module flags, supervised evidence, trainer review, certification, workstation allocation and shift gate remain unchanged.
-- No transcripts, free-text customer responses, live call records, CRM cases, production QA, salary or incentive data are stored by this integration.
+NOT RUN / NOT VERIFIED
+- Unity Editor C# compilation: Unity Editor is not installed in this environment.
+- Unity WebGL build: not generated; no compiled .wasm player is included.
+- Real browser speech recognition/synthesis and microphone permissions: not tested on physical browsers or devices.
+- Full 373-file CALLORIA regression suite: not run.
+- CALLORIA Vite production build after overlay installation: not run.
+- Vercel deployment and production HTTP/browser smoke test: not run.
 
-NOT EXECUTED
-- Full 373-file CALLORIA serial Node regression suite.
-- Full repository Vite production build and production asset audit.
-- Unity C# compilation (not changed by this overlay; Unity Editor unavailable here).
-- Unity WebGL build and actual player runtime.
-- Deployed browser QA, physical Android/iOS testing or Vercel deployment.
-- Cloud/cross-device synchronisation of the new onboarding property.
-
-RELEASE STATUS
-The targeted v8.20.27 integration tests pass. The existing full CALLORIA regression-gate failure remains unresolved. This package does not establish commercial release readiness.
+RESULT
+The targeted source-level Unity integration checks pass. This does not prove Unity compilation, real microphone compatibility, full CALLORIA regression health or commercial release readiness. The live application continues to use its existing Three.js fallback until a Unity Web player is generated, committed and deployed.

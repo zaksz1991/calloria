@@ -11,7 +11,7 @@ public static class CalloriaUnityBuild
 {
     private const string ScenePath = "Assets/Scenes/CalloriaBootstrap.unity";
     private const string PlayerFolderName = "CALLORIA";
-    private const string ProductVersion = "8.20.26";
+    private const string ProductVersion = "8.20.28";
 
     [MenuItem("CALLORIA/Build/Build Web Player for Vercel")]
     public static void BuildWebPlayer()

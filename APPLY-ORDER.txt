@@ -1,32 +1,40 @@
-CALLORIA v8.20.27 — APPLY ORDER
+CALLORIA UNITY 6 VOICE ROLEPLAY v8.20.28 — APPLY ORDER
 
-This is an incremental overlay on v8.20.26, not a whole repository replacement.
+PACKAGE TYPE
+Incremental overlay. Not a whole repository replacement.
 
-FILES TO ADD:
-1. build/calloria-unity6-ojt-evidence-v82027.mjs
-2. js/calloria-unity6-ojt-evidence-runtime.js
-3. tests/calloria-unity6-ojt-evidence-v82027.test.mjs
+SOURCE OVERLAY
+Copy matching paths from this package into the CALLORIA repository:
+- build/
+- js/
+- tests/
+- unity/CALLORIA/
+- UNITY-SIMULATION-ACCEPTANCE.md
+- UNITY-WEB-BUILD-ACCEPTANCE.md
+- README.md and CHANGELOG.md (documentation only)
 
-VITE CONFIGURATION — CHOOSE ONE PATCH ONLY:
-A. If your current vite.config.js does not register calloriaUnity6IntegrationPlugin:
-   apply patches/vite.config.from-current-main.patch
-   This registers both v8.20.26 Unity integration and v8.20.27 OJT evidence bridge.
+Do not delete unrelated repository files, Unity assets or user-created art. Replace matching files from this package. Allow Unity to regenerate missing .meta files after import.
 
-B. If calloriaUnity6IntegrationPlugin is already registered from v8.20.26:
-   apply patches/vite.config.from-v82026.patch
-   This registers only calloriaUnity6OjtEvidencePlugin after the existing Unity plugin.
+VITE REGISTRATION — CHOOSE ONE PATH ONLY
+A. Current main with no Unity plugin:
+   Apply patches/vite.config.from-current-main.patch.
+   Alternative: use replacements/vite.config.js only if the starting Vite file matches the documented current-main baseline exactly.
+   This adds the v8.20.26 Unity integration plugin and v8.20.27 OJT evidence plugin.
 
-DO NOT APPLY BOTH PATCHES.
+B. Existing v8.20.26 Unity integration, without the v8.20.27 OJT evidence plugin:
+   Apply patches/vite.config.from-v82026.patch.
+   This adds only the OJT evidence plugin.
 
-PLUGIN ORDER:
-- calloriaOJTGLBActivationPlugin (existing OJT runtime injection)
-- calloriaUnity6IntegrationPlugin (Unity browser event bridge)
-- calloriaUnity6OjtEvidencePlugin (this package's post-order result recorder)
+C. Existing v8.20.27 installation:
+   Keep both Unity plugin registrations once. Do not re-register either plugin. Replace the updated integration plugin, browser host, voice runtime, OJT runtime and Unity source files from this package.
 
-KEEP THE REST OF THE REPOSITORY AND EXISTING VITE ENTRIES.
+UNITY BUILD
+1. Open unity/CALLORIA/ with Unity Editor 6000.3.30f1.
+2. Install Web Build Support and resolve Input System 1.20.2.
+3. Resolve all C# compiler errors.
+4. In Unity, choose CALLORIA > Build > Build Web Player for Vercel.
+5. Confirm public/unity/calloria/calloria-unity-config.json and the Build loader, data, framework and WASM files exist.
+6. Commit the generated public/unity/calloria/ folder with the overlay.
 
-After applying:
-- Run the package's 67 targeted Unity tests.
-- Run the full CALLORIA serial Node regression suite.
-- Run the full production build and asset audit.
-- Confirm the Unity Web player is deployed separately; this overlay does not produce it.
+RELEASE GATE
+Run all CALLORIA Node tests, source checks, Vite production build, deployment smoke tests, physical desktop/mobile browser checks and voice-permission tests. Do not treat the targeted Unity test suite as a substitute for the full application regression gate.

@@ -1,24 +1,32 @@
-# Unity 6 simulation acceptance — v8.20.27
+# CALLORIA Unity 6 simulation acceptance — v8.20.28
 
-## Supplementary employee practice history
+## Voice roleplay booth
 
-- [x] Inbound, outbound and digital support scenarios are allow-listed.
-- [x] Completion results are accepted only with the `session-only-practice-feedback` authority marker.
-- [x] Only hired employees with onboarding status `in_progress` can save supplementary records.
-- [x] Score, maximum score and pass-threshold consistency are validated.
-- [x] Pass and unsuccessful attempts are retained for learning history.
-- [x] Attempt retention is bounded to 20 records.
-- [x] Immediate duplicate event deliveries are suppressed.
-- [x] Result records contain no customer transcript or free-text response.
-- [x] OJT overview presents attempt counts and latest/best practice scores.
-- [x] Four mandatory OJT progress flags are not modified.
-- [x] Supervised module evidence, trainer review, certification, workstation allocation and shift gate are unchanged.
-- [x] Live call, CRM, production QA, salary and incentive data remain untouched.
+- [x] Adds a separate in-world Voice Roleplay Booth at station 12.
+- [x] Requires the existing hired-employee access gate for station 12.
+- [x] Provides a four-turn synthetic inbound conversation about account access and course-payment status.
+- [x] Uses browser speech synthesis for the simulated customer voice when available.
+- [x] Starts microphone recognition only after the employee explicitly selects Start Listening.
+- [x] Offers text entry and a native touch keyboard fallback when recognition is unsupported or permission is denied.
+- [x] Displays the recognised transcript for correction before submission.
+- [x] Scores with a transparent local phrase checklist; no AI semantic assessment is claimed.
+- [x] Clears the active transcript on exit and stores only bounded scenario/score feedback in the existing supplementary Unity practice history.
+- [x] Uses the existing 75/100 practice threshold; the score is not an official OJT result.
+- [x] Stops browser speech recognition and synthesis when the world is exited or the practice is closed.
+
+## Privacy and authority boundary
+
+- [x] No audio recording or audio upload is implemented by the CALLORIA adapter.
+- [x] Browser speech recognition may process microphone audio through the browser-selected speech provider; this is disclosed before use.
+- [x] No transcript or free-text response is persisted.
+- [x] No live call, CRM case, production QA record, customer KPI, salary, incentive, trainer approval or certification is created.
+- [x] Required OJT modules and the existing trainer-review gate remain unchanged.
 
 ## Still required before release
 
-- [ ] Run the complete CALLORIA serial Node regression suite.
-- [ ] Run the complete repository Vite production build and post-build audits.
-- [ ] Generate and deploy the Unity WebGL player with Unity Editor 6000.3.x.
-- [ ] Test actual desktop and mobile browser integration on deployed URLs.
-- [ ] Confirm local profile persistence across reloads in the actual app; this overlay makes no claim of new cloud cross-device sync.
+- [ ] Compile the complete Unity project in Editor `6000.3.30f1` with Web Build Support and Input System `1.20.2`.
+- [ ] Test microphone consent, recognition, speech playback, permissions and text fallback in current desktop Chrome/Edge.
+- [ ] Test browser voice support and native keyboard behaviour on physical Android and iOS devices.
+- [ ] Run the full CALLORIA regression suite and production build after applying the overlay.
+- [ ] Generate and deploy the actual Unity WebGL player.
+- [ ] Verify load performance, accessibility, memory use, mobile thermal/battery behaviour and Vercel response headers.
