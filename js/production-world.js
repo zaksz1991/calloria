@@ -17,6 +17,7 @@ import {
   releasePointerOwner
 } from './calloria-pointer-ownership-core-v8196.mjs';
 import { movePlayerWithCollision } from './calloria-player-collision-core-v8197.mjs';
+import { getWayfindingCue } from './calloria-wayfinding-core-v8198.mjs';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const isInput = (target) => Boolean(target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT|BUTTON/.test(target.tagName)));
@@ -977,6 +978,27 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
       { minX: 16.65, maxX: 17.3, minZ: 5.1, maxZ: 11.2 }
     ]
   };
+
+  // A single restrained beacon marks the currently nearest safe workstation approach point.
+  // It is visual guidance only; station access still requires the normal interaction callback.
+  const wayfindingBeacon = new THREE.Group();
+  const wayfindingRingGeometry = new THREE.TorusGeometry(0.56, 0.035, 8, 36);
+  const wayfindingBeamGeometry = new THREE.CylinderGeometry(0.018, 0.085, 1.12, 12);
+  const wayfindingOrbGeometry = new THREE.SphereGeometry(0.105, 12, 10);
+  geometries.push(wayfindingRingGeometry, wayfindingBeamGeometry, wayfindingOrbGeometry);
+  const wayfindingRingMaterial = new THREE.MeshBasicMaterial({ color: '#57e8c8', transparent: true, opacity: 0.94, depthWrite: false });
+  const wayfindingBeamMaterial = new THREE.MeshBasicMaterial({ color: '#57e8c8', transparent: true, opacity: 0.22, depthWrite: false });
+  materials.push(wayfindingRingMaterial, wayfindingBeamMaterial);
+  const wayfindingRing = new THREE.Mesh(wayfindingRingGeometry, wayfindingRingMaterial);
+  wayfindingRing.rotation.x = -Math.PI / 2;
+  wayfindingRing.position.y = 0.045;
+  const wayfindingBeam = new THREE.Mesh(wayfindingBeamGeometry, wayfindingBeamMaterial);
+  wayfindingBeam.position.y = 0.60;
+  const wayfindingOrb = new THREE.Mesh(wayfindingOrbGeometry, wayfindingRingMaterial);
+  wayfindingOrb.position.y = 1.18;
+  wayfindingBeacon.add(wayfindingRing, wayfindingBeam, wayfindingOrb);
+  wayfindingBeacon.visible = false;
+  scene.add(wayfindingBeacon);
   function updatePlayer(delta) {
     const forwardInput = clamp((keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - touchMove.y, -1, 1);
     const sideInput = clamp((keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + touchMove.x, -1, 1);
@@ -995,12 +1017,9 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     }
     camera.position.set(player.x, 1.68, player.z);
     camera.rotation.order = 'YXZ'; camera.rotation.set(player.pitch, player.yaw, 0);
-    let closest = Infinity, next = null;
-    for (const station of stations) {
-      const distance = Math.hypot(player.x - station.x, player.z - (station.z + 2.05));
-      if (distance < closest) { closest = distance; next = station; }
-    }
-    nearestStation = closest <= 2.9 ? next : null;
+    const wayfindingCue = getWayfindingCue(player, stations, 2.9);
+    nearestStation = wayfindingCue?.withinRange ? wayfindingCue.station : null;
+    updateWayfinding(wayfindingCue);
     const interact = document.getElementById('touchInteractButton');
     if (interact) interact.disabled = !nearestStation;
     if ((nearestStation?.id || null) !== lastNearestId) {
@@ -1112,7 +1131,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
       stopLoop(); keys.clear(); touchMove.x = 0; touchMove.y = 0; touchMove.sprinting = false; touchMove.pointerId = null;
       nearestStation = null; lastNearestId = null;
       const interact = document.getElementById('touchInteractButton'); if (interact) interact.disabled = true;
-      callbacks.onNearestStation?.(null); setPreviewCamera(); renderStill();
+      callbacks.onNearestStation?.(null); updateWayfinding(null); setPreviewCamera(); renderStill();
     }
     callbacks.onImmersiveChange?.(immersive);
   }
@@ -1133,6 +1152,50 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   function showStatus(message, autoHide = false) {
     clearTimeout(statusTimer); renderStatus.textContent = message || ''; renderStatus.hidden = !message;
     if (message && autoHide) statusTimer = window.setTimeout(() => { renderStatus.hidden = true; }, 1900);
+  }
+
+
+  const wayfindingHud = document.createElement('aside');
+  wayfindingHud.setAttribute('aria-label', 'Workstation navigation');
+  wayfindingHud.setAttribute('role', 'group');
+  wayfindingHud.hidden = true;
+  wayfindingHud.style.cssText = 'position:absolute;z-index:13;left:14px;top:56px;width:min(228px,calc(100% - 28px));box-sizing:border-box;padding:10px 12px;border:1px solid rgba(87,232,200,.36);border-radius:10px;background:rgba(7,22,33,.9);color:#eaf8f4;font:11px/1.35 system-ui;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none;';
+  wayfindingHud.innerHTML = '<div data-wayfinding-state style="color:#79dcca;font-size:9px;font-weight:800;letter-spacing:.12em">NEAREST WORKSTATION</div><div data-wayfinding-label style="margin-top:3px;font-size:12px;font-weight:750;overflow-wrap:anywhere">Agent Station</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px"><span data-wayfinding-distance style="color:#c1d6d6">— m away</span><span data-wayfinding-action style="font-size:9px;font-weight:800;letter-spacing:.06em">APPROACH</span><span data-wayfinding-arrow aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:rgba(87,232,200,.16);color:#6eebce;font-size:20px;line-height:1;transform:rotate(0deg)">↑</span></div><span data-wayfinding-announcement aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>';
+  renderStatusHost.append(wayfindingHud);
+  const wayfindingState = wayfindingHud.querySelector('[data-wayfinding-state]');
+  const wayfindingLabel = wayfindingHud.querySelector('[data-wayfinding-label]');
+  const wayfindingDistance = wayfindingHud.querySelector('[data-wayfinding-distance]');
+  const wayfindingAction = wayfindingHud.querySelector('[data-wayfinding-action]');
+  const wayfindingArrow = wayfindingHud.querySelector('[data-wayfinding-arrow]');
+  const wayfindingAnnouncement = wayfindingHud.querySelector('[data-wayfinding-announcement]');
+  let lastWayfindingPaint = 0;
+  let lastWayfindingSignature = '';
+
+  function updateWayfinding(cue) {
+    if (!immersive || !cue) {
+      wayfindingHud.hidden = true;
+      wayfindingBeacon.visible = false;
+      lastWayfindingSignature = '';
+      return;
+    }
+    wayfindingBeacon.visible = true;
+    wayfindingBeacon.position.set(cue.x, 0, cue.z);
+    const pulse = 1 + Math.sin(performance.now() * 0.004) * 0.045;
+    wayfindingBeacon.scale.set(1, pulse, 1);
+    wayfindingBeacon.rotation.y = performance.now() * 0.00035;
+    wayfindingHud.hidden = false;
+    const now = performance.now();
+    const signature = `${cue.stationId}|${cue.withinRange ? 'ready' : 'approach'}`;
+    const stateChanged = signature !== lastWayfindingSignature;
+    if (!stateChanged && now - lastWayfindingPaint < 120) return;
+    lastWayfindingSignature = signature;
+    if (stateChanged) wayfindingAnnouncement.textContent = cue.withinRange ? `${cue.stationLabel} is in range. Press E or Interact to enter.` : `Navigation target: ${cue.stationLabel}.`;
+    lastWayfindingPaint = now;
+    wayfindingState.textContent = cue.withinRange ? 'WORKSTATION IN RANGE' : 'NEAREST WORKSTATION';
+    wayfindingLabel.textContent = cue.stationLabel;
+    wayfindingDistance.textContent = cue.withinRange ? 'Ready to interact' : `${cue.distanceDisplay.toFixed(1)} away`;
+    wayfindingAction.textContent = cue.withinRange ? 'PRESS E / INTERACT' : 'APPROACH';
+    wayfindingArrow.style.transform = `rotate(${cue.bearingDegrees}deg)`;
   }
 
   listen(canvas, 'webglcontextlost', (event) => {
@@ -1302,7 +1365,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     dispose() {
       if (disposed) return;
       disposed = true; stopLoop(); visibilityObserver?.disconnect(); resizeObserver?.disconnect();
-      listeners.forEach((remove) => remove()); perfButton.remove(); perfPanel.remove(); renderStatus.remove();
+      listeners.forEach((remove) => remove()); perfButton.remove(); perfPanel.remove(); renderStatus.remove(); wayfindingHud.remove();
       clearTimeout(statusTimer);
       document.body.classList.remove('touch-device', 'calloria-immersive');
       scene.traverse((object) => {
