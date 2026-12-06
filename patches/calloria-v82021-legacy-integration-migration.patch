@@ -1,0 +1,197 @@
+diff --git a/tests/calloria-v6-46-qa-coaching-followthrough.test.mjs b/tests/calloria-v6-46-qa-coaching-followthrough.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-46-qa-coaching-followthrough.test.mjs
++++ b/tests/calloria-v6-46-qa-coaching-followthrough.test.mjs
+@@ -117,10 +117,17 @@ test('plugin is idempotent and transforms only js/main.js',()=>{
+   assert.equal(api.transformMain(context(),base),null);
+ });
+-test('transformed application source remains valid JavaScript and Vite registers v6.46 after v6.45',async()=>{
++test('legacy v6.46 logic remains independently testable and the active v6.88 career replacement is registered',async()=>{
+   const {e}=transformed();
+   assert.ok(e);
+   assert.doesNotThrow(()=>new vm.Script(e.code));
+   const config=await readFile(new URL('../vite.config.js',import.meta.url),'utf8');
+-  assert.match(config,/import \{ calloriaQACoachingFollowThroughPlugin \} from '\.\/build\/calloria-qa-coaching-followthrough-v6-46\.mjs';/);
+-  assert.ok(config.indexOf('calloriaInboundQAReviewBridgePlugin()')<config.indexOf('calloriaQACoachingFollowThroughPlugin()'));
++  assert.match(config,/import \{ calloriaCareerDevelopmentPluginV688 \} from '\.\/build\/calloria-career-development-v6-88\.mjs';/);
++  assert.match(config,/import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config,/calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.match(config,/calloriaCareerDevelopmentPluginV688\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()')<config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config,/calloriaQACoachingFollowThroughPlugin\(\)/);
++  assert.doesNotMatch(config,/calloriaCareerCompetencyPassportPlugin\(\)/);
++  assert.doesNotMatch(config,/calloriaPromotionReadinessDossierPlugin\(\)/);
++  assert.doesNotMatch(config,/calloriaScenarioBasedPromotionExamPlugin\(\)/);
+ });
+diff --git a/tests/calloria-v6-47-guided-coaching-practice.test.mjs b/tests/calloria-v6-47-guided-coaching-practice.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-47-guided-coaching-practice.test.mjs
++++ b/tests/calloria-v6-47-guided-coaching-practice.test.mjs
+@@ -43,6 +43,11 @@ test('requires v6.46, installs after its QA renderer, and skips already transfor
+   assert.match(code, /practice feedback is formative only/i);
+   assert.equal(api.transformMain(makeContext(), code), null);
+   const config = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
+-  assert.match(config, /calloriaGuidedCoachingPracticePlugin/);
+-  assert.ok(config.indexOf('calloriaQACoachingFollowThroughPlugin()') < config.indexOf('calloriaGuidedCoachingPracticePlugin()'));
++  assert.match(config, /import \{ calloriaCareerDevelopmentPluginV688 \} from '\.\/build\/calloria-career-development-v6-88\.mjs';/);
++  assert.match(config,/import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config,/calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.match(config,/calloriaCareerDevelopmentPluginV688\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()') < config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config, /calloriaGuidedCoachingPracticePlugin\(\)/);
++  assert.doesNotMatch(config, /calloriaCareerCompetencyPassportPlugin\(\)/);
+ });
+diff --git a/tests/calloria-v6-48-career-competency-passport.test.mjs b/tests/calloria-v6-48-career-competency-passport.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-48-career-competency-passport.test.mjs
++++ b/tests/calloria-v6-48-career-competency-passport.test.mjs
+@@ -84,10 +84,14 @@ test('safely skips when v6.47 or any exact career anchor is missing', async () => {
+   assert.match(changed.warnings.join(' '), /career profile insertion point/i);
+ });
+-test('Vite registration runs v6.48 after v6.47 and retains all earlier project plugins', async () => {
++test('current v6.88 career integration replaces the retired v6.48 chain and retains the core build setup', async () => {
+   const config = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
+-  assert.match(config, /calloria-career-competency-passport-v6-48\.mjs/);
+-  assert.ok(config.indexOf('calloriaGuidedCoachingPracticePlugin()') < config.indexOf('calloriaCareerCompetencyPassportPlugin()'));
++  assert.match(config, /import \{ calloriaCareerDevelopmentPluginV688 \} from '\.\/build\/calloria-career-development-v6-88\.mjs';/);
++  assert.match(config,/import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config,/calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.match(config,/calloriaCareerDevelopmentPluginV688\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()') < config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config, /calloriaCareerCompetencyPassportPlugin\(\)/);
+   assert.match(config, /calloriaOJTGLBActivationPlugin\(\)/);
+   assert.match(config, /calloriaMobileResponsiveRepairPlugin\(\)/);
+   assert.match(config, /rollupOptions/);
+ });
+diff --git a/tests/calloria-v6-49-promotion-readiness-dossier.test.mjs b/tests/calloria-v6-49-promotion-readiness-dossier.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-49-promotion-readiness-dossier.test.mjs
++++ b/tests/calloria-v6-49-promotion-readiness-dossier.test.mjs
+@@ -141,10 +141,14 @@ test('dossier is read-only and does not award promotions or mutate examination
+   assert.equal(state.promotionAttempts.length, 0);
+ });
+-test('registers v6.49 after v6.48 while preserving the cumulative project build plugins', async () => {
++test('current v6.88 career integration replaces the retired v6.49 chain and preserves the cumulative project build', async () => {
+   const config = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
+-  assert.match(config, /calloria-promotion-readiness-dossier-v6-49\.mjs/);
+-  assert.ok(config.indexOf('calloriaCareerCompetencyPassportPlugin()') < config.indexOf('calloriaPromotionReadinessDossierPlugin()'));
++  assert.match(config, /import \{ calloriaCareerDevelopmentPluginV688 \} from '\.\/build\/calloria-career-development-v6-88\.mjs';/);
++  assert.match(config,/import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config,/calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.match(config,/calloriaCareerDevelopmentPluginV688\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()') < config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config, /calloriaPromotionReadinessDossierPlugin\(\)/);
+   assert.match(config, /calloriaOJTGLBActivationPlugin\(\)/);
+   assert.match(config, /calloriaMobileResponsiveRepairPlugin\(\)/);
+   assert.match(config, /rollupOptions/);
+ });
+diff --git a/tests/calloria-v6-50-scenario-based-promotion-exam.test.mjs b/tests/calloria-v6-50-scenario-based-promotion-exam.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-50-scenario-based-promotion-exam.test.mjs
++++ b/tests/calloria-v6-50-scenario-based-promotion-exam.test.mjs
+@@ -83,8 +83,13 @@ test('records scenario evidence but leaves promotion decision and policy to exi
+   assert.match(r50.code,/examScore:Number\(new FormData\(e\.target\)\.get\('examScore'\)\)/);
+ });
+-test('registers the new exam plugin after the readiness dossier and retains earlier plugins', async () => {
++test('current v6.88 career integration replaces the retired v6.50 exam chain and retains earlier plugins', async () => {
+   const config=await readFile(new URL('../vite.config.js',import.meta.url),'utf8');
+-  assert.match(config,/calloria-scenario-based-promotion-exam-v6-50\.mjs/);
+-  assert.ok(config.indexOf('calloriaPromotionReadinessDossierPlugin()')<config.indexOf('calloriaScenarioBasedPromotionExamPlugin()'));
+-  for (const required of ['calloriaVoiceResponseWorkflowPlugin()','calloriaInboundQAReviewBridgePlugin()','calloriaQACoachingFollowThroughPlugin()','calloriaCareerCompetencyPassportPlugin()']) assert.match(config,new RegExp(required.replace(/[.*+?^${}()|[\\]\\]/g,'\\$&')));
++  assert.match(config,/import \{ calloriaCareerDevelopmentPluginV688 \} from '\.\/build\/calloria-career-development-v6-88\.mjs';/);
++  assert.match(config,/import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config,/calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.match(config,/calloriaCareerDevelopmentPluginV688\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()')<config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config,/calloriaScenarioBasedPromotionExamPlugin\(\)/);
++  assert.doesNotMatch(config,/calloriaPromotionReadinessDossierPlugin\(\)/);
++  assert.match(config,/rollupOptions/);
+ });
+diff --git a/tests/calloria-v6-51-ruffneck-platform-support.test.mjs b/tests/calloria-v6-51-ruffneck-platform-support.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-51-ruffneck-platform-support.test.mjs
++++ b/tests/calloria-v6-51-ruffneck-platform-support.test.mjs
+@@ -73,8 +73,12 @@ test('fails closed when a required UI anchor has drifted',async()=>{
+   assert.match(changed.warnings.join(' '),/workforce platform cards/);
+ });
+-test('registers v6.51 after the cumulative v6.42–v6.50 plugin chain',async()=>{
++test('current v6.86 service-operations integration replaces the retired v6.51–v6.54 chain',async()=>{
+   const config=await readFile(new URL('../vite.config.js',import.meta.url),'utf8');
+-  assert.match(config,/calloria-ruffneck-platform-support-v6-51\.mjs/);
+-  assert.ok(config.indexOf('calloriaScenarioBasedPromotionExamPlugin()')<config.indexOf('calloriaRuffNeckPlatformSupportPlugin()'));
+-  for(const item of ['calloriaVoiceResponseWorkflowPlugin()','calloriaInboundQAReviewBridgePlugin()','calloriaQACoachingFollowThroughPlugin()','calloriaCareerCompetencyPassportPlugin()','calloriaPromotionReadinessDossierPlugin()'])assert.match(config,new RegExp(item.replace(/[.*+?^${}()|[\\]\\]/g,'\\$&')));
++  assert.match(config,/import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config,/import \{ calloriaCareerDevelopmentPluginV688 \} from '\.\/build\/calloria-career-development-v6-88\.mjs';/);
++  assert.match(config,/calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.match(config,/calloriaCareerDevelopmentPluginV688\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()')<config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config,/calloriaRuffNeckPlatformSupportPlugin\(\)/);
++  assert.match(config,/calloriaWorkforceCloudRecoveryPortabilityPluginV809\(\)/);
+ });
+diff --git a/tests/calloria-v6-52-platform-support-case-desk.test.mjs b/tests/calloria-v6-52-platform-support-case-desk.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-52-platform-support-case-desk.test.mjs
++++ b/tests/calloria-v6-52-platform-support-case-desk.test.mjs
+@@ -133,12 +133,12 @@ test('transformed application remains valid JavaScript', async () => {
+   } finally {
+     await rm(dir, { recursive: true, force: true });
+   }
+ });
+-test('registers v6.52 after the v6.51 platform directory and preserves the earlier plugin chain', async () => {
++test('current v6.86 service-operations integration replaces the retired v6.52 support-case chain', async () => {
+   const config = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
+-  assert.match(config, /calloria-platform-support-case-desk-v6-52\.mjs/);
+-  assert.ok(config.indexOf('calloriaRuffNeckPlatformSupportPlugin()') < config.indexOf('calloriaPlatformSupportCaseDeskPluginV652()'));
+-  for (const item of ['calloriaVoiceResponseWorkflowPlugin()', 'calloriaInboundQAReviewBridgePlugin()', 'calloriaScenarioBasedPromotionExamPlugin()']) {
+-    assert.match(config, new RegExp(item.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+-  }
++  assert.match(config, /import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config, /calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()') < config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config, /calloriaPlatformSupportCaseDeskPluginV652\(\)/);
++  assert.match(config, /calloriaWorkforceCloudRecoveryPortabilityPluginV809\(\)/);
+ });
+diff --git a/tests/calloria-v6-53-support-sla-command-centre.test.mjs b/tests/calloria-v6-53-support-sla-command-centre.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-53-support-sla-command-centre.test.mjs
++++ b/tests/calloria-v6-53-support-sla-command-centre.test.mjs
+@@ -152,12 +152,12 @@ test('transformed main.js remains valid JavaScript after all three support integ
+   } finally {
+     await rm(directory, { recursive: true, force: true });
+   }
+ });
+-test('registers v6.53 after v6.52 and preserves the cumulative plugin chain', async () => {
++test('current v6.86 service-operations integration replaces the retired v6.53 support-SLA chain', async () => {
+   const config = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
+-  assert.match(config, /calloria-support-sla-command-centre-v6-53\.mjs/);
+-  assert.ok(config.indexOf('calloriaPlatformSupportCaseDeskPluginV652()') < config.indexOf('calloriaSupportSlaCommandCentrePluginV653()'));
+-  for (const plugin of ['calloriaVoiceResponseWorkflowPlugin()', 'calloriaInboundQAReviewBridgePlugin()', 'calloriaScenarioBasedPromotionExamPlugin()', 'calloriaRuffNeckPlatformSupportPlugin()']) {
+-    assert.match(config, new RegExp(plugin.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+-  }
++  assert.match(config, /import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config, /calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()') < config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config, /calloriaSupportSlaCommandCentrePluginV653\(\)/);
++  assert.match(config, /calloriaWorkforceCloudRecoveryPortabilityPluginV809\(\)/);
+ });
+diff --git a/tests/calloria-v6-54-support-case-ownership.test.mjs b/tests/calloria-v6-54-support-case-ownership.test.mjs
+index 1111111..2222222 100644
+--- a/tests/calloria-v6-54-support-case-ownership.test.mjs
++++ b/tests/calloria-v6-54-support-case-ownership.test.mjs
+@@ -200,10 +200,10 @@ test('inlined ownership desk renders and migrates a legacy case at runtime', asy
+   assert.match(html, /Supervisor review/);
+ });
+-test('registers v6.54 after v6.53 and preserves the cumulative plugin chain', async () => {
++test('current v6.86 service-operations integration replaces the retired v6.54 ownership chain', async () => {
+   const config = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
+-  assert.match(config, /calloria-support-case-ownership-v6-54\.mjs/);
+-  assert.ok(config.indexOf('calloriaSupportSlaCommandCentrePluginV653()') < config.indexOf('calloriaSupportCaseOwnershipPluginV654()'));
+-  for (const plugin of ['calloriaVoiceResponseWorkflowPlugin()', 'calloriaInboundQAReviewBridgePlugin()', 'calloriaScenarioBasedPromotionExamPlugin()', 'calloriaRuffNeckPlatformSupportPlugin()', 'calloriaPlatformSupportCaseDeskPluginV652()']) {
+-    assert.match(config, new RegExp(plugin.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+-  }
++  assert.match(config, /import \{ calloriaRuffNeckServiceOperationsPluginV686 \} from '\.\/build\/calloria-ruffneck-service-operations-v6-86\.mjs';/);
++  assert.match(config, /calloriaRuffNeckServiceOperationsPluginV686\(\)/);
++  assert.ok(config.indexOf('calloriaRuffNeckServiceOperationsPluginV686()') < config.indexOf('calloriaCareerDevelopmentPluginV688()'));
++  assert.doesNotMatch(config, /calloriaSupportCaseOwnershipPluginV654\(\)/);
++  assert.match(config, /calloriaProductionIntegrationGatePluginV8\(\)/);
+ });

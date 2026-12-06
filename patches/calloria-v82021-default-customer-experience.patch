@@ -1,0 +1,83 @@
+diff --git a/build/calloria-workforce-development-suite-v8.mjs b/build/calloria-workforce-development-suite-v8.mjs
+--- a/build/calloria-workforce-development-suite-v8.mjs
++++ b/build/calloria-workforce-development-suite-v8.mjs
+@@ -5,2 +5,3 @@
+ import { calloriaDigitalExperienceSuitePluginV722 } from './calloria-digital-experience-suite-v722.mjs';
++import { calloriaDigitalCompletionSuitePluginV724 } from './calloria-digital-completion-suite-v724.mjs';
+ import { calloriaDigitalFollowUpSupervisorPluginV723 } from './calloria-digital-followup-supervisor-v723.mjs';
+@@ -15,4 +16,5 @@
+ export const CALLORIA_WORKFORCE_DEVELOPMENT_PLUGIN_ORDER_V8 = Object.freeze([
+   'calloria-digital-experience-suite-v7-22',
++  'calloria-digital-completion-suite-v7-24',
+   'calloria-digital-followup-supervisor-v7-23',
+   'calloria-digital-followup-performance-v7-24',
+@@ -29,3 +31,4 @@
+ export function calloriaWorkforceDevelopmentSuitePluginsV8() {
+   const plugins = [
+     calloriaDigitalExperienceSuitePluginV722(),
++    calloriaDigitalCompletionSuitePluginV724(),
+     calloriaDigitalFollowUpSupervisorPluginV723(),
+diff --git a/build/calloria-production-integration-gate-v8.mjs b/build/calloria-production-integration-gate-v8.mjs
+--- a/build/calloria-production-integration-gate-v8.mjs
++++ b/build/calloria-production-integration-gate-v8.mjs
+@@ -6,3 +6,4 @@
+ const REQUIRED_WORKFORCE_PLUGIN_NAMES = Object.freeze([
+   'calloria-digital-experience-suite-v7-22',
++  'calloria-digital-completion-suite-v7-24',
+   'calloria-digital-followup-supervisor-v7-23',
+diff --git a/tools/calloria-v8-integration-audit.mjs b/tools/calloria-v8-integration-audit.mjs
+--- a/tools/calloria-v8-integration-audit.mjs
++++ b/tools/calloria-v8-integration-audit.mjs
+@@ -11,3 +11,4 @@
+ const REQUIRED_MODULES = Object.freeze([
+   { file: 'build/calloria-digital-experience-suite-v722.mjs', exported: 'calloriaDigitalExperienceSuitePluginV722', plugin: 'calloria-digital-experience-suite-v7-22' },
++  { file: 'build/calloria-digital-completion-suite-v724.mjs', exported: 'calloriaDigitalCompletionSuitePluginV724', plugin: 'calloria-digital-completion-suite-v7-24' },
+   { file: 'build/calloria-digital-followup-supervisor-v723.mjs', exported: 'calloriaDigitalFollowUpSupervisorPluginV723', plugin: 'calloria-digital-followup-supervisor-v7-23' },
+@@ -280,4 +281,4 @@
+     const moduleText = readText(projectRoot, item.file, failures);
+     if (!moduleText.includes(`export function ${item.exported}(`)) failures.push(`${item.file} is missing export ${item.exported}.`);
+-    if (!moduleText.includes(`name: '${item.plugin}'`)) failures.push(`${item.file} does not expose the expected plugin name ${item.plugin}.`);
++    if (!moduleText.includes(`name: '${item.plugin}'`) && !moduleText.includes(`const PLUGIN_NAME = '${item.plugin}'`)) failures.push(`${item.file} does not expose the expected plugin name ${item.plugin}.`);
+     if (!suite.includes(`${item.exported}()`)) failures.push(`v8 suite does not register ${item.exported}().`);
+diff --git a/tests/digital-completion-suite-v724.test.mjs b/tests/digital-completion-suite-v724.test.mjs
+--- a/tests/digital-completion-suite-v724.test.mjs
++++ b/tests/digital-completion-suite-v724.test.mjs
+@@ -12,2 +12,3 @@
+ const fixture = readFileSync(new URL('./fixtures/main-defaults-and-customer-continuity-v724.fixture.mjs', import.meta.url), 'utf8');
+ const config = readFileSync(new URL('../vite.config.js', import.meta.url), 'utf8');
++const suite = readFileSync(new URL('../build/calloria-workforce-development-suite-v8.mjs', import.meta.url), 'utf8');
+@@ -77,7 +77,7 @@
+-test('Vite config keeps v7.22 and registers the cumulative v7.24 plugin immediately after it', () => {
+-  assert.equal((config.match(/calloriaDigitalExperienceSuitePluginV722\(\)/g) || []).length, 1);
+-  assert.equal((config.match(/calloriaDigitalCompletionSuitePluginV724\(\)/g) || []).length, 1);
+-  assert.ok(config.indexOf('calloriaDigitalExperienceSuitePluginV722()') < config.indexOf('calloriaDigitalCompletionSuitePluginV724()'));
+-  assert.match(config, /from '\.\/build\/calloria-digital-completion-suite-v724\.mjs'/);
+-  assert.doesNotMatch(config, /calloriaCustomerRecoveryPlanPluginV723\(\)/);
++test('central workforce suite registers the v7.24 Customer Experience default repair immediately after v7.22', () => {
++  assert.equal((config.match(/\.\.\.calloriaWorkforceDevelopmentSuitePluginsV8\(\)/g) || []).length, 1);
++  assert.match(suite, /import \{ calloriaDigitalCompletionSuitePluginV724 \} from '\.\/calloria-digital-completion-suite-v724\.mjs'/);
++  assert.equal((suite.match(/calloriaDigitalCompletionSuitePluginV724\(\)/g) || []).length, 1);
++  assert.ok(suite.indexOf('calloriaDigitalExperienceSuitePluginV722()') < suite.indexOf('calloriaDigitalCompletionSuitePluginV724()'));
++  assert.doesNotMatch(config, /calloriaDigitalCompletionSuitePluginV724\(\)/);
+ });
+diff --git a/tests/digital-experience-suite-v722.test.mjs b/tests/digital-experience-suite-v722.test.mjs
+--- a/tests/digital-experience-suite-v722.test.mjs
++++ b/tests/digital-experience-suite-v722.test.mjs
+@@ -11,2 +11,3 @@
+ import { calloriaDigitalWorkflowSuitePluginV720 } from '../build/calloria-digital-workflow-suite-v720.mjs';
++import { CALLORIA_WORKFORCE_DEVELOPMENT_PLUGIN_ORDER_V8 } from '../build/calloria-workforce-development-suite-v8.mjs';
+ const V720 = '/* CALLORIA_V720_DIGITAL_DISPOSITION_INTEGRITY */';
+@@ -153,5 +153,10 @@
+-test('replacement Vite config registers one suite plugin after existing visitor plugins', () => {
++test('replacement Vite config registers the central suite after existing visitor plugins and preserves v7.22 → v7.24 order', () => {
+   const config = readFileSync(new URL('../vite.config.js', import.meta.url), 'utf8');
+-  assert.equal((config.match(/calloriaDigitalExperienceSuitePluginV722\(\)/g) || []).length, 1);
+-  assert.match(config, /calloriaTryItStudioPlugin\(\),\s*\/\/ Unified digital overlays[\s\S]*calloriaDigitalExperienceSuitePluginV722\(\)/);
++  const suite = readFileSync(new URL('../build/calloria-workforce-development-suite-v8.mjs', import.meta.url), 'utf8');
++  assert.equal((config.match(/\.\.\.calloriaWorkforceDevelopmentSuitePluginsV8\(\)/g) || []).length, 1);
++  assert.match(config, /calloriaTryItStudioPlugin\(\),[\s\S]*\.\.\.calloriaWorkforceDevelopmentSuitePluginsV8\(\)/);
++  assert.match(suite, /calloriaDigitalExperienceSuitePluginV722\(\)/);
++  assert.match(suite, /calloriaDigitalCompletionSuitePluginV724\(\)/);
++  assert.ok(CALLORIA_WORKFORCE_DEVELOPMENT_PLUGIN_ORDER_V8.indexOf('calloria-digital-experience-suite-v7-22') < CALLORIA_WORKFORCE_DEVELOPMENT_PLUGIN_ORDER_V8.indexOf('calloria-digital-completion-suite-v7-24'));
++  assert.ok(suite.indexOf('calloriaDigitalExperienceSuitePluginV722()') < suite.indexOf('calloriaDigitalCompletionSuitePluginV724()'));
+   for (const preserved of [

@@ -1,0 +1,11 @@
+CALLORIA v82021 release-gate repair kit
+Target baseline: commit 3cb8342
+
+1. Apply the files in overlay/ at the repository root. Preserve the directory structure and replace the listed tests; README.md is new and PRODUCT-ROADMAP.md is an update.
+2. From the repository root, apply patches/calloria-v82021-legacy-integration-migration.patch.
+3. From the repository root, apply patches/calloria-v82021-default-customer-experience.patch.
+4. Run the full Node regression workflow and production build. Do not treat the bundle's static validation as evidence of a green suite.
+
+The two patch files are separate unified diffs. They modify non-overlapping paths. The v8 integration test replacement in overlay/ is already aligned with the 12-plugin suite expected by the second patch.
+
+Important: this is a targeted overlay and patch kit, not a complete repository export. Do not delete or replace unrelated project files.

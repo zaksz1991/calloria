@@ -1,0 +1,24 @@
+Scope of this kit
+
+- Ten complete test-file replacements from the previous targeted CI repair set.
+- README.md addition and PRODUCT-ROADMAP.md update.
+- Nine legacy v6.46-v6.54 registration-contract test migrations.
+- Production registration repair for the existing v7.24 Customer Experience default plugin, including the central v8 suite order, production integration gate and source audit.
+- v8 integration test updated to enforce twelve registered workforce plugins.
+
+Key product correction
+The v7.24 Customer Experience default plugin existed but was not part of the active central v8 workforce suite. The current main.js still used Banking / Banking Operations / ₦185,000 as new applicant defaults. Registering the v7.24 plugin after v7.22 restores the intended general Customer Experience fresh-applicant defaults while its transform preserves existing saved applicant values.
+
+Validation actually performed
+- Both patch files parse with `git apply --stat`.
+- ZIP integrity check passes.
+- All ten replacement .mjs test files pass `node --check` under Node 22.16.0.
+- The updated v8 integration test passes `node --check`.
+
+Not performed
+- Patch application against a full working tree.
+- Execution of the complete 373-file Node regression suite.
+- Vite production build, GLB artifact audit, browser E2E or mobile device tests.
+- GitHub Actions rerun or deployment validation.
+
+Release gate remains BLOCKED until the full suite, source checks, production build and deployment smoke checks pass.

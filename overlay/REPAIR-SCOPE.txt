@@ -1,0 +1,19 @@
+CALLORIA v82021 targeted repair kit
+
+Root-relative replacements in overlay/: see the README.md and PRODUCT-ROADMAP.md, plus these tests:
+  tests/calloria-in-world-workstation.test.mjs
+  tests/calloria-glb-staff-runtime.test.mjs
+  tests/calloria-v8173-test-contract.test.mjs
+  tests/customer-avatar-plugin.test.mjs
+  tests/organisation-admin-mobile-v8168.test.mjs
+  tests/live-floor-html-v60.test.mjs
+  tests/live-floor-html-v61.test.mjs
+  tests/floorshift.test.mjs
+  tests/calloria-v8-integration.test.mjs (updated for the 12-plugin active suite)
+  tests/calloria.test.mjs
+
+Additional patches in ../patches/:
+  calloria-v82021-legacy-integration-migration.patch
+  calloria-v82021-default-customer-experience.patch
+
+The kit is not a full repository replacement. Preserve unrelated files. Read APPLY-ORDER.txt before applying. Static validation is not a substitute for the full regression suite and production build.
