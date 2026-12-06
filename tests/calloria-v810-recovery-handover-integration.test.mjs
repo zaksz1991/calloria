@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import { calloriaWorkforceCloudRecoveryPortabilityPluginV809 } from '../build/calloria-workforce-cloud-recovery-portability-v809.mjs';
 
 const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const REQUIRED_CHECK_PREFIX = "node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs";
 const plugin = calloriaWorkforceCloudRecoveryPortabilityPluginV809();
 const fixture = `/* CALLORIA_V808_WORKFORCE_CLOUD_RECOVERY_PROGRESS */\nexport const calloriaFixture = true;`;
-const expectedCheckPrefix = 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
+
 test('v8.10 plugin adds handover export without replacing checklist portability controls', () => {
   const result = plugin.transform(fixture, '/repo/js/main.js');
   assert.equal(typeof result, 'string');
@@ -25,7 +26,7 @@ test('v8.10 plugin is path-scoped and idempotent', () => {
 test('v8.9.2 cloud-health recovery and exact Vercel hooks remain preserved', () => {
   assert.equal(pkg.scripts?.['verify:workforce-cloud-health'], 'node --test tests/workforce-trend-cloud-health-v806.test.mjs');
   assert.equal(pkg.scripts?.prebuild, 'node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs');
-  assert.equal(pkg.scripts?.check, `${expectedCheckPrefix} && ${pkg.scripts?.['verify:syntax']}`);
+  assert.ok(pkg.scripts?.check?.startsWith(`${REQUIRED_CHECK_PREFIX} && node --check `), 'check script must preserve the three audit commands before its syntax checks');
   assert.equal(pkg.scripts?.['verify:workforce-cloud-handover'], 'node --test tests/workforce-trend-cloud-recovery-handover-v810.test.mjs tests/calloria-v810-recovery-handover-integration.test.mjs');
   assert.equal(pkg.engines?.node, '22.x');
   assert.equal(pkg.dependencies?.['@supabase/supabase-js'], '2.119.0');

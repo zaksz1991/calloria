@@ -1,9 +1,19 @@
-CALLORIA Optimized GLB Deployment v2
+CALLORIA V8.12.3 REGRESSION FIXES — COMPLETE REPLACEMENT FILES
 
-Purpose:
-- Decode Meshopt-compressed assets in both Three.js GLTFLoader paths.
-- Prefer promoted optimized models at runtime using a deployment manifest.
-- Fall back to original GLBs whenever optimized assets are unavailable or fail to decode.
-- Make the existing GitHub optimization workflow publish accepted copies to public/assets/models-optimized without overwriting original models.
+Extract this ZIP into the CALLORIA project root, preserving the included paths.
+Replace these four complete files:
 
-Read INSTALL.md before applying.
+  package.json
+  tests/calloria-v810-recovery-handover-integration.test.mjs
+  tests/calloria-v811-recovery-handover-verification-integration.test.mjs
+  tests/calloria-v812-recovery-handover-comparison-integration.test.mjs
+
+What is corrected:
+- The three V8.10–V8.12 integration tests now accept the required check-script
+  prefix followed by the 16 Node syntax checks. The build preflight continues
+  to validate the complete 19-command check sequence.
+- The V8.9 portability verification script references the existing
+  tests/workforce-trend-cloud-recovery-portability-v809.test.mjs file.
+
+Node 22, pinned dependencies, prebuild, build and postbuild contracts are kept.
+Do not replace any other files as part of this correction.
