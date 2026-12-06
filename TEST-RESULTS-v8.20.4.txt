@@ -1,0 +1,28 @@
+CALLORIA v8.20.4 — PACKAGE TEST RESULTS
+
+Runtime: Node.js v22.16.0
+
+Executed:
+node --test \
+  tests/calloria-ci-serial-test-gate-v8202.test.mjs \
+  tests/calloria-independent-build-gate-v8203.test.mjs \
+  tests/calloria-public-ci-failure-evidence-v8204.test.mjs
+
+Result: 8 passed, 0 failed.
+
+Coverage:
+- Existing serial Node test-runner contract.
+- Existing independent source-check and production-build job contract.
+- Diagnostic runner strict failure exit.
+- Redacted and bounded GitHub Actions job-summary evidence.
+- End-to-end fixture showing isolated file, assertion details and redacted credential string.
+
+Additional checks:
+- JavaScript syntax: passed for 4 JS/MJS source and test files.
+- Workflow YAML parse: passed for both workflow files.
+- ZIP integrity: passed.
+
+Not run:
+- Full CALLORIA npm test, npm run check, Vite production build or post-build artifact audit.
+- GitHub Actions execution after installation.
+- Vercel deployment or physical-device acceptance.

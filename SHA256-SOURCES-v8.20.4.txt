@@ -1,0 +1,6 @@
+de8d979a1308335464a876bac4ffdba7fb7525e262a8f61de09b8bdf3d736c35  .github/workflows/calloria-production-build.yml
+7c03b47163a3902a46c1574caf631ae3cf6f889fceff1451a4ab3de151b36cc7  .github/workflows/calloria-production-gate.yml
+65d9c8008040f2195a885a6524e1f141c402c286f27f7026b76dc2b013bb6ce2  tools/calloria-node-test-diagnostic-v8172.mjs
+a9bc257257ed6187a28a303113c920ffa24d264a816b62b5f14a1ba18d01f37c  tests/calloria-ci-serial-test-gate-v8202.test.mjs
+b7e923c83b17055662d440ade689956b0a00c7122e608db42fcd4418a6d5e02c  tests/calloria-independent-build-gate-v8203.test.mjs
+5739fda07118e6fb6ea291f339a7b11177009d14d6c8aea20b5205b027d218ac  tests/calloria-public-ci-failure-evidence-v8204.test.mjs

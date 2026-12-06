@@ -1,38 +1,19 @@
-# CALLORIA v8.20.3 — Independent Production Build Gate
+# CALLORIA v8.20.4 — Public CI Failure Evidence
+
+This is a cumulative CI source overlay based on the v8.20.3 independent-build-gate package.
 
 ## Purpose
 
-The latest publicly visible CALLORIA production-build and regression-gate workflows fail at the complete Node test-suite step. The exact test assertion was not available through the public Actions page, so this release does not guess at an application-code fix.
+Make the actual failing assertion visible directly in the GitHub Actions job summary, rather than requiring the user to locate and download a private or hard-to-open diagnostic artifact first.
 
-This release changes CI execution so that three gates run independently:
+## What changed
 
-1. Complete Node test suite — serial cross-file concurrency with the existing redacted diagnostics runner.
-2. Source checks — `npm run check`.
-3. Production build — `npm run build`, including the repository's existing prebuild and postbuild hooks; the regression gate additionally checks required GLB output files and catalogue count.
+- Adds redacted failure excerpts from each failing test file to `GITHUB_STEP_SUMMARY`.
+- If every file passes independently but the combined suite fails, exposes a bounded excerpt from the aggregate run.
+- Caps the public summary's diagnostic excerpt content at 12,000 characters.
+- Preserves the full redacted logs, JSON summary, strict non-zero exit status, serial file concurrency and per-file isolation.
+- Does not skip tests, weaken assertions, change application runtime code, or mark a failed suite as successful.
 
-The build and source-check jobs do not depend on the Node test job. A failing test suite therefore remains a failed release gate but no longer prevents the Vite build from running and producing its own diagnostic result.
+## Files
 
-## Included files
-
-Replace:
-
-- `.github/workflows/calloria-production-build.yml`
-- `.github/workflows/calloria-production-gate.yml`
-- `tools/calloria-node-test-diagnostic-v8172.mjs`
-
-Add:
-
-- `tests/calloria-independent-build-gate-v8203.test.mjs`
-- `docs/CHANGELOG-v8.20.3.md`
-- `SOURCE-REVIEW-v8.20.3.md`
-- `VERIFICATION-v8.20.3.md`
-
-The diagnostic runner incorporates the v8.20.2 serial test-gate behaviour, so this package can be applied directly to the currently visible v8.20.1 source baseline without requiring v8.20.2 to be installed first.
-
-## No changes
-
-No application runtime code, database schema, Supabase Edge Function, Vercel setting, environment variable, dependency version, asset or deployment target is changed.
-
-## Release boundary
-
-This is a CI observability and independent-build-gate improvement. It does not claim to repair the unknown failing Node assertion. The complete test suite must pass before release readiness can be approved. A successful CI build is not the same as a live Vercel deployment or mobile-device acceptance.
+See `INSTALL-GUI-v8.20.4.md` for exact replacement/addition paths and GUI installation steps.

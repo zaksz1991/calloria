@@ -224,11 +224,45 @@ const markdown = [
       : ['## Aggregate-only failure', '', 'Every file passed independently, but the serial aggregate failed. This indicates a cross-file ordering, shared-resource or suite-level setup interaction.'])
   ]), '',
   ...(aggregatePassed ? ['## Result', '', 'The complete repository test set passed with one test file running at a time.'] : [
-    '## Result', '', 'The complete serial test set failed. The CI step remains failed; inspect the isolated-file logs before making application-code changes.'
+    '## Result', '', 'The complete serial test set failed. The CI step remains failed; inspect the redacted failure evidence below and attached full logs before making application-code changes.'
   ])
 ].join('\n');
-fs.writeFileSync(summaryMarkdownPath, `${markdown}\n`, 'utf8');
-if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`, 'utf8');
+
+// Make actionable, redacted evidence visible in the GitHub Actions job summary.
+// Keep a strict size ceiling so a large failure set cannot overwhelm the summary.
+function asIndentedCode(value) {
+  return String(value).split(/\r?\n/).map((line) => `    ${line}`).join('\n');
+}
+function appendFailureEvidence(baseMarkdown) {
+  if (aggregatePassed) return baseMarkdown;
+  const sections = ['## Failure evidence (redacted excerpts)', ''];
+  let remainingChars = 12000;
+  if (failed.length > 0) {
+    for (const record of failed) {
+      if (remainingChars <= 0) {
+        sections.push('_Additional failure details are available in the per-file diagnostic artifact._', '');
+        break;
+      }
+      const excerpt = String(record.failureExcerpt || '(No excerpt captured; inspect the linked per-file log.)')
+        .slice(-Math.min(2400, remainingChars));
+      sections.push(`### ${record.file}`, '', asIndentedCode(excerpt), '');
+      remainingChars -= excerpt.length;
+    }
+  } else {
+    const excerpt = String(aggregateExcerpt || '(No aggregate excerpt captured; inspect aggregate-test-run.log.)')
+      .slice(-Math.min(4200, remainingChars));
+    sections.push('### Aggregate-only failure', '',
+      'Every test file passed individually, but the combined suite failed. Review this aggregate output for ordering, global setup, shared-resource, or process-level interactions.', '',
+      asIndentedCode(excerpt), '');
+  }
+  return `${baseMarkdown}\n${sections.join('\n')}\n`;
+}
+
+const completeMarkdown = appendFailureEvidence(markdown);
+fs.writeFileSync(summaryMarkdownPath, completeMarkdown, 'utf8');
+if (process.env.GITHUB_STEP_SUMMARY) {
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${completeMarkdown}\n`, 'utf8');
+}
 
 console.log(`\nSerial aggregate Node suite: ${aggregatePassed ? 'PASS' : 'FAIL'}.`);
 console.log(`Diagnostic reports: ${path.relative(root, outputDir)}`);
