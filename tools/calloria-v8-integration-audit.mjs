@@ -7,7 +7,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-
 const EXPECTED_PREBUILD = 'node tools/calloria-build-preflight.mjs --build && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
 const EXPECTED_CHECK = 'node tools/calloria-build-preflight.mjs --manifest && node tools/calloria-navigation-integrity-audit.mjs && node tools/calloria-v8-integration-audit.mjs';
 const REQUIRED_MODULES = Object.freeze([
@@ -71,7 +70,6 @@ const REQUIRED_TOOLS = [
   'build/calloria-production-integration-gate-v8.mjs',
   'build/calloria-workforce-trend-cloud-sync-v801.mjs'
 ];
-
 function readText(root, relative, failures) {
   try { return fs.readFileSync(path.join(root, relative), 'utf8'); }
   catch (error) { failures.push(`Cannot read ${relative}: ${error.message}`); return ''; }
@@ -157,7 +155,6 @@ export function collectRelativeImports(source) {
     tokens.push({ type: 'punctuation', value: char, start: index, end: index + 1 });
     index += 1;
   }
-
   const values = [];
   let braces = 0;
   let brackets = 0;
@@ -170,7 +167,6 @@ export function collectRelativeImports(source) {
       const nextToken = tokens[cursor + 1];
       if (isImport && (nextToken?.value === '(' || nextToken?.value === '.')) continue;
       if (!isImport && nextToken?.value !== '*' && nextToken?.value !== '{') continue;
-
       let statementEnd = cursor + 1;
       while (statementEnd < tokens.length && tokens[statementEnd].value !== ';') statementEnd += 1;
       let specifier = null;
@@ -222,7 +218,6 @@ function auditLocalImportGraph(root, entryFiles, failures) {
   }
   return visited.size;
 }
-
 export function auditCalloriaV8Integration({ root = process.cwd() } = {}) {
   const projectRoot = path.resolve(root);
   const failures = [];
@@ -232,12 +227,16 @@ export function auditCalloriaV8Integration({ root = process.cwd() } = {}) {
   const suite = readText(projectRoot, 'build/calloria-workforce-development-suite-v8.mjs', failures);
   const gate = readText(projectRoot, 'build/calloria-production-integration-gate-v8.mjs', failures);
   const cloudPlugin = readText(projectRoot, 'build/calloria-workforce-trend-cloud-sync-v801.mjs', failures);
-
   if (pkg) {
     if (pkg.private !== true || pkg.type !== 'module') failures.push('package.json must remain private and use ES modules.');
     if (pkg.engines?.node !== '22.x') failures.push('package.json engines.node must remain 22.x.');
     if (pkg.scripts?.prebuild !== EXPECTED_PREBUILD) failures.push('package.json prebuild must run preflight, navigation audit and v8 integration audit in that order.');
-    if (pkg.scripts?.check !== EXPECTED_CHECK) failures.push('package.json check must run the manifest, navigation and v8 integration audits.');
+    // The build preflight is the single source of truth for the complete check
+    // command, including all syntax checks. This audit verifies the mandatory
+    // audit prefix without rejecting those additional required checks.
+    if (typeof pkg.scripts?.check !== 'string' || !pkg.scripts.check.startsWith(`${EXPECTED_CHECK} && `)) {
+      failures.push('package.json check must begin with the manifest, navigation and v8 integration audits, followed by the required syntax checks.');
+    }
     if (pkg.scripts?.['verify:integration'] !== 'node tools/calloria-v8-integration-audit.mjs') failures.push('package.json must expose verify:integration.');
     if (pkg.scripts?.['verify:workforce-cloud-history'] !== 'node --test tests/workforce-trend-cloud-sync-v801.test.mjs tests/workforce-trend-cloud-sync-v801-ui.test.mjs tests/workforce-trend-cloud-sync-v801-contract.test.mjs tests/workforce-trend-cloud-sync-v802.test.mjs tests/workforce-trend-cloud-sync-v803.test.mjs tests/workforce-trend-backup-v805.test.mjs') failures.push('package.json must expose the v8.5 workforce cloud-history and recovery regression check.');
     if (pkg.scripts?.['verify:workforce-backup'] !== 'node --test tests/workforce-trend-backup-v805.test.mjs') failures.push('package.json must expose a focused v8.5 recovery-backup test command.');
@@ -254,21 +253,18 @@ export function auditCalloriaV8Integration({ root = process.cwd() } = {}) {
     ]) if (pkg[section]?.[name] !== version) failures.push(`Dependency ${section}.${name} must stay pinned to ${version}.`);
     if (pkg.allowScripts?.['esbuild@0.25.12'] !== true) failures.push('The version-pinned esbuild lifecycle approval is missing.');
   }
-
   const nvmrc = readText(projectRoot, '.nvmrc', failures).trim();
   if (!/^22(?:\.|$)/.test(nvmrc)) failures.push(`.nvmrc must pin Node 22; found ${nvmrc || '(empty)'}.`);
   const vercel = readJson(projectRoot, 'vercel.json', failures);
   if (vercel && (vercel.buildCommand !== 'npm run build' || vercel.outputDirectory !== 'dist')) {
     failures.push('vercel.json must retain npm run build and dist output.');
   }
-
   for (const file of REQUIRED_TOOLS) {
     if (!fs.existsSync(path.join(projectRoot, file))) failures.push(`Required build/integration tool is missing: ${file}.`);
   }
   for (const file of REQUIRED_CLOUD_HISTORY_FILES) {
     if (!fs.existsSync(path.join(projectRoot, file))) failures.push(`Required workforce cloud-history file is missing: ${file}.`);
   }
-
   if (!viteConfig.includes("from './build/calloria-workforce-development-suite-v8.mjs'")) failures.push('vite.config.js does not import the v8 workforce suite.');
   if (!viteConfig.includes("from './build/calloria-production-integration-gate-v8.mjs'")) failures.push('vite.config.js does not import the v8 production integration gate.');
   if (viteConfig.includes("from './build/calloria-workforce-trend-cloud-sync-v801.mjs'") || viteConfig.includes('calloriaWorkforceTrendCloudSyncPluginV801()')) failures.push('vite.config.js must not register the cloud-history plugin separately; it must be part of the central workforce suite.');
@@ -313,7 +309,6 @@ export function auditCalloriaV8Integration({ root = process.cwd() } = {}) {
     failures.push('v8 production integration gate plugin has no stable name.');
   }
   if (!gate.includes('REQUIRED_WORKFORCE_PLUGIN_NAMES')) failures.push('v8 gate does not verify the central plugin order.');
-
   const entries = extractEntries(viteConfig);
   const entryMap = new Map(entries.map((entry) => [entry.name, entry.file]));
   const missingNames = Object.keys(REQUIRED_ENTRY_MAP).filter((name) => !entryMap.has(name));
@@ -325,15 +320,12 @@ export function auditCalloriaV8Integration({ root = process.cwd() } = {}) {
   }
   const htmlEntryCount = entries.filter((entry) => entry.file.toLowerCase().endsWith('.html')).length;
   if (htmlEntryCount !== REQUIRED_HTML_INPUTS.length) failures.push(`Expected ${REQUIRED_HTML_INPUTS.length} HTML application entries; found ${htmlEntryCount}.`);
-
   const preflight = readText(projectRoot, 'tools/calloria-build-preflight.mjs', failures);
   if (!preflight.includes(`prebuild: EXPECTED_PREBUILD`) || !preflight.includes('calloria-v8-integration-audit.mjs')) {
     failures.push('Build preflight does not enforce the v8 prebuild audit sequence.');
   }
-
   const traversed = auditLocalImportGraph(projectRoot, ['vite.config.js', 'build/calloria-workforce-development-suite-v8.mjs', 'build/calloria-production-integration-gate-v8.mjs'], failures);
   if (!fs.existsSync(path.join(projectRoot, 'public'))) warnings.push('public/ is absent from this source tree; static asset availability cannot be verified here.');
-
   return {
     ok: failures.length === 0,
     projectRoot,
@@ -345,7 +337,6 @@ export function auditCalloriaV8Integration({ root = process.cwd() } = {}) {
     warnings
   };
 }
-
 function runCli() {
   const report = auditCalloriaV8Integration();
   if (report.ok) {
