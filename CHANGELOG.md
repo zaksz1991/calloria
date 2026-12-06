@@ -1,18 +1,21 @@
-# Changelog
+# Changelog — v8.20.30
 
-## v8.20.29 — Unity QA calibration practice
+## Added
+- Interactive supervisor escalation and employee-coaching practice at existing station 6.
+- Five operational decisions covering triage, payment/security controls, warm handoff, supervisor authority and constructive coaching.
+- Two critical controls with explicit fail-closed scoring.
+- Scenario result allow-listing across Unity bridge, browser host, main.js integration and supplementary OJT practice history.
+- Supervisor Command workspace return path after completion.
 
-- Added a five-checkpoint fictional contact-review exercise to the existing Quality Assurance workstation (station 7).
-- Added calibration criteria for empathy, privacy/security, evidence-based investigation, promise accuracy and case ownership.
-- Marked OTP solicitation and unsupported refund guarantees as critical sample-call failures.
-- Added a transparent 100-point calibration score, critical-control penalty, pass threshold and explanatory coaching feedback.
-- Routed the allow-listed `qa-call-calibration-v1` result through the existing browser bridge and supplementary OJT practice history.
-- Advanced Unity build metadata and host fallback product version to `8.20.29`.
-- Added ten targeted QA-calibration integration tests.
+## Updated
+- Unity Editor build metadata and browser-host fallback product version to `8.20.30`.
+- Accumulated overlay regression tests to expect the current Unity product version.
 
-### Not included / not claimed
+## Preserved
+- Unity 6.3 LTS editor pin (`6000.3.30f1`).
+- Existing inbound, outbound, digital support, voice roleplay, QA calibration, orientation and supplementary OJT functionality.
+- Three.js fallback and existing operational JavaScript workspaces.
 
-- No real call playback, real customer data, agent QA scorecard, CRM case, live contact or production QA write is implemented.
-- No required OJT module, trainer approval, certification, compensation or employee KPI is changed.
-- No compiled Unity Web player is included.
-- No Unity Editor C# compile, full CALLORIA regression run, physical-device QA or Vercel deployment was performed.
+## Not claimed
+- No Unity C# compilation or WebGL build was performed here.
+- No live CRM, supervisor escalation, employee coaching record, production QA, required OJT or certification writes are performed by the new exercise.

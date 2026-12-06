@@ -1,52 +1,42 @@
-# CALLORIA Unity 6 QA calibration overlay — v8.20.29
+# CALLORIA Unity 6 supervisor escalation and coaching — v8.20.30
 
-This incremental overlay extends the v8.20.28 Unity 6.3 LTS CALLORIA workplace simulation with a training-only QA calibration exercise at the existing Quality Assurance workstation (station 7).
+This incremental overlay extends the v8.20.29 Unity 6.3 LTS workplace simulation with a training-only supervisor decision exercise at the existing **station 6 — Supervisor command**.
 
-## New capability
+## New practice scenario
 
-A hired employee can walk to **Quality Assurance** and select the station to review a fictional sample contact. The learner classifies five behaviours against an explicit quality rubric:
+The employee/supervisor trainee reviews a fictional delayed-payment and course-access incident and makes five decisions:
 
-1. Empathy and acknowledgement.
-2. Identity and data protection.
-3. Evidence-based investigation.
-4. Accurate promises and expectations.
-5. Ownership and case closure.
+1. **Triage and customer impact:** prioritise against customer impact and the relevant response SLA without inventing a settlement result.
+2. **Privacy and security:** reject the use, storage or repetition of an OTP and follow the approved security process.
+3. **Ownership and warm handoff:** provide Payment Operations with the minimum necessary context and retain ownership until handoff acceptance.
+4. **Supervisor authority:** do not bypass payment controls or guarantee an unverified refund/access outcome; arrange an authorised review and provide a realistic update commitment.
+5. **Employee coaching:** use private, specific, evidence-based two-way feedback, guided practice and measurable follow-up.
 
-The sample contains two critical control failures: the agent requests an OTP and makes an unsupported refund guarantee. Learners must identify both. Calibration points are awarded for correct judgements; missing a critical control applies an additional penalty. The practice threshold is 75/100, with both critical controls required.
+The exercise scores five decisions at 20 points each. Both critical controls (OTP handling and unauthorised commitments) must be correct. If either critical control is missed, the score is capped at 74 so the Unity result remains consistent with the shared browser bridge and OJT practice-history contract (`passed` is derived from `score >= 75`). Four correct decisions including both critical controls meet the practice threshold.
 
-On completion, the bridge emits only the scenario ID and bounded score. The browser host validates the event, the existing OJT overlay stores it as supplementary practice history, and the integration routes the employee back to the Quality Assurance workspace.
+## Integration
+
+- The existing station 6 is reused; no new department or workstation geometry is added.
+- `CalloriaPlayerController` launches the new component, locks movement while its overlay is active, and restores the floor when it closes.
+- `CalloriaUnityBridge` and `calloria-unity6-host.js` allow-list the new scenario ID.
+- The existing main-source integration plugin routes station 6 to the exercise and completion back to the Supervisor Command workspace.
+- The existing supplementary OJT practice-history display records the scenario, score and timestamp under `SUPERVISOR · ESCALATION`.
+- Unity product metadata is advanced to `8.20.30`; the Editor remains pinned to Unity `6000.3.30f1`.
 
 ## Integrity boundaries
 
-- The call is a fixed fictional transcript. No real calls, audio, customers or agent records are accessed.
-- The score measures the learner's calibration accuracy, not the sample agent's QA score.
-- This exercise does not create a production QA scorecard, live contact, CRM case, customer KPI, required OJT completion, trainer sign-off, certification, salary or incentive record.
-- Existing employment gating for employee-only workstations remains in place.
-- The existing Unity 6 browser host, voice practice runtime, OJT bridge and Three.js fallback remain intact.
+This is a fictional, scripted training exercise. It does not access live customer calls or employee cases. Its result is session feedback and supplementary practice history only. It does not create or update a real escalation, CRM case, employee coaching record, QA scorecard, customer metric, required OJT completion, trainer sign-off, certification, salary or incentive record. It is not a replacement for a human supervisor's judgement or CALLORIA's existing operational controls.
 
-## Package contents
+## Apply this overlay
 
-- `unity/CALLORIA/Assets/Calloria/Scripts/CalloriaQaCalibrationPractice.cs` — new responsive in-world QA exercise.
-- `unity/CALLORIA/Assets/Calloria/Scripts/CalloriaPlayerController.cs` — station 7 routing, movement lock and overlay lifecycle.
-- `unity/CALLORIA/Assets/Calloria/Scripts/CalloriaUnityBridge.cs` — bounded allow-list extension.
-- `build/calloria-unity6-integration-v82026.mjs` — result routing to Quality Assurance.
-- `js/calloria-unity6-host.js` — browser-side scenario allow-list and product metadata.
-- `js/calloria-unity6-ojt-evidence-runtime.js` — QA calibration row in supplementary OJT history.
-- `tests/` — accumulated Unity integration checks plus the new QA calibration contract suite.
-- Updated Unity build metadata and acceptance documentation.
-
-## Apply the overlay
-
-This is an **incremental overlay**, not a full repository replacement.
+This is **not a complete repository replacement**. It is based on the existing v8.20.29 Unity overlay.
 
 1. Back up the current CALLORIA project.
-2. Copy the contents of `build/`, `js/`, `tests/` and `unity/CALLORIA/` into the matching repository folders, replacing files with matching paths. Do not remove unrelated assets or repository files. Unity may regenerate missing `.meta` files.
-3. This package is based on the existing v8.20.28 Unity integration. Keep the registered `calloriaUnity6IntegrationPlugin()` and `calloriaUnity6OjtEvidencePlugin()` entries exactly once in `vite.config.js`. No new Vite plugin registration is required for the QA scenario.
-4. Open `unity/CALLORIA/` with Unity Editor `6000.3.30f1`; resolve packages and confirm there are no C# compiler errors.
-5. Use **CALLORIA → Build → Build Web Player for Vercel**. Confirm the generated manifest reports product version `8.20.29` and the Unity player loader, data, framework and WASM files exist in `public/unity/calloria/`.
-6. Commit the overlay together with the generated Unity Web player. Until the player is generated and deployed, the live site continues using the existing Three.js fallback.
-7. Run the full CALLORIA regression gate and production build. Test the QA station on desktop and physical mobile browsers.
+2. Copy matching files from `build/`, `js/`, `tests/` and `unity/CALLORIA/` into the same repository paths. This package contains complete replacement versions of the matching changed source files and the accumulated targeted test files. Do not delete unrelated files or assets.
+3. Keep the existing Vite registrations for `calloriaUnity6IntegrationPlugin()` and `calloriaUnity6OjtEvidencePlugin()` exactly once. No new Vite plugin registration is required.
+4. Open `unity/CALLORIA/` using Unity Editor `6000.3.30f1`, install Web Build Support and resolve packages. Fix any Unity Console compiler errors before building.
+5. Use **CALLORIA → Build → Build Web Player for Vercel**. Confirm the generated manifest reports product version `8.20.30` and the loader, data, framework and WASM files exist under `public/unity/calloria/`.
+6. Commit the overlay together with the generated Unity player files. Until a valid player is generated and deployed, the live site continues to use the existing Three.js fallback.
+7. Run the complete repository Node regression gate, Vite production build, deployment smoke tests and desktop/physical-mobile browser tests.
 
-## Validation boundary
-
-The accumulated targeted Node suite passed 89 tests, including 10 new QA calibration checks. JavaScript syntax checks, Vite plugin contract tests and ZIP integrity passed. Unity C# compilation, Unity Web player generation, real browser/device testing, the full CALLORIA repository regression suite and Vercel deployment were not performed. See `VALIDATION-RESULTS.txt`.
+See `APPLY-ORDER.txt`, `UNITY-SUPERVISOR-PRACTICE-ACCEPTANCE.md` and `VALIDATION-RESULTS.txt`.

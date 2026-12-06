@@ -79,6 +79,10 @@ window.addEventListener('calloria:unity-message',event=>{
       window.dispatchEvent(new CustomEvent('calloria:unity-practice-requested',{detail:{scenarioId:'digital-support-account-access-v1'}}));
       return;
     }
+    if(stationId===6){
+      window.dispatchEvent(new CustomEvent('calloria:unity-practice-requested',{detail:{scenarioId:'supervisor-escalation-coaching-v1'}}));
+      return;
+    }
     if(!state.hired&&stationId===2){
       const panel=$('#stationPanel');
       if(panel){
@@ -106,7 +110,8 @@ window.addEventListener('calloria:unity-message',event=>{
       'outbound-service-followup-v1':{stationId:4,area:'Outbound campaigns',channel:'OUTBOUND'},
       'digital-support-account-access-v1':{stationId:5,area:'Digital support',channel:'DIGITAL'},
       'voice-inbound-roleplay-v1':{stationId:12,area:'Voice practice booth',channel:'VOICE'},
-      'qa-call-calibration-v1':{stationId:7,area:'Quality assurance',channel:'QA'}
+      'qa-call-calibration-v1':{stationId:7,area:'Quality assurance',channel:'QA'},
+      'supervisor-escalation-coaching-v1':{stationId:6,area:'Supervisor command',channel:'SUPERVISOR'}
     };
     const destination=destinations[detail.scenarioId];
     if(!destination)return;

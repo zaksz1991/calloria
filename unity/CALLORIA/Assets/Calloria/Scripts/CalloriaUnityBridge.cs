@@ -61,7 +61,8 @@ public sealed class CalloriaBridge : MonoBehaviour
         "outbound-service-followup-v1",
         "digital-support-account-access-v1",
         "voice-inbound-roleplay-v1",
-        "qa-call-calibration-v1"
+        "qa-call-calibration-v1",
+        "supervisor-escalation-coaching-v1"
     };
 
     private static readonly string[] AllowedSimulationEvents =

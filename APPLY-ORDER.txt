@@ -1,35 +1,45 @@
-CALLORIA UNITY 6 QA CALIBRATION v8.20.29 — APPLY ORDER
+CALLORIA UNITY 6 v8.20.30 — APPLY ORDER
 
 PACKAGE TYPE
-Incremental overlay based on the v8.20.28 Unity 6 integration. Not a whole repository replacement.
+Incremental source overlay based on the v8.20.29 Unity integration. Not a complete repository replacement.
 
-SOURCE OVERLAY
-Copy matching paths from this package into the CALLORIA repository:
+OVERLAY PATHS
+Copy matching content into the repository:
 - build/
 - js/
 - tests/
 - unity/CALLORIA/
-- README.md, CHANGELOG.md, INTEGRATION-SCOPE.txt
-- UNITY-SIMULATION-ACCEPTANCE.md
-- UNITY-WEB-BUILD-ACCEPTANCE.md
-- UNITY-QA-CALIBRATION-ACCEPTANCE.md
+- README.md
+- CHANGELOG.md
+- INTEGRATION-SCOPE.txt
+- UNITY-SUPERVISOR-PRACTICE-ACCEPTANCE.md
 - VALIDATION-RESULTS.txt
 
-Do not delete unrelated repository files, Unity assets or user-created art. Replace matching files and allow Unity to regenerate missing .meta files.
+The principal complete replacement files are:
+- build/calloria-unity6-integration-v82026.mjs
+- js/calloria-unity6-host.js
+- js/calloria-unity6-ojt-evidence-runtime.js
+- unity/CALLORIA/Assets/Calloria/Scripts/CalloriaPlayerController.cs
+- unity/CALLORIA/Assets/Calloria/Scripts/CalloriaUnityBridge.cs
+- unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs
 
-VITE CONFIGURATION
-This overlay assumes the v8.20.28 integration is already registered. Keep both existing registrations exactly once:
+New Unity component:
+- unity/CALLORIA/Assets/Calloria/Scripts/CalloriaSupervisorEscalationPractice.cs
+
+Do not delete unrelated assets or repository files. Unity may regenerate missing .meta files.
+
+VITE
+No new Vite registration is required. Keep these existing registrations exactly once:
 - calloriaUnity6IntegrationPlugin()
 - calloriaUnity6OjtEvidencePlugin()
-No additional plugin registration is needed. The existing integration plugin source is updated to route QA calibration completion to the Quality Assurance workspace.
 
 UNITY BUILD
 1. Open unity/CALLORIA/ with Unity Editor 6000.3.30f1.
-2. Install Web Build Support and resolve Input System 1.20.2.
-3. Resolve all C# compiler errors.
+2. Resolve Input System and Web Build Support.
+3. Confirm there are no C# compiler errors.
 4. Use CALLORIA > Build > Build Web Player for Vercel.
-5. Confirm the manifest productVersion is 8.20.29 and the loader, data, framework and WASM player files exist under public/unity/calloria/.
-6. Commit generated player files with this overlay.
+5. Confirm public/unity/calloria/calloria-unity-config.json reports productVersion 8.20.30 and all four player build artifacts exist.
+6. Commit generated Unity player output with this overlay.
 
 RELEASE GATE
-Run all CALLORIA Node tests, source checks, Vite production build, deployment smoke tests and physical desktop/mobile browser checks. Do not treat this package's targeted tests as a substitute for the full repository regression gate.
+Run full Node regression suite, source checks, Vite production build, deployment HTTP/browser smoke tests and physical desktop/mobile tests. Targeted overlay tests are not a substitute for the full CALLORIA release gate.

@@ -1,4 +1,4 @@
-# CALLORIA Unity 6 simulation acceptance — v8.20.29
+# CALLORIA Unity 6 simulation acceptance — v8.20.30
 
 ## Voice roleplay booth
 
@@ -41,3 +41,13 @@
 - [x] Uses transparent calibration scoring with 15-point penalties for missed critical controls.
 - [x] Routes bounded practice results to the existing supplementary OJT practice-history display.
 - [x] Does not create or alter production QA, CRM, live contact, required OJT, trainer sign-off or certification records.
+
+
+## Supervisor command practice
+
+- [x] Adds a five-decision supervisor escalation and coaching exercise at existing station 6.
+- [x] Covers time-sensitive payment/access triage, OTP protection, warm handoff, authorised decisions and constructive employee coaching.
+- [x] Requires both critical controls and applies a fail-closed score cap below 75 when either critical decision is missed.
+- [x] Routes its bounded score through the existing session-only bridge and supplementary OJT practice history.
+- [x] Returns to the Supervisor Command workspace.
+- [x] Does not create live escalations, CRM cases, employee coaching records, production QA, required OJT or certification.

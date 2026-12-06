@@ -2,550 +2,610 @@ TAP version 13
 # Subtest: digital support exercise contains five live-chat decision turns and a 100-point rubric
 ok 1 - digital support exercise contains five live-chat decision turns and a 100-point rubric
   ---
-  duration_ms: 1.278563
+  duration_ms: 1.542993
   type: 'test'
   ...
 # Subtest: digital responses reject password and one-time-code collection and protect payment credentials
 ok 2 - digital responses reject password and one-time-code collection and protect payment credentials
   ---
-  duration_ms: 0.331883
+  duration_ms: 0.354772
   type: 'test'
   ...
 # Subtest: digital practice is session-only and cannot write CRM, OJT, QA or employment records
 ok 3 - digital practice is session-only and cannot write CRM, OJT, QA or employment records
   ---
-  duration_ms: 0.43694
+  duration_ms: 0.516565
   type: 'test'
   ...
 # Subtest: station 5 attaches digital practice, applies the employee gate and locks player movement during practice
 ok 4 - station 5 attaches digital practice, applies the employee gate and locks player movement during practice
   ---
-  duration_ms: 0.376709
+  duration_ms: 0.627289
   type: 'test'
   ...
 # Subtest: digital practice is operable with keyboard choices and mobile touch buttons
 ok 5 - digital practice is operable with keyboard choices and mobile touch buttons
   ---
-  duration_ms: 0.327336
+  duration_ms: 0.481077
   type: 'test'
   ...
 # Subtest: Unity bridge allow-lists the digital scenario and fixes the result range and pass threshold
 ok 6 - Unity bridge allow-lists the digital scenario and fixes the result range and pass threshold
   ---
-  duration_ms: 0.172275
+  duration_ms: 0.207004
   type: 'test'
   ...
 # Subtest: browser host accepts only a valid digital-support result and forwards session-only feedback
 ok 7 - browser host accepts only a valid digital-support result and forwards session-only feedback
   ---
-  duration_ms: 1.723512
+  duration_ms: 1.910418
   type: 'test'
   ...
 # Subtest: browser host rejects unknown digital scenarios, out-of-range scores and false thresholds
 ok 8 - browser host rejects unknown digital scenarios, out-of-range scores and false thresholds
   ---
-  duration_ms: 1.923129
+  duration_ms: 2.183918
   type: 'test'
   ...
 # Subtest: station 5 launches digital practice and the completion route returns to Digital Support
 ok 9 - station 5 launches digital practice and the completion route returns to Digital Support
   ---
-  duration_ms: 0.696678
+  duration_ms: 0.715359
   type: 'test'
   ...
-# Subtest: Unity build metadata is aligned to v8.20.29 and the pinned Unity 6.3 LTS editor
-ok 10 - Unity build metadata is aligned to v8.20.29 and the pinned Unity 6.3 LTS editor
+# Subtest: Unity build metadata is aligned to v8.20.30 and the pinned Unity 6.3 LTS editor
+ok 10 - Unity build metadata is aligned to v8.20.30 and the pinned Unity 6.3 LTS editor
   ---
-  duration_ms: 0.562975
+  duration_ms: 0.596769
   type: 'test'
   ...
 # Subtest: inbound practice contains four customer-care decision points and a 100-point rubric
 ok 11 - inbound practice contains four customer-care decision points and a 100-point rubric
   ---
-  duration_ms: 1.219325
+  duration_ms: 1.745971
   type: 'test'
   ...
 # Subtest: the exercise is session-only and cannot create CRM, OJT, certification or employment records
 ok 12 - the exercise is session-only and cannot create CRM, OJT, certification or employment records
   ---
-  duration_ms: 0.470656
+  duration_ms: 0.747519
   type: 'test'
   ...
 # Subtest: station 3 starts the Unity scenario and locks player movement until the exercise is closed
 ok 13 - station 3 starts the Unity scenario and locks player movement until the exercise is closed
   ---
-  duration_ms: 0.418294
+  duration_ms: 0.59109
   type: 'test'
   ...
 # Subtest: desktop keyboard and touch buttons can complete the practice choices
 ok 14 - desktop keyboard and touch buttons can complete the practice choices
   ---
-  duration_ms: 0.226027
+  duration_ms: 0.459149
   type: 'test'
   ...
 # Subtest: Unity bridge permits only the known scenario and clamps the score to its fixed rubric
 ok 15 - Unity bridge permits only the known scenario and clamps the score to its fixed rubric
   ---
-  duration_ms: 0.18516
+  duration_ms: 0.281563
   type: 'test'
   ...
 # Subtest: browser host accepts a valid practice result and forwards only bounded feedback
 ok 16 - browser host accepts a valid practice result and forwards only bounded feedback
   ---
-  duration_ms: 1.71734
+  duration_ms: 1.78546
   type: 'test'
   ...
 # Subtest: browser host rejects unknown scenarios, false thresholds and out-of-range scores
 ok 17 - browser host rejects unknown scenarios, false thresholds and out-of-range scores
   ---
-  duration_ms: 0.936743
+  duration_ms: 1.276282
   type: 'test'
   ...
 # Subtest: station 3 opens Unity practice rather than the HTML station panel; completion opens the operational panel
 ok 18 - station 3 opens Unity practice rather than the HTML station panel; completion opens the operational panel
   ---
-  duration_ms: 1.525519
+  duration_ms: 1.712224
   type: 'test'
   ...
-# Subtest: Unity Editor build and integration metadata are aligned to v8.20.29
-ok 19 - Unity Editor build and integration metadata are aligned to v8.20.29
+# Subtest: Unity Editor build and integration metadata are aligned to v8.20.30
+ok 19 - Unity Editor build and integration metadata are aligned to v8.20.30
   ---
-  duration_ms: 0.50865
+  duration_ms: 0.539988
   type: 'test'
   ...
-# [CALLORIA Unity 6] Verified Unity 6000.3.30f1 Web player in /tmp/calloria-unity6-pass-Oa6S15/dist.
+# [CALLORIA Unity 6] Verified Unity 6000.3.30f1 Web player in /tmp/calloria-unity6-pass-52PHAZ/dist.
 # Subtest: main.js bridge uses the current production-world entry and exit anchors
 ok 20 - main.js bridge uses the current production-world entry and exit anchors
   ---
-  duration_ms: 1.534805
+  duration_ms: 1.992899
   type: 'test'
   ...
 # Subtest: main.js transform refuses unknown source anchors instead of silently breaking launch
 ok 21 - main.js transform refuses unknown source anchors instead of silently breaking launch
   ---
-  duration_ms: 0.469047
+  duration_ms: 0.626235
   type: 'test'
   ...
 # Subtest: index transform installs the Unity host before the existing CALLORIA main module
 ok 22 - index transform installs the Unity host before the existing CALLORIA main module
   ---
-  duration_ms: 0.326995
+  duration_ms: 0.306491
   type: 'test'
   ...
 # Subtest: index transform upgrades an already-installed Unity host by loading the voice runtime before the host
 ok 23 - index transform upgrades an already-installed Unity host by loading the voice runtime before the host
   ---
-  duration_ms: 0.117774
+  duration_ms: 0.11766
   type: 'test'
   ...
 # Subtest: index transform leaves non-simulator pages untouched
 ok 24 - index transform leaves non-simulator pages untouched
   ---
-  duration_ms: 0.096434
+  duration_ms: 0.098236
   type: 'test'
   ...
 # Subtest: Vite plugin transforms only js/main.js and leaves other modules untouched
 ok 25 - Vite plugin transforms only js/main.js and leaves other modules untouched
   ---
-  duration_ms: 0.215572
+  duration_ms: 0.243554
   type: 'test'
   ...
 # Subtest: Vite plugin validates the Unity manifest and all production player files
 ok 26 - Vite plugin validates the Unity manifest and all production player files
   ---
-  duration_ms: 9.137653
+  duration_ms: 8.54009
   type: 'test'
   ...
 # Subtest: Vite plugin rejects a manifest that points at a missing Unity player artifact
 ok 27 - Vite plugin rejects a manifest that points at a missing Unity player artifact
   ---
-  duration_ms: 1.887665
+  duration_ms: 2.860013
   type: 'test'
   ...
 # Subtest: complete Vite config replacement preserves the repository build entries and registers Unity exactly once
 ok 28 - complete Vite config replacement preserves the repository build entries and registers Unity exactly once
   ---
-  duration_ms: 0.805863
+  duration_ms: 0.691765
   type: 'test'
   ...
 # Subtest: Unity browser host preserves Input System controls and never resizes the WebGL canvas backing store manually
 ok 29 - Unity browser host preserves Input System controls and never resizes the WebGL canvas backing store manually
   ---
-  duration_ms: 0.703252
+  duration_ms: 0.814334
   type: 'test'
   ...
 # Subtest: records a trusted Unity score as supplementary employee onboarding history
 ok 30 - records a trusted Unity score as supplementary employee onboarding history
   ---
-  duration_ms: 3.269429
+  duration_ms: 3.580677
   type: 'test'
   ...
 # Subtest: records all three supported Unity practice channels
 ok 31 - records all three supported Unity practice channels
   ---
-  duration_ms: 0.77502
+  duration_ms: 1.203559
   type: 'test'
   ...
 # Subtest: retains unsuccessful attempts as feedback without falsely passing them
 ok 32 - retains unsuccessful attempts as feedback without falsely passing them
   ---
-  duration_ms: 0.185214
+  duration_ms: 0.384784
   type: 'test'
   ...
 # Subtest: does not accept applicant, missing, pending, or certified onboarding profiles
 ok 33 - does not accept applicant, missing, pending, or certified onboarding profiles
   ---
-  duration_ms: 1.0758
+  duration_ms: 0.186852
   type: 'test'
   ...
 # Subtest: rejects unknown scenarios, forged authority, invalid ranges and inconsistent pass flags
 ok 34 - rejects unknown scenarios, forged authority, invalid ranges and inconsistent pass flags
   ---
-  duration_ms: 0.270654
+  duration_ms: 2.098305
   type: 'test'
   ...
 # Subtest: duplicate completion payloads are idempotent inside the short replay window
 ok 35 - duplicate completion payloads are idempotent inside the short replay window
   ---
-  duration_ms: 0.245562
+  duration_ms: 0.320502
   type: 'test'
   ...
 # Subtest: retains only the latest 20 supplementary practice attempts
 ok 36 - retains only the latest 20 supplementary practice attempts
   ---
-  duration_ms: 0.4622
+  duration_ms: 0.590019
   type: 'test'
   ...
 # Subtest: ignores malformed or tampered prior profile entries when counting and deduplicating history
 ok 37 - ignores malformed or tampered prior profile entries when counting and deduplicating history
   ---
-  duration_ms: 0.142066
+  duration_ms: 0.167625
   type: 'test'
   ...
 # Subtest: supplementary Unity history never changes the four required OJT progress flags
 ok 38 - supplementary Unity history never changes the four required OJT progress flags
   ---
-  duration_ms: 0.355156
+  duration_ms: 0.818293
   type: 'test'
   ...
 # Subtest: OJT evidence card shows channel results and explicitly prevents substitution for required modules
 ok 39 - OJT evidence card shows channel results and explicitly prevents substitution for required modules
   ---
-  duration_ms: 0.750445
+  duration_ms: 1.167785
   type: 'test'
   ...
 # Subtest: OJT evidence card ignores unrecognised scenario records rather than rendering untrusted labels
 ok 40 - OJT evidence card ignores unrecognised scenario records rather than rendering untrusted labels
   ---
-  duration_ms: 0.195535
+  duration_ms: 0.262184
   type: 'test'
   ...
 # Subtest: Vite transform imports the evidence runtime, saves results and adds the OJT card
 ok 41 - Vite transform imports the evidence runtime, saves results and adds the OJT card
   ---
-  duration_ms: 0.347558
+  duration_ms: 0.830399
   type: 'test'
   ...
 # Subtest: Vite transform is idempotent and fails closed when the expected OJT hook is missing
 ok 42 - Vite transform is idempotent and fails closed when the expected OJT hook is missing
   ---
-  duration_ms: 0.418911
+  duration_ms: 0.649989
   type: 'test'
   ...
 # Subtest: v8.20.26 Unity bridge and v8.20.27 OJT evidence transform compose in the required order
 ok 43 - v8.20.26 Unity bridge and v8.20.27 OJT evidence transform compose in the required order
   ---
-  duration_ms: 0.633812
+  duration_ms: 0.565958
   type: 'test'
   ...
 # Subtest: Vite evidence plugin is post-ordered and transforms only the main application module
 ok 44 - Vite evidence plugin is post-ordered and transforms only the main application module
   ---
-  duration_ms: 0.209735
+  duration_ms: 0.515298
   type: 'test'
   ...
 # Subtest: outbound service follow-up includes five decision turns and a 100-point rubric
 ok 45 - outbound service follow-up includes five decision turns and a 100-point rubric
   ---
-  duration_ms: 2.275767
+  duration_ms: 2.109189
   type: 'test'
   ...
 # Subtest: outbound decisions reinforce permission, identity checks, truthfulness, optional pricing and opt-out
 ok 46 - outbound decisions reinforce permission, identity checks, truthfulness, optional pricing and opt-out
   ---
-  duration_ms: 0.325568
+  duration_ms: 0.598249
   type: 'test'
   ...
 # Subtest: outbound practice is ephemeral and cannot write operational or employment records
 ok 47 - outbound practice is ephemeral and cannot write operational or employment records
   ---
-  duration_ms: 0.284861
+  duration_ms: 0.370701
   type: 'test'
   ...
 # Subtest: station 4 attaches outbound practice, applies the employee access gate and locks movement while active
 ok 48 - station 4 attaches outbound practice, applies the employee access gate and locks movement while active
   ---
-  duration_ms: 0.657479
+  duration_ms: 0.433386
   type: 'test'
   ...
 # Subtest: outbound practice supports keyboard and touch-screen answer selection
 ok 49 - outbound practice supports keyboard and touch-screen answer selection
   ---
-  duration_ms: 0.237061
+  duration_ms: 0.414751
   type: 'test'
   ...
 # Subtest: Unity bridge allow-lists the outbound scenario and only emits bounded 100-point results
 ok 50 - Unity bridge allow-lists the outbound scenario and only emits bounded 100-point results
   ---
-  duration_ms: 0.388368
+  duration_ms: 0.320087
   type: 'test'
   ...
 # Subtest: browser host accepts a valid outbound score as session-only practice feedback
 ok 51 - browser host accepts a valid outbound score as session-only practice feedback
   ---
-  duration_ms: 2.471505
+  duration_ms: 2.360559
   type: 'test'
   ...
 # Subtest: browser host still rejects unknown outbound scenarios, invalid scores and inconsistent thresholds
 ok 52 - browser host still rejects unknown outbound scenarios, invalid scores and inconsistent thresholds
   ---
-  duration_ms: 2.61071
+  duration_ms: 2.052473
   type: 'test'
   ...
 # Subtest: station 4 launches outbound practice and completion returns to the Outbound Campaigns workspace
 ok 53 - station 4 launches outbound practice and completion returns to the Outbound Campaigns workspace
   ---
-  duration_ms: 0.805371
+  duration_ms: 0.990937
   type: 'test'
   ...
-# Subtest: v8.20.29 Editor and host metadata stay aligned with Unity 6.3 LTS
-ok 54 - v8.20.29 Editor and host metadata stay aligned with Unity 6.3 LTS
+# Subtest: v8.20.30 Editor and host metadata stay aligned with Unity 6.3 LTS
+ok 54 - v8.20.30 Editor and host metadata stay aligned with Unity 6.3 LTS
   ---
-  duration_ms: 0.73864
+  duration_ms: 0.722769
   type: 'test'
   ...
 # Subtest: QA calibration sample contains five fixed review criteria and two marked critical controls
 ok 55 - QA calibration sample contains five fixed review criteria and two marked critical controls
   ---
-  duration_ms: 1.890505
+  duration_ms: 1.480931
   type: 'test'
   ...
 # Subtest: QA calibration score penalises missed critical controls and requires both critical judgements
 ok 56 - QA calibration score penalises missed critical controls and requires both critical judgements
   ---
-  duration_ms: 0.479827
+  duration_ms: 0.364079
   type: 'test'
   ...
 # Subtest: QA calibration scoring requires both critical failures to be identified
 ok 57 - QA calibration scoring requires both critical failures to be identified
   ---
-  duration_ms: 0.799812
+  duration_ms: 0.771676
   type: 'test'
   ...
 # Subtest: QA station 7 starts the exercise and locks movement while the exercise panel is active
 ok 58 - QA station 7 starts the exercise and locks movement while the exercise panel is active
   ---
-  duration_ms: 0.438253
+  duration_ms: 0.459347
   type: 'test'
   ...
 # Subtest: Unity bridge explicitly allow-lists the QA calibration practice event
 ok 59 - Unity bridge explicitly allow-lists the QA calibration practice event
   ---
-  duration_ms: 0.28474
+  duration_ms: 0.231064
   type: 'test'
   ...
 # Subtest: browser host accepts valid QA calibration results and tags them as session-only practice feedback
 ok 60 - browser host accepts valid QA calibration results and tags them as session-only practice feedback
   ---
-  duration_ms: 1.705845
+  duration_ms: 3.116133
   type: 'test'
   ...
 # Subtest: browser host rejects unknown QA scenario and invalid pass/score combinations
 ok 61 - browser host rejects unknown QA scenario and invalid pass/score combinations
   ---
-  duration_ms: 1.821674
+  duration_ms: 0.753507
   type: 'test'
   ...
 # Subtest: QA result returns to the Quality Assurance workspace through the existing integration plugin
 ok 62 - QA result returns to the Quality Assurance workspace through the existing integration plugin
   ---
-  duration_ms: 0.935252
+  duration_ms: 0.572315
   type: 'test'
   ...
 # Subtest: QA calibration is recorded only as supplementary training history and rendered in employee OJT
 ok 63 - QA calibration is recorded only as supplementary training history and rendered in employee OJT
   ---
-  duration_ms: 3.011617
+  duration_ms: 3.675085
   type: 'test'
   ...
 # Subtest: QA training code does not write real QA scorecards, CRM, contact, employment or certification records
 ok 64 - QA training code does not write real QA scorecards, CRM, contact, employment or certification records
   ---
-  duration_ms: 0.756023
+  duration_ms: 0.778544
   type: 'test'
   ...
-# Subtest: Unity product metadata advances coherently to v8.20.29 on Unity 6.3 LTS
-ok 65 - Unity product metadata advances coherently to v8.20.29 on Unity 6.3 LTS
+# Subtest: Unity product metadata advances coherently to v8.20.30 on Unity 6.3 LTS
+ok 65 - Unity product metadata advances coherently to v8.20.30 on Unity 6.3 LTS
   ---
-  duration_ms: 0.334424
+  duration_ms: 0.275396
   type: 'test'
   ...
 # Subtest: candidate orientation mission follows recruitment then OJT access
 ok 66 - candidate orientation mission follows recruitment then OJT access
   ---
-  duration_ms: 1.77822
+  duration_ms: 1.986534
   type: 'test'
   ...
 # Subtest: employee orientation mission covers customer care, QA and knowledge guidance
 ok 67 - employee orientation mission covers customer care, QA and knowledge guidance
   ---
-  duration_ms: 0.544243
+  duration_ms: 0.341644
   type: 'test'
   ...
 # Subtest: orientation progress only advances when the current required station is used
 ok 68 - orientation progress only advances when the current required station is used
   ---
-  duration_ms: 0.392752
+  duration_ms: 0.220863
   type: 'test'
   ...
 # Subtest: mission director is attached to the player and receives the current employment context
 ok 69 - mission director is attached to the player and receives the current employment context
   ---
-  duration_ms: 0.663452
+  duration_ms: 0.463064
   type: 'test'
   ...
 # Subtest: candidate access gate executes before an orientation stop can be recorded
 ok 70 - candidate access gate executes before an orientation stop can be recorded
   ---
-  duration_ms: 0.573297
+  duration_ms: 0.274664
   type: 'test'
   ...
 # Subtest: Unity bridge emits only allow-listed, bounded orientation events
 ok 71 - Unity bridge emits only allow-listed, bounded orientation events
   ---
-  duration_ms: 0.461074
+  duration_ms: 0.267585
   type: 'test'
   ...
 # Subtest: orientation is explicitly not training sign-off and does not persist independent progress
 ok 72 - orientation is explicitly not training sign-off and does not persist independent progress
   ---
-  duration_ms: 0.758405
+  duration_ms: 0.510211
   type: 'test'
   ...
 # Subtest: browser host validates simulation event identity, type and numeric bounds
 ok 73 - browser host validates simulation event identity, type and numeric bounds
   ---
-  duration_ms: 0.46216
+  duration_ms: 1.250032
   type: 'test'
   ...
 # Subtest: main bridge forwards orientation events but never mutates employment or OJT records
 ok 74 - main bridge forwards orientation events but never mutates employment or OJT records
   ---
-  duration_ms: 1.247045
+  duration_ms: 0.777621
   type: 'test'
   ...
 # Subtest: browser host accepts a valid orientation event and forwards its bounded payload
 ok 75 - browser host accepts a valid orientation event and forwards its bounded payload
   ---
-  duration_ms: 3.481189
+  duration_ms: 2.591244
   type: 'test'
   ...
 # Subtest: browser host rejects forged, unknown or out-of-range orientation events
 ok 76 - browser host rejects forged, unknown or out-of-range orientation events
   ---
-  duration_ms: 1.661059
+  duration_ms: 1.237866
   type: 'test'
   ...
 # Subtest: candidate can preview the Training & OJT area without opening employee-only training records
 ok 77 - candidate can preview the Training & OJT area without opening employee-only training records
   ---
-  duration_ms: 0.227404
+  duration_ms: 0.250093
   type: 'test'
   ...
 # Subtest: orientation overlay provides directional guidance and nearby interaction prompts
 ok 78 - orientation overlay provides directional guidance and nearby interaction prompts
   ---
-  duration_ms: 0.142087
+  duration_ms: 0.178722
   type: 'test'
   ...
 # Subtest: Unity package remains pinned to the verified 6.3 LTS editor and matching Input System
 ok 79 - Unity package remains pinned to the verified 6.3 LTS editor and matching Input System
   ---
-  duration_ms: 0.188783
+  duration_ms: 0.155041
+  type: 'test'
+  ...
+# Subtest: Supervisor escalation practice contains five operational decisions and two critical controls
+ok 80 - Supervisor escalation practice contains five operational decisions and two critical controls
+  ---
+  duration_ms: 1.357399
+  type: 'test'
+  ...
+# Subtest: Supervisor practice requires both critical decisions and aligns its score with the shared 75-point bridge contract
+ok 81 - Supervisor practice requires both critical decisions and aligns its score with the shared 75-point bridge contract
+  ---
+  duration_ms: 1.139838
+  type: 'test'
+  ...
+# Subtest: Supervisor station 6 starts the exercise and locks player movement while it is open
+ok 82 - Supervisor station 6 starts the exercise and locks player movement while it is open
+  ---
+  duration_ms: 0.688912
+  type: 'test'
+  ...
+# Subtest: Supervisor completion is explicitly allow-listed at the Unity bridge
+ok 83 - Supervisor completion is explicitly allow-listed at the Unity bridge
+  ---
+  duration_ms: 0.357863
+  type: 'test'
+  ...
+# Subtest: browser host accepts only a valid session-only supervisor practice result
+ok 84 - browser host accepts only a valid session-only supervisor practice result
+  ---
+  duration_ms: 2.435802
+  type: 'test'
+  ...
+# Subtest: browser host rejects unlisted, out-of-range and inconsistent supervisor results
+ok 85 - browser host rejects unlisted, out-of-range and inconsistent supervisor results
+  ---
+  duration_ms: 2.549569
+  type: 'test'
+  ...
+# Subtest: station 6 opens supervisor practice and completion returns to Supervisor Command
+ok 86 - station 6 opens supervisor practice and completion returns to Supervisor Command
+  ---
+  duration_ms: 0.721972
+  type: 'test'
+  ...
+# Subtest: supervisor practice appears in supplementary employee OJT history without completing required modules
+ok 87 - supervisor practice appears in supplementary employee OJT history without completing required modules
+  ---
+  duration_ms: 2.776546
+  type: 'test'
+  ...
+# Subtest: supervisor result is not allowed to mutate production cases, CRM, real QA or employment records
+ok 88 - supervisor result is not allowed to mutate production cases, CRM, real QA or employment records
+  ---
+  duration_ms: 0.73463
+  type: 'test'
+  ...
+# Subtest: Unity editor and browser host metadata advance coherently to v8.20.30
+ok 89 - Unity editor and browser host metadata advance coherently to v8.20.30
+  ---
+  duration_ms: 0.446925
   type: 'test'
   ...
 # Subtest: voice runtime detects browser speech APIs without requesting microphone permission
-ok 80 - voice runtime detects browser speech APIs without requesting microphone permission
+ok 90 - voice runtime detects browser speech APIs without requesting microphone permission
   ---
-  duration_ms: 1.269169
+  duration_ms: 2.202565
   type: 'test'
   ...
 # Subtest: microphone recognition starts only when the caller explicitly invokes start
-ok 81 - microphone recognition starts only when the caller explicitly invokes start
+ok 91 - microphone recognition starts only when the caller explicitly invokes start
   ---
-  duration_ms: 0.415932
+  duration_ms: 0.985547
   type: 'test'
   ...
 # Subtest: speech transcripts are sanitised and delivered only to the active Unity session
-ok 82 - speech transcripts are sanitised and delivered only to the active Unity session
+ok 92 - speech transcripts are sanitised and delivered only to the active Unity session
   ---
-  duration_ms: 1.146828
+  duration_ms: 1.818635
   type: 'test'
   ...
 # Subtest: voice input rejects empty Unity receivers and maps denied permissions to a safe status
-ok 83 - voice input rejects empty Unity receivers and maps denied permissions to a safe status
+ok 93 - voice input rejects empty Unity receivers and maps denied permissions to a safe status
   ---
-  duration_ms: 0.236937
+  duration_ms: 0.530791
   type: 'test'
   ...
 # Subtest: unsupported speech recognition fails safely and preserves the text-entry fallback
-ok 84 - unsupported speech recognition fails safely and preserves the text-entry fallback
+ok 94 - unsupported speech recognition fails safely and preserves the text-entry fallback
   ---
-  duration_ms: 0.304882
+  duration_ms: 0.372963
   type: 'test'
   ...
 # Subtest: customer speech synthesis is bounded and uses a fixed browser utterance
-ok 85 - customer speech synthesis is bounded and uses a fixed browser utterance
+ok 95 - customer speech synthesis is bounded and uses a fixed browser utterance
   ---
-  duration_ms: 0.273878
+  duration_ms: 0.465383
   type: 'test'
   ...
 # Subtest: starting speech recognition stops customer speech first and closing disposes both browser APIs
-ok 86 - starting speech recognition stops customer speech first and closing disposes both browser APIs
+ok 96 - starting speech recognition stops customer speech first and closing disposes both browser APIs
   ---
-  duration_ms: 0.222102
+  duration_ms: 0.707469
   type: 'test'
   ...
 # Subtest: voice roleplay scenario is permitted by the OJT history display allow-list
-ok 87 - voice roleplay scenario is permitted by the OJT history display allow-list
+ok 97 - voice roleplay scenario is permitted by the OJT history display allow-list
   ---
-  duration_ms: 0.139895
+  duration_ms: 0.502564
   type: 'test'
   ...
 # Subtest: OJT practice summary renders the voice roleplay attempt as supplementary practice
-ok 88 - OJT practice summary renders the voice roleplay attempt as supplementary practice
+ok 98 - OJT practice summary renders the voice roleplay attempt as supplementary practice
   ---
-  duration_ms: 4.554883
+  duration_ms: 4.381098
   type: 'test'
   ...
 # Subtest: Unity player, world and browser bridge register the voice roleplay booth and its event contract
-ok 89 - Unity player, world and browser bridge register the voice roleplay booth and its event contract
+ok 99 - Unity player, world and browser bridge register the voice roleplay booth and its event contract
   ---
-  duration_ms: 0.879889
+  duration_ms: 0.875128
   type: 'test'
   ...
 # Subtest: voice training makes no CRM, live-contact, QA, salary or certification mutation
-ok 90 - voice training makes no CRM, live-contact, QA, salary or certification mutation
+ok 100 - voice training makes no CRM, live-contact, QA, salary or certification mutation
   ---
-  duration_ms: 0.340235
+  duration_ms: 0.369381
   type: 'test'
   ...
-1..90
-# tests 90
+1..100
+# tests 100
 # suites 0
-# pass 90
+# pass 100
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 680.71311
+# duration_ms 823.60197

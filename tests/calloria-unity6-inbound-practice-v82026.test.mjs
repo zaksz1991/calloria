@@ -120,13 +120,13 @@ test('station 3 opens Unity practice rather than the HTML station panel; complet
   assert.match(transformed, /This is not a live contact, CRM case, OJT sign-off or certification/);
 });
 
-test('Unity Editor build and integration metadata are aligned to v8.20.29', () => {
+test('Unity Editor build and integration metadata are aligned to v8.20.30', () => {
   const editor = read('unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs');
   const plugin = read('build/calloria-unity6-integration-v82026.mjs');
   const host = read('js/calloria-unity6-host.js');
-  assert.match(editor, /ProductVersion = "8\.20\.29"/);
+  assert.match(editor, /ProductVersion = "8\.20\.30"/);
   assert.match(plugin, /calloria-unity6-integration-v82026/);
-  assert.match(host, /8\.20\.29/);
+  assert.match(host, /8\.20\.30/);
   assert.match(host, /ALLOWED_PRACTICE_SCENARIOS/);
   assert.match(read('unity/CALLORIA/ProjectSettings/ProjectVersion.txt'), /6000\.3\.30f1/);
 });

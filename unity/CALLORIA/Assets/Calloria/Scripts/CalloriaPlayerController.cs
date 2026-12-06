@@ -12,6 +12,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private CalloriaDigitalSupportPractice digitalSupportPractice;
     private CalloriaVoiceRoleplay voiceRoleplay;
     private CalloriaQaCalibrationPractice qaCalibrationPractice;
+    private CalloriaSupervisorEscalationPractice supervisorEscalationPractice;
     private CalloriaStationMarker[] stationMarkers = System.Array.Empty<CalloriaStationMarker>();
     private Vector3 velocity;
     private float yaw;
@@ -49,6 +50,8 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         if (voiceRoleplay == null) voiceRoleplay = gameObject.AddComponent<CalloriaVoiceRoleplay>();
         qaCalibrationPractice = GetComponent<CalloriaQaCalibrationPractice>();
         if (qaCalibrationPractice == null) qaCalibrationPractice = gameObject.AddComponent<CalloriaQaCalibrationPractice>();
+        supervisorEscalationPractice = GetComponent<CalloriaSupervisorEscalationPractice>();
+        if (supervisorEscalationPractice == null) supervisorEscalationPractice = gameObject.AddComponent<CalloriaSupervisorEscalationPractice>();
     }
 
     public void SetContext(string name, string role, bool isHired, int playerLevel)
@@ -63,7 +66,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private void Update()
     {
         if (character == null || Time.timeScale <= 0f) return;
-        if ((inboundPractice != null && inboundPractice.IsActive) || (outboundPractice != null && outboundPractice.IsActive) || (digitalSupportPractice != null && digitalSupportPractice.IsActive) || (voiceRoleplay != null && voiceRoleplay.IsActive) || (qaCalibrationPractice != null && qaCalibrationPractice.IsActive))
+        if ((inboundPractice != null && inboundPractice.IsActive) || (outboundPractice != null && outboundPractice.IsActive) || (digitalSupportPractice != null && digitalSupportPractice.IsActive) || (voiceRoleplay != null && voiceRoleplay.IsActive) || (qaCalibrationPractice != null && qaCalibrationPractice.IsActive) || (supervisorEscalationPractice != null && supervisorEscalationPractice.IsActive))
         {
             touchMove = Vector2.zero;
             touchSprinting = false;
@@ -299,6 +302,11 @@ public sealed class CalloriaPlayerController : MonoBehaviour
             qaCalibrationPractice.StartPractice();
             return;
         }
+        else if (nearbyStation.stationId == 6 && supervisorEscalationPractice != null)
+        {
+            supervisorEscalationPractice.StartPractice();
+            return;
+        }
         nearbyStation.Interact();
     }
 
@@ -331,6 +339,11 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         if (qaCalibrationPractice != null && qaCalibrationPractice.IsActive)
         {
             qaCalibrationPractice.DrawOverlay(scale);
+            return;
+        }
+        if (supervisorEscalationPractice != null && supervisorEscalationPractice.IsActive)
+        {
+            supervisorEscalationPractice.DrawOverlay(scale);
             return;
         }
         var panel = new Rect(18f * scale, 18f * scale, 310f * scale, 76f * scale);

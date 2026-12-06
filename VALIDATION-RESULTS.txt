@@ -1,22 +1,23 @@
-CALLORIA UNITY 6 QA CALIBRATION v8.20.29 — VALIDATION RESULTS
+CALLORIA UNITY 6 SUPERVISOR ESCALATION & COACHING — v8.20.30
 
 PASSED IN THIS PREPARATION ENVIRONMENT
-- Accumulated targeted Unity integration Node test suite: 90 passed, 0 failed.
-- New QA calibration contract suite: 11 passed, 0 failed.
-- JavaScript/MJS syntax checks for build/, js/, tests/ and replacements/: passed.
-- Unity Packages/manifest.json parse: passed (6 dependencies retained from v8.20.28).
-- Existing Unity integration host and OJT bridge contract tests: passed.
-- Existing practice-history persistence and authority tests: passed, including the new QA calibration scenario.
-- Vite integration plugin contract tests: passed as part of the accumulated suite.
+- Accumulated targeted Unity integration Node test suite: 100 passed, 0 failed.
+- New supervisor escalation/coaching contract suite: 10 passed, 0 failed.
+- JavaScript/MJS/CJS syntax checks for all build/, js/ and tests/ source files: passed.
+- Unity Packages/manifest.json parse: passed; all 6 existing dependencies retained, including Input System.
+- Unity Editor and browser-host product metadata: both 8.20.30.
+- Unity Editor project pin: 6000.3.30f1.
+- New scenario allow-list, station 6 interaction, route to Supervisor Command, bridge pass/fail consistency and supplementary OJT history tests: passed.
 - ZIP archive integrity: verified after package assembly.
 
 NOT RUN / NOT VERIFIED
 - Unity Editor C# compilation: Unity Editor is not installed in this environment.
 - Unity WebGL build: not generated; no compiled .wasm player is included.
-- Real Unity IMGUI interaction, mouse/touch target usability and rendered mobile layout: not tested in Unity Editor or physical browsers.
-- Full repository CALLORIA regression gate (the separate 373-file production suite): not run.
+- Actual in-Editor IMGUI rendering and choice button layout: not tested.
+- Physical desktop/mobile browser interaction testing: not run.
+- Full CALLORIA repository Node regression gate (separate 373-file production suite): not run.
 - CALLORIA Vite production build after applying this overlay: not run.
-- Vercel deployment and production HTTP/browser smoke test: not run.
+- Vercel deployment and production HTTP/browser smoke test: not performed.
 
 RESULT
-The targeted 89-test Node suite validates the source-level QA exercise, bridge allow-list, routing and supplementary OJT history contract. It does not prove Unity C# compilation, actual rendered gameplay, the complete CALLORIA regression gate, Unity Web player generation or commercial release readiness. Until a compiled player is deployed, the live application continues using its existing Three.js fallback.
+The 100-test targeted suite validates source-level integration contracts, bridge allow-listing, scenario routing, score/pass consistency and supplementary practice-history recording. It does not establish C# compilation, actual Unity rendering, browser-player generation, the full CALLORIA release gate, deployment health or commercial release readiness.

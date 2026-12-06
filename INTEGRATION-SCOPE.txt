@@ -1,29 +1,27 @@
-CALLORIA UNITY 6 QA CALIBRATION v8.20.29 — SCOPE
+CALLORIA UNITY 6 SUPERVISOR ESCALATION & COACHING — v8.20.30
 
 ADDED
-- Training-only QA calibration exercise at the existing station 7 Quality Assurance workstation.
-- Five criteria covering empathy, privacy/security, evidence-based investigation, promise accuracy and case ownership.
-- Two critical-control findings: OTP solicitation and unsupported refund guarantee.
-- Transparent calibration scoring, critical-control penalty and explanatory feedback.
-- Allow-listed QA calibration result in the existing supplementary OJT practice-history display.
-- Result returns the employee to the existing Quality Assurance workspace.
+- Training-only supervisor escalation and coaching exercise at existing station 6.
+- Five decisions: triage, security/privacy, warm handoff/ownership, supervisor authority, employee coaching.
+- Two critical controls: OTP handling and unsupported commitments/overrides.
+- 100-point score; both critical controls required; missed critical control caps score at 74 to align with bridge pass threshold (75).
+- Explicit scenario allow-list and route to Supervisor Command workspace.
+- Supplementary employee OJT practice-history row, without required OJT completion.
+
+UPDATED
+- Existing Unity player controller, Unity browser bridge, browser host, main-source integration plugin, supplementary OJT scenario registry and Unity Editor product version.
+- Product version 8.20.30; Unity Editor remains 6000.3.30f1.
 
 RETAINED
-- Unity 6.3 LTS workplace and player controls.
-- Recruitment access gate for employee-only stations.
-- Inbound, outbound, digital-support and voice-roleplay exercises.
-- Existing browser voice adapter, supplementary practice history and JavaScript operational workspaces.
-- Three.js fallback until an actual Unity Web player is built and deployed.
+- Existing 11 other departments/stations, current Unity practice exercises, voice adapter, OJT history, current Vite plugin registrations and Three.js fallback.
 
 AUTHORITY BOUNDARY
-- The contact is fictional and fixed; no real calls, recordings or customer records are accessed.
-- The score measures calibration accuracy, not the agent's QA result.
-- The event stores only a bounded scenario ID and score as supplementary training history.
-- No production QA, CRM, live-contact, required OJT, trainer sign-off, certification, KPI, salary or incentive record is created or changed.
+- Fictional practice scenario only; no live customer or employee record is read.
+- No real supervisor action, escalation, CRM record, employee coaching record, production QA, OJT module completion, trainer approval, certification, KPI, salary or incentive is created or changed.
 
 NOT VERIFIED
-- Unity C# compilation.
-- Unity WebGL compilation and generated browser player.
-- Physical desktop/mobile browser interaction testing.
-- Full CALLORIA regression suite and Vite production build after installation.
-- Vercel deployment and production smoke test.
+- Unity C# compilation and editor rendering.
+- Unity WebGL build and generated player artifacts.
+- Physical desktop/mobile browser testing.
+- Full CALLORIA repository regression gate and Vite production build after installation.
+- Production deployment and smoke test.
