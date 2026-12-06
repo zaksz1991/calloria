@@ -1,0 +1,2 @@
+JavaScript/MJS syntax checks: 47 files checked; 0 failures.
+The complete v8.19.3 + v8.19.4 transformed production-world module was also syntax-checked in the focused regression suite.

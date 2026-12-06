@@ -1,0 +1,6 @@
+JavaScript/MJS syntax: 47 checked, 0 failures.
+Relative module imports: 39 checked, 0 missing; both imports emitted into transformed js/production-world.js resolved.
+HTML: one doctype, one html element, one body element; 35 unique IDs, 0 duplicates.
+CSS: 12 packaged CSS files; brace balance passed for all 12.
+Production transform: 8 source anchors each matched exactly once; idempotence passed.
+ZIP: integrity checked separately after packaging.

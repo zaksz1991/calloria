@@ -1,19 +1,24 @@
-# Source Review — CALLORIA v8.19.3
+# Source review — CALLORIA v8.19.4
 
-## Source inspected
+## Source basis
 
-The available `production-world.js` source record was materialized from the CALLORIA Library file `production-world.js` (74,641 bytes). SHA-256: `9e67aa9191fa070f72a523d525e6c977eed6b53f250ce3907a9d58ebdb94ed97`.
+The transform was developed against the available Library copy of `js/production-world.js` (74,641 bytes), saved in `tests/fixtures/production-world-v8193.js` for reproducible focused checks. It composes after the v8.19.3 touch-look transform and expects the v8.19.3 transform to be registered first in Vite.
 
-It contains the first-person camera drag controller with exact touch yaw and pitch expressions. The current code already supports dragging the 3D scene to look around on touch devices; this release does not claim to add touch-look itself. It adds user-adjustable sensitivity to that existing capability.
+Fixture SHA-256: `9e67aa9191fa070f72a523d525e6c977eed6b53f250ce3907a9d58ebdb94ed97`.
 
-## Transform anchors
+## Defect addressed
 
-- Touch movement state: exactly one match.
-- Existing coarse-pointer yaw gain expression: exactly one match.
-- Existing pitch gain expression: exactly one match.
+The existing scene look controller used `let dragging = false` without tracking which pointer started the drag. Its pointer-move handler accepted every pointer while `dragging` was true, and any pointer-up/pointer-cancel/lost-pointer-capture event ended the drag. With concurrent touch pointers this allowed a non-owner finger to move the camera or cancel the active camera gesture.
 
-The Vite plugin adds one import from the new sensitivity core and multiplies the existing mobile yaw and pitch deltas by the selected preset. Desktop gain remains 1.0. If any anchor is missing or duplicated in the current renderer, the plugin throws and stops the build before a partial transform can be emitted.
+## Changes
 
-## Scope limits
+- `lookPointerId` tracks the pointer that acquired camera-look ownership.
+- `canStartLookPointer` prevents a second scene pointer from taking ownership while another pointer is active.
+- `ownsLookPointer` gates pointer movement and release events.
+- `releaseLookPointer` clears ownership only for the matching pointer.
+- `resetLookGesture` clears pointer capture/ownership on focus loss, visibility loss and immersive state changes.
+- Vite plugin checks eight source anchors exactly once and is idempotent.
 
-The source record was available in the Library and is not a live checkout of the production branch. The actual repository's Vite configuration must register the supplied plugin, and its production build must verify that the current `production-world.js` still matches the guarded anchors. No full application source, renderer file or GLB asset is replaced by this overlay.
+## Protected behaviour
+
+The patch does not rewrite movement controls, touch joystick logic, D-pad handlers, sprint/use controls, camera sensitivity values, player physics, workstation selection or desktop pointer-lock handling. The v8.19.3 touch sensitivity plugin remains earlier in the Vite transform sequence.

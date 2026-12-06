@@ -108,7 +108,7 @@ test('entrypoint adds the stylesheet and runtime once and advances release marke
   const html = read('index.html');
   assert.match(html, /calloria-gameplay-look-sensitivity-v8193\.css/);
   assert.match(html, /calloria-gameplay-look-sensitivity-v8193\.js/);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.3/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.4/);
   assert.equal((html.match(/calloria-gameplay-look-sensitivity-v8193\.css/g) || []).length, 1);
   assert.equal((html.match(/calloria-gameplay-look-sensitivity-v8193\.js/g) || []).length, 1);
 });

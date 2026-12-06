@@ -66,10 +66,10 @@ test('empty-state CSS respects the hidden attribute and forced-colour mode', asy
   assert.match(css, /@media\s*\(forced-colors:\s*active\)/);
 });
 
-test('release HTML declares v8.19.3 and preserves all 17 navigation routes', async () => {
+test('release HTML declares v8.19.4 and preserves all 17 navigation routes', async () => {
   const html = await read('index.html');
   const views = [...html.matchAll(/data-view="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(views).size, 17);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.3/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.4/);
   assert.doesNotMatch(html, /CALLORIA · RELEASE v8\.18\.5/);
 });

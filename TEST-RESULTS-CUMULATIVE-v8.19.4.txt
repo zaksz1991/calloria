@@ -1,0 +1,7 @@
+CALLORIA v8.19.4 cumulative overlay regression suite
+Command: node --test tests/*.test.mjs
+Tests: 210
+Pass: 210
+Fail: 0
+Skipped: 0
+Scope: packaged cumulative regression suite through v8.19.4; does not include the full production repository test suite.
