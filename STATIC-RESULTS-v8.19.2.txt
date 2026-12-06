@@ -1,0 +1,22 @@
+CALLORIA v8.19.2 static verification
+
+HTML parser: PASS
+- 35 IDs found
+- 35 unique IDs
+- 0 duplicate IDs
+- new stylesheet link: exactly 1
+- new D-pad runtime script: exactly 1
+- D-pad script ordered after gameplay layout recovery
+
+Module references: PASS
+- 19 relative imports checked
+- 0 missing local imports
+- new core/runtime modules resolve
+
+CSS structure: PASS
+- 11 root CSS files checked
+- 0 unbalanced braces
+
+ZIP integrity: PASS after package creation
+
+Full Vite build, browser WebGL test, Android/iOS device test, assistive-device test and production deployment: NOT RUN.

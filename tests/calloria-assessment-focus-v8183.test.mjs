@@ -68,5 +68,5 @@ test('focus transfer suppresses the duplicate v8.18.2 live announcement only dur
   const focus = html.indexOf('/js/calloria-assessment-focus-v8183.js');
   const accessibility = html.indexOf('/js/calloria-accessibility-v8178.js');
   assert.ok(interaction >= 0 && focus > interaction && accessibility > focus);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.1/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.2/);
 });

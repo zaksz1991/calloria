@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: maps each visible direction to the existing WASD gameplay key
+ok 1 - maps each visible direction to the existing WASD gameplay key
+  ---
+  duration_ms: 0.912325
+  type: 'test'
+  ...
+# Subtest: keeps a direction held until its final input source releases
+ok 2 - keeps a direction held until its final input source releases
+  ---
+  duration_ms: 0.878874
+  type: 'test'
+  ...
+# Subtest: allows diagonal movement from independent direction buttons
+ok 3 - allows diagonal movement from independent direction buttons
+  ---
+  duration_ms: 0.156175
+  type: 'test'
+  ...
+# Subtest: reassigning a source releases its previous direction first
+ok 4 - reassigning a source releases its previous direction first
+  ---
+  duration_ms: 0.221193
+  type: 'test'
+  ...
+# Subtest: assistive click pulses release after their bounded duration
+ok 5 - assistive click pulses release after their bounded duration
+  ---
+  duration_ms: 0.300934
+  type: 'test'
+  ...
+# Subtest: repeated assistive pulses extend one held key without duplicate keydown
+ok 6 - repeated assistive pulses extend one held key without duplicate keydown
+  ---
+  duration_ms: 0.223557
+  type: 'test'
+  ...
+# Subtest: an assistive pulse cannot release a direction still held by a pointer
+ok 7 - an assistive pulse cannot release a direction still held by a pointer
+  ---
+  duration_ms: 0.236176
+  type: 'test'
+  ...
+# Subtest: releaseAll clears every active direction and timer exactly once
+ok 8 - releaseAll clears every active direction and timer exactly once
+  ---
+  duration_ms: 0.19243
+  type: 'test'
+  ...
+# Subtest: ignores unsupported codes, empty sources and input after disposal
+ok 9 - ignores unsupported codes, empty sources and input after disposal
+  ---
+  duration_ms: 0.299922
+  type: 'test'
+  ...
+# Subtest: index loads the optional D-pad CSS and runtime after the existing gameplay layout layer
+ok 10 - index loads the optional D-pad CSS and runtime after the existing gameplay layout layer
+  ---
+  duration_ms: 0.707536
+  type: 'test'
+  ...
+# Subtest: D-pad runtime creates labelled controls and dispatches only supported WASD codes
+ok 11 - D-pad runtime creates labelled controls and dispatches only supported WASD codes
+  ---
+  duration_ms: 0.227263
+  type: 'test'
+  ...
+# Subtest: D-pad styles keep joystick mode default and provide visible active/focus states
+ok 12 - D-pad styles keep joystick mode default and provide visible active/focus states
+  ---
+  duration_ms: 0.834618
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.104856

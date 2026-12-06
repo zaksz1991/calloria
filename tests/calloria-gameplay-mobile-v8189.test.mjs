@@ -109,5 +109,5 @@ test('index includes the new gameplay overlay exactly once and updates release l
   const html = read('index.html');
   assert.equal((html.match(/calloria-gameplay-mobile-v8189\.css/g) || []).length, 1);
   assert.equal((html.match(/calloria-gameplay-mobile-v8189\.js/g) || []).length, 1);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.1/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.2/);
 });

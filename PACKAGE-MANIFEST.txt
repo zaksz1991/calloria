@@ -1,26 +1,30 @@
-CALLORIA v8.19.1 — Gameplay Keyboard-Aware Workstations
-Cumulative base: CALLORIA v8.19.0 Gameplay HUD Layout Recovery overlay
+CALLORIA v8.19.2 — Accessible Button Movement
+Cumulative base: CALLORIA v8.19.1 Gameplay Keyboard-Aware Workstations overlay
 
 Added:
-- calloria-gameplay-keyboard-v8191.css
-- js/calloria-gameplay-keyboard-core-v8191.mjs
-- tests/calloria-gameplay-keyboard-v8191.test.mjs
-- CHANGELOG-ENTRY-v8.19.1.md
-- CHANGELOG-v8.19.1.md
+- calloria-gameplay-dpad-v8192.css
+- js/calloria-gameplay-dpad-core-v8192.mjs
+- js/calloria-gameplay-dpad-v8192.js
+- tests/calloria-gameplay-dpad-v8192.test.mjs
+- CHANGELOG-ENTRY-v8.19.2.md
+- CHANGELOG-v8.19.2.md
 - README.md
-- INSTALL-GITHUB-v8.19.1.md
+- INSTALL-GITHUB-v8.19.2.md
 - SOURCE-REVIEW.md
-- VERIFICATION-v8.19.1.md
-- TEST-RESULTS-v8.19.1.txt
-- TEST-RESULTS-CUMULATIVE-v8.19.1.txt
-- SYNTAX-RESULTS-v8.19.1.txt
-- STATIC-RESULTS-v8.19.1.txt
+- VERIFICATION-v8.19.2.md
+- TEST-RESULTS-v8.19.2.txt
+- TEST-RESULTS-CUMULATIVE-v8.19.2.txt
+- SYNTAX-RESULTS-v8.19.2.txt
+- STATIC-RESULTS-v8.19.2.txt
 
 Replaced:
 - index.html
-- js/calloria-gameplay-layout-recovery-v8190.js
-- earlier overlay test files containing the visible release marker assertion
+- prior overlay test release-marker assertions (expected marker advanced to v8.19.2)
 
 Preserved:
-- all files from cumulative v8.18.4–v8.19.0 mobile navigation, accessibility, assessment and gameplay overlays
-- all original application functionality outside the declared overlay boundary
+- all cumulative v8.18.4–v8.19.1 overlay assets and tests
+- original game engine, joystick/RUN/USE handlers and all unlisted application files
+- public assets, GLB models, backend, API, environment and deployment configuration
+
+Package boundary:
+- cumulative overlay, not full application source snapshot

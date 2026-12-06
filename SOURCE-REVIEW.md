@@ -1,31 +1,33 @@
-# CALLORIA v8.19.1 — Source Review
+# CALLORIA v8.19.2 — Source Review
 
 ## Baseline inspected
 
-The v8.19.0 gameplay layout recovery runtime already observes touch controls and workstation panel visibility and clears stale dock/panel offsets. However, it did not distinguish an in-game text field opening a software keyboard from an ordinary viewport resize. The joystick/action dock could therefore remain visible and compete with the station form for the reduced phone viewport.
+The v8.19.1 overlay provides keyboard-aware mobile workstation layouts. Its inherited 3D workplace already has a touch joystick (`#touchJoystick`) and RUN/USE controls. The existing world runtime consumes `KeyW`, `KeyA`, `KeyS` and `KeyD` through its document-level keyboard handler and applies held keys in the existing player update loop. The joystick itself is drag-only and is not a simple set of direction buttons.
 
-## Correction
+## Improvement
 
-The layout recovery runtime now detects a software keyboard only when an editable element inside `#stationPanel` has focus and viewport occlusion exceeds a conservative threshold. It uses VisualViewport resizing and the VirtualKeyboard API where available. While open, it writes a keyboard state, sets the dock reservation to zero, hides touch controls/station hints, constrains the workstation panel to the visible viewport and scrolls the focused control into the panel's visible area.
+The new runtime adds an opt-in four-way D-pad inside the existing `.touch-movement` control area. It dispatches the same WASD key transitions that the existing world runtime consumes, so no movement engine rewrite or duplicate movement loop is introduced. A button-mode toggle hides the original joystick only while the D-pad mode is selected.
+
+The pure helper tracks multiple sources per direction. This prevents one finger releasing a direction still held by another finger. It also supports short, bounded movement pulses for assistive-technology activations that expose click without a sustained pointer sequence.
 
 ## Safety and preservation
 
-- The runtime does not intercept or rewrite input values.
-- It does not submit, cancel or validate workstation forms.
-- It does not bind new joystick, RUN or USE handlers.
-- It does not modify game movement, workstation actions, assessment scoring, recruitment, CRM, Supabase, APIs or authentication.
-- Keyboard mode does not activate for desktop devices or unrelated page-level forms.
+- Existing joystick event handlers are not rebound or replaced.
+- Existing RUN and USE button handlers are not changed.
+- No game movement formulas, camera control, physics, collision, workstation routing or career state are modified.
+- Held directions release on pointerup, pointercancel, lost pointer capture, window blur, pagehide, visibility loss, game exit, workstation text focus and software-keyboard activation.
+- D-pad mode is opt-in; joystick remains the default.
+- The new UI is created only when the page has a coarse pointer or touch points.
+- No network request, persistence, telemetry or backend call is introduced.
 
 ## Integration
 
-`index.html` loads the new CSS after the v8.19.0 recovery stylesheet. The existing v8.19.0 runtime entry remains in place and its implementation is updated to import the pure v8.19.1 keyboard-state helper. The stylesheet is linked from the document root rather than imported through a relative JavaScript CSS path.
+`index.html` links the new stylesheet from the document root and loads the D-pad runtime after the existing gameplay layout recovery runtime. The runtime imports its pure controller helper from `js/`. The stylesheet is not imported through a JavaScript relative CSS path.
 
 ## Known limits
 
-Keyboard visibility depends on the browser exposing viewport shrinkage or VirtualKeyboard geometry. Devices that display a floating keyboard without reporting either signal may not activate automatic dock suppression. Android/iOS real-device testing is still required.
+Synthetic WASD keyboard events rely on the current world runtime's existing document-level keyboard contract. A future replacement of that input contract would require updating the adapter. Click-only assistive activation creates a short 180ms movement pulse; actual TalkBack/VoiceOver gestures and movement feel require physical-device validation.
 
-This package is a cumulative v8.18.4–v8.19.1 source overlay, not a full CALLORIA application snapshot. A full Vite build, browser WebGL test, physical-device test and production deployment are not claimed.
+## Verification boundary
 
-## Focus/keyboard dismissal race handling
-
-A focusout event can occur just before the operating system finishes collapsing its software keyboard. The runtime retains the keyboard-open state while reported viewport occlusion remains above the detection threshold, so the touch dock does not flash back over a keyboard that is still visible. The state automatically clears once viewport/VirtualKeyboard occlusion recovers.
+The cumulative packaged test suite and static source checks passed. The full Vite production build, actual browser WebGL playtest, Android/iOS devices, screen readers and production deployment were not run in this workspace.

@@ -1,0 +1,131 @@
+/* CALLORIA v8.19.2 — optional button-based movement for touch accessibility. */
+:root {
+  --calloria-gameplay-dpad-dock-height: 166px;
+}
+
+.touch-movement { position: relative; }
+
+.calloria-gameplay-dpad-toggle {
+  position: absolute;
+  left: 0;
+  top: -36px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid rgba(169, 224, 222, .55);
+  border-radius: 999px;
+  background: rgba(7, 27, 39, .9);
+  color: #e9fffb;
+  font: 800 9px/1.2 system-ui, sans-serif;
+  letter-spacing: .07em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calloria-gameplay-dpad-toggle:focus-visible,
+.calloria-dpad-button:focus-visible {
+  outline: 3px solid #f8d76b;
+  outline-offset: 3px;
+}
+
+.calloria-gameplay-dpad {
+  display: none;
+  width: max-content;
+  grid-template-columns: repeat(3, 42px);
+  grid-template-rows: repeat(3, 42px);
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  gap: 3px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.calloria-gameplay-dpad[hidden] {
+  display: none !important;
+}
+
+.calloria-dpad-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid rgba(210, 245, 241, .62);
+  border-radius: 12px;
+  background: rgba(9, 39, 55, .94);
+  color: #f0fffc;
+  font: 900 17px/1 system-ui, sans-serif;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .28);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.calloria-dpad-button.up { grid-area: up; }
+.calloria-dpad-button.left { grid-area: left; }
+.calloria-dpad-button.right { grid-area: right; }
+.calloria-dpad-button.down { grid-area: down; }
+
+.calloria-dpad-button.is-pressed,
+.calloria-dpad-button[aria-pressed="true"] {
+  background: #087b78;
+  border-color: #a4fff0;
+  transform: scale(.96);
+  box-shadow: 0 0 0 2px rgba(164, 255, 240, .2);
+}
+
+html[data-calloria-gameplay-dpad="active"] body.calloria-game-playing .touch-joystick,
+html[data-calloria-gameplay-dpad="active"] body.calloria-immersive .touch-joystick {
+  display: none !important;
+}
+
+html[data-calloria-gameplay-dpad="active"] body.calloria-game-playing .calloria-gameplay-dpad,
+html[data-calloria-gameplay-dpad="active"] body.calloria-immersive .calloria-gameplay-dpad {
+  display: grid !important;
+}
+
+html[data-calloria-gameplay-dpad="active"] body.calloria-game-playing .touch-controls,
+html[data-calloria-gameplay-dpad="active"] body.calloria-immersive .touch-controls {
+  --calloria-gameplay-touch-dock-height: var(--calloria-gameplay-dpad-dock-height, 166px);
+  min-height: var(--calloria-gameplay-dpad-dock-height, 166px) !important;
+}
+
+html[data-calloria-gameplay-dpad="active"] body.calloria-game-playing .touch-control-caption,
+html[data-calloria-gameplay-dpad="active"] body.calloria-immersive .touch-control-caption {
+  display: none !important;
+}
+
+@media (max-width: 760px) and (orientation: landscape), (pointer: coarse) and (max-height: 520px) {
+  :root { --calloria-gameplay-dpad-dock-height: 150px; }
+  .calloria-gameplay-dpad-toggle { top: -31px; min-height: 28px; min-width: 84px; font-size: 8px; }
+  .calloria-gameplay-dpad { grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 38px); gap: 2px; }
+  .calloria-dpad-button { width: 38px; height: 38px; min-width: 38px; min-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calloria-dpad-button { transition: none !important; }
+}
+
+.calloria-gameplay-dpad-help {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

@@ -1,0 +1,3 @@
+### v8.19.2 — Accessible Button Movement
+
+Adds an optional four-direction, button-based movement mode to the mobile 3D workplace. Players can switch from the joystick to labelled Forward, Left, Backward and Right controls. Holding one direction moves continuously; two simultaneous directions support diagonal movement. Assistive-technology click activation generates a short, bounded movement pulse. The controller tracks simultaneous input sources and releases all held directions on cancellation, game exit, focus into workstation fields, keyboard opening, page hiding or window blur. Existing WASD movement, joystick, RUN and USE handlers remain authoritative and unchanged.

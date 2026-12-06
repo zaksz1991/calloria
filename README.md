@@ -1,28 +1,37 @@
-# CALLORIA v8.19.1 — Gameplay Keyboard-Aware Workstations
+# CALLORIA v8.19.2 — Accessible Button Movement
 
-This cumulative mobile gameplay overlay builds on v8.19.0 and addresses form usability inside in-game workstations when a phone's software keyboard is open.
+This cumulative enhancement adds an optional four-direction button control mode to the existing mobile 3D workplace HUD.
 
-## User-facing behaviour
+## Player experience
 
-When a candidate or employed player focuses a text field inside the in-game workstation panel on a touch device, CALLORIA checks whether the visible viewport is being reduced by a software keyboard. If detected, it hides the joystick/action dock and station hint, releases their reserved space, constrains the panel to the visible viewport and scrolls the focused field into view. When the keyboard closes, the dock and normal panel spacing return.
+During an immersive touch-device shift, a **BUTTON MOVE** option appears above the existing movement joystick. Selecting it replaces the joystick with four large, labelled direction buttons:
 
-Detection is limited to editable controls inside `#stationPanel`; it does not change normal desktop keyboard controls or unrelated page forms. The runtime supports VisualViewport resizing and the browser VirtualKeyboard API when available.
+- Forward
+- Left
+- Backward
+- Right
 
-## Included changes
+Press and hold a direction for continuous movement. Two directions can be held simultaneously for diagonal movement. The **JOYSTICK** toggle restores the original drag control. Assistive-technology activations that arrive as click-only events receive a short movement pulse so a user is not required to perform a sustained drag gesture.
 
-- Keyboard detection helper with deterministic, unit-tested geometry.
-- Updated v8.19.0 gameplay layout recovery runtime.
-- Keyboard-aware station-panel stylesheet.
-- Updated `index.html` and release label.
-- Focused keyboard/workstation regression tests.
-- Retained v8.18.4–v8.19.0 overlay files, prior tests and release documentation.
+## Input safety
+
+The new controller sends the same WASD key transitions that the existing 3D world already consumes. It does not change the world engine's movement implementation. It tracks each active input source independently and only releases a direction when its final source releases it. All held directions are cleared when the game exits, the page loses visibility or focus, a pointer is cancelled, a workstation text field takes focus, or the in-game software keyboard opens.
+
+## Files added or updated
+
+- `calloria-gameplay-dpad-v8192.css` — optional control layout and focus/pressed styling.
+- `js/calloria-gameplay-dpad-core-v8192.mjs` — deterministic multi-source key controller.
+- `js/calloria-gameplay-dpad-v8192.js` — touch HUD integration and existing WASD event bridge.
+- `tests/calloria-gameplay-dpad-v8192.test.mjs` — focused controller/integration regression tests.
+- `index.html` — loads the stylesheet/runtime and updates the visible release label.
+- Release documentation and verification records.
 
 ## Integration boundary
 
-This is an overlay, not a full CALLORIA application backup. Merge it into the existing project. Preserve unlisted application source, `public/assets/`, GLB files, environment files, Vercel/Supabase configuration, server/API modules and all existing game/CRM data.
+This is a cumulative overlay based on the supplied v8.19.1 overlay workspace. It is not a full copy of the CALLORIA application. Merge the included files into the current project and preserve all unlisted files, the original `js/main.js`, `js/production-world.js`, `public/assets/`, GLB files, `.git`, environment values, Vercel/Supabase configuration, APIs and backend functions.
 
-No dependency, database migration, API endpoint, provider secret, authentication or Supabase setting is changed.
+No database migration, dependency, environment variable, API, provider integration, authentication or persistence change is included.
 
 ## Verification boundary
 
-The packaged Node regression tests and static syntax/import checks cover the overlay source. They do not substitute for the full Vite production build, in-browser WebGL playtest, Android/iOS physical-device test or production deployment.
+The cumulative Node test suite, JavaScript syntax scan, local-import check, HTML ID scan, CSS brace scan and ZIP integrity check passed. This environment did not run the full Vite application build, a real browser WebGL session, Android/iOS hardware or assistive-technology device tests, or a production deployment. Those are not claimed as completed.
