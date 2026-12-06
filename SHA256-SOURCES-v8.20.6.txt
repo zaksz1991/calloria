@@ -1,0 +1,1 @@
+3f24e2cd3ef2895421371ecdd5ad4958107d62e0b15ba128a0b36d0833cd34dc  /mnt/data/CALLORIA-v8.20.6-Test-Manifest-Repair/tests/package-manifest.test.mjs

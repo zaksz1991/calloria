@@ -1,20 +1,23 @@
-# CALLORIA v8.20.5 — CI Release-Gate Consolidation
+# CALLORIA v8.20.6 — Test Manifest Contract Repair
 
-A single cumulative CI overlay based on the publicly visible CALLORIA `main` branch at v8.20.1 / commit `3113e54` (checked 6 December 2026). It consolidates the pending v8.20.2, v8.20.3 and v8.20.4 CI changes. Install this package once; do not separately install those three earlier CI packages.
+## Finding
 
-## What it does
+The live `main` branch workflow run for v8.20.5 (`c7e273c`, production build run #117) shows:
 
-- Runs the complete repository Node test-file set with explicit cross-file concurrency of one.
-- Retains exact npm test file discovery, including `tests/commitment-engine-v69.test.cjs`.
-- When the aggregate fails, reruns test files independently and creates redacted per-file logs.
-- Adds bounded, redacted failure excerpts to the GitHub Actions step summary.
-- Runs the complete Node tests, source checks, and production Vite build as independent jobs.
-- Keeps the overall release gate strict: it fails unless all three jobs succeed.
-- Standardizes each job on `.nvmrc` and npm 11 before dependency installation.
-- Retains build output and diagnostic artifacts for review.
+- Complete Node test suite: failed.
+- Source manifest/navigation/integration checks: succeeded.
+- Independent Vite production build and output audit: succeeded.
 
-This changes CI orchestration and diagnostics only. It does not alter the CALLORIA runtime, gameplay, database, Supabase configuration, environment variables or Vercel settings.
+Inspection of the live `package.json`, `.nvmrc`, and `tests/package-manifest.test.mjs` identifies stale test expectations in the manifest test:
 
-## Files
+1. It expects an old `check` command rather than the current preflight/navigation/integration command.
+2. It expects `node --test tests/*.test.mjs` rather than the current command, which also includes `tests/commitment-engine-v69.test.cjs`.
+3. It expects Node `>=22.12.0` rather than the current declared engine `22.x`.
 
-See `INSTALL-GUI-v8.20.5.md` for exact replacement and addition paths.
+Those assertions contradict the actual live package manifest and are guaranteed to fail when this test file runs.
+
+## Repair
+
+This overlay replaces only `tests/package-manifest.test.mjs`. The replacement tests the current package contract and checks that `.nvmrc` is a Node 22 patch release matching the declared Node major. It also checks the Vite, Three.js and pinned esbuild versions and the pinned esbuild install-script approval.
+
+No application runtime file, package dependency, lockfile, Vite config, database migration, environment variable, Supabase function, or workflow file is changed.
