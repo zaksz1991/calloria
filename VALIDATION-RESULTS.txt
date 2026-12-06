@@ -1,25 +1,22 @@
-CALLORIA UNITY 6.3 LTS INTEGRATION v8.20.23
+CALLORIA UNITY 6.3 LTS INBOUND PRACTICE v8.20.24
 
-JavaScript syntax validation:
-- build/calloria-unity6-integration-v82022.mjs: PASS
-- js/calloria-unity6-host.js: PASS
-- replacements/vite.config.js: PASS (inherited base integration check)
-- tests/calloria-unity6-simulation-v82023.test.mjs: PASS
+Executed in this packaging environment:
+- Node runtime: v22.16.0.
+- JavaScript syntax checks (all build/*.mjs, js/*.js, tests/*.mjs and replacements/vite.config.js): PASS.
+- Targeted integration and simulation contract tests: 32 passed, 0 failed.
+- Test groups: inbound practice 9; base Unity integration 9; orientation simulation 14.
+- Test runner: Node built-in test runner (`node --test tests/*.test.mjs`).
 
-Node contract tests:
-- Guided simulation tests: 14 passed, 0 failed
-- Base Unity integration tests: 9 passed, 0 failed
-- Targeted total: 23 passed, 0 failed
+Not executed / not available here:
+- Unity C# compilation: not run; Unity Editor is not installed.
+- Unity Web player build: not run; compiled .loader.js/.data/.framework.js/.wasm output is not included.
+- Full CALLORIA 373-file serial regression suite: not run.
+- Full CALLORIA Vite production build: not run against the complete application repository.
+- Live Vercel deployment and physical desktop/mobile device QA: not run.
 
-Archive integrity:
-- ZIP validation: PASS
+Authority boundary:
+- The inbound-practice result is ephemeral session feedback only.
+- The scenario does not connect to live telephony or create CRM, OJT, QA, certification, employment, salary or XP records.
+- CALLORIA's existing JavaScript business engines remain authoritative.
 
-Not run / not available:
-- Unity Editor C# compilation
-- Unity Web player generation (.loader.js/.data/.framework.js/.wasm)
-- Full CALLORIA 373-file serial Node regression suite
-- Full production Vite build with this package installed
-- Live Vercel deployment
-- Desktop browser play / physical Android Chrome / iOS Safari acceptance
-
-Important: Node source-contract tests do not prove Unity C# compilation or Web player runtime behavior. The package includes no compiled Unity player. Do not set CALLORIA_REQUIRE_UNITY6_WEB=1 until a real player is generated, committed and verified.
+Release state: targeted Unity integration contracts pass; Unity compilation, browser-player runtime and full CALLORIA release gate remain unverified.

@@ -6,6 +6,7 @@
   const MAX_PIXEL_RATIO = 1.5;
   const ALLOWED_MISSIONS = new Set(['candidate-floor-orientation', 'employee-floor-orientation']);
   const ALLOWED_SIMULATION_EVENTS = new Set(['orientation_started', 'orientation_step_completed', 'orientation_completed']);
+  const ALLOWED_PRACTICE_SCENARIOS = new Set(['inbound-delayed-delivery-v1']);
   let configPromise = null;
   let loaderPromise = null;
   let unityInstance = null;
@@ -105,7 +106,7 @@
           streamingAssetsUrl: safePath(config.streamingAssetsUrl || '/unity/calloria/CALLORIA/StreamingAssets', 'streamingAssetsUrl'),
           companyName: config.companyName || 'RuffNeck Entertainment',
           productName: config.productName || 'CALLORIA',
-          productVersion: config.productVersion || '8.20.23',
+          productVersion: config.productVersion || '8.20.24',
           matchWebGLToCanvasSize: true,
           devicePixelRatio: Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
         };
@@ -121,7 +122,7 @@
       } catch (error) {
         console.warn('CALLORIA Unity player context could not be applied:', error);
       }
-      emit('calloria:unity-ready', { unityVersion: config.unityVersion, productVersion: config.productVersion || '8.20.23' });
+      emit('calloria:unity-ready', { unityVersion: config.unityVersion, productVersion: config.productVersion || '8.20.24' });
       target.canvas.focus({ preventScroll: true });
       return true;
     })().catch((error) => {
@@ -174,6 +175,20 @@
       emit('calloria:unity-message', {
         type: 'simulationEvent', event: eventName, missionId, stationId, step, total,
         completed: message.completed === true
+      });
+      return true;
+    }
+    if (message.type === 'practiceCompleted') {
+      const scenarioId = String(message.scenarioId || '');
+      const score = Number(message.score);
+      const maxScore = Number(message.maxScore);
+      const passed = message.passed === true;
+      if (!ALLOWED_PRACTICE_SCENARIOS.has(scenarioId)) return false;
+      if (!Number.isInteger(score) || score < 0 || score > 100 || maxScore !== 100) return false;
+      if (passed !== (score >= 75)) return false;
+      emit('calloria:unity-message', {
+        type: 'practiceCompleted', scenarioId, score, maxScore,
+        passed, authority: 'session-only-practice-feedback'
       });
       return true;
     }

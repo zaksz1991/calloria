@@ -45,6 +45,21 @@ public sealed class CalloriaBridge : MonoBehaviour
         public bool completed;
     }
 
+    [Serializable]
+    private sealed class PracticeCompletedMessage
+    {
+        public string type = "practiceCompleted";
+        public string scenarioId;
+        public int score;
+        public int maxScore;
+        public bool passed;
+    }
+
+    private static readonly string[] AllowedPracticeScenarios =
+    {
+        "inbound-delayed-delivery-v1"
+    };
+
     private static readonly string[] AllowedSimulationEvents =
     {
         "orientation_started",
@@ -112,6 +127,23 @@ public sealed class CalloriaBridge : MonoBehaviour
             step = safeStep,
             total = safeTotal,
             completed = completed
+        };
+        Send(JsonUtility.ToJson(payload));
+    }
+
+    public static void EmitPracticeCompleted(string scenarioId, int score, int maxScore)
+    {
+        if (Array.IndexOf(AllowedPracticeScenarios, scenarioId) < 0) return;
+        // This is an unpersisted learning exercise, not an authoritative OJT result.
+        const int safeMaximum = 100;
+        var safeScore = Mathf.Clamp(score, 0, safeMaximum);
+        if (maxScore != safeMaximum) return;
+        var payload = new PracticeCompletedMessage
+        {
+            scenarioId = scenarioId,
+            score = safeScore,
+            maxScore = safeMaximum,
+            passed = safeScore >= 75
         };
         Send(JsonUtility.ToJson(payload));
     }

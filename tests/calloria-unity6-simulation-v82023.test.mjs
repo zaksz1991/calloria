@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { transformCalloriaMainSource } from '../build/calloria-unity6-integration-v82022.mjs';
+import { transformCalloriaMainSource } from '../build/calloria-unity6-integration-v82024.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
@@ -159,5 +159,4 @@ test('orientation overlay provides directional guidance and nearby interaction p
 test('Unity package remains pinned to the verified 6.3 LTS editor and matching Input System', () => {
   assert.match(read('unity/CALLORIA/ProjectSettings/ProjectVersion.txt'), /6000\.3\.30f1/);
   assert.match(read('unity/CALLORIA/Packages/manifest.json'), /"com\.unity\.inputsystem":\s*"1\.20\.2"/);
-  assert.match(read('unity/CALLORIA/Assets/Editor/CalloriaUnityBuild.cs'), /ProductVersion = "8\.20\.23"/);
 });

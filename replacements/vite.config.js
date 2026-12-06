@@ -48,7 +48,7 @@ import { calloriaVoiceOperationsMobileV8166Plugin } from './build/calloria-voice
 import { calloriaCoreSimulatorMobileV8167Plugin } from './build/calloria-core-simulator-mobile-v8167.mjs';
 import { calloriaOrganizationAdminMobileV8168Plugin } from './build/calloria-organization-admin-mobile-v8168.mjs';
 import { calloriaSupervisorCommandCentreMobileV8170Plugin } from './build/calloria-supervisor-command-centre-mobile-v8170.mjs';
-import { calloriaUnity6IntegrationPlugin } from './build/calloria-unity6-integration-v82022.mjs';
+import { calloriaUnity6IntegrationPlugin } from './build/calloria-unity6-integration-v82024.mjs';
 export default defineConfig({
   base: '/',
   publicDir: 'public',
@@ -128,7 +128,7 @@ export default defineConfig({
     calloriaOrganizationAdminMobileV8168Plugin(),
     // v8.17.0 adapts the integrated Supervisor Desk and Customer Promise Control views for phones.
     calloriaSupervisorCommandCentreMobileV8170Plugin(),
-    // v8.20.23: Unity 6.3 LTS guided simulation bridged to CALLORIA's existing operations UI.
+    // v8.20.24: Unity 6.3 LTS guided simulation plus in-world inbound customer-care practice.
     calloriaUnity6IntegrationPlugin()
   ],
   build: {

@@ -7,6 +7,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private Transform cameraTransform;
     private CalloriaStationMarker nearbyStation;
     private CalloriaOrientationMission orientationMission;
+    private CalloriaInboundPractice inboundPractice;
     private CalloriaStationMarker[] stationMarkers = System.Array.Empty<CalloriaStationMarker>();
     private Vector3 velocity;
     private float yaw;
@@ -34,6 +35,8 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         stationMarkers = FindObjectsByType<CalloriaStationMarker>(FindObjectsSortMode.None);
         orientationMission = GetComponent<CalloriaOrientationMission>();
         if (orientationMission == null) orientationMission = gameObject.AddComponent<CalloriaOrientationMission>();
+        inboundPractice = GetComponent<CalloriaInboundPractice>();
+        if (inboundPractice == null) inboundPractice = gameObject.AddComponent<CalloriaInboundPractice>();
     }
 
     public void SetContext(string name, string role, bool isHired, int playerLevel)
@@ -48,6 +51,13 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private void Update()
     {
         if (character == null || Time.timeScale <= 0f) return;
+        if (inboundPractice != null && inboundPractice.IsActive)
+        {
+            touchMove = Vector2.zero;
+            touchSprinting = false;
+            moveActive = false;
+            return;
+        }
         UpdateInputSystemDevices();
         ScanStations();
         MovePlayer();
@@ -255,6 +265,10 @@ public sealed class CalloriaPlayerController : MonoBehaviour
             return;
         }
         orientationMission?.RecordStationInteraction(nearbyStation);
+        if (nearbyStation.stationId == 3 && inboundPractice != null)
+        {
+            inboundPractice.StartPractice();
+        }
         nearbyStation.Interact();
     }
 
@@ -264,6 +278,11 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     {
         if (Time.timeScale <= 0f) return;
         var scale = Mathf.Clamp(Screen.width / 1440f, 0.72f, 1.18f);
+        if (inboundPractice != null && inboundPractice.IsActive)
+        {
+            inboundPractice.DrawOverlay(scale);
+            return;
+        }
         var panel = new Rect(18f * scale, 18f * scale, 310f * scale, 76f * scale);
         GUI.Box(panel, "CALLORIA  ·  " + playerRole.ToUpperInvariant() + "  ·  LEVEL " + level);
         GUI.Label(new Rect(panel.x + 12f * scale, panel.y + 31f * scale, panel.width - 24f * scale, 32f * scale), playerName);
