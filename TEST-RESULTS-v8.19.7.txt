@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: an empty control slot can be acquired
+ok 1 - an empty control slot can be acquired
+  ---
+  duration_ms: 1.839154
+  type: 'test'
+  ...
+# Subtest: only the exact pointer ID owns a control
+ok 2 - only the exact pointer ID owns a control
+  ---
+  duration_ms: 0.265884
+  type: 'test'
+  ...
+# Subtest: a second pointer cannot release the first pointer owner
+ok 3 - a second pointer cannot release the first pointer owner
+  ---
+  duration_ms: 0.177736
+  type: 'test'
+  ...
+# Subtest: forced reset releases an owner during lifecycle interruption
+ok 4 - forced reset releases an owner during lifecycle interruption
+  ---
+  duration_ms: 0.104839
+  type: 'test'
+  ...
+# Subtest: camera, movement and sprint owners can coexist independently
+ok 5 - camera, movement and sprint owners can coexist independently
+  ---
+  duration_ms: 0.119242
+  type: 'test'
+  ...
+# Subtest: runtime uses the separately testable pointer ownership module
+ok 6 - runtime uses the separately testable pointer ownership module
+  ---
+  duration_ms: 0.279625
+  type: 'test'
+  ...
+# Subtest: camera look uses its own single-pointer owner
+ok 7 - camera look uses its own single-pointer owner
+  ---
+  duration_ms: 0.302361
+  type: 'test'
+  ...
+# Subtest: joystick and sprint use separate pointer owners
+ok 8 - joystick and sprint use separate pointer owners
+  ---
+  duration_ms: 0.362202
+  type: 'test'
+  ...
+# Subtest: unrelated pointer end events cannot stop an owned joystick or sprint
+ok 9 - unrelated pointer end events cannot stop an owned joystick or sprint
+  ---
+  duration_ms: 0.447906
+  type: 'test'
+  ...
+# Subtest: blur, hidden page, pagehide, immersive changes and context loss reset controls
+ok 10 - blur, hidden page, pagehide, immersive changes and context loss reset controls
+  ---
+  duration_ms: 0.726792
+  type: 'test'
+  ...
+# Subtest: forced release clears captures only after clearing ownership
+ok 11 - forced release clears captures only after clearing ownership
+  ---
+  duration_ms: 0.398013
+  type: 'test'
+  ...
+# Subtest: circle/AABB detects an actual overlap
+ok 12 - circle/AABB detects an actual overlap
+  ---
+  duration_ms: 0.999987
+  type: 'test'
+  ...
+# Subtest: circle/AABB treats exact tangency as passable
+ok 13 - circle/AABB treats exact tangency as passable
+  ---
+  duration_ms: 0.231191
+  type: 'test'
+  ...
+# Subtest: circle/AABB does not block a nearby diagonal point outside the radius
+ok 14 - circle/AABB does not block a nearby diagonal point outside the radius
+  ---
+  duration_ms: 0.111408
+  type: 'test'
+  ...
+# Subtest: invalid obstacle coordinates fail closed
+ok 15 - invalid obstacle coordinates fail closed
+  ---
+  duration_ms: 0.106655
+  type: 'test'
+  ...
+# Subtest: player radius is respected at each world boundary
+ok 16 - player radius is respected at each world boundary
+  ---
+  duration_ms: 0.265041
+  type: 'test'
+  ...
+# Subtest: player is blocked when its capsule overlaps an obstacle
+ok 17 - player is blocked when its capsule overlaps an obstacle
+  ---
+  duration_ms: 0.112309
+  type: 'test'
+  ...
+# Subtest: player remains clear when its capsule does not reach an obstacle
+ok 18 - player remains clear when its capsule does not reach an obstacle
+  ---
+  duration_ms: 0.287758
+  type: 'test'
+  ...
+# Subtest: clear movement preserves the requested world-space delta
+ok 19 - clear movement preserves the requested world-space delta
+  ---
+  duration_ms: 0.299875
+  type: 'test'
+  ...
+# Subtest: movement stops before crossing a solid obstacle
+ok 20 - movement stops before crossing a solid obstacle
+  ---
+  duration_ms: 0.512675
+  type: 'test'
+  ...
+# Subtest: swept substeps prevent tunnelling through a thin obstacle
+ok 21 - swept substeps prevent tunnelling through a thin obstacle
+  ---
+  duration_ms: 1.328069
+  type: 'test'
+  ...
+# Subtest: axis-separated resolution allows sliding alongside a wall
+ok 22 - axis-separated resolution allows sliding alongside a wall
+  ---
+  duration_ms: 0.233468
+  type: 'test'
+  ...
+# Subtest: large movement deltas are subdivided and remain inside world bounds
+ok 23 - large movement deltas are subdivided and remain inside world bounds
+  ---
+  duration_ms: 0.37715
+  type: 'test'
+  ...
+# Subtest: invalid movement requests are rejected
+ok 24 - invalid movement requests are rejected
+  ---
+  duration_ms: 0.401376
+  type: 'test'
+  ...
+# Subtest: approach side behind a station chair remains reachable for interaction
+ok 25 - approach side behind a station chair remains reachable for interaction
+  ---
+  duration_ms: 0.122397
+  type: 'test'
+  ...
+# Subtest: approach side cannot pass through the desk and chair footprint
+ok 26 - approach side cannot pass through the desk and chair footprint
+  ---
+  duration_ms: 0.171497
+  type: 'test'
+  ...
+# Subtest: all twelve workstation approach points remain collision-safe
+ok 27 - all twelve workstation approach points remain collision-safe
+  ---
+  duration_ms: 0.26912
+  type: 'test'
+  ...
+# Subtest: all twelve workstation stations are reachable through the central aisle
+ok 28 - all twelve workstation stations are reachable through the central aisle
+  ---
+  duration_ms: 14.550145
+  type: 'test'
+  ...
+# Subtest: runtime imports the collision engine and moves the player through it
+ok 29 - runtime imports the collision engine and moves the player through it
+  ---
+  duration_ms: 19.295529
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 171.461833

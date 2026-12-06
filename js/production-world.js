@@ -16,6 +16,7 @@ import {
   isPointerOwner,
   releasePointerOwner
 } from './calloria-pointer-ownership-core-v8196.mjs';
+import { movePlayerWithCollision } from './calloria-player-collision-core-v8197.mjs';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const isInput = (target) => Boolean(target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT|BUTTON/.test(target.tagName)));
@@ -956,19 +957,26 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   if (resizeObserver) resizeObserver.observe(host); else listen(window, 'resize', resize, { passive: true });
   resize();
 
-  function isBlocked(x, z) {
-    if (x < -19.0 || x > 19.0 || z < -16.0 || z > 16.0) return true;
-    // Station desks are solid; the approach side (z + 1.8 to +2.8) stays open.
-    for (const station of stations) {
-      if (Math.abs(x - station.x) < 1.3 && z > station.z - 0.98 && z < station.z + 0.78) return true;
-    }
-    // Fixed room walls, leaving each entrance open toward the central aisle.
-    if (x > 9.2 && x < 17.0 && z < -7.75 && z > -14.7) return true;
-    if (x < -9.2 && x > -17.0 && z < -14.0 && z > -14.8) return true;
-    if (x > 16.65 && x < 17.3 && z > -4.8 && z < 4.9) return true;
-    if (x > 16.65 && x < 17.3 && z > 5.1 && z < 11.2) return true;
-    return false;
-  }
+  // Authored collision footprints prevent the player capsule from passing
+  // through workstations, chairs, the reception counter, or room partitions.
+  // The positive-Z edge leaves a clear standing position behind every chair.
+  const collisionWorld = {
+    bounds: { minX: -19.0, maxX: 19.0, minZ: -16.0, maxZ: 16.0 },
+    playerRadius: 0.36,
+    maxStep: 0.12,
+    obstacles: [
+      ...stations.map((station) => ({
+        minX: station.x - 1.4, maxX: station.x + 1.4,
+        minZ: station.z - 0.76, maxZ: station.z + 1.82
+      })),
+      // Reception counter and the fixed room / partition footprints.
+      { minX: -17.65, maxX: -12.35, minZ: 11.12, maxZ: 12.66 },
+      { minX: 9.2, maxX: 17.0, minZ: -14.7, maxZ: -7.75 },
+      { minX: -17.0, maxX: -9.2, minZ: -14.8, maxZ: -14.0 },
+      { minX: 16.65, maxX: 17.3, minZ: -4.8, maxZ: 4.9 },
+      { minX: 16.65, maxX: 17.3, minZ: 5.1, maxZ: 11.2 }
+    ]
+  };
   function updatePlayer(delta) {
     const forwardInput = clamp((keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - touchMove.y, -1, 1);
     const sideInput = clamp((keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + touchMove.x, -1, 1);
@@ -981,8 +989,9 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
       const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
       const dx = (side * cos - forward * sin) * speed * delta;
       const dz = (side * sin - forward * cos) * speed * delta;
-      if (!isBlocked(player.x + dx, player.z)) player.x += dx;
-      if (!isBlocked(player.x, player.z + dz)) player.z += dz;
+      const moved = movePlayerWithCollision({ x: player.x, z: player.z }, dx, dz, collisionWorld);
+      player.x = moved.x;
+      player.z = moved.z;
     }
     camera.position.set(player.x, 1.68, player.z);
     camera.rotation.order = 'YXZ'; camera.rotation.set(player.pitch, player.yaw, 0);
