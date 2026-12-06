@@ -1,10 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import {
-  calloriaErgonomicOfficeChairsPlugin,
-  __ergonomicChairPluginTest
-} from '../build/calloria-ergonomic-office-chairs-plugin.mjs';
+import { calloriaErgonomicOfficeChairsPlugin, __ergonomicChairPluginTest } from '../build/calloria-ergonomic-office-chairs-plugin.mjs';
 
 const syntheticV30World = `
 const __CALLORIA_CC0_OFFICE_LOBBY_V30__ = true;
@@ -87,40 +84,35 @@ test('is idempotent after the v3.1 marker is added', () => {
   assert.equal(second.warnings.length, 0);
 });
 
-test('asset integration declares CC0 source, conservative budgets and fail-safe chair restoration', async () => {
-  const source = await readFile(new URL('../js/cc0-office-chair-integration.js', import.meta.url), 'utf8');
-  assert.match(source, /cdn\.3dassets\.dev\/assets\/29956\/v1\/model\.glb/);
-  assert.match(source, /CC0 1\.0 Universal/);
-  assert.match(source, /trianglesPerChair:\s*4000/);
-  assert.match(source, /maxPlacedTriangles:\s*32000/);
-  assert.match(source, /chair-seats/);
-  assert.match(source, /chair-backs/);
-  assert.match(source, /restoreLegacyChairInstances/);
-  assert.match(source, /original chairs retained/);
+test('asset integration declares CC0 source, conservative budgets and fail-safe chair restoration in the owning files', async () => {
+  const integration = await readFile(new URL('../js/cc0-office-chair-integration.js', import.meta.url), 'utf8');
+  const policy = await readFile(new URL('../js/office-chair-policy.js', import.meta.url), 'utf8');
+  assert.match(policy, /cdn\.3dassets\.dev\/assets\/29956\/v1\/model\.glb/);
+  assert.match(policy, /CC0 1\.0 Universal/);
+  assert.match(policy, /trianglesPerChair:\s*4000/);
+  assert.match(policy, /maxPlacedTriangles:\s*32000/);
+  assert.match(integration, /chair-seats/);
+  assert.match(integration, /chair-backs/);
+  assert.match(integration, /restoreLegacyChairInstances/);
+  assert.match(integration, /original chairs retained/);
 });
 
-test('tier coverage is aligned with the existing 12-station GLB workstation ranges', async () => {
-  const source = await readFile(new URL('../js/cc0-office-chair-integration.js', import.meta.url), 'utf8');
-  assert.match(source, /low: Object\.freeze\(\[10, 11\]\)/);
-  assert.match(source, /balanced: Object\.freeze\(\[9, 10, 11, 12\]\)/);
-  assert.match(source, /high: Object\.freeze\(\[5, 6, 7, 8, 9, 10, 11, 12\]\)/);
-  assert.match(source, /placement\.z \+ CHAIR_Z_OFFSET/);
+test('tier coverage is aligned with the active 12-station policy', async () => {
+  const integration = await readFile(new URL('../js/cc0-office-chair-integration.js', import.meta.url), 'utf8');
+  const policy = await readFile(new URL('../js/office-chair-policy.js', import.meta.url), 'utf8');
+  assert.match(policy, /low: Object\.freeze\(\[10, 11\]\)/);
+  assert.match(policy, /balanced: Object\.freeze\(\[9, 10, 11, 12\]\)/);
+  assert.match(policy, /high: Object\.freeze\(\[5, 6, 7, 8, 9, 10, 11, 12\]\)/);
+  assert.match(integration, /placement\.z \+ CHAIR_Z_OFFSET/);
 });
 
 test('Vite config preserves all earlier plugins and runs chairs after the real lobby stage', async () => {
   const config = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
   for (const name of [
-    'calloriaGLBWorldPlugin()',
-    'calloriaMeshoptRuntimePlugin()',
-    'calloriaStaticGLBStaffPlugin()',
-    'calloriaCustomerAvatarPlugin()',
-    'calloriaCustomerWorldPlugin()',
-    'calloriaSupervisorInterventionPlugin()',
-    'calloriaFirstShiftGameplayPlugin()',
-    'calloriaThirdPersonPlayerPlugin()',
-    'calloriaWorkstationExperiencePlugin()',
-    'calloriaCC0OfficeLobbyPlugin()',
-    'calloriaErgonomicOfficeChairsPlugin()'
+    'calloriaGLBWorldPlugin()', 'calloriaMeshoptRuntimePlugin()', 'calloriaStaticGLBStaffPlugin()',
+    'calloriaCustomerAvatarPlugin()', 'calloriaCustomerWorldPlugin()', 'calloriaSupervisorInterventionPlugin()',
+    'calloriaFirstShiftGameplayPlugin()', 'calloriaThirdPersonPlayerPlugin()', 'calloriaWorkstationExperiencePlugin()',
+    'calloriaCC0OfficeLobbyPlugin()', 'calloriaErgonomicOfficeChairsPlugin()'
   ]) assert.ok(config.includes(name), `Missing existing Vite plugin ${name}`);
   assert.ok(config.indexOf('calloriaCC0OfficeLobbyPlugin()') < config.indexOf('calloriaErgonomicOfficeChairsPlugin()'));
 });

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { calloriaGLBStaffRuntimePlugin, __calloriaGLBStaffRuntimeTest as contract } from '../build/calloria-glb-staff-runtime-plugin.mjs';
-
 const fixture = `import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
@@ -19,53 +18,32 @@ export async function integrateCalloriaGLBStaff({ staff }) {
       const texturesValid = metrics.maxTextureEdge <= 4096;
       const requiredExtensions = gltf.parser?.json?.extensionsRequired || [];
       const extensionsValid = !requiredExtensions.some((extension) => ['KHR_draco_mesh_compression', 'EXT_meshopt_compression'].includes(extension));
-      if (!humanScale || !rigValid || !geometryValid || !texturesValid || !extensionsValid) {
-        rejected.push({ id: asset.id });
-        continue;
-      }
+      if (!humanScale || !rigValid || !geometryValid || !texturesValid || !extensionsValid) { rejected.push({ id: asset.id }); continue; }
       loadedModels.set(asset.id, { gltf, asset, metrics });
     } catch (error) {}
   }
   for (const person of staffTargets) {
-    let selected = null;
-    let clip = null;
-    let useProceduralIdle = false;
+    let selected = null; let clip = null; let useProceduralIdle = false;
     for (let offset = 0; offset < usable.length; offset += 1) {
       const candidate = usable[offset];
       const candidateClip = chooseClip(candidate.gltf.animations, Boolean(person.seated));
       if (candidateClip) { selected = candidate; clip = candidateClip; break; }
       if (!person.seated) {
         const idleAvailable = Boolean(createProceduralIdlePose(candidate.gltf.scene));
-        if (idleAvailable) {
-          selected = candidate;
-          useProceduralIdle = true;
-          break;
-        }
+        if (idleAvailable) { selected = candidate; useProceduralIdle = true; break; }
       }
     }
     const idleProfile = useProceduralIdle ? createProceduralIdlePose(clonedRoot) : null;
-    if (!clip && !idleProfile) {
-      scene.remove(wrapper);
-      continue;
-    }
-    replacements.push({
-      wrapper, mixer, person, idleProfile, phase: 0, assetId: selected.asset.id,
-      clipName: clip?.name || 'CALLORIA procedural skeletal idle'
-    });
+    if (!clip && !idleProfile) { scene.remove(wrapper); continue; }
+    replacements.push({ wrapper, mixer, person, idleProfile, phase: 0, assetId: selected.asset.id, clipName: clip?.name || 'CALLORIA procedural skeletal idle' });
   }
-  return { status: {
-      loaded: replacements.length,
-      fallback: Math.max(0, staff.length - replacements.length)
-  } };
+  return { status: { loaded: replacements.length, fallback: Math.max(0, staff.length - replacements.length) } };
 }`;
-
 function runTransform(source = fixture) {
-  const plugin = calloriaGLBStaffRuntimePlugin();
-  const context = { error(message) { throw new Error(message); } };
-  return plugin.transform.call(context, source, '/repo/js/glb-world-integration.js');
+  return calloriaGLBStaffRuntimePlugin().transform.call({ error(message) { throw new Error(message); } }, source, '/repo/js/glb-world-integration.js');
 }
 
-test('registers the Meshopt decoder in the staff GLB loader', () => {
+test('registers Meshopt decoder in the staff GLB loader', () => {
   const result = runTransform();
   assert.match(result.code, /import \{ MeshoptDecoder \} from 'three\/addons\/libs\/meshopt_decoder\.module\.js';/);
   assert.match(result.code, /loader\.setMeshoptDecoder\(MeshoptDecoder\);/);
@@ -77,7 +55,7 @@ test('removes the arbitrary minimum bone-count rejection', () => {
   assert.match(result.code, /const hasUsableRig = metrics\.skinnedMeshCount > 0 && metrics\.skeletonCount > 0;/);
 });
 
-test('allows Meshopt while continuing to reject unsupported Draco compression', () => {
+test('allows Meshopt while rejecting unsupported Draco compression', () => {
   const result = runTransform();
   assert.match(result.code, /requiredExtensions\.includes\('KHR_draco_mesh_compression'\)/);
   assert.doesNotMatch(result.code, /extensions\.includes\('EXT_meshopt_compression'\)/);
@@ -96,26 +74,25 @@ test('reports animated and static replacements separately', () => {
   assert.match(result.code, /Static GLB — no embedded animation/);
 });
 
-test('is idempotent and ignores unrelated files', () => {
+test('is idempotent and ignores unrelated modules', () => {
   const plugin = calloriaGLBStaffRuntimePlugin();
-  const ctx = { error(message) { throw new Error(message); } };
-  const first = plugin.transform.call(ctx, fixture, '/repo/js/glb-world-integration.js');
-  const second = plugin.transform.call(ctx, first.code, '/repo/js/glb-world-integration.js');
-  const unrelated = plugin.transform.call(ctx, fixture, '/repo/js/main.js');
-  assert.equal(second, null);
-  assert.equal(unrelated, null);
+  const first = plugin.transform.call({ error(message) { throw new Error(message); } }, fixture, '/repo/js/glb-world-integration.js');
+  assert.equal(plugin.transform.call({}, first.code, '/repo/js/glb-world-integration.js'), null);
+  assert.equal(plugin.transform.call({}, fixture, '/repo/js/main.js'), null);
 });
 
-test('fails closed if the upstream source contract changes', () => {
-  const source = fixture.replace(contract.RIG_CHECK, 'const rigValid = true;');
-  assert.throws(() => runTransform(source), /expected exactly one legacy 15-bone restriction anchor/);
+test('fails closed if the upstream legacy source contract changes', () => {
+  const changed = fixture.replace(contract.RIG_CHECK, 'const rigValid = true;');
+  assert.throws(() => runTransform(changed), /expected exactly one legacy 15-bone restriction anchor/);
 });
 
-test('current Vite configuration retains prior plugins and registers this runtime patch last', async () => {
+test('Vite registers the current static staff copy and validated CC0 bundle in dependency order', async () => {
   const vite = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
-  assert.match(vite, /calloriaGLBWorldPlugin\(\)/);
-  assert.match(vite, /calloriaThirdPersonPlayerPlugin\(\)/);
-  assert.match(vite, /calloriaWorkstationExperiencePlugin\(\)/);
-  assert.match(vite, /calloriaGLBStaffRuntimePlugin\(\)/);
-  assert.ok(vite.indexOf('calloriaGLBStaffRuntimePlugin()') > vite.indexOf('calloriaWorkstationExperiencePlugin()'));
+  const staticPosition = vite.indexOf('calloriaStaticGLBStaffPlugin()');
+  const bundlePosition = vite.indexOf('calloriaCC0StaffGLBBundlePlugin()');
+  const avatarPosition = vite.indexOf('calloriaCustomerAvatarPlugin()');
+  assert.ok(staticPosition >= 0);
+  assert.ok(bundlePosition > staticPosition);
+  assert.ok(avatarPosition > bundlePosition);
+  assert.doesNotMatch(vite, /calloriaGLBStaffRuntimePlugin\(\)/);
 });

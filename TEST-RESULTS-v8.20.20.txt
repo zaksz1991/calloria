@@ -1,0 +1,18 @@
+CALLORIA v8.20.20 — Local package verification
+
+Executed:
+- node --test --test-concurrency=1 tests/calloria-public-umd-loader-v82018.test.mjs tests/calloria-diagnostic-loader-wiring-v82019.test.mjs
+
+Result:
+- 3 tests passed
+- 0 failed
+
+Static checks:
+- JavaScript/MJS syntax checks: pass
+- package.json JSON parse: pass
+- ZIP integrity: pass
+
+Not executed in this package workspace:
+- Full application Node test suite (370-file repository suite).
+- Full npm install / preflight / integration audits.
+- Vite production build and post-build artifact audit.

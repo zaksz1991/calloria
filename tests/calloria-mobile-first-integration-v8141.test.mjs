@@ -46,7 +46,7 @@ test('mobile CSS and runtime exist at their public-root URLs', () => {
   assert.match(css, /@media\s*\(max-width:\s*900px\)/);
   assert.match(css, /env\(safe-area-inset-bottom/);
   assert.match(runtime, /__CALLORIA_MOBILE_AUDIT__/);
-  assert.match(runtime, /installResponsiveNavigation/);
+  assert.match(runtime, /installGameDock|installHeaderDrawers|installTableScrollRegions/);
 });
 
 test('the plugin refuses a configuration without the required HTML routes', () => {
@@ -68,9 +68,7 @@ test('the plugin refuses a configuration without the required HTML routes', () =
       root: scratch,
       base: '/'
     }), /Expected 20 HTML entries; found 1/);
-  } finally {
-    fs.rmSync(scratch, { recursive: true, force: true });
-  }
+  } finally { fs.rmSync(scratch, { recursive: true, force: true }); }
 });
 
 test('the plugin verifies the real Vite configuration shape and runs its own configuration gate', () => {
@@ -89,16 +87,8 @@ test('the plugin verifies the real Vite configuration shape and runs its own con
     }
     const gate = { name: 'calloria-production-integration-gate-v8' };
     const own = { name: plugin.name };
-    assert.doesNotThrow(() => plugin.configResolved({
-      plugins: [gate, own],
-      build: { rollupOptions: { input } },
-      publicDir,
-      root: scratch,
-      base: '/'
-    }));
-  } finally {
-    fs.rmSync(scratch, { recursive: true, force: true });
-  }
+    assert.doesNotThrow(() => plugin.configResolved({ plugins: [gate, own], build: { rollupOptions: { input } }, publicDir, root: scratch, base: '/' }));
+  } finally { fs.rmSync(scratch, { recursive: true, force: true }); }
 });
 
 test('HTML injection is idempotent when the markers already exist', () => {

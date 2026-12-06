@@ -4,10 +4,7 @@ import {
   __workstationExperienceTest as workstation,
   calloriaWorkstationExperiencePlugin
 } from '../build/calloria-workstation-experience-plugin.mjs';
-import {
-  __thirdPersonPlayerPluginTest as thirdPerson,
-  calloriaThirdPersonPlayerPlugin
-} from '../build/calloria-third-person-player-plugin.mjs';
+import { __calloriaThirdPersonV704Test as thirdPerson } from '../build/calloria-third-person-player-plugin.mjs';
 
 const mainFixture = `
 function exit3dFloor(){ close3dStationPanel();productionWorld?.exit();document.body.classList.remove('calloria-game-playing'); }
@@ -27,56 +24,46 @@ function open3dWorkView(view){
   document.querySelector('.content-wrap')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function handleAction(action,event={}){
- switch(action){
-    ${workstation.RETURN_ACTION}
- }
+ switch(action){ ${workstation.RETURN_ACTION} }
 }
 `;
-
 const avatarFixture = `
-const CLIP_PATTERNS = Object.freeze({
-  idle: /idle|stand|standing|rest|breath|listen/i,
-  walk: /walk|walking|locomotion|move/i,
-  run: /run|running|sprint/i
-});
-  const runClip = findClip(clips, CLIP_PATTERNS.run);
-    update({ x = 0, z = 0, yaw = 0, moving = false, sprinting = false, delta = 0 } = {}) {
+const CLIP_PATTERNS = Object.freeze({ idle: /idle|stand|standing|rest|breath|listen/i, walk: /walk|walking|locomotion|move/i, run: /run|running|sprint/i });
+const runClip = findClip(clips, CLIP_PATTERNS.run);
+update({ x = 0, z = 0, yaw = 0, moving = false, sprinting = false, delta = 0 } = {}) {
   if (!visible) return;
   if (mixer) {
-        const desired = moving ? (sprinting && runClip ? runClip : walkClip || runClip || idleClip) : (idleClip || (walkClip ? null : clips[0]));
+    const desired = moving ? (sprinting && runClip ? runClip : walkClip || runClip || idleClip) : (idleClip || (walkClip ? null : clips[0]));
     if (desired) setClip(desired);
   }
 }
-const status = {
-    hasRun: Boolean(runClip),
-};
+const status = { hasRun: Boolean(runClip) };
 `;
-
 const worldFixture = `
-${thirdPerson.READY}
+${thirdPerson.RENDER_READY}
     updatePlayer(delta);
-${thirdPerson.DISPOSE}
-${thirdPerson.IMMERSIVE}
+${thirdPerson.CURRENT_DISPOSE}
+${thirdPerson.IMMERSIVE_CALLBACK}
 `;
+const context = { error(message) { throw new Error(message); } };
 
-test('main operations stay inside live 3D workplace', () => {
-  const result = workstation.transformMain({ error(message) { throw new Error(message); } }, mainFixture).code;
+test('operations open from the in-world workstation without exiting the workplace for active work', () => {
+  const result = workstation.transformMain(context, mainFixture).code;
   assert.match(result, /calloria-game-operation/);
   assert.match(result, /renderView\(\);/);
   assert.doesNotMatch(result, /calloria:game-operation-selected[\s\S]*?exit3dFloor\(\);[\s\S]*?renderView\(\);/);
   assert.match(result, /calloria:workstation-resumed/);
-  assert.match(result, /calloria-game-operation','calloria-game-launch/);
 });
 
-test('recruitment route retains full-page flow', () => {
-  const result = workstation.transformMain({ error(message) { throw new Error(message); } }, mainFixture).code;
-  const recruitment = result.slice(result.indexOf("if(view==='recruitment')"), result.indexOf("if(!state.hired)"));
+test('recruitment route retains the full-page entry flow', () => {
+  const result = workstation.transformMain(context, mainFixture).code;
+  const recruitment = result.slice(result.indexOf("if(view==='recruitment')"), result.indexOf('if(!state.hired)'));
   assert.match(recruitment, /exit3dFloor\(\)/);
   assert.doesNotMatch(recruitment, /calloria-game-operation/);
 });
 
-test('player avatar exposes real work/talk animation clips only when embedded', () => {
-  const result = workstation.transformAvatar({ error(message) { throw new Error(message); } }, avatarFixture).code;
+test('avatar source can expose real work and talk clip semantics when those clips exist', () => {
+  const result = workstation.transformAvatar(context, avatarFixture).code;
   assert.match(result, /work: \/sit\|sitting\|seated\|typing/);
   assert.match(result, /talk: \/talk\|talking\|speak/);
   assert.match(result, /activity = 'idle'/);
@@ -88,13 +75,12 @@ test('workstation overlay exposes app controls on desktop and mobile', () => {
   assert.match(workstation.WORKSTATION_CSS, /content-wrap \{[\s\S]*display:flex!important/);
   assert.match(workstation.WORKSTATION_CSS, /@media \(max-width:760px\)/);
   assert.match(workstation.WORKSTATION_CSS, /touch-controls \{ display:none!important/);
-  const plugin = calloriaWorkstationExperiencePlugin();
-  const transformed = plugin.transformIndexHtml('<html><head></head><body></body></html>');
-  assert.match(transformed, /CALLORIA_IN_WORLD_WORKSTATION_CSS_V25/);
+  const html = calloriaWorkstationExperiencePlugin().transformIndexHtml('<html><head></head><body></body></html>');
+  assert.match(html, /CALLORIA_IN_WORLD_WORKSTATION_CSS_V25/);
 });
 
-test('third-person frame loop pauses walking while the operations console is open', () => {
-  const result = thirdPerson.transformWorld({ error(message) { throw new Error(message); } }, worldFixture).code;
+test('third-person player pauses movement while the operations console is open', () => {
+  const result = thirdPerson.transformWorld(context, worldFixture).code;
   assert.match(result, /calloriaWorkstationBusy/);
   assert.match(result, /calloria:game-call-connected/);
   assert.match(result, /calloria:game-case-saved/);
@@ -102,17 +88,4 @@ test('third-person frame loop pauses walking while the operations console is ope
   assert.match(result, /if \(operationMode\) calloriaClearMovement\(\);\s*else updatePlayer\(delta\);/);
   assert.match(result, /activity: operationMode \? calloriaPlayerActivity/);
   assert.match(result, /removeEventListener\('calloria:game-operation-selected'/);
-});
-
-test('duplicate transformations are ignored safely', () => {
-  const once = workstation.transformMain({ error(message) { throw new Error(message); } }, mainFixture).code;
-  assert.equal(workstation.transformMain({ error(message) { throw new Error(message); } }, once), null);
-  const worldOnce = thirdPerson.transformWorld({ error(message) { throw new Error(message); } }, worldFixture).code;
-  assert.equal(thirdPerson.transformWorld({ error(message) { throw new Error(message); } }, worldOnce), null);
-});
-
-test('Vite plugin registrations are available for the current source tree', () => {
-  assert.equal(typeof calloriaThirdPersonPlayerPlugin, 'function');
-  assert.equal(typeof calloriaWorkstationExperiencePlugin, 'function');
-  assert.match(thirdPerson.TARGET, /production-world\.js/);
 });

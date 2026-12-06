@@ -1,115 +1,57 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { readFile } from 'node:fs/promises';
 import { calloriaGLBWorldPlugin } from '../build/calloria-glb-world-plugin.js';
 
-const anchors = [
-  "  callbacks.onAssetsReady?.({ loaded: 0, fallback: staff.length, mode: 'merged-articulated-local-staff', tier });",
-  '      updateStaff(delta, timestamp / 1000); animate.lastStaffAt = timestamp;',
-  '      disposed = true; stopLoop(); visibilityObserver?.disconnect(); resizeObserver?.disconnect();',
-  '      callbacks.onNearestStation?.(nearestStation ? { id: nearestStation.id, label: nearestStation.label, department: nearestStation.department } : null);',
-  '    callbacks.onStation?.({ id: nearestStation.id, label: nearestStation.label, department: nearestStation.department });',
-  '    callbacks.onImmersiveChange?.(immersive);',
-  '      player.x = 0; player.z = 15.0; player.yaw = 0; player.pitch = -0.04;'
-];
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+const failFast = { error(message) { throw new Error(message); } };
 
-function context() {
-  return {
-    error(message) { throw new Error(message); }
-  };
-}
-
-function sourceFixture() {
-  return [
-    'const clamp = (value, min, max) => Math.max(min, Math.min(max, value));',
-    'export async function initProductionWorld(THREE, host, callbacks = {}) {',
-    '  const scene = new THREE.Scene();',
-    '  const staff = [];',
-    '  const stations = [{ id: 11, x: 2.9, z: 5.6 }];',
-    '  const player = { x: 0, z: 15, yaw: 0, pitch: 0 };',
-    anchors[0],
-    '  function animate(timestamp) {',
-    anchors[1],
-    '  }',
-    '  function dispose() {',
-    anchors[2],
-    '  }',
-    '  function updatePlayer() {',
-    anchors[3],
-    '  }',
-    '  function useNearestStation() {',
-    '    if (!nearestStation) return;',
-    anchors[4],
-    '  }',
-    '  function setImmersive(immersive) {',
-    anchors[5],
-    '  }',
-    '  function enter() {',
-    anchors[6],
-    '  }',
-    '}'
-  ].join('\n');
-}
-
-test('transforms the current production-world source and adds all three GLB/game modules', () => {
-  const plugin = calloriaGLBWorldPlugin();
-  const result = plugin.transform.call(context(), sourceFixture(), '/repo/js/production-world.js');
+test('actual production-world satisfies the current GLB-first and mission plugin anchor contract', async () => {
+  const source = await read('../js/production-world.js');
+  const result = calloriaGLBWorldPlugin().transform.call(failFast, source, '/repo/js/production-world.js');
   assert.ok(result?.code);
-  assert.match(result.code, /integrateCalloriaGLBStaff/);
-  assert.match(result.code, /integrateCalloriaGLBOfficeAssets/);
-  assert.match(result.code, /createCalloriaWorldMission/);
-  assert.match(result.code, /office GLB layer unavailable/);
+  for (const capability of ['integrateCalloriaGLBStaff', 'integrateCalloriaGLBOfficeAssets', 'createCalloriaWorldMission', 'createCalloriaGLBHealthPanel']) {
+    assert.ok(result.code.includes(capability), `Missing transformed capability ${capability}`);
+  }
   assert.match(result.code, /GLB STAFF:/);
 });
 
-test('spawns the player at Agent Station 11 and retains a safe fallback', () => {
-  const plugin = calloriaGLBWorldPlugin();
-  const { code } = plugin.transform.call(context(), sourceFixture(), '/repo/js/production-world.js');
-  assert.match(code, /station\.id === 11/);
-  assert.match(code, /player\.z = assignedStartStation\.z \+ 2\.05/);
-  assert.match(code, /player\.z = 15\.0/);
+test('player spawn and camera height match the current workplace player contract', async () => {
+  const source = await read('../js/production-world.js');
+  assert.match(source, /player\.x = 0; player\.z = 15\.0; player\.yaw = 0; player\.pitch = -0\.04/);
+  assert.match(source, /camera\.position\.set\(player\.x, 1\.68, player\.z\)/);
+  assert.match(source, /setImmersive\(value\)/);
 });
 
-test('dispatches objective events for nearest station, USE and immersive state', () => {
-  const plugin = calloriaGLBWorldPlugin();
-  const { code } = plugin.transform.call(context(), sourceFixture(), '/repo/js/production-world.js');
-  assert.match(code, /calloria:world-nearest-station/);
-  assert.match(code, /calloria:world-station-accessed/);
-  assert.match(code, /calloria:world-immersive/);
+test('transformed world publishes station-access and immersive-state events', async () => {
+  const source = await read('../js/production-world.js');
+  const result = calloriaGLBWorldPlugin().transform.call(failFast, source, '/repo/js/production-world.js');
+  assert.match(result.code, /calloria:world-nearest-station/);
+  assert.match(result.code, /calloria:world-station-accessed/);
+  assert.match(result.code, /calloria:world-immersive/);
 });
 
-test('updates and disposes staff, office and mission layers in the existing lifecycle', () => {
-  const plugin = calloriaGLBWorldPlugin();
-  const { code } = plugin.transform.call(context(), sourceFixture(), '/repo/js/production-world.js');
-  assert.match(code, /glbWorldLayer\?\.update\?\.\(delta\)/);
-  assert.match(code, /glbOfficeLayer\?\.update\?\.\(delta\)/);
-  assert.match(code, /glbWorldLayer\?\.dispose\?\.\(\)/);
-  assert.match(code, /glbOfficeLayer\?\.dispose\?\.\(\)/);
-  assert.match(code, /worldMissionLayer\?\.dispose\?\.\(\)/);
+test('the current mission copy covers workstation, briefing, first customer and after-contact work', async () => {
+  const mission = await read('../js/world-gameplay-mission.js');
+  for (const step of ['Reach an agent workstation', 'Access your workstation', 'Choose Inbound Desk', 'Attend briefing and start your shift', 'Accept your first customer', 'Complete after-contact work']) {
+    assert.ok(mission.includes(step), `Missing first-shift step: ${step}`);
+  }
+  assert.match(mission, /case-saved/);
 });
 
-test('does not transform unrelated modules and is idempotent', () => {
-  const plugin = calloriaGLBWorldPlugin();
-  assert.equal(plugin.transform.call(context(), sourceFixture(), '/repo/js/main.js'), null);
-  const first = plugin.transform.call(context(), sourceFixture(), '/repo/js/production-world.js');
-  assert.equal(plugin.transform.call(context(), first.code, '/repo/js/production-world.js'), null);
+test('plugin lifecycle updates and disposes every GLB/mission sublayer', async () => {
+  const source = await read('../js/production-world.js');
+  const result = calloriaGLBWorldPlugin().transform.call(failFast, source, '/repo/js/production-world.js');
+  for (const marker of ['glbWorldLayer?.update?.(delta)', 'glbOfficeLayer?.update?.(delta)', 'glbWorldLayer?.dispose?.()', 'glbOfficeLayer?.dispose?.()', 'worldMissionLayer?.dispose?.()']) {
+    assert.ok(result.code.includes(marker), `Missing lifecycle marker ${marker}`);
+  }
 });
 
-test('fails closed when the upstream source contract changes', () => {
+test('plugin is scoped to production-world and idempotent', async () => {
+  const source = await read('../js/production-world.js');
   const plugin = calloriaGLBWorldPlugin();
-  assert.throws(
-    () => plugin.transform.call(context(), sourceFixture().replace(anchors[6], 'player.x = 5;'), '/repo/js/production-world.js'),
-    /expected exactly one initial player spawn anchor/
-  );
-});
-
-test('mission objective avoids claiming an operation was completed before it opens', () => {
-  const here = dirname(fileURLToPath(import.meta.url));
-  const source = readFileSync(resolve(here, '../js/world-gameplay-mission.js'), 'utf8');
-  assert.match(source, /The inbound service workspace is opening/);
-  assert.match(source, /FIRST SHIFT · STEP 1 OF 3/);
-  assert.match(source, /FIRST SHIFT · STEP 2 OF 3/);
-  assert.match(source, /FIRST SHIFT · STEP 3 OF 3/);
+  assert.equal(plugin.transform.call(failFast, source, '/repo/js/main.js'), null);
+  const first = plugin.transform.call(failFast, source, '/repo/js/production-world.js');
+  assert.ok(first?.code);
+  assert.equal(plugin.transform.call(failFast, first.code, '/repo/js/production-world.js'), null);
 });

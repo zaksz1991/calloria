@@ -66,7 +66,6 @@ test('adds a truthful lobby status indicator', () => {
   assert.ok(result.code.includes('lobbyStatus: lobbyAssetStatus'));
 });
 
-
 test('generated production-world module remains syntactically valid', () => {
   const { result } = runTransform();
   const executableModule = result.code.replace(/^import [^\n]+\n/, '');
@@ -96,19 +95,19 @@ test('is idempotent after the lobby marker is injected', () => {
   assert.equal(second.warnings.length, 0);
 });
 
-test('keeps remote model, CC0 licence, budgets and fallback safety explicit', async () => {
-  const source = await readFile(new URL('../js/cc0-office-lobby-integration.js', import.meta.url), 'utf8');
-  assert.match(source, /cdn\.3dassets\.dev\/assets\/26326\/v1\/model\.glb/);
-  assert.match(source, /CC0 1\.0 Universal/);
-  assert.match(source, /triangles:\s*42000/);
-  assert.match(source, /mergeGeometries/);
-  assert.match(source, /existing CALLORIA reception geometry remains/);
-  assert.match(source, /isActive = \(\) => true/);
-  assert.match(source, /placedRoot\.scale\.setScalar\(0\.8\)/);
-  assert.match(source, /placedRoot\.position\.set\(-14\.0, 0, 10\.2\)/);
-  assert.match(source, /reception-counter-top/);
-  assert.match(source, /reception-waiting-seats/);
-  assert.match(source, /reception-access-control-readers/);
+test('keeps remote model, CC0 licence, budgets and fallback safety explicit in their owning policy and integration modules', async () => {
+  const integration = await readFile(new URL('../js/cc0-office-lobby-integration.js', import.meta.url), 'utf8');
+  const policy = await readFile(new URL('../js/cc0-office-lobby-policy.js', import.meta.url), 'utf8');
+  assert.match(policy, /cdn\.3dassets\.dev\/assets\/26326\/v1\/model\.glb/);
+  assert.match(policy, /CC0 1\.0 Universal/);
+  assert.match(policy, /maxTriangles:\s*42000/);
+  assert.match(integration, /mergeGeometries/);
+  assert.match(integration, /isActive = \(\) => true/);
+  assert.match(integration, /CC0_OFFICE_LOBBY_LIMITS/);
+  assert.match(integration, /restoreReceptionFallbacks\(hiddenFallbacks\)/);
+  assert.match(policy, /reception-counter-top/);
+  assert.match(policy, /reception-waiting-seats/);
+  assert.match(policy, /reception-access-control-readers/);
 });
 
 test('Vite config preserves existing plugin chain and appends the lobby stage last', async () => {

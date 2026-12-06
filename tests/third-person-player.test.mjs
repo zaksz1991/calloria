@@ -1,44 +1,88 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { __thirdPersonPlayerPluginTest as plugin } from '../build/calloria-third-person-player-plugin.mjs';
+import { __calloriaThirdPersonV704Test as api, calloriaThirdPersonPlayerPlugin } from '../build/calloria-third-person-player-plugin.mjs';
 
-function context() {
-  return { error(message) { throw new Error(message); } };
+function fixture({ disposal = 'current', immersive = 'callback' } = {}) {
+  const dispose = disposal === 'v684' ? api.V684_DISPOSE : api.CURRENT_DISPOSE;
+  const state = immersive === 'event' ? api.IMMERSIVE_EVENT : api.IMMERSIVE_CALLBACK;
+  return `export async function initProductionWorld(THREE, host, callbacks = {}) {
+    let disposed = false;
+    let mobile = false;
+    let immersive = false;
+    let playerAvatarLayer = null;
+    const touchMove = { x: 0, y: 0, sprinting: false };
+    const keys = new Set();
+    const player = { x: 0, z: 0, yaw: 0, pitch: 0 };
+    const camera = { position: { set() {} }, rotation: { order: 'YXZ', set() {} } };
+    function updatePlayer(delta) {}
+    function renderStill() {}
+${api.RENDER_READY}
+${api.UPDATE}
+${dispose}
+${state}
+  }`;
 }
-function fixture() {
-  return [
-    "  callbacks.onAssetsReady?.(combinedAssetStatus);",
-    '    updatePlayer(delta);',
-    '      worldMissionLayer?.dispose?.();',
-    "    window.dispatchEvent(new CustomEvent('calloria:world-immersive', { detail: { active: immersive } }));"
-  ].join('\n');
+function transform(source = fixture()) {
+  return api.transformWorld({ warn() {} }, source);
 }
 
-test('adds player avatar loader import and creates the avatar after GLB world readiness', () => {
-  const result = plugin.transformWorld(context(), fixture());
-  assert.ok(result.code.includes("import { createCalloriaPlayerAvatar } from './world-player-avatar.js';"));
-  assert.ok(result.code.includes('playerAvatarLayer = await createCalloriaPlayerAvatar({ scene, tier'));
-  assert.ok(result.code.includes('playerAvatarLayer?.setVisible?.(immersive)'));
+test('adds the optional avatar module after the initial render-ready callback', () => {
+  const result = transform();
+  assert.ok(result?.code.includes(api.MARKER));
+  assert.ok(result.code.includes(api.IMPORT));
+  assert.ok(result.code.includes('const calloriaStartPlayerAvatar = () => {'));
+  assert.ok(result.code.includes('requestIdleCallback(calloriaStartPlayerAvatar, { timeout: 1400 })'));
 });
 
-test('updates the avatar and follow camera inside the existing animation frame', () => {
-  const result = plugin.transformWorld(context(), fixture());
-  assert.ok(result.code.includes('playerAvatarLayer?.update?.({ x: player.x'));
-  assert.ok(result.code.includes('const followDistance = mobile ? 3.9 : 4.8;'));
-  assert.equal(result.code.match(/requestAnimationFrame/g)?.length || 0, 0);
+test('updates the avatar through the existing player frame loop and preserves desktop follow distance', () => {
+  const result = transform();
+  assert.match(result.code, /playerAvatarLayer\?\.update\?\.\(/);
+  assert.match(result.code, /const followDistance = 4\.8/);
+  assert.match(result.code, /if \(immersive && !mobile && playerAvatarLayer\?\.active\)/);
+  assert.doesNotMatch(result.code, /requestAnimationFrame/);
 });
 
-test('disposes avatar resources with the existing world lifecycle', () => {
-  const result = plugin.transformWorld(context(), fixture());
-  assert.ok(result.code.includes('playerAvatarLayer?.dispose?.();'));
+test('touch devices retain first-person play and skip the full-size player avatar', () => {
+  const result = transform();
+  assert.match(result.code, /if \(mobile\)/);
+  assert.match(result.code, /PLAYER VIEW: FIRST-PERSON TOUCH/);
+  assert.match(result.code, /if \(disposed \|\| mobile\) return/);
 });
 
-test('fails closed when the source controller contract changes', () => {
-  assert.throws(() => plugin.transformWorld(context(), fixture().replace('updatePlayer(delta);', 'updatePlayer(frameDelta);')), /player update loop anchor \(0 found\)/);
+test('avatar visibility follows desktop immersive state and stays hidden on mobile', () => {
+  const result = transform();
+  assert.match(result.code, /playerAvatarLayer\?\.setVisible\?\.\(Boolean\(immersive && !mobile\)\)/);
 });
 
-test('is idempotent when the build transform has already run', () => {
-  const once = plugin.transformWorld(context(), fixture());
-  const twice = plugin.transformWorld(context(), once.code);
-  assert.equal(twice, null);
+test('world disposal cancels deferred loading, releases avatar and removes event listeners', () => {
+  const result = transform();
+  assert.match(result.code, /calloriaCancelPlayerAvatarStart\(\)/);
+  assert.match(result.code, /playerAvatarLayer\?\.dispose\?\.\(\)/);
+  assert.match(result.code, /removeEventListener\('calloria:game-operation-selected'/);
+  assert.match(result.code, /removeEventListener\('calloria:world-immersive'/);
+});
+
+test('older v6.84 disposal and immersive-event anchors remain supported', () => {
+  const result = transform(fixture({ disposal: 'v684', immersive: 'event' }));
+  assert.ok(result?.code.includes(api.MARKER));
+  assert.match(result.code, /worldMissionLayer\?\.dispose\?\.\(\);[\s\S]*calloriaCancelPlayerAvatarStart/);
+  assert.match(result.code, /calloria:world-immersive/);
+});
+
+test('source drift fails open with a warning and does not break Vite', () => {
+  const warnings = [];
+  const source = fixture().replace(api.RENDER_READY, '  callbacks.onDifferentStatus?.();');
+  const result = api.transformWorld({ warn: (message) => warnings.push(String(message)) }, source);
+  assert.equal(result, null);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /skipped safely/);
+  assert.match(warnings[0], /first-person controls are preserved/);
+});
+
+test('plugin ignores unrelated modules and is idempotent', () => {
+  const plugin = calloriaThirdPersonPlayerPlugin();
+  assert.equal(plugin.enforce, 'post');
+  assert.equal(plugin.transform.call({}, fixture(), '/repo/js/main.js'), null);
+  const first = transform();
+  assert.equal(api.transformWorld({}, first.code), null);
 });
