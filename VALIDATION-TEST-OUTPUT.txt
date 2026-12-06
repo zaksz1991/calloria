@@ -1,0 +1,65 @@
+TAP version 13
+# [CALLORIA Unity 6] Verified Unity 6000.3.30f1 Web player in /tmp/calloria-unity6-pass-Jr3ZPp/dist.
+# Subtest: main.js bridge uses the current production-world entry and exit anchors
+ok 1 - main.js bridge uses the current production-world entry and exit anchors
+  ---
+  duration_ms: 1.713528
+  type: 'test'
+  ...
+# Subtest: main.js transform refuses unknown source anchors instead of silently breaking launch
+ok 2 - main.js transform refuses unknown source anchors instead of silently breaking launch
+  ---
+  duration_ms: 0.892377
+  type: 'test'
+  ...
+# Subtest: index transform installs the Unity host before the existing CALLORIA main module
+ok 3 - index transform installs the Unity host before the existing CALLORIA main module
+  ---
+  duration_ms: 0.289139
+  type: 'test'
+  ...
+# Subtest: index transform leaves non-simulator pages untouched
+ok 4 - index transform leaves non-simulator pages untouched
+  ---
+  duration_ms: 0.174234
+  type: 'test'
+  ...
+# Subtest: Vite plugin transforms only js/main.js and leaves other modules untouched
+ok 5 - Vite plugin transforms only js/main.js and leaves other modules untouched
+  ---
+  duration_ms: 0.406754
+  type: 'test'
+  ...
+# Subtest: Vite plugin validates the Unity manifest and all production player files
+ok 6 - Vite plugin validates the Unity manifest and all production player files
+  ---
+  duration_ms: 8.365006
+  type: 'test'
+  ...
+# Subtest: Vite plugin rejects a manifest that points at a missing Unity player artifact
+ok 7 - Vite plugin rejects a manifest that points at a missing Unity player artifact
+  ---
+  duration_ms: 3.663632
+  type: 'test'
+  ...
+# Subtest: complete Vite config replacement preserves the repository build entries and registers Unity exactly once
+ok 8 - complete Vite config replacement preserves the repository build entries and registers Unity exactly once
+  ---
+  duration_ms: 0.582924
+  type: 'test'
+  ...
+# Subtest: Unity browser host preserves Input System controls and never resizes the WebGL canvas backing store manually
+ok 9 - Unity browser host preserves Input System controls and never resizes the WebGL canvas backing store manually
+  ---
+  duration_ms: 0.906305
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111.384844

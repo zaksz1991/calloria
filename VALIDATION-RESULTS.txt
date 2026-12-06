@@ -1,0 +1,22 @@
+CALLORIA UNITY 6 INTEGRATION VALIDATION
+
+JavaScript syntax checks:
+- build/calloria-unity6-integration-v82022.mjs: PASS
+- js/calloria-unity6-host.js: PASS
+- replacements/vite.config.js: PASS
+
+Node integration tests:
+- 9 tests
+- 9 passed
+- 0 failed
+- Tests cover transformation anchors, host-before-main injection, non-simulator page exclusion, Vite plugin target, Unity manifest file contract, missing-player rejection, complete Vite config registration, host input contract and build settings.
+
+Not run / not available in this environment:
+- Unity Editor compile / C# compilation
+- Unity Web build generation
+- Full CALLORIA repository Node regression suite
+- Vercel production build
+- Desktop browser acceptance
+- Android Chrome / iOS Safari physical-device acceptance
+
+Important: The passing 9-test result is local integration-test evidence only. It is not proof that Unity C# compiles or that a Web player is ready for production.
