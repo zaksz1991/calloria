@@ -1,0 +1,20 @@
+CALLORIA v8.19.5 static source verification
+
+Production-world transform chain:
+- v8.19.3 touch-look transform: passed
+- v8.19.4 scene look pointer ownership transform: passed
+- v8.19.5 joystick and RUN pointer ownership transform: passed
+- Three injected relative module imports resolved: 3 checked, 0 missing
+- Transform source markers: all present in expected order
+- Transformed renderer syntax: passed
+
+HTML:
+- One doctype, one html element, one closing html element
+- 35 IDs checked, zero duplicates
+- Visible release marker: v8.19.5
+
+CSS:
+- 12 packaged top-level stylesheets checked for balanced braces
+- Passed
+
+Archive integrity is reported separately after ZIP creation.

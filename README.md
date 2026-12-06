@@ -1,11 +1,9 @@
-# CALLORIA v8.19.4 — Multi-Touch Look Control
+# CALLORIA v8.19.5 — Touch-Control Pointer Ownership
 
-This cumulative overlay fixes pointer ownership in the mobile 3D scene camera controller.
+This cumulative source overlay hardens the mobile 3D movement controls. The joystick and RUN button now each track their own active pointer. A second finger cannot take over a held control, and an unrelated finger releasing cannot stop another finger's movement or sprint input.
 
-A single pointer ID now owns camera-look movement for the duration of a drag. Other fingers cannot move the camera or cancel the owner gesture by sending unrelated pointer-move or pointer-release events. A player can therefore keep one finger on the existing joystick or D-pad and use another finger to look around the workplace.
+Held controls are reset on focus loss, page hide, visibility loss, immersive-state changes and WebGL context loss. Each control releases pointer capture on reset when the browser still reports that capture as active.
 
-The previous mobile navigation, recruitment assessment, accessibility, gameplay HUD, keyboard-aware workstation, alternative movement and touch-look sensitivity layers are carried forward.
+The v8.19.3 touch-look sensitivity and v8.19.4 scene-look pointer ownership transforms remain in the release and must stay registered before the v8.19.5 transform.
 
-See `INSTALL-GITHUB-v8.19.4.md`, `VITE-CONFIG-REGISTRATION-v8.19.4.md`, `SOURCE-REVIEW.md` and `VERIFICATION-v8.19.4.md`.
-
-This is not a full repository replacement. A full Vite build, device test and production deployment are not claimed.
+This is a cumulative source overlay, not a full repository replacement. Full-project build, physical-device behaviour and production deployment are not claimed.

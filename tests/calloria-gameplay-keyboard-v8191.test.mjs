@@ -186,6 +186,6 @@ test('keyboard stylesheet hides game controls and keeps station form scrollable'
 test('index loads keyboard-aware stylesheet once and advances release marker', () => {
   const html = read('index.html');
   assert.equal((html.match(/calloria-gameplay-keyboard-v8191\.css/g) || []).length, 1);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.4/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.5/);
   assert.match(html, /calloria-gameplay-layout-recovery-v8190\.js/);
 });

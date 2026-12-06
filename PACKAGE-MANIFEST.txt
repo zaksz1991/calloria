@@ -1,11 +1,13 @@
-CALLORIA v8.19.4 package manifest
-Cumulative overlay carrying v8.17.6 through v8.19.3 and adding v8.19.4.
-Files listed relative to package root.
+CALLORIA v8.19.5 package manifest
+Cumulative source overlay carrying v8.17.6 through v8.19.4 and adding v8.19.5 Touch-Control Pointer Ownership.
+Files listed relative to package root; this is not a full repository snapshot.
 
 CHANGELOG-ENTRY-v8.18.9.md
 CHANGELOG-ENTRY-v8.19.1.md
 CHANGELOG-ENTRY-v8.19.2.md
 CHANGELOG-ENTRY-v8.19.3.md
+CHANGELOG-ENTRY-v8.19.4.md
+CHANGELOG-ENTRY-v8.19.5.md
 CHANGELOG-v8.18.4.md
 CHANGELOG-v8.18.5.md
 CHANGELOG-v8.18.6.md
@@ -17,6 +19,7 @@ CHANGELOG-v8.19.1.md
 CHANGELOG-v8.19.2.md
 CHANGELOG-v8.19.3.md
 CHANGELOG-v8.19.4.md
+CHANGELOG-v8.19.5.md
 INSTALL-GITHUB-v8.18.4.md
 INSTALL-GITHUB-v8.18.5.md
 INSTALL-GITHUB-v8.18.6.md
@@ -28,8 +31,9 @@ INSTALL-GITHUB-v8.19.1.md
 INSTALL-GITHUB-v8.19.2.md
 INSTALL-GITHUB-v8.19.3.md
 INSTALL-GITHUB-v8.19.4.md
-PACKAGE-MANIFEST.txt
+INSTALL-GITHUB-v8.19.5.md
 README.md
+SOURCE-REVIEW-v8.19.5.md
 SOURCE-REVIEW.md
 STATIC-RESULTS-v8.18.9.txt
 STATIC-RESULTS-v8.19.0.txt
@@ -37,18 +41,21 @@ STATIC-RESULTS-v8.19.1.txt
 STATIC-RESULTS-v8.19.2.txt
 STATIC-RESULTS-v8.19.3.txt
 STATIC-RESULTS-v8.19.4.txt
+STATIC-RESULTS-v8.19.5.txt
 SYNTAX-RESULTS-v8.18.9.txt
 SYNTAX-RESULTS-v8.19.0.txt
 SYNTAX-RESULTS-v8.19.1.txt
 SYNTAX-RESULTS-v8.19.2.txt
 SYNTAX-RESULTS-v8.19.3.txt
 SYNTAX-RESULTS-v8.19.4.txt
+SYNTAX-RESULTS-v8.19.5.txt
 TEST-RESULTS-CUMULATIVE-v8.18.9.txt
 TEST-RESULTS-CUMULATIVE-v8.19.0.txt
 TEST-RESULTS-CUMULATIVE-v8.19.1.txt
 TEST-RESULTS-CUMULATIVE-v8.19.2.txt
 TEST-RESULTS-CUMULATIVE-v8.19.3.txt
 TEST-RESULTS-CUMULATIVE-v8.19.4.txt
+TEST-RESULTS-CUMULATIVE-v8.19.5.txt
 TEST-RESULTS-v8.18.6.txt
 TEST-RESULTS-v8.18.7.txt
 TEST-RESULTS-v8.18.8.txt
@@ -69,9 +76,12 @@ VERIFICATION-v8.19.1.md
 VERIFICATION-v8.19.2.md
 VERIFICATION-v8.19.3.md
 VERIFICATION-v8.19.4.md
+VERIFICATION-v8.19.5.md
 VITE-CONFIG-REGISTRATION-v8.19.3.md
 VITE-CONFIG-REGISTRATION-v8.19.4.md
+VITE-CONFIG-REGISTRATION-v8.19.5.md
 build/calloria-gameplay-pointer-ownership-plugin-v8194.js
+build/calloria-gameplay-touch-control-ownership-plugin-v8195.js
 build/calloria-gameplay-touch-look-plugin-v8193.js
 calloria-accessibility-v8178.css
 calloria-assessment-mobile-v8177.css
@@ -105,6 +115,7 @@ js/calloria-gameplay-look-sensitivity-v8193.js
 js/calloria-gameplay-mobile-core-v8189.mjs
 js/calloria-gameplay-mobile-v8189.js
 js/calloria-gameplay-pointer-core-v8194.mjs
+js/calloria-gameplay-touch-control-core-v8195.mjs
 js/calloria-mobile-modal-focus-core-v8188.mjs
 js/calloria-mobile-modal-isolation-core-v8187.mjs
 js/calloria-mobile-navigation-core-v8176.mjs
@@ -123,6 +134,7 @@ tests/calloria-gameplay-layout-recovery-v8190.test.mjs
 tests/calloria-gameplay-look-sensitivity-v8193.test.mjs
 tests/calloria-gameplay-mobile-v8189.test.mjs
 tests/calloria-gameplay-pointer-ownership-v8194.test.mjs
+tests/calloria-gameplay-touch-control-ownership-v8195.test.mjs
 tests/calloria-mobile-modal-focus-v8188.test.mjs
 tests/calloria-mobile-modal-isolation-v8187.test.mjs
 tests/calloria-mobile-navigation-search-v8184.test.mjs
@@ -131,4 +143,3 @@ tests/calloria-navigation-resilience-v8185.test.mjs
 tests/calloria-navigation-search-state-v8186.test.mjs
 tests/fixtures/production-world-touch-look-v8193.js
 tests/fixtures/production-world-v8193.js
-CHANGELOG-ENTRY-v8.19.4.md

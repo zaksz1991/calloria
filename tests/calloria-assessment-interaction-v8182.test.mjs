@@ -82,5 +82,5 @@ test('release shell loads mobile navigation, assessment, viewport and interactio
   const interaction = html.indexOf('/js/calloria-assessment-interaction-v8182.js');
   const accessibility = html.indexOf('/js/calloria-accessibility-v8178.js');
   assert.ok(nav >= 0 && detector > nav && viewport > detector && interaction > viewport && accessibility > interaction);
-  assert.match(html, /CALLORIA · RELEASE v8\.19\.4/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.5/);
 });

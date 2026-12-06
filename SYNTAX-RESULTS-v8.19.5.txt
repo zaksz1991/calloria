@@ -1,0 +1,7 @@
+CALLORIA v8.19.5 JavaScript syntax verification
+
+Command: node --check for every packaged .js and .mjs file
+Files checked: 50
+Result: PASS
+
+The composed production-world source after the v8.19.3, v8.19.4 and v8.19.5 transforms was also written to a temporary .mjs file and passed node --check.
