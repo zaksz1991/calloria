@@ -5,7 +5,6 @@ import {
   calloriaWorkstationExperiencePlugin
 } from '../build/calloria-workstation-experience-plugin.mjs';
 import { __calloriaThirdPersonV704Test as thirdPerson } from '../build/calloria-third-person-player-plugin.mjs';
-
 const mainFixture = `
 function exit3dFloor(){ close3dStationPanel();productionWorld?.exit();document.body.classList.remove('calloria-game-playing'); }
 function open3dWorkView(view){
@@ -27,9 +26,8 @@ function handleAction(action,event={}){
  switch(action){ ${workstation.RETURN_ACTION} }
 }
 `;
-
-// The plugin now validates four exact avatar anchors. Use its exported anchor
-// constants in this synthetic upstream fixture instead of an obsolete v2.4 form.
+// The plugin validates four exact avatar anchors. Build the fixture from those
+// exported anchors and keep the status object in the shape the transform edits.
 const avatarFixture = `
 const CLIP_PATTERNS = Object.freeze({
   idle: /idle|stand|standing|rest|breath|listen/i,
@@ -43,9 +41,10 @@ ${workstation.UPDATE_DESIRED}
     if (desired) setClip(desired);
   }
 }
-const status = { hasRun: Boolean(runClip) };
+const status = {
+    hasRun: Boolean(runClip),
+};
 `;
-
 const worldFixture = `
 ${thirdPerson.RENDER_READY}
     updatePlayer(delta);
@@ -53,7 +52,6 @@ ${thirdPerson.CURRENT_DISPOSE}
 ${thirdPerson.IMMERSIVE_CALLBACK}
 `;
 const context = { error(message) { throw new Error(message); } };
-
 test('operations open from the in-world workstation without exiting the workplace for active work', () => {
   const result = workstation.transformMain(context, mainFixture).code;
   assert.match(result, /calloria-game-operation/);
@@ -61,14 +59,12 @@ test('operations open from the in-world workstation without exiting the workplac
   assert.doesNotMatch(result, /calloria:game-operation-selected[\s\S]*?exit3dFloor\(\);[\s\S]*?renderView\(\);/);
   assert.match(result, /calloria:workstation-resumed/);
 });
-
 test('recruitment route retains the full-page entry flow', () => {
   const result = workstation.transformMain(context, mainFixture).code;
   const recruitment = result.slice(result.indexOf("if(view==='recruitment')"), result.indexOf('if(!state.hired)'));
   assert.match(recruitment, /exit3dFloor\(\)/);
   assert.doesNotMatch(recruitment, /calloria-game-operation/);
 });
-
 test('avatar source can expose real work and talk clip semantics when those clips exist', () => {
   const result = workstation.transformAvatar(context, avatarFixture).code;
   assert.match(result, /work: \/sit\|sitting\|seated\|typing/);
@@ -77,7 +73,6 @@ test('avatar source can expose real work and talk clip semantics when those clip
   assert.match(result, /hasWork: Boolean\(workClip\)/);
   assert.match(result, /hasTalk: Boolean\(talkClip\)/);
 });
-
 test('workstation overlay exposes app controls on desktop and mobile', () => {
   assert.match(workstation.WORKSTATION_CSS, /content-wrap \{[\s\S]*display:flex!important/);
   assert.match(workstation.WORKSTATION_CSS, /@media \(max-width:760px\)/);
@@ -85,7 +80,6 @@ test('workstation overlay exposes app controls on desktop and mobile', () => {
   const html = calloriaWorkstationExperiencePlugin().transformIndexHtml('<html><head></head><body></body></html>');
   assert.match(html, /CALLORIA_IN_WORLD_WORKSTATION_CSS_V25/);
 });
-
 test('third-person player pauses movement while the operations console is open', () => {
   const result = thirdPerson.transformWorld(context, worldFixture).code;
   assert.match(result, /calloriaWorkstationBusy/);

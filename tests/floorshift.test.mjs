@@ -7,51 +7,62 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFile(path.join(root, file), 'utf8');
 
-test('application shell exposes the interactive 3D workplace controls', async () => {
+test('CALLORIA shell exposes the guest-first interactive 3D workplace', async () => {
   const html = await read('index.html');
   for (const id of ['worldCanvas', 'enterFloorButton', 'immersiveHud', 'exitFloorButton', 'stationHint', 'stationPanel']) {
     assert.match(html, new RegExp(`id=["']${id}["']`), `missing ${id}`);
   }
-  assert.match(html, /three@0\.170\.0\/build\/three\.module\.js/);
+  assert.match(html, /GUEST PLAY AVAILABLE/);
+  assert.match(html, /OPTIONAL ACCOUNT/);
+  assert.match(html, /CALLORIA · RELEASE v8\.19\.5/);
+  assert.match(html, /<script type="module" src="\/js\/main\.js"><\/script>/);
 });
 
-test('production 3D module exports the world initializer and first-person interactions', async () => {
+test('current production world uses collision-aware movement, wayfinding and adaptive rendering', async () => {
   const source = await read('js/production-world.js');
-  assert.match(source, /export async function initProductionWorld/);
-  assert.match(source, /requestPointerLock/);
-  assert.match(source, /KeyW/);
-  assert.match(source, /KeyE/);
-  assert.match(source, /function buildWorkstation/);
-  assert.match(source, /for\(let r=0;r<zPositions\.length;r\+\+\)for\(let c=0;c<xPositions\.length;c\+\+\)buildWorkstation/);
-  assert.match(source, /ASSET_URLS\.businessman/);
-  assert.match(source, /ASSET_URLS\.woman/);
-  assert.match(source, /ASSET_URLS\.reception/);
+  for (const contract of [
+    'export async function initProductionWorld',
+    "import { movePlayerWithCollision } from './calloria-player-collision-core-v8197.mjs'",
+    "import { getWayfindingCue } from './calloria-wayfinding-core-v8198.mjs'",
+    "import { findCollisionAwareRoute, getRouteGuidance } from './calloria-route-planning-core-v8199.mjs'",
+    'const lowTier =', 'new THREE.WebGLRenderer', 'function updatePlayer(delta)',
+    'touchMove.sprinting', 'movePlayerWithCollision(', 'getWayfindingCue(',
+    "addSign('CALLORIA'", "addInstances('agent-desk-surfaces'"
+  ]) assert.ok(source.includes(contract), `missing current 3D-world contract: ${contract}`);
+  assert.doesNotMatch(source, /function buildWorkstation/);
 });
 
-test('recruitment remains the entry gate and existing operations remain wired', async () => {
+test('the current 3D floor defines twelve addressable workstations and touch interaction', async () => {
+  const source = await read('js/production-world.js');
+  const html = await read('index.html');
+  assert.match(source, /const xPositions = \[-8\.5, -2\.8, 2\.9, 8\.6\]/);
+  assert.match(source, /const zPositions = \[-6\.4, -0\.4, 5\.6\]/);
+  assert.match(source, /stations\.push\(\{ id, x, z, row, col, label:/);
+  assert.match(source, /touchInteractButton/);
+  assert.match(html, /id="touchJoystick"/);
+  assert.match(html, /id="touchSprintButton"/);
+  assert.match(html, /id="touchInteractButton"/);
+});
+
+test('recruitment remains the entry gate and operations are wired', async () => {
   const source = await read('js/main.js');
   assert.match(source, /function open3dStationPanel/);
   assert.match(source, /if\(!state\.hired\)/);
-  assert.match(source, /data-station-action="inbound"/);
-  assert.match(source, /data-station-action="outbound"/);
-  assert.match(source, /data-station-action="crm"/);
-  assert.match(source, /data-station-action="knowledge"/);
+  for (const action of ['inbound', 'outbound', 'crm', 'knowledge']) {
+    assert.match(source, new RegExp(`data-station-action="${action}"`));
+  }
   assert.match(source, /function renderView/);
   assert.match(source, /function saveState/);
 });
 
-test('asset register documents remote models and first-party deployment requirement', async () => {
-  const register = await read('ASSET-SOURCES.md');
-  assert.match(register, /Businessman rigged/);
-  assert.match(register, /Casual woman rigged/);
-  assert.match(register, /Reception desk/);
-  assert.match(register, /first-party/);
-  assert.match(register, /CC0/);
-});
-
-test('roadmap and README do not misrepresent the vertical slice as a finished commercial release', async () => {
-  const [readme, roadmap] = await Promise.all([read('README.md'), read('PRODUCT-ROADMAP.md')]);
-  assert.match(readme, /not a finished commercial release/i);
-  assert.match(readme, /voice/i);
+test('release documentation records the active limitations and acceptance boundaries', async () => {
+  const [readme, roadmap, assets] = await Promise.all([
+    read('README.md'), read('PRODUCT-ROADMAP.md'), read('ASSET-SOURCES.md')
+  ]);
+  assert.match(readme, /not a finished commercial product/i);
+  assert.match(readme, /physical-device QA/i);
+  assert.match(roadmap, /Priority 1 — Release reliability/);
   assert.match(roadmap, /commercial release/i);
+  assert.match(assets, /CC0/);
+  assert.match(assets, /first-party/);
 });

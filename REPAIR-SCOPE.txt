@@ -1,0 +1,31 @@
+CALLORIA v82021 targeted CI repair set
+
+Root-relative replacement files:
+  tests/calloria-in-world-workstation.test.mjs
+  tests/calloria-glb-staff-runtime.test.mjs
+  tests/calloria-v8173-test-contract.test.mjs
+  tests/customer-avatar-plugin.test.mjs
+  tests/organisation-admin-mobile-v8168.test.mjs
+  tests/live-floor-html-v60.test.mjs
+  tests/live-floor-html-v61.test.mjs
+  tests/floorshift.test.mjs
+  tests/calloria-v8-integration.test.mjs
+  tests/calloria.test.mjs
+  README.md (new file)
+  PRODUCT-ROADMAP.md (updated file)
+
+The archive contains targeted replacements only, not the complete repository.
+Extract its contents into the repository root, preserving the tests/ folder, and replace the named files. The existing files should be retained in Git history before replacement.
+
+The changes address:
+- Three confirmed test fixture/assertion defects in in-world workstation, GLB staff runtime and v8173 test contract.
+- JSON.stringify output assumptions in customer-avatar tests.
+- Organisation mobile plugin's actual class-token diagnostic text.
+- Live-floor dependency assertions that previously rejected current additional engine scripts.
+- Legacy FloorShift assertions rewritten for the current CALLORIA procedural Three.js world, guest-first shell and collision-aware routing.
+- The stale v8 synthetic cloud-sync fixture replaced by an audit of the actual repository source tree.
+- Package/app-version contract drift reconciled to package 0.3.0, Vite 6.4.5 and application release label v8.19.5.
+- A README.md file added because existing tests and project conventions read that path; it explicitly states outstanding commercial release requirements.
+- Roadmap source baseline aligned with the current application release label while retaining the distinction between source lineage and commercial certification.
+
+Validation performed here: `node --check` passed for all ten replacement .mjs files using Node.js v22.16.0. No test file was executed in the full repository. No Vite build, end-to-end browser run, device test or GitHub Actions rerun was possible in this environment. Therefore these changes are a reviewable repair candidate, not a verified green build.

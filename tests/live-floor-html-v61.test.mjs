@@ -18,9 +18,15 @@ test('all literal controller selectors exist in the live-floor page', () => {
   assert.deepEqual([...new Set(selectors)].filter((id) => !ids.has(id)), []);
 });
 
-test('career progression engine is loaded after the live-floor engine and before the controller', () => {
+test('career progression engine loads after the live-floor engine and before the controller', () => {
   const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(scripts, ['/agent-workbench-engine.js', '/customer-journey-engine.js', '/live-floor-engine.js', '/career-progression-engine.js', '/live-floor.js']);
+  const positions = [
+    scripts.indexOf('/live-floor-engine.js'),
+    scripts.indexOf('/career-progression-engine.js'),
+    scripts.indexOf('/live-floor.js')
+  ];
+  assert.ok(positions.every((index) => index >= 0), 'Required live-floor/career scripts must exist');
+  assert.ok(positions[0] < positions[1] && positions[1] < positions[2], 'Career engine must load after live-floor engine and before controller');
 });
 
 test('career dashboard includes rank, XP, progress, objectives and achievements', () => {

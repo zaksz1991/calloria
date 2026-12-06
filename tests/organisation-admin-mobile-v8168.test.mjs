@@ -26,6 +26,7 @@ function sandbox() {
   fs.writeFileSync(path.join(root, 'public', CALLORIA_ORGANIZATION_ADMIN_MOBILE_V8168.cssFile), '/* test css */');
   return root;
 }
+
 function resolvedConfig(root, plugin = calloriaOrganizationAdminMobileV8168Plugin(), prior = [{ name: 'calloria-core-simulator-mobile-v8167' }]) {
   return { root, base: '/', publicDir: 'public', build: { rollupOptions: { input: { main: path.join(root, 'index.html') } } }, plugins: [...prior, plugin] };
 }
@@ -45,53 +46,67 @@ test('metadata pins the Organisation view to the core simulator integration', ()
 
 test('accepts the current page, local/cloud renderers and organisation styles', () => {
   const root = sandbox();
-  assert.doesNotThrow(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)));
-  fs.rmSync(root, { recursive: true, force: true });
+  try { assert.doesNotThrow(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root))); }
+  finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('rejects missing or duplicated core plugin registration', () => {
   const root = sandbox();
-  assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root, undefined, [])), /calloria-core-simulator-mobile-v8167 exactly once/);
-  assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root, undefined, [{ name: 'calloria-core-simulator-mobile-v8167' }, { name: 'calloria-core-simulator-mobile-v8167' }])), /found 2/);
-  fs.rmSync(root, { recursive: true, force: true });
+  try {
+    assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root, undefined, [])), /calloria-core-simulator-mobile-v8167 exactly once/);
+    assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root, undefined, [{ name: 'calloria-core-simulator-mobile-v8167' }, { name: 'calloria-core-simulator-mobile-v8167' }])), /found 2/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('rejects incorrect plugin ordering', () => {
   const root = sandbox();
-  const plugin = calloriaOrganizationAdminMobileV8168Plugin();
-  assert.throws(() => plugin.configResolved({ ...resolvedConfig(root, plugin), plugins: [plugin, { name: 'calloria-core-simulator-mobile-v8167' }] }), /Must run after/);
-  fs.rmSync(root, { recursive: true, force: true });
+  try {
+    const plugin = calloriaOrganizationAdminMobileV8168Plugin();
+    assert.throws(() => plugin.configResolved({ ...resolvedConfig(root, plugin), plugins: [plugin, { name: 'calloria-core-simulator-mobile-v8167' }] }), /Must run after/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('rejects non-root Vite base because CSS is emitted at public root', () => {
   const root = sandbox();
-  const config = resolvedConfig(root); config.base = '/calloria/';
-  assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(config), /base '\/'/);
-  fs.rmSync(root, { recursive: true, force: true });
+  try {
+    const config = resolvedConfig(root); config.base = '/calloria/';
+    assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(config), /base '\/'/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('rejects when main HTML does not expose the organisation navigation and view root', () => {
-  const root = sandbox(); fs.writeFileSync(path.join(root, 'index.html'), html.replace('data-view=\"organization\"', 'data-view=\"overview\"'));
-  assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)), /data-view="organization"/);
-  fs.rmSync(root, { recursive: true, force: true });
+  const root = sandbox();
+  try {
+    fs.writeFileSync(path.join(root, 'index.html'), html.replace('data-view="organization"', 'data-view="overview"'));
+    assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)), /data-view="organization"/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('rejects if the actual local/cloud organization renderer contracts disappear', () => {
-  const root = sandbox(); fs.writeFileSync(path.join(root, 'js/main.js'), main.replace('class="org-role-table"', 'class="other-table"'));
-  assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)), /class="org-role-table"/);
-  fs.rmSync(root, { recursive: true, force: true });
+  const root = sandbox();
+  try {
+    fs.writeFileSync(path.join(root, 'js/main.js'), main.replace('class="org-role-table"', 'class="other-table"'));
+    assert.throws(
+      () => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)),
+      /no longer contains required class token: org-role-table/
+    );
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('rejects if the expected legacy organisation table layout changes unexpectedly', () => {
-  const root = sandbox(); fs.writeFileSync(path.join(root, 'styles.css'), '.org-grid{.org-member-list{.org-policy-grid{.org-audit-row{');
-  assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)), /org-role-table\{min-width:570px\}/);
-  fs.rmSync(root, { recursive: true, force: true });
+  const root = sandbox();
+  try {
+    fs.writeFileSync(path.join(root, 'styles.css'), '.org-grid{.org-member-list{.org-policy-grid{.org-audit-row{');
+    assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)), /org-role-table\{min-width:570px\}/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('rejects missing mobile CSS asset', () => {
-  const root = sandbox(); fs.unlinkSync(path.join(root, 'public', CALLORIA_ORGANIZATION_ADMIN_MOBILE_V8168.cssFile));
-  assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)), /mobile stylesheet is missing/);
-  fs.rmSync(root, { recursive: true, force: true });
+  const root = sandbox();
+  try {
+    fs.unlinkSync(path.join(root, 'public', CALLORIA_ORGANIZATION_ADMIN_MOBILE_V8168.cssFile));
+    assert.throws(() => calloriaOrganizationAdminMobileV8168Plugin().configResolved(resolvedConfig(root)), /mobile stylesheet is missing/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('injects mobile CSS exactly once into index.html only', () => {

@@ -5,10 +5,8 @@ import {
   calloriaGLBStaffRuntimePlugin,
   __calloriaGLBStaffRuntimeTest as contract
 } from '../build/calloria-glb-staff-runtime-plugin.mjs';
-
-// Build the fixture from the plugin's published upstream anchors. The previous
-// fixture described the pre-v2.8 idle branch and therefore did not represent
-// the actual input module guarded by the current transform.
+// Build the fixture from the plugin's published upstream anchors. Include the
+// legacy clipName property that the transform upgrades with static-model data.
 const fixture = [
   "import * as THREE from 'three';",
   contract.LOADER_IMPORT,
@@ -53,7 +51,10 @@ const fixture = [
   contract.NO_MOTION_GUARD,
   '      scene.remove(wrapper); continue;',
   '    }',
-  '    replacements.push({ wrapper, mixer, person, idleProfile, phase: 0, staticModel: useStaticModel });',
+  '    replacements.push({',
+  '      wrapper, mixer, person, idleProfile, phase: 0,',
+  "      clipName: clip?.name || 'CALLORIA procedural skeletal idle'",
+  '    });',
   '  }',
   '  const status = {',
   contract.LOADED_STATUS,
@@ -62,7 +63,6 @@ const fixture = [
   '  return { status };',
   '}'
 ].join('\n');
-
 function runTransform(source = fixture) {
   return calloriaGLBStaffRuntimePlugin().transform.call(
     { error(message) { throw new Error(message); } },
@@ -76,44 +76,37 @@ test('registers Meshopt decoder in the staff GLB loader', () => {
   assert.match(result.code, /import \{ MeshoptDecoder \} from 'three\/addons\/libs\/meshopt_decoder\.module\.js';/);
   assert.match(result.code, /loader\.setMeshoptDecoder\(MeshoptDecoder\);/);
 });
-
 test('removes the arbitrary minimum bone-count rejection', () => {
   const result = runTransform();
   assert.doesNotMatch(result.code, /metrics\.boneCount >= 15/);
   assert.match(result.code, /const hasUsableRig = metrics\.skinnedMeshCount > 0 && metrics\.skeletonCount > 0;/);
 });
-
 test('allows Meshopt while rejecting unsupported Draco compression', () => {
   const result = runTransform();
   assert.match(result.code, /requiredExtensions\.includes\('KHR_draco_mesh_compression'\)/);
   assert.doesNotMatch(result.code, /extensions\.includes\('EXT_meshopt_compression'\)/);
 });
-
 test('permits mesh-only GLBs at standing positions but protects seated positions', () => {
   const result = runTransform();
   assert.match(result.code, /if \(!person\.seated\) \{[\s\S]*?if \(!candidate\.hasUsableRig\) \{[\s\S]*?useStaticModel = true;/);
   assert.match(result.code, /if \(!clip && !idleProfile && !useStaticModel\)/);
 });
-
 test('reports animated and static replacements separately', () => {
   const result = runTransform();
   assert.match(result.code, /animatedLoaded: replacements\.filter/);
   assert.match(result.code, /staticLoaded: replacements\.filter/);
   assert.match(result.code, /Static GLB — no embedded animation/);
 });
-
 test('is idempotent and ignores unrelated modules', () => {
   const plugin = calloriaGLBStaffRuntimePlugin();
   const first = plugin.transform.call({ error(message) { throw new Error(message); } }, fixture, '/repo/js/glb-world-integration.js');
   assert.equal(plugin.transform.call({}, first.code, '/repo/js/glb-world-integration.js'), null);
   assert.equal(plugin.transform.call({}, fixture, '/repo/js/main.js'), null);
 });
-
 test('fails closed if the upstream legacy source contract changes', () => {
   const changed = fixture.replace(contract.RIG_CHECK, 'const rigValid = true;');
   assert.throws(() => runTransform(changed), /expected exactly one legacy 15-bone restriction anchor/);
 });
-
 test('Vite registers the current static staff copy and validated CC0 bundle in dependency order', async () => {
   const vite = await readFile(new URL('../vite.config.js', import.meta.url), 'utf8');
   const staticPosition = vite.indexOf('calloriaStaticGLBStaffPlugin()');

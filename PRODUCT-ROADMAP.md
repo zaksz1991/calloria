@@ -2,7 +2,7 @@
 
 ## Current source baseline
 
-The main source line has reached the v8.17.x series. v8.17.6 is the focused mobile-navigation improvement supplied in this package. A source version is not a declaration that the corresponding build is deployed or commercially certified; release status must be tied to CI, artifact, deployment and acceptance evidence.
+The main application shell identifies the current source line as **v8.19.5**. This is a source/release-line label, not proof that a production deployment has passed commercial certification. Release status must be tied to CI, build-artifact, deployment and acceptance evidence. The npm package version (**0.3.0**) is maintained separately from the application release label.
 
 ## Delivered capability areas in the current source tree
 
@@ -14,15 +14,15 @@ These are application capability areas, not claims that every external provider 
 - **Case management:** CRM, customer history, case follow-up, callback commitments and agent handover.
 - **Quality and leadership:** QA review, supervisor assistance, customer-promise control and workforce intelligence.
 - **Performance and progression:** shift records, performance views, career development and role progression.
-- **3D workplace:** interactive contact-centre environment, staff and office models, workstation interactions and device-aware controls.
+- **3D workplace:** interactive contact-centre environment, procedural staff and office models, workstation interactions, collision-aware movement and device-aware controls.
 - **RuffNeck service ecosystem:** customer support and product/service discovery workflows.
 - **Operations tooling:** routing, sales, support intake, voice operations, knowledge operations, reporting and organisation administration entry points.
-- **Mobile adaptation:** responsive layers and focused mobile workflows across the main simulator and specialist operations pages; v8.17.6 simplifies the main simulator's 17-destination phone navigation.
+- **Mobile adaptation:** responsive layers and focused mobile workflows across the main simulator and specialist operations pages.
 
 ## Priority 1 — Release reliability
 
-- Run and retain evidence for the full repository check, full test suite, Vite build and post-build model/entry-point audit on every release candidate.
-- Ensure source release labels, in-app version labels, package metadata, changelog and roadmap identify the same release lineage.
+- Run and retain evidence for the full repository check, full test suite, Vite build and post-build asset/entry-point audit on every release candidate.
+- Ensure source release labels, in-app release labels, package metadata, changelog and roadmap identify the same release lineage while clearly distinguishing package version from app release line.
 - Keep regression diagnostics useful without masking, skipping or quarantining failing tests.
 - Maintain reproducible dependency/runtime pins and review dependency/security advisories before production releases.
 
@@ -32,14 +32,13 @@ These are application capability areas, not claims that every external provider 
 - Verify every navigation destination, permission state, empty state, error state, back/close path and save/restore path.
 - Validate assessment, practical call, offer, OJT, active shift, customer work, CRM, handover, supervisor review and career progression as one continuous journey.
 - Validate keyboard navigation, focus management, contrast, screen-reader names, reduced motion and touch target sizes.
-- Measure real-device 3D frame time, memory, model download size and battery impact before making performance claims.
 
 ## Priority 3 — 3D assets and device performance
 
 - Revalidate commercial-use licences and provenance for every bundled model, texture, animation, font and sound asset.
 - Pin first-party copies of approved assets with recorded hashes and a maintained asset register.
-- Audit GLB file size, triangles, draw calls, material count, skeletons, animations, LODs and compression.
-- Test real model loading, fallbacks, low-memory behaviour and performance on representative mid-range Android devices and supported desktop hardware.
+- Audit mesh size, triangles, draw calls, material count, skeletons, animations, LODs and compression for any 3D asset promoted to production.
+- Test real rendering performance, low-memory behaviour and battery impact on representative mid-range Android devices and supported desktop hardware.
 - Provide tested quality presets and a clear fallback path where device capability is limited.
 
 ## Priority 4 — Commercial service operations

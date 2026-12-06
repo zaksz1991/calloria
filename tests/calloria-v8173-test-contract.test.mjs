@@ -5,7 +5,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-
 const here = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(here, '..');
 const replacementPreflight = path.resolve(projectRoot, 'tools/calloria-build-preflight.mjs');
@@ -67,13 +66,11 @@ const requiredFiles = [
   'js/workforce-trend-cloud-recovery-progress-engine-v808.js',
   'tests/workforce-trend-cloud-recovery-progress-v808.test.mjs'
 ];
-
 function writeFile(root, relativePath, content = '// fixture\n') {
   const full = path.join(root, relativePath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, content, 'utf8');
 }
-
 function validPackage() {
   return {
     name: 'calloria-fixture',
@@ -102,7 +99,6 @@ function validPackage() {
     allowScripts: { 'esbuild@0.25.12': true }
   };
 }
-
 function validWorkflow() {
   return [
     'name: CALLORIA fixture workflow',
@@ -119,7 +115,6 @@ function validWorkflow() {
     '          path: calloria-test-diagnostics/'
   ].join('\n') + '\n';
 }
-
 function createFixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'calloria-v8173-contract-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -141,7 +136,6 @@ function createFixture(t) {
   }
   return root;
 }
-
 function runPreflight(root) {
   return spawnSync(process.execPath, ['tools/calloria-build-preflight.mjs', '--manifest'], {
     cwd: root,
@@ -150,14 +144,12 @@ function runPreflight(root) {
     windowsHide: true
   });
 }
-
 test('valid package, diagnostic runner and both workflow artifact contracts pass', (t) => {
   const root = createFixture(t);
   const result = runPreflight(root);
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   assert.match(result.stdout, /both production CI workflows/);
 });
-
 test('preflight rejects npm test command drift that would desynchronise diagnostic discovery', (t) => {
   const root = createFixture(t);
   const pkgPath = path.join(root, 'package.json');
@@ -168,15 +160,13 @@ test('preflight rejects npm test command drift that would desynchronise diagnost
   assert.equal(result.status, 1);
   assert.match(result.stderr, /package\.json script "test" must be exactly/);
 });
-
 test('preflight rejects a missing diagnostic runner before workflow execution', (t) => {
   const root = createFixture(t);
-  fs.rmSync(path.join(root, runnerPath));
+  fs.rmSync(path.join(root, 'tools/calloria-node-test-diagnostic-v8172.mjs'));
   const result = runPreflight(root);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Missing tools\/calloria-node-test-diagnostic-v8172\.mjs/);
 });
-
 test('preflight rejects a workflow that does not upload diagnostics after failure', (t) => {
   const root = createFixture(t);
   const workflowPath = path.join(root, workflows[1]);
@@ -186,7 +176,6 @@ test('preflight rejects a workflow that does not upload diagnostics after failur
   assert.equal(result.status, 1);
   assert.match(result.stderr, /calloria-production-gate\.yml must upload calloria-test-diagnostics/);
 });
-
 test('preflight validates both production workflows independently', (t) => {
   const root = createFixture(t);
   const workflowPath = path.join(root, workflows[0]);

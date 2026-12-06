@@ -27,7 +27,6 @@ function renderCustomerIntelligence() {
   }
   viewRoot.innerHTML = 'test';
 }
-
 function activeAICloudContext() {
   return null;
 }
@@ -35,10 +34,13 @@ function activeAICloudContext() {
 
 test('engine transform adds realistic non-derogatory customer behaviour profiles and lines', () => {
   const result = transform(engineFixture, '/repo/js/customer-intelligence-engine.js');
-  assert.ok(result.code.includes("id: 'happy'"));
-  assert.ok(result.code.includes("id: 'playful'"));
-  assert.ok(result.code.includes("id: 'hostile'"));
+  // The plugin deliberately JSON-serialises injected personas so generated
+  // JavaScript remains valid when dialogue contains embedded line breaks.
+  assert.ok(result.code.includes('"id":"happy"'));
+  assert.ok(result.code.includes('"id":"playful"'));
+  assert.ok(result.code.includes('"id":"hostile"'));
   assert.ok(result.code.includes('I am overwhelmed'));
+  assert.ok(result.code.includes('\\n'), 'multiline dialogue must be escaped in generated source');
 });
 
 test('main transform inserts a synthetic 3D customer stage and lifecycle mount', () => {

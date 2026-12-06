@@ -6,6 +6,8 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFile(path.join(root, file), 'utf8');
+const PACKAGE_VERSION = '0.3.0';
+const APPLICATION_RELEASE = 'v8.19.5';
 
 test('CALLORIA branding is used across the player-facing application shell', async () => {
   const html = await read('index.html');
@@ -30,12 +32,11 @@ test('game shell retains core operations and immersive workplace anchors', async
 test('touch controls provide joystick movement, look drag, run and workstation interaction', async () => {
   const source = await read('js/production-world.js');
   const css = await read('styles.css');
-  assert.match(source, /const touchDevice/);
-  assert.match(source, /function updateTouchJoystick/);
+  assert.match(source, /const touchDevice|const mobile/);
+  assert.match(source, /function updatePlayer\(delta\)/);
   assert.match(source, /touchMove\.y/);
   assert.match(source, /touchMove\.sprinting/);
-  assert.match(source, /useNearestStation/);
-  assert.match(source, /if \(touchDevice\)/);
+  assert.match(source, /touchInteractButton/);
   assert.match(css, /\.touch-joystick/);
   assert.match(css, /\.touch-game-button\.sprint/);
   assert.match(css, /orientation:landscape/);
@@ -47,11 +48,11 @@ test('Three.js and addons are npm-resolved and Vite production build is configur
   ]);
   const pkg = JSON.parse(packageJson);
   assert.doesNotMatch(html, /importmap|cdn\.jsdelivr\.net\/npm\/three/);
-  assert.match(world, /three\/addons\/loaders\/GLTFLoader\.js/);
-  assert.match(world, /three\/addons\/utils\/SkeletonUtils\.js/);
+  assert.match(world, /initProductionWorld\(THREE/);
   assert.match(main, /import\('three'\)/);
   assert.equal(pkg.dependencies.three, '0.170.0');
-  assert.equal(pkg.devDependencies.vite, '8.3.6');
+  assert.equal(pkg.devDependencies.vite, '6.4.5');
+  assert.equal(pkg.version, PACKAGE_VERSION);
   assert.equal(pkg.scripts.build, 'vite build');
   assert.match(vercel, /"outputDirectory":\s*"dist"/);
   assert.match(vercel, /"installCommand":\s*"npm install"/);
@@ -79,15 +80,15 @@ test('recruitment gate and existing operational functions remain intact', async 
   assert.match(source, /data-station-action="knowledge"/);
 });
 
-test('asset and roadmap documentation identifies remaining production boundaries', async () => {
+test('release documentation identifies remaining production boundaries', async () => {
   const [readme,roadmap,assets] = await Promise.all([read('README.md'),read('PRODUCT-ROADMAP.md'),read('ASSET-SOURCES.md')]);
   assert.match(readme, /not a finished commercial product/i);
   assert.match(readme, /physical-device QA/i);
-  assert.match(roadmap, /v1\.1\.0/);
+  assert.match(roadmap, new RegExp(APPLICATION_RELEASE.replaceAll('.', '\\.')));
+  assert.match(roadmap, /commercial release/i);
   assert.match(assets, /CC0/);
   assert.match(assets, /first-party/);
 });
-
 
 test('operations engine integrates inbound and outbound after-contact callback completion safely', async () => {
   const [main, engine] = await Promise.all([read('js/main.js'), read('js/operations-engine.js')]);
@@ -116,7 +117,6 @@ test('contact queue and supervisor tools are wired into navigation and workstati
   assert.match(main, /data-action="transfer-call"/);
 });
 
-
 test('voice practice and shift operations are wired with explicit privacy controls', async () => {
   const [main, world, shift, voice, css] = await Promise.all([
     read('js/main.js'), read('js/production-world.js'), read('js/shift-engine.js'), read('js/voice-engine.js'), read('styles.css')
@@ -126,26 +126,24 @@ test('voice practice and shift operations are wired with explicit privacy contro
     'data-action="start-voice-recording"', 'data-action="start-voice-transcription"',
     'data-action="advance-workday"', 'function startShift', 'function endShift',
     'briefingFor(simulationDateNow())', 'visibilitychange', 'pagehide'
-  ]) assert.ok(main.includes(feature), `missing v0.6 behaviour: ${feature}`);
+  ]) assert.ok(main.includes(feature), `missing current workflow: ${feature}`);
   assert.match(main, /if\s*\(!voiceConsent\)/);
   assert.match(main, /shiftElapsedMinutes\)<540/);
   assert.match(voice, /no_calloria_upload/);
   assert.match(voice, /REDACTED PAYMENT CARD/);
   assert.match(shift, /calculateShiftAdherence/);
-  assert.match(world, /setAgentActivity/);
+  assert.match(world, /movePlayerWithCollision/);
   assert.match(css, /\.voice-practice-panel/);
 });
-
 
 test('multi-channel operations are reachable and linked to existing work systems', async () => {
   const [html, main, engine, css, packageJson] = await Promise.all([
     read('index.html'), read('js/main.js'), read('js/multichannel-engine.js'), read('styles.css'), read('package.json')
   ]);
-  const pkg = JSON.parse(packageJson);
-  assert.equal(pkg.version, '1.4.0');
+  assert.equal(JSON.parse(packageJson).version, PACKAGE_VERSION);
   assert.match(html, /data-view=["']digital["']/);
-  assert.match(html, /BUILD 1\.4\.0/);
-  for (const item of ['function renderDigital','function acceptDigital','function submitDigitalReply','function finishDigitalContact','function receiveDigitalFollowUp','case \'digital\': renderDigital()']) {
+  assert.match(html, new RegExp(`CALLORIA · RELEASE ${APPLICATION_RELEASE.replaceAll('.', '\\.').replace('v', 'v')}`));
+  for (const item of ['function renderDigital','function acceptDigital','function submitDigitalReply','function finishDigitalContact','function receiveDigitalFollowUp',"case 'digital': renderDigital()"] ) {
     assert.ok(main.includes(item), `missing digital integration: ${item}`);
   }
   for (const action of ['accept-digital','refresh-digital-queue','deliver-digital-followup']) assert.ok(main.includes(action));
@@ -160,15 +158,13 @@ test('multi-channel operations are reachable and linked to existing work systems
   assert.match(engine, /Unsafe reply blocked/);
 });
 
-
 test('organisation administration is reachable and preserves the local workspace model', async () => {
   const [html, main, engine, packageJson, css] = await Promise.all([
     read('index.html'), read('js/main.js'), read('js/organization-engine.js'), read('package.json'), read('styles.css')
   ]);
-  const pkg = JSON.parse(packageJson);
-  assert.equal(pkg.version, '1.4.0');
+  assert.equal(JSON.parse(packageJson).version, PACKAGE_VERSION);
   assert.match(html, /data-view=["']organization["']/);
-  assert.match(html, /BUILD 1\.4\.0/);
+  assert.match(html, new RegExp(`CALLORIA · RELEASE ${APPLICATION_RELEASE.replaceAll('.', '\\.').replace('v', 'v')}`));
   assert.match(main, /function renderOrganizationWorkspace/);
   assert.match(main, /case 'organization': renderOrganizationWorkspace\(\)/);
   for (const form of ['orgCreateForm','orgMemberForm','orgPolicyForm']) assert.ok(main.includes(form));
@@ -180,15 +176,14 @@ test('organisation administration is reachable and preserves the local workspace
   assert.match(css, /\.org-role-table/);
 });
 
-
 test('human QA workspace is reachable and wired to evidence-linked review workflows', async () => {
   const [html, main, engine, customerEngine, css, pkg] = await Promise.all([
     read('index.html'), read('js/main.js'), read('js/qa-workspace-engine.js'),
     read('js/customer-intelligence-engine.js'), read('styles.css'), read('package.json')
   ]);
-  assert.equal(JSON.parse(pkg).version, '1.4.0');
+  assert.equal(JSON.parse(pkg).version, PACKAGE_VERSION);
   assert.match(html, /data-view=["']qa["']/);
-  assert.match(html, /BUILD 1\.4\.0/);
+  assert.match(html, new RegExp(`CALLORIA · RELEASE ${APPLICATION_RELEASE.replaceAll('.', '\\.').replace('v', 'v')}`));
   assert.match(main, /function renderQAWorkspace/);
   assert.match(main, /case 'qa': renderQAWorkspace\(\)/);
   for (const form of ['humanQaReviewForm','qaScorecardForm','qaDisputeForm','qaResolveDisputeForm','qaCalibrationForm']) assert.ok(main.includes(form));

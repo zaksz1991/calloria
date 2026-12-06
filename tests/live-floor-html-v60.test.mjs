@@ -19,9 +19,21 @@ test('all literal DOM selectors in the controller exist in the page', () => {
   assert.deepEqual(missing, []);
 });
 
-test('all required local engine scripts load in dependency order', () => {
+test('all required local engine scripts load before the live-floor controller', () => {
   const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(scripts, ['/agent-workbench-engine.js', '/customer-journey-engine.js', '/live-floor-engine.js', '/live-floor.js']);
+  const requiredInOrder = [
+    '/agent-workbench-engine.js', '/customer-journey-engine.js', '/live-floor-engine.js',
+    '/customer-dynamics-engine.js', '/career-progression-engine.js', '/office-routine-engine.js',
+    '/voice-call-engine.js', '/digital-channel-engine.js', '/social-messaging-engine.js',
+    '/queue-routing-engine.js', '/commitment-engine.js', '/live-floor.js'
+  ];
+  let previous = -1;
+  for (const file of requiredInOrder) {
+    const index = scripts.indexOf(file);
+    assert.ok(index > previous, `Missing or out-of-order script: ${file}`);
+    previous = index;
+  }
+  assert.ok(scripts.every((file) => file.startsWith('/')), 'Live-floor scripts must use same-origin paths');
 });
 
 test('the page includes the required shift, queue, decision and wrap-up controls', () => {
