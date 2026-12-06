@@ -1,22 +1,25 @@
-# CALLORIA v8.19.9 — Obstacle-Aware Workstation Routing
+# CALLORIA v8.20.0 — Visible Workstation Route Trail
 
-A focused navigation upgrade for the existing CALLORIA 3D contact-centre floor.
+This cumulative source overlay extends v8.19.9 with a visible floor-level route ribbon in the 3D workplace. The existing A* route planner still determines the collision-safe path; the new feature renders its remaining waypoints as a low-profile teal path on the floor.
 
-## What changes
+## User-facing change
 
-- Replaces the direct-to-destination direction cue with an A* route computed against the same collision map used by player movement.
-- Guides the player around desks, chairs, reception counters and room partitions instead of pointing through obstacles.
-- Blocks diagonal corner-cutting and simplifies the route only where sampled line-of-sight checks remain collision-safe.
-- Routes to the safe standing position behind each workstation chair (`station.z + 2.18`), not into the chair collision footprint.
-- Changes the navigation arrow to the next route waypoint and displays `TURN LEFT`, `TURN RIGHT` or `GO STRAIGHT` with remaining route distance.
-- Moves the 3D destination beacon to the collision-safe route endpoint.
-- Replans only when the target workstation changes or the player moves at least 1.6 world units from the current route anchor. Failed plans are cached too, avoiding repeated A* work every frame.
-- Preserves existing joystick, sprint, camera look, collision movement, nearest-station callbacks and E / INTERACT workstation entry.
+When the player enters the 3D workplace in immersive mode and a clear route to a workstation exists, CALLORIA draws the remaining route on the floor. The trail advances when the next waypoint changes, disappears when the destination is in interaction range, and is hidden when there is no route or immersive navigation is closed.
 
-## Package boundary
+The existing direction arrow, distance, target label, route beacon, collision movement, joystick, sprint, multi-touch ownership and E / INTERACT behaviour remain in place. The trail is visual guidance only; it does not move the player or open a workstation automatically.
 
-This is a cumulative source overlay, not a complete CALLORIA application replacement. It contains the production 3D runtime replacement and all four local helper modules required by that runtime, including the v8.19.6–v8.19.8 helpers. It does not include the complete application, `.git`, `public/assets/`, GLB models, environment files, Supabase configuration or Vite project configuration.
+## Package contents
+
+- `js/production-world.js` — updated 3D runtime; includes the carried-forward pointer, collision, waypoint and A* integrations plus the visible route ribbon.
+- `js/calloria-route-trail-core-v8200.mjs` — dependency-free route-ribbon geometry builder.
+- `tests/calloria-visible-route-trail-v8200.test.mjs` — focused geometry and runtime integration tests.
+- Prior v8.19.6–v8.19.9 support modules and regression tests.
+- Source review, installation steps, changelog and verification report.
+
+## Requirements
+
+No additional npm dependency, environment variable, database migration, Supabase deployment or Vite plugin is required. The new module is imported directly by `js/production-world.js`.
 
 ## Verification boundary
 
-The bundled tests cover the route planner, collision rules, twelve actual workstation locations, existing wayfinding and multi-touch behavior. They do not replace a full Vite production build, browser/WebGL test, physical Android/iOS test or Vercel deployment.
+The included Node test suite, JavaScript syntax checks and local relative-import checks were run against this overlay. The complete application package/build configuration is not present in this overlay, so a full Vite production build, live WebGL rendering, physical Android/iOS testing and Vercel deployment have not been verified.

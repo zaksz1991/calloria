@@ -1,0 +1,448 @@
+TAP version 13
+# Subtest: an empty control slot can be acquired
+ok 1 - an empty control slot can be acquired
+  ---
+  duration_ms: 2.849145
+  type: 'test'
+  ...
+# Subtest: only the exact pointer ID owns a control
+ok 2 - only the exact pointer ID owns a control
+  ---
+  duration_ms: 0.140523
+  type: 'test'
+  ...
+# Subtest: a second pointer cannot release the first pointer owner
+ok 3 - a second pointer cannot release the first pointer owner
+  ---
+  duration_ms: 0.852008
+  type: 'test'
+  ...
+# Subtest: forced reset releases an owner during lifecycle interruption
+ok 4 - forced reset releases an owner during lifecycle interruption
+  ---
+  duration_ms: 0.746054
+  type: 'test'
+  ...
+# Subtest: camera, movement and sprint owners can coexist independently
+ok 5 - camera, movement and sprint owners can coexist independently
+  ---
+  duration_ms: 0.157804
+  type: 'test'
+  ...
+# Subtest: runtime uses the separately testable pointer ownership module
+ok 6 - runtime uses the separately testable pointer ownership module
+  ---
+  duration_ms: 0.286544
+  type: 'test'
+  ...
+# Subtest: camera look uses its own single-pointer owner
+ok 7 - camera look uses its own single-pointer owner
+  ---
+  duration_ms: 0.204925
+  type: 'test'
+  ...
+# Subtest: joystick and sprint use separate pointer owners
+ok 8 - joystick and sprint use separate pointer owners
+  ---
+  duration_ms: 0.404531
+  type: 'test'
+  ...
+# Subtest: unrelated pointer end events cannot stop an owned joystick or sprint
+ok 9 - unrelated pointer end events cannot stop an owned joystick or sprint
+  ---
+  duration_ms: 0.323402
+  type: 'test'
+  ...
+# Subtest: blur, hidden page, pagehide, immersive changes and context loss reset controls
+ok 10 - blur, hidden page, pagehide, immersive changes and context loss reset controls
+  ---
+  duration_ms: 0.662814
+  type: 'test'
+  ...
+# Subtest: forced release clears captures only after clearing ownership
+ok 11 - forced release clears captures only after clearing ownership
+  ---
+  duration_ms: 0.303448
+  type: 'test'
+  ...
+# Subtest: A* route goes around a blocking wall instead of pointing through it
+ok 12 - A* route goes around a blocking wall instead of pointing through it
+  ---
+  duration_ms: 13.105163
+  type: 'test'
+  ...
+# Subtest: route simplification preserves collision clearance along every segment
+ok 13 - route simplification preserves collision clearance along every segment
+  ---
+  duration_ms: 0.956039
+  type: 'test'
+  ...
+# Subtest: diagonal corner cutting is prevented
+ok 14 - diagonal corner cutting is prevented
+  ---
+  duration_ms: 0.286106
+  type: 'test'
+  ...
+# Subtest: destination inside an obstacle is snapped to a nearby walkable approach point
+ok 15 - destination inside an obstacle is snapped to a nearby walkable approach point
+  ---
+  duration_ms: 0.429348
+  type: 'test'
+  ...
+# Subtest: route points remain inside collision-world bounds and outside all obstacles
+ok 16 - route points remain inside collision-world bounds and outside all obstacles
+  ---
+  duration_ms: 2.878043
+  type: 'test'
+  ...
+# Subtest: route returns null for malformed inputs or unreachable goals
+ok 17 - route returns null for malformed inputs or unreachable goals
+  ---
+  duration_ms: 1.615402
+  type: 'test'
+  ...
+# Subtest: start and destination can be safely snapped to traversable grid cells
+ok 18 - start and destination can be safely snapped to traversable grid cells
+  ---
+  duration_ms: 3.967451
+  type: 'test'
+  ...
+# Subtest: route guidance chooses the next turn and derives relative steering
+ok 19 - route guidance chooses the next turn and derives relative steering
+  ---
+  duration_ms: 0.52024
+  type: 'test'
+  ...
+# Subtest: route guidance advances to the next point after reaching a waypoint
+ok 20 - route guidance advances to the next point after reaching a waypoint
+  ---
+  duration_ms: 0.755655
+  type: 'test'
+  ...
+# Subtest: guidance validates missing or malformed route data
+ok 21 - guidance validates missing or malformed route data
+  ---
+  duration_ms: 0.371838
+  type: 'test'
+  ...
+# Subtest: runtime imports route planner and caches planning until meaningful player movement
+ok 22 - runtime imports route planner and caches planning until meaningful player movement
+  ---
+  duration_ms: 0.75245
+  type: 'test'
+  ...
+# Subtest: runtime directs the arrow to the next route waypoint and beacon to a safe endpoint
+ok 23 - runtime directs the arrow to the next route waypoint and beacon to a safe endpoint
+  ---
+  duration_ms: 0.217208
+  type: 'test'
+  ...
+# Subtest: route cache resets when immersive wayfinding is hidden
+ok 24 - route cache resets when immersive wayfinding is hidden
+  ---
+  duration_ms: 0.145982
+  type: 'test'
+  ...
+# Subtest: all twelve production workstations have a collision-safe route from reception spawn
+ok 25 - all twelve production workstations have a collision-safe route from reception spawn
+  ---
+  duration_ms: 81.929041
+  type: 'test'
+  ...
+# Subtest: circle/AABB detects an actual overlap
+ok 26 - circle/AABB detects an actual overlap
+  ---
+  duration_ms: 0.938512
+  type: 'test'
+  ...
+# Subtest: circle/AABB treats exact tangency as passable
+ok 27 - circle/AABB treats exact tangency as passable
+  ---
+  duration_ms: 0.684267
+  type: 'test'
+  ...
+# Subtest: circle/AABB does not block a nearby diagonal point outside the radius
+ok 28 - circle/AABB does not block a nearby diagonal point outside the radius
+  ---
+  duration_ms: 0.138697
+  type: 'test'
+  ...
+# Subtest: invalid obstacle coordinates fail closed
+ok 29 - invalid obstacle coordinates fail closed
+  ---
+  duration_ms: 0.100979
+  type: 'test'
+  ...
+# Subtest: player radius is respected at each world boundary
+ok 30 - player radius is respected at each world boundary
+  ---
+  duration_ms: 0.325115
+  type: 'test'
+  ...
+# Subtest: player is blocked when its capsule overlaps an obstacle
+ok 31 - player is blocked when its capsule overlaps an obstacle
+  ---
+  duration_ms: 0.110825
+  type: 'test'
+  ...
+# Subtest: player remains clear when its capsule does not reach an obstacle
+ok 32 - player remains clear when its capsule does not reach an obstacle
+  ---
+  duration_ms: 0.219705
+  type: 'test'
+  ...
+# Subtest: clear movement preserves the requested world-space delta
+ok 33 - clear movement preserves the requested world-space delta
+  ---
+  duration_ms: 0.366097
+  type: 'test'
+  ...
+# Subtest: movement stops before crossing a solid obstacle
+ok 34 - movement stops before crossing a solid obstacle
+  ---
+  duration_ms: 0.471533
+  type: 'test'
+  ...
+# Subtest: swept substeps prevent tunnelling through a thin obstacle
+ok 35 - swept substeps prevent tunnelling through a thin obstacle
+  ---
+  duration_ms: 1.450324
+  type: 'test'
+  ...
+# Subtest: axis-separated resolution allows sliding alongside a wall
+ok 36 - axis-separated resolution allows sliding alongside a wall
+  ---
+  duration_ms: 0.251432
+  type: 'test'
+  ...
+# Subtest: large movement deltas are subdivided and remain inside world bounds
+ok 37 - large movement deltas are subdivided and remain inside world bounds
+  ---
+  duration_ms: 0.331529
+  type: 'test'
+  ...
+# Subtest: invalid movement requests are rejected
+ok 38 - invalid movement requests are rejected
+  ---
+  duration_ms: 0.866382
+  type: 'test'
+  ...
+# Subtest: approach side behind a station chair remains reachable for interaction
+ok 39 - approach side behind a station chair remains reachable for interaction
+  ---
+  duration_ms: 0.125641
+  type: 'test'
+  ...
+# Subtest: approach side cannot pass through the desk and chair footprint
+ok 40 - approach side cannot pass through the desk and chair footprint
+  ---
+  duration_ms: 0.159316
+  type: 'test'
+  ...
+# Subtest: all twelve workstation approach points remain collision-safe
+ok 41 - all twelve workstation approach points remain collision-safe
+  ---
+  duration_ms: 0.244026
+  type: 'test'
+  ...
+# Subtest: all twelve workstation stations are reachable through the central aisle
+ok 42 - all twelve workstation stations are reachable through the central aisle
+  ---
+  duration_ms: 12.113844
+  type: 'test'
+  ...
+# Subtest: runtime imports the collision engine and moves the player through it
+ok 43 - runtime imports the collision engine and moves the player through it
+  ---
+  duration_ms: 13.776677
+  type: 'test'
+  ...
+# Subtest: empty or invalid station collections return no cue
+ok 44 - empty or invalid station collections return no cue
+  ---
+  duration_ms: 1.176406
+  type: 'test'
+  ...
+# Subtest: nearest target uses the safe positive-Z workstation approach point
+ok 45 - nearest target uses the safe positive-Z workstation approach point
+  ---
+  duration_ms: 0.309475
+  type: 'test'
+  ...
+# Subtest: nearest station is selected by distance to its approach point
+ok 46 - nearest station is selected by distance to its approach point
+  ---
+  duration_ms: 0.1928
+  type: 'test'
+  ...
+# Subtest: equal-distance station ties preserve input order
+ok 47 - equal-distance station ties preserve input order
+  ---
+  duration_ms: 0.404474
+  type: 'test'
+  ...
+# Subtest: straight-ahead target has zero relative bearing
+ok 48 - straight-ahead target has zero relative bearing
+  ---
+  duration_ms: 0.209815
+  type: 'test'
+  ...
+# Subtest: target to the right produces a positive 90-degree bearing
+ok 49 - target to the right produces a positive 90-degree bearing
+  ---
+  duration_ms: 0.122386
+  type: 'test'
+  ...
+# Subtest: target to the left produces a negative 90-degree bearing
+ok 50 - target to the left produces a negative 90-degree bearing
+  ---
+  duration_ms: 0.161322
+  type: 'test'
+  ...
+# Subtest: relative bearing accounts for the runtime yaw convention
+ok 51 - relative bearing accounts for the runtime yaw convention
+  ---
+  duration_ms: 0.471677
+  type: 'test'
+  ...
+# Subtest: bearing wraps correctly when the target is behind the player
+ok 52 - bearing wraps correctly when the target is behind the player
+  ---
+  duration_ms: 0.367847
+  type: 'test'
+  ...
+# Subtest: distance is measured to the approach point and rounded to one decimal
+ok 53 - distance is measured to the approach point and rounded to one decimal
+  ---
+  duration_ms: 0.546019
+  type: 'test'
+  ...
+# Subtest: interaction range includes the exact configured boundary
+ok 54 - interaction range includes the exact configured boundary
+  ---
+  duration_ms: 0.184052
+  type: 'test'
+  ...
+# Subtest: outside interaction range remains an approach cue
+ok 55 - outside interaction range remains an approach cue
+  ---
+  duration_ms: 0.087809
+  type: 'test'
+  ...
+# Subtest: invalid station positions are skipped without invalidating valid stations
+ok 56 - invalid station positions are skipped without invalidating valid stations
+  ---
+  duration_ms: 0.096875
+  type: 'test'
+  ...
+# Subtest: negative or non-finite interaction radius safely falls back to the default
+ok 57 - negative or non-finite interaction radius safely falls back to the default
+  ---
+  duration_ms: 0.139228
+  type: 'test'
+  ...
+# Subtest: angle normalisation stays within the signed half-turn interval
+ok 58 - angle normalisation stays within the signed half-turn interval
+  ---
+  duration_ms: 0.093868
+  type: 'test'
+  ...
+# Subtest: runtime imports wayfinding helper and connects it to nearest-station state
+ok 59 - runtime imports wayfinding helper and connects it to nearest-station state
+  ---
+  duration_ms: 0.282956
+  type: 'test'
+  ...
+# Subtest: runtime provides an accessible HUD and 3D beacon that do not intercept controls
+ok 60 - runtime provides an accessible HUD and 3D beacon that do not intercept controls
+  ---
+  duration_ms: 0.212453
+  type: 'test'
+  ...
+# Subtest: wayfinding hides outside immersive mode and is disposed with the runtime
+ok 61 - wayfinding hides outside immersive mode and is disposed with the runtime
+  ---
+  duration_ms: 0.187115
+  type: 'test'
+  ...
+# Subtest: straight route creates a correctly sized flat ribbon
+ok 62 - straight route creates a correctly sized flat ribbon
+  ---
+  duration_ms: 2.473038
+  type: 'test'
+  ...
+# Subtest: L-shaped route creates two joined ribbon segments without non-finite joins
+ok 63 - L-shaped route creates two joined ribbon segments without non-finite joins
+  ---
+  duration_ms: 0.287132
+  type: 'test'
+  ...
+# Subtest: consecutive duplicate points are removed before triangulation
+ok 64 - consecutive duplicate points are removed before triangulation
+  ---
+  duration_ms: 0.131261
+  type: 'test'
+  ...
+# Subtest: invalid points are skipped and malformed collections fail safely
+ok 65 - invalid points are skipped and malformed collections fail safely
+  ---
+  duration_ms: 0.325331
+  type: 'test'
+  ...
+# Subtest: one point or a fully duplicate route creates no visible segment
+ok 66 - one point or a fully duplicate route creates no visible segment
+  ---
+  duration_ms: 0.14128
+  type: 'test'
+  ...
+# Subtest: ribbon dimensions are bounded and elevation remains above the floor
+ok 67 - ribbon dimensions are bounded and elevation remains above the floor
+  ---
+  duration_ms: 0.145598
+  type: 'test'
+  ...
+# Subtest: sharp reversals keep joins finite and cap miter growth
+ok 68 - sharp reversals keep joins finite and cap miter growth
+  ---
+  duration_ms: 0.225999
+  type: 'test'
+  ...
+# Subtest: production runtime imports the route ribbon geometry core
+ok 69 - production runtime imports the route ribbon geometry core
+  ---
+  duration_ms: 1.903959
+  type: 'test'
+  ...
+# Subtest: runtime builds a transparent, non-interactive floor ribbon from the remaining A* route
+ok 70 - runtime builds a transparent, non-interactive floor ribbon from the remaining A* route
+  ---
+  duration_ms: 0.743329
+  type: 'test'
+  ...
+# Subtest: route trail advances only when the station, route or next waypoint changes
+ok 71 - route trail advances only when the station, route or next waypoint changes
+  ---
+  duration_ms: 0.458423
+  type: 'test'
+  ...
+# Subtest: route trail hides when wayfinding ends, route is unavailable or interaction range is reached
+ok 72 - route trail hides when wayfinding ends, route is unavailable or interaction range is reached
+  ---
+  duration_ms: 0.345572
+  type: 'test'
+  ...
+# Subtest: route trail geometry is disposed with the 3D runtime
+ok 73 - route trail geometry is disposed with the 3D runtime
+  ---
+  duration_ms: 0.142153
+  type: 'test'
+  ...
+1..73
+# tests 73
+# suites 0
+# pass 73
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 576.721085

@@ -19,6 +19,7 @@ import {
 import { movePlayerWithCollision } from './calloria-player-collision-core-v8197.mjs';
 import { getWayfindingCue } from './calloria-wayfinding-core-v8198.mjs';
 import { findCollisionAwareRoute, getRouteGuidance } from './calloria-route-planning-core-v8199.mjs';
+import { buildRouteRibbonGeometry } from './calloria-route-trail-core-v8200.mjs';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const isInput = (target) => Boolean(target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT|BUTTON/.test(target.tagName)));
@@ -983,6 +984,19 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   // A single restrained beacon marks the currently nearest safe workstation approach point.
   // It is visual guidance only; station access still requires the normal interaction callback.
   const wayfindingBeacon = new THREE.Group();
+  const wayfindingTrailMaterial = new THREE.MeshBasicMaterial({
+    color: '#55e6c8', transparent: true, opacity: 0.72, depthWrite: false,
+    side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1
+  });
+  materials.push(wayfindingTrailMaterial);
+  const wayfindingTrail = new THREE.Mesh(new THREE.BufferGeometry(), wayfindingTrailMaterial);
+  wayfindingTrail.name = 'CALLORIA workstation route trail';
+  wayfindingTrail.renderOrder = 2;
+  wayfindingTrail.visible = false;
+  scene.add(wayfindingTrail);
+  let wayfindingTrailStationId = null;
+  let wayfindingTrailRoute = null;
+  let wayfindingTrailPointIndex = -1;
   let wayfindingRoute = null;
   let wayfindingRoutePlanned = false;
   let wayfindingRouteStationId = null;
@@ -1004,6 +1018,40 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
   wayfindingBeacon.add(wayfindingRing, wayfindingBeam, wayfindingOrb);
   wayfindingBeacon.visible = false;
   scene.add(wayfindingBeacon);
+
+  function hideWayfindingTrail() {
+    wayfindingTrail.visible = false;
+    wayfindingTrailStationId = null;
+    wayfindingTrailRoute = null;
+    wayfindingTrailPointIndex = -1;
+  }
+
+  function updateWayfindingTrail(cue, routeGuidance) {
+    if (!cue || cue.withinRange || !wayfindingRoute || !routeGuidance || !routeGuidance.direction) {
+      hideWayfindingTrail();
+      return;
+    }
+    const pointIndex = Math.max(1, routeGuidance.pointIndex);
+    if (wayfindingTrailStationId === cue.stationId && wayfindingTrailRoute === wayfindingRoute && wayfindingTrailPointIndex === pointIndex) return;
+
+    // Begin at the last reached route node and draw only the remaining path.
+    const remainingPoints = wayfindingRoute.points.slice(Math.max(0, pointIndex - 1));
+    const ribbon = buildRouteRibbonGeometry(remainingPoints, { width: 0.17, elevation: 0.055 });
+    if (ribbon.segmentCount < 1) { hideWayfindingTrail(); return; }
+
+    const nextGeometry = new THREE.BufferGeometry();
+    nextGeometry.setAttribute('position', new THREE.BufferAttribute(ribbon.positions, 3));
+    nextGeometry.setIndex(Array.from(ribbon.indices));
+    nextGeometry.computeBoundingSphere();
+    const previousGeometry = wayfindingTrail.geometry;
+    wayfindingTrail.geometry = nextGeometry;
+    previousGeometry.dispose();
+    wayfindingTrail.visible = true;
+    wayfindingTrailStationId = cue.stationId;
+    wayfindingTrailRoute = wayfindingRoute;
+    wayfindingTrailPointIndex = pointIndex;
+  }
+
   function updatePlayer(delta) {
     const forwardInput = clamp((keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - touchMove.y, -1, 1);
     const sideInput = clamp((keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + touchMove.x, -1, 1);
@@ -1180,6 +1228,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     if (!immersive || !cue) {
       wayfindingHud.hidden = true;
       wayfindingBeacon.visible = false;
+      hideWayfindingTrail();
       wayfindingRoute = null;
       wayfindingRoutePlanned = false;
       wayfindingRouteStationId = null;
@@ -1206,6 +1255,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
     }
     const routeGuidance = wayfindingRoute ? getRouteGuidance(player, wayfindingRoute) : null;
     const routeAvailable = Boolean(routeGuidance);
+    updateWayfindingTrail(cue, routeGuidance);
     const beaconTarget = wayfindingRoute?.goal || { x: cue.x, z: cue.z };
     wayfindingBeacon.visible = routeAvailable;
     if (routeAvailable) wayfindingBeacon.position.set(beaconTarget.x, 0, beaconTarget.z);
@@ -1413,6 +1463,7 @@ export async function initProductionWorld(THREE, host, callbacks = {}) {
       });
       textures.forEach((texture) => texture.dispose?.());
       materials.forEach((material) => material.dispose?.());
+      wayfindingTrail.geometry.dispose?.();
       geometries.forEach((geometry) => geometry.dispose?.());
       renderer.dispose(); host.replaceChildren();
     }
