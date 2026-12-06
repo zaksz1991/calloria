@@ -1,30 +1,16 @@
-CALLORIA UNITY 6 WEB SIMULATION INTEGRATION
-Build label: v8.20.22
-Repository: zaksz1991/calloria
-Source check: public main branch (vite.config.js, index.html, js/main.js inspected)
-Unity Editor: 6000.3.30f1 (Unity 6.3 LTS)
-Input System: com.unity.inputsystem 1.20.2
+CALLORIA Unity 6.3 LTS integration scope v8.20.23
 
-WHAT THIS PACKAGE DOES
-- Adds an optional Unity Web player behind CALLORIA's existing Play action.
-- Creates a procedural third-person contact-centre environment with 11 named areas.
-- Supports keyboard, mouse and touch movement; nearby stations can be interacted with.
-- Sends station selections to CALLORIA's current HTML station panel.
-- Leaves JS recruitment/employment, customer operations, CRM/cases, QA, shift and save logic authoritative.
-- Falls back to the existing Three.js world when a compiled Unity player is absent or fails to start.
-- Fails production build only after CALLORIA_REQUIRE_UNITY6_WEB=1 is deliberately enabled.
+Targeted full integration package. It is not a complete CALLORIA repository replacement.
 
-WHAT THIS PACKAGE DOES NOT CLAIM
-- No compiled Unity Web player (.wasm/.data/.framework.js/.loader.js) is included.
-- No Unity Editor / C# compilation was run in this environment.
-- No actual Unity WebGL build or desktop/mobile browser run was performed.
-- Procedural people and furniture are prototype geometry, not final licensed/photoreal assets.
-- This does not replace the existing JS customer/contact centre business simulation.
-- It does not complete or clear the separate CALLORIA 373-file CI regression suite.
+Contains:
+- Complete Unity project source and Editor build menu.
+- Unity browser bridge and host.
+- Guided applicant and employee floor-orientation gameplay.
+- Vite transform/integration plugin and complete Vite config replacement.
+- Base and new Unity integration tests.
+- Unity Web build acceptance guide and installation documentation.
 
-INTEGRATION SAFETY
-- The Vite replacement is complete and adds only the Unity plugin import and final plugin registration to the publicly inspected main-branch config.
-- The alternative diff is supplied for review.
-- The main.js transformer checks exact entry/exit anchors and refuses an unrecognised source shape.
-- The browser runtime validates same-origin Unity asset paths and verifies the manifest plus four player files.
-- Three.js remains the fallback until Unity files are built and committed.
+Does not contain:
+- Compiled Unity Web player output (.wasm).
+- The rest of the CALLORIA repository or its node_modules.
+- Unity commercial certification or browser/device QA evidence.

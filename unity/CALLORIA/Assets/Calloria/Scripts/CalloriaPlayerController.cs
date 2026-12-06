@@ -6,6 +6,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
     private CharacterController character;
     private Transform cameraTransform;
     private CalloriaStationMarker nearbyStation;
+    private CalloriaOrientationMission orientationMission;
     private CalloriaStationMarker[] stationMarkers = System.Array.Empty<CalloriaStationMarker>();
     private Vector3 velocity;
     private float yaw;
@@ -31,6 +32,8 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         character = controller;
         cameraTransform = cameraTarget;
         stationMarkers = FindObjectsByType<CalloriaStationMarker>(FindObjectsSortMode.None);
+        orientationMission = GetComponent<CalloriaOrientationMission>();
+        if (orientationMission == null) orientationMission = gameObject.AddComponent<CalloriaOrientationMission>();
     }
 
     public void SetContext(string name, string role, bool isHired, int playerLevel)
@@ -39,6 +42,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         playerRole = string.IsNullOrWhiteSpace(role) ? "Candidate" : role;
         hired = isHired;
         level = Mathf.Clamp(playerLevel, 1, 99);
+        orientationMission?.SetPlayerContext(hired, transform);
     }
 
     private void Update()
@@ -250,6 +254,7 @@ public sealed class CalloriaPlayerController : MonoBehaviour
             CalloriaBridge.EmitStationSelected(1, "Recruitment access required · " + nearbyStation.stationLabel);
             return;
         }
+        orientationMission?.RecordStationInteraction(nearbyStation);
         nearbyStation.Interact();
     }
 
@@ -302,5 +307,6 @@ public sealed class CalloriaPlayerController : MonoBehaviour
         }
 
         GUI.Label(new Rect(Screen.width - 300f * scale, 20f * scale, 280f * scale, 30f * scale), "SIMULATED OPERATIONS · NO LIVE CALLS");
+        orientationMission?.DrawOverlay(scale);
     }
 }

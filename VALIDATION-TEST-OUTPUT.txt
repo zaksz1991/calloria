@@ -1,65 +1,149 @@
 TAP version 13
-# [CALLORIA Unity 6] Verified Unity 6000.3.30f1 Web player in /tmp/calloria-unity6-pass-Jr3ZPp/dist.
+# [CALLORIA Unity 6] Verified Unity 6000.3.30f1 Web player in /tmp/calloria-unity6-pass-TCnSlN/dist.
 # Subtest: main.js bridge uses the current production-world entry and exit anchors
 ok 1 - main.js bridge uses the current production-world entry and exit anchors
   ---
-  duration_ms: 1.713528
+  duration_ms: 1.373598
   type: 'test'
   ...
 # Subtest: main.js transform refuses unknown source anchors instead of silently breaking launch
 ok 2 - main.js transform refuses unknown source anchors instead of silently breaking launch
   ---
-  duration_ms: 0.892377
+  duration_ms: 0.657091
   type: 'test'
   ...
 # Subtest: index transform installs the Unity host before the existing CALLORIA main module
 ok 3 - index transform installs the Unity host before the existing CALLORIA main module
   ---
-  duration_ms: 0.289139
+  duration_ms: 0.228536
   type: 'test'
   ...
 # Subtest: index transform leaves non-simulator pages untouched
 ok 4 - index transform leaves non-simulator pages untouched
   ---
-  duration_ms: 0.174234
+  duration_ms: 0.103805
   type: 'test'
   ...
 # Subtest: Vite plugin transforms only js/main.js and leaves other modules untouched
 ok 5 - Vite plugin transforms only js/main.js and leaves other modules untouched
   ---
-  duration_ms: 0.406754
+  duration_ms: 0.234989
   type: 'test'
   ...
 # Subtest: Vite plugin validates the Unity manifest and all production player files
 ok 6 - Vite plugin validates the Unity manifest and all production player files
   ---
-  duration_ms: 8.365006
+  duration_ms: 5.955433
   type: 'test'
   ...
 # Subtest: Vite plugin rejects a manifest that points at a missing Unity player artifact
 ok 7 - Vite plugin rejects a manifest that points at a missing Unity player artifact
   ---
-  duration_ms: 3.663632
+  duration_ms: 3.098238
   type: 'test'
   ...
 # Subtest: complete Vite config replacement preserves the repository build entries and registers Unity exactly once
 ok 8 - complete Vite config replacement preserves the repository build entries and registers Unity exactly once
   ---
-  duration_ms: 0.582924
+  duration_ms: 0.719869
   type: 'test'
   ...
 # Subtest: Unity browser host preserves Input System controls and never resizes the WebGL canvas backing store manually
 ok 9 - Unity browser host preserves Input System controls and never resizes the WebGL canvas backing store manually
   ---
-  duration_ms: 0.906305
+  duration_ms: 0.704463
   type: 'test'
   ...
-1..9
-# tests 9
+# Subtest: candidate orientation mission follows recruitment then OJT access
+ok 10 - candidate orientation mission follows recruitment then OJT access
+  ---
+  duration_ms: 1.162867
+  type: 'test'
+  ...
+# Subtest: employee orientation mission covers customer care, QA and knowledge guidance
+ok 11 - employee orientation mission covers customer care, QA and knowledge guidance
+  ---
+  duration_ms: 0.360766
+  type: 'test'
+  ...
+# Subtest: orientation progress only advances when the current required station is used
+ok 12 - orientation progress only advances when the current required station is used
+  ---
+  duration_ms: 0.506901
+  type: 'test'
+  ...
+# Subtest: mission director is attached to the player and receives the current employment context
+ok 13 - mission director is attached to the player and receives the current employment context
+  ---
+  duration_ms: 2.176867
+  type: 'test'
+  ...
+# Subtest: candidate access gate executes before an orientation stop can be recorded
+ok 14 - candidate access gate executes before an orientation stop can be recorded
+  ---
+  duration_ms: 0.62496
+  type: 'test'
+  ...
+# Subtest: Unity bridge emits only allow-listed, bounded orientation events
+ok 15 - Unity bridge emits only allow-listed, bounded orientation events
+  ---
+  duration_ms: 0.250074
+  type: 'test'
+  ...
+# Subtest: orientation is explicitly not training sign-off and does not persist independent progress
+ok 16 - orientation is explicitly not training sign-off and does not persist independent progress
+  ---
+  duration_ms: 0.66598
+  type: 'test'
+  ...
+# Subtest: browser host validates simulation event identity, type and numeric bounds
+ok 17 - browser host validates simulation event identity, type and numeric bounds
+  ---
+  duration_ms: 0.44901
+  type: 'test'
+  ...
+# Subtest: main bridge forwards orientation events but never mutates employment or OJT records
+ok 18 - main bridge forwards orientation events but never mutates employment or OJT records
+  ---
+  duration_ms: 1.796356
+  type: 'test'
+  ...
+# Subtest: browser host accepts a valid orientation event and forwards its bounded payload
+ok 19 - browser host accepts a valid orientation event and forwards its bounded payload
+  ---
+  duration_ms: 2.014006
+  type: 'test'
+  ...
+# Subtest: browser host rejects forged, unknown or out-of-range orientation events
+ok 20 - browser host rejects forged, unknown or out-of-range orientation events
+  ---
+  duration_ms: 1.049685
+  type: 'test'
+  ...
+# Subtest: candidate can preview the Training & OJT area without opening employee-only training records
+ok 21 - candidate can preview the Training & OJT area without opening employee-only training records
+  ---
+  duration_ms: 0.200086
+  type: 'test'
+  ...
+# Subtest: orientation overlay provides directional guidance and nearby interaction prompts
+ok 22 - orientation overlay provides directional guidance and nearby interaction prompts
+  ---
+  duration_ms: 0.140314
+  type: 'test'
+  ...
+# Subtest: Unity package remains pinned to the verified 6.3 LTS editor and matching Input System
+ok 23 - Unity package remains pinned to the verified 6.3 LTS editor and matching Input System
+  ---
+  duration_ms: 0.16356
+  type: 'test'
+  ...
+1..23
+# tests 23
 # suites 0
-# pass 9
+# pass 23
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 111.384844
+# duration_ms 173.906098

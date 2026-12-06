@@ -65,10 +65,27 @@ window.addEventListener('calloria:unity-progress',event=>{
 window.addEventListener('calloria:unity-message',event=>{
   const detail=event.detail||{};
   if(detail.type==='stationSelected'){
+    const stationId=Number(detail.stationId)||1;
     const label=String(detail.label||'CALLORIA workstation').slice(0,80);
+    if(!state.hired&&stationId===2){
+      const panel=$('#stationPanel');
+      if(panel){
+        panel.innerHTML = '<div class="station-panel-top"><div><span class="panel-kicker">TRAINING PATHWAY PREVIEW</span><h3>Training &amp; OJT</h3></div><button type="button" class="station-close" data-station-close aria-label="Close">×</button></div><p>New employees complete product knowledge, CRM practice, call shadowing and supervised customer-care exercises here. Training records and trainer sign-off unlock only after an employment offer is accepted.</p><div class="station-panel-actions"><button class="station-action primary" type="button" data-station-action="recruitment">Continue recruitment</button><button class="station-action" type="button" data-station-close>Return to floor</button></div>';
+        panel.classList.remove('hidden');
+      }
+      return;
+    }
     open3dStationPanel({id:Number(detail.stationId)||1,label});
     const heading=$('#stationPanel h3');
     if(heading&&state.hired)heading.textContent=label;
+  }
+  if(detail.type==='simulationEvent'){
+    window.dispatchEvent(new CustomEvent('calloria:unity-simulation-event',{detail}));
+    if(detail.event==='orientation_completed'){
+      const status=$('#assetStatus');
+      if(status)status.textContent='UNITY 6 · FLOOR ORIENTATION COMPLETE';
+      if(typeof toast==='function')toast('Floor orientation completed. This does not replace OJT evidence or trainer sign-off.','success');
+    }
   }
 });`);
   return code;
@@ -123,7 +140,7 @@ export function calloriaUnity6IntegrationPlugin() {
   let root = process.cwd();
   let outputDir = path.resolve(process.cwd(), 'dist');
   return {
-    name: 'calloria-unity6-integration-v82022',
+    name: 'calloria-unity6-integration-v82023',
     enforce: 'post',
     configResolved(config) {
       root = config.root || process.cwd();

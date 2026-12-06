@@ -33,6 +33,25 @@ public sealed class CalloriaBridge : MonoBehaviour
         public string unityVersion;
     }
 
+    [Serializable]
+    private sealed class SimulationMessage
+    {
+        public string type = "simulationEvent";
+        public string eventName;
+        public string missionId;
+        public int stationId;
+        public int step;
+        public int total;
+        public bool completed;
+    }
+
+    private static readonly string[] AllowedSimulationEvents =
+    {
+        "orientation_started",
+        "orientation_step_completed",
+        "orientation_completed"
+    };
+
     private CalloriaWorldController world;
 
     public void ApplyPlayerContext(string json)
@@ -70,13 +89,31 @@ public sealed class CalloriaBridge : MonoBehaviour
 
     public static void EmitStationSelected(int stationId, string label)
     {
-        var payload = new StationMessage { stationId = stationId, label = label ?? "CALLORIA workstation" };
+        var payload = new StationMessage { stationId = Mathf.Clamp(stationId, 1, 20), label = label ?? "CALLORIA workstation" };
         Send(JsonUtility.ToJson(payload));
     }
 
     public static void EmitWorldReady()
     {
         Send(JsonUtility.ToJson(new WorldReadyMessage { unityVersion = Application.unityVersion }));
+    }
+
+    public static void EmitSimulationEvent(string eventName, string missionId, int stationId, int step, int total, bool completed)
+    {
+        if (Array.IndexOf(AllowedSimulationEvents, eventName) < 0) return;
+        if (missionId != "candidate-floor-orientation" && missionId != "employee-floor-orientation") return;
+        var safeTotal = Mathf.Clamp(total, 1, 10);
+        var safeStep = Mathf.Clamp(step, 0, safeTotal);
+        var payload = new SimulationMessage
+        {
+            eventName = eventName,
+            missionId = missionId,
+            stationId = Mathf.Clamp(stationId, 1, 20),
+            step = safeStep,
+            total = safeTotal,
+            completed = completed
+        };
+        Send(JsonUtility.ToJson(payload));
     }
 
     private static void Send(string json)

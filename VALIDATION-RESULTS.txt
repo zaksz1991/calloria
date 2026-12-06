@@ -1,22 +1,25 @@
-CALLORIA UNITY 6 INTEGRATION VALIDATION
+CALLORIA UNITY 6.3 LTS INTEGRATION v8.20.23
 
-JavaScript syntax checks:
+JavaScript syntax validation:
 - build/calloria-unity6-integration-v82022.mjs: PASS
 - js/calloria-unity6-host.js: PASS
-- replacements/vite.config.js: PASS
+- replacements/vite.config.js: PASS (inherited base integration check)
+- tests/calloria-unity6-simulation-v82023.test.mjs: PASS
 
-Node integration tests:
-- 9 tests
-- 9 passed
-- 0 failed
-- Tests cover transformation anchors, host-before-main injection, non-simulator page exclusion, Vite plugin target, Unity manifest file contract, missing-player rejection, complete Vite config registration, host input contract and build settings.
+Node contract tests:
+- Guided simulation tests: 14 passed, 0 failed
+- Base Unity integration tests: 9 passed, 0 failed
+- Targeted total: 23 passed, 0 failed
 
-Not run / not available in this environment:
-- Unity Editor compile / C# compilation
-- Unity Web build generation
-- Full CALLORIA repository Node regression suite
-- Vercel production build
-- Desktop browser acceptance
-- Android Chrome / iOS Safari physical-device acceptance
+Archive integrity:
+- ZIP validation: PASS
 
-Important: The passing 9-test result is local integration-test evidence only. It is not proof that Unity C# compiles or that a Web player is ready for production.
+Not run / not available:
+- Unity Editor C# compilation
+- Unity Web player generation (.loader.js/.data/.framework.js/.wasm)
+- Full CALLORIA 373-file serial Node regression suite
+- Full production Vite build with this package installed
+- Live Vercel deployment
+- Desktop browser play / physical Android Chrome / iOS Safari acceptance
+
+Important: Node source-contract tests do not prove Unity C# compilation or Web player runtime behavior. The package includes no compiled Unity player. Do not set CALLORIA_REQUIRE_UNITY6_WEB=1 until a real player is generated, committed and verified.

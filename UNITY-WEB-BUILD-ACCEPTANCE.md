@@ -1,36 +1,51 @@
-# CALLORIA Unity 6 Web build — acceptance record
+# CALLORIA Unity 6.3 LTS browser build acceptance — v8.20.23
 
 ## Build identity
 
-- Editor: Unity 6.3 LTS `6000.3.30f1` (supported through December 2027)
-- Input package: `com.unity.inputsystem` `1.20.2` (released for Editor 6000.3)
-- Target: Web / browser (Unity BuildTarget.WebGL scripting enum)
-- Output: `public/unity/calloria/`
-- Web compression: Disabled in this integration to avoid requiring special `.br` / `.gz` / `.unityweb` response headers on the static hosting path. Browser data caching is enabled for repeat visits.
-- Engine-side product label: `CALLORIA`
+- Editor: Unity 6.3 LTS `6000.3.30f1`.
+- Input package: `com.unity.inputsystem` `1.20.2`.
+- Target: Web / browser (Unity `BuildTarget.WebGL`).
+- Output: `public/unity/calloria/CALLORIA/`.
+- Product version: `8.20.23`.
+- Compression: Disabled for the configured static hosting path; do not change without configuring and verifying correct response headers.
 
-## Required GUI checks
+## Unity Editor acceptance
 
 | Area | Required result |
 |---|---|
-| Unity project import | Unity Hub opens project on the pinned 6000.3.30f1 editor; Package Manager resolves Input System without errors. |
-| Input setting | Player → Other Settings → Configuration shows Input System Package (New) or Both. |
-| Editor compile | No red C# compiler errors; bootstrap scene opens. |
-| Web build | CALLORIA → Build → Build Web Player for Vercel succeeds and creates all four expected artifacts: loader JS, data, framework JS and WASM. |
-| Initial load | The Unity player loads only after Play is selected; the page does not download Unity during the recruitment landing screen. |
-| Desktop movement | WASD/arrow keys move; hold right mouse and move to look; Shift runs; E interacts with a nearby station. |
-| Touch movement | Left-side drag moves with a visible joystick; right-side drag looks; hold the lower-right RUN area to sprint; tap USE near a station. |
-| Recruitment access | Applicants remain on the recruitment access path; employee-only station selections show the existing secured access panel. |
-| Employee access | A hired profile can use the station panel and launch the existing CALLORIA operations screens. |
-| Persistence | Employment, shift, customer, queue and CRM state continues to come from the existing CALLORIA JavaScript state layer. |
-| Exit/re-entry | Exit returns to CALLORIA; re-enter resumes the existing Unity instance without creating duplicate player worlds. |
-| Fallback | Removing the Unity manifest while release enforcement is off returns to Three.js; with `CALLORIA_REQUIRE_UNITY6_WEB=1`, the Vite build fails intentionally. |
-| Device validation | Test current desktop Chrome/Edge and Android Chrome/iOS Safari on physical devices at narrow and wide viewport sizes. |
+| Project import | Opens with the pinned Editor and resolves the Input System package. |
+| Input configuration | Input System Package (New) or Both is active. |
+| C# compile | No red compiler errors. |
+| Bootstrap | Runtime creates one CALLORIA world, bridge and player. |
+| Web build | Build menu generates loader JS, data, framework JS, WASM and manifest. |
+| Product metadata | Generated manifest says productVersion `8.20.23` and Editor 6000.3.x. |
 
-## Known limitations before commercial sign-off
+## Runtime acceptance
 
-- The included environment and staff are procedural greybox/prototype art, not the finished visual asset set.
-- No Unity Editor compilation or Web player build has been executed by this packaging environment. The included sources and build menu are integration scaffolding, not proof of a compiled player.
-- No real device performance, battery, browser memory, accessibility or thermal tests have been executed.
-- WebGL build size and first-load time must be measured after the Unity build; do not enable mandatory Unity release enforcement until the player has been built, committed and tested.
-- The integration bridges station selection and preserves the current JavaScript business logic. It does not yet add Unity-native call simulation, bespoke animation state machines, multiplayer networking, voice capture or persistent database writes.
+| Test | Required result |
+|---|---|
+| Play start | Unity loads only after the user selects Play. |
+| Desktop movement | WASD/arrows move; right mouse drag looks; Shift runs; E interacts. |
+| Mobile movement | Left-side touch moves; right-side touch looks; RUN and USE areas work without accidental page scrolling. |
+| Candidate floor route | Reception → Training & OJT preview. |
+| Candidate access | Candidate can preview training but employee training records remain locked until offer acceptance. |
+| Employee floor route | Training & OJT → Inbound customer care → QA → Knowledge & service guide. |
+| Route order | Correct current stop advances the tour; another station does not skip an objective. |
+| Guidance | Mission panel shows current stop, direction, approximate distance and nearby USE prompt. |
+| Station operation | Interacting with an operational station still opens the existing CALLORIA station panel and JavaScript workflows. |
+| Employment context | Current hired/not-hired status from JavaScript selects the correct route. |
+| Event validation | Only allow-listed orientation events and bounded fields are forwarded by the browser host. |
+| Business authority | No Unity-side employment, OJT evidence, certification, salary, QA or CRM records are created. |
+| Exit/re-entry | Unity pauses and resumes without duplicate worlds or player instances. |
+| Fallback | Missing manifest falls back to Three.js unless Unity release enforcement is explicitly enabled. |
+| Device checks | Test current desktop Chrome/Edge, Android Chrome and iOS Safari on physical devices. |
+
+## Commercial-release blockers
+
+- Unity Editor C# compilation has not been run in this packaging environment.
+- The actual browser player has not been built; no compiled WASM player is supplied.
+- Browser/WebGL rendering, memory, initial-load size, runtime stability and mobile thermal/battery behavior are unverified.
+- Full CALLORIA Node suite, production build and Vercel deployment have not been run with this package applied.
+- Procedural office and staff geometry are greybox placeholders, not final art assets.
+
+Do not describe the Unity build as compiled, deployed or commercially certified until the required acceptance checks pass.

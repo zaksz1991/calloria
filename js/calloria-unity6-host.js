@@ -4,6 +4,8 @@
   const CONFIG_URL = '/unity/calloria/calloria-unity-config.json';
   const ROOT_ID = 'calloria-unity6-root';
   const MAX_PIXEL_RATIO = 1.5;
+  const ALLOWED_MISSIONS = new Set(['candidate-floor-orientation', 'employee-floor-orientation']);
+  const ALLOWED_SIMULATION_EVENTS = new Set(['orientation_started', 'orientation_step_completed', 'orientation_completed']);
   let configPromise = null;
   let loaderPromise = null;
   let unityInstance = null;
@@ -103,7 +105,7 @@
           streamingAssetsUrl: safePath(config.streamingAssetsUrl || '/unity/calloria/CALLORIA/StreamingAssets', 'streamingAssetsUrl'),
           companyName: config.companyName || 'RuffNeck Entertainment',
           productName: config.productName || 'CALLORIA',
-          productVersion: config.productVersion || '8.20.22',
+          productVersion: config.productVersion || '8.20.23',
           matchWebGLToCanvasSize: true,
           devicePixelRatio: Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
         };
@@ -119,7 +121,7 @@
       } catch (error) {
         console.warn('CALLORIA Unity player context could not be applied:', error);
       }
-      emit('calloria:unity-ready', { unityVersion: config.unityVersion, productVersion: config.productVersion || '8.20.22' });
+      emit('calloria:unity-ready', { unityVersion: config.unityVersion, productVersion: config.productVersion || '8.20.23' });
       target.canvas.focus({ preventScroll: true });
       return true;
     })().catch((error) => {
@@ -161,7 +163,18 @@
       return true;
     }
     if (message.type === 'simulationEvent') {
-      emit('calloria:unity-message', { type: 'simulationEvent', event: String(message.event || '').slice(0, 60) });
+      const eventName = String(message.eventName || '');
+      const missionId = String(message.missionId || '');
+      const stationId = Number(message.stationId);
+      const step = Number(message.step);
+      const total = Number(message.total);
+      if (!ALLOWED_SIMULATION_EVENTS.has(eventName) || !ALLOWED_MISSIONS.has(missionId)) return false;
+      if (!Number.isInteger(stationId) || stationId < 1 || stationId > 20) return false;
+      if (!Number.isInteger(step) || !Number.isInteger(total) || total < 1 || total > 10 || step < 0 || step > total) return false;
+      emit('calloria:unity-message', {
+        type: 'simulationEvent', event: eventName, missionId, stationId, step, total,
+        completed: message.completed === true
+      });
       return true;
     }
     return false;

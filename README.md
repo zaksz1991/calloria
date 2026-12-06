@@ -1,28 +1,60 @@
-# CALLORIA Unity 6.3 LTS integration — v8.20.22
+# CALLORIA Unity 6.3 LTS simulation integration — v8.20.23
 
-This is a targeted integration kit for the CALLORIA repository, not a replacement for the whole repository.
+This is a targeted integration package for the CALLORIA repository. It is not a full repository replacement.
 
-Unity version is pinned to **Unity 6.3 LTS 6000.3.30f1**, a currently supported LTS line. Unity lists support through December 2027. The Input System package is pinned to **1.20.2**, released for Editor 6000.3.
+## Engine and platform pin
 
-## What this incorporates
+- Unity Editor: **6.3 LTS `6000.3.30f1`**.
+- Input System: **`com.unity.inputsystem` `1.20.2`**.
+- Browser target: Unity Web / `BuildTarget.WebGL` scripting API.
+- Generated player destination: `public/unity/calloria/CALLORIA/`.
+- Generated manifest: `public/unity/calloria/calloria-unity-config.json`.
 
-- A Unity 6.3 LTS (`6000.3.30f1`) Web player project pinned for the CALLORIA workplace simulator.
-- An Input System (`com.unity.inputsystem` 1.20.2) player controller for keyboard, mouse and touchscreen.
-- A third-person 3D contact-centre floor with 11 operational zones, staff placeholders, desks, monitors, lighting, collision and station prompts.
-- A browser bridge that opens CALLORIA's existing station operation panel when a Unity station is selected.
-- A Vite integration plugin that swaps the Unity Web player into the current game canvas after the player chooses Play, with the existing Three.js workplace retained as a fallback.
-- A Vite build audit that rejects an incomplete Unity Web player when a manifest is present.
-- A separate optional Android APK build menu. This does not replace the WebGL release.
+Unity lists the selected Editor as released December 3, 2026 and the 6.3 LTS support period through December 2027. Unity's package documentation lists Input System 1.20.2 as released for Editor 6000.3.
 
-## Runtime boundary
+## What is included
 
-Unity is the 3D world, player movement, spatial navigation and station interaction layer. The existing CALLORIA JavaScript engines remain authoritative for recruitment, employment access, shifts, queues, customer interactions, CRM, cases, QA, performance and saved progress. Selecting a station opens the existing CALLORIA operation panel. The Unity scene does not make live telephone calls, send real outbound communications, or create a second independent employment database.
+### Unity 6 workplace simulation
 
-The included office and staff are procedural prototype geometry. No third-party character packs, paid assets, or unverified stock models are bundled. Import approved/licensed GLB characters and environment assets in a later art pass; do not represent the procedural placeholders as finished photorealistic assets.
+- Procedurally generated 3D contact-centre floor with 11 operational areas.
+- Third-person player movement, keyboard/mouse controls, touchscreen movement/look/run/use controls.
+- Player role and employment context passed from CALLORIA's existing JavaScript application.
+- Station interaction using proximity, E key or touch USE.
+- Candidate and employee route-based floor orientation mission.
+- Direction, distance, current objective and step counter.
+- Existing business operations open in the CALLORIA HTML operation panel after a station is selected.
 
-## Integration paths
+### Guided simulation routes
 
-Copy the folders into the matching locations in the CALLORIA repository:
+Applicant route:
+1. Reception & recruitment.
+2. Training & OJT preview. Candidates see an informational preview only; employee training records remain locked until employment is accepted.
+
+Employee route:
+1. Training & OJT.
+2. Inbound customer care.
+3. Quality assurance.
+4. Knowledge & service guide.
+
+The route advances only when the current required stop is interacted with. The browser receives a typed, bounded `calloria:unity-simulation-event` event.
+
+### Existing CALLORIA business engines stay authoritative
+
+Unity provides the 3D environment, player movement, navigation, stations, tutorial guidance and scene interaction. Existing JavaScript engines remain responsible for employment, shifts, queues, customer interactions, telephony simulation, CRM, cases, OJT evidence, trainer approval, QA, performance and persistence.
+
+The guided orientation mission does not award OJT evidence, employment status, certification, salary, XP or persistent progress. It is a floor navigation tutorial only. No live calls or real outbound communications are performed by this Unity scene.
+
+### Browser integration and fallback
+
+- Unity host loads only when a player chooses Play; recruitment pages do not eagerly download the Unity runtime.
+- Existing Three.js world remains the fallback when the Unity Web player is absent or fails to initialise.
+- The Vite plugin validates the Unity manifest and all required player files.
+- Set `CALLORIA_REQUIRE_UNITY6_WEB=1` only after a real Unity player has been built, committed and accepted in browsers. Otherwise, the default optional fallback remains enabled.
+- The Unity host validates message type, mission identity, event names and numeric bounds before forwarding orientation events.
+
+## Repository paths
+
+Copy folders into matching repository paths:
 
 - `build/` → repository `build/`
 - `js/` → repository `js/`
@@ -30,29 +62,24 @@ Copy the folders into the matching locations in the CALLORIA repository:
 - `unity/CALLORIA/` → repository `unity/CALLORIA/`
 - `public/unity/calloria/` → repository `public/unity/calloria/`
 
-Replace the repository root `vite.config.js` with `replacements/vite.config.js`. This is a complete 178-line replacement reconstructed from the repository public `main` branch source inspected for this integration, with only the Unity integration import and final plugin registration added. The matching minimal diff is also supplied at `patches/vite.config.patch`. Do not use this replacement against a newer or modified Vite config without reconciling its differences first.
+Replace the root `vite.config.js` with `replacements/vite.config.js`. This file is a complete replacement based on the public repository configuration inspected for this package. Reconcile it first if the repository's current Vite configuration has changed since this integration was prepared.
 
-## Build Unity Web player in the Editor
+## Build the actual Web player in Unity Editor
 
-1. Install Unity Hub and Unity Editor **6000.3.30f1**. Add the **Web Build Support** module (Unity 6 labels the browser target Web; the Editor scripting API retains the `WebGL` build target name). Add **Android Build Support** only for the optional APK build.
-2. Open Unity Hub → **Add** → **Add project from disk** and select `unity/CALLORIA` from the repository.
-3. Let Unity Package Manager resolve `com.unity.inputsystem` 1.20.2.
-4. Open **Edit → Project Settings → Player → Other Settings → Configuration**. Set **Active Input Handling** to **Input System Package (New)** or **Both**. Do not set it to **Input Manager (Old)**.
-5. In Unity Editor, select **CALLORIA → Build → Build Web Player for Vercel**.
-6. The menu creates the WebGL player and `calloria-unity-config.json` under `public/unity/calloria/`. Keep the entire generated folder, including `CALLORIA/Build/` and `CALLORIA/StreamingAssets/`, in the repository.
-7. Commit the integration sources and generated player files. After the player is committed, set the Vercel environment variable `CALLORIA_REQUIRE_UNITY6_WEB` to `1` so a missing/incomplete Unity player fails the production build instead of silently falling back.
+1. Install Unity Hub and Editor **6000.3.30f1** with the **Web Build Support** module.
+2. Open the project at `unity/CALLORIA` using Unity Hub.
+3. Let Package Manager resolve Input System 1.20.2.
+4. Set Player → Other Settings → Configuration → Active Input Handling to **Input System Package (New)** or **Both**.
+5. Confirm there are no C# compiler errors.
+6. In the Editor select **CALLORIA → Build → Build Web Player for Vercel**.
+7. Confirm the generated `public/unity/calloria/CALLORIA/Build/` folder contains the loader JS, data, framework JS and WASM files, plus the generated manifest.
+8. Commit the generated player together with the integration sources.
+9. Run the full CALLORIA Node regression suite and production build before changing the Vercel environment enforcement variable.
 
-The build script enables Unity Web data caching for repeat visits. The build script creates the bootstrap scene when missing. A runtime bootstrap adds the procedural Calloria world automatically, so no manual scene assembly is required for this vertical slice.
+The build script also has a separate optional Android APK menu. Android Build Support is needed only for that separate target.
 
-## Browser behavior
+## Validation status
 
-- If the compiled Unity player is present and passes the manifest check, Play launches Unity.
-- If the compiled Unity player is absent and `CALLORIA_REQUIRE_UNITY6_WEB` is not enabled, Play uses the existing Three.js simulator.
-- If the Unity player fails to initialize, CALLORIA falls back to the existing Three.js simulator and logs the Unity failure to the browser console.
-- On a successful Unity station interaction, the existing CALLORIA HTML station panel opens and the existing JavaScript workflow continues.
+The included Node-side checks pass: 14 new guided-simulation tests and 9 base Unity integration tests. The archive ZIP integrity check also passes.
 
-## Test coverage
-
-`tests/calloria-unity6-integration-v82022.test.mjs` covers exact source anchors, safe failure when anchors change, script injection order, plugin targeting, Web build manifest/file validation and the Input System/host contract.
-
-The Node-side integration test is not a substitute for opening the Unity project, compiling C#, building WebGL, or testing on physical phones. The Unity Editor build and browser/device tests have not been run in this environment. The kit does not contain a compiled `.wasm` Web player; until the Unity Editor build is generated and committed, CALLORIA deliberately continues to use its existing Three.js world.
+Not verified by this packaging environment: Unity C# compilation, Unity Web player generation, WebGL runtime, full CALLORIA 373-file regression suite, production Vite build with these files applied, production Vercel deploy, or physical-device browser acceptance. The package does not contain a compiled `.wasm` player. Until the Unity Editor build is generated and accepted, CALLORIA continues to use the existing Three.js simulation.

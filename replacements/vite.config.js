@@ -128,7 +128,7 @@ export default defineConfig({
     calloriaOrganizationAdminMobileV8168Plugin(),
     // v8.17.0 adapts the integrated Supervisor Desk and Customer Promise Control views for phones.
     calloriaSupervisorCommandCentreMobileV8170Plugin(),
-    // v8.20.22: Unity 6.3 LTS WebGL world bridged to CALLORIA's existing operations UI.
+    // v8.20.23: Unity 6.3 LTS guided simulation bridged to CALLORIA's existing operations UI.
     calloriaUnity6IntegrationPlugin()
   ],
   build: {
