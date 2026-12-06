@@ -1,9 +1,5 @@
-# CALLORIA v8.20.18 — Node UMD test loader
+# CALLORIA v8.20.19 — UMD Diagnostic Wiring Completion
 
-A narrowly scoped Node 22 test-only compatibility patch based on the uploaded GitHub Actions diagnostics from commit `8406dee`.
+This release completes the v8.20.18 Node UMD test-loader integration that was prepared but not fully connected to the live npm test/preflight/diagnostic paths. It ensures the loader is applied consistently to the npm test script, build preflight, aggregate serial test run and every isolated per-file diagnostic rerun.
 
-The loader classifies an explicit allowlist of classic browser UMD modules under `public/` as CommonJS while Node runs automated tests. It does not modify browser runtime code, Vite bundling, production output or application behaviour.
-
-Read `ROOT-CAUSE-TRIAGE.md`, then apply `PATCH-INSTRUCTIONS-v8.20.18.md` and `INSTALL-GUI-v8.20.18.md`.
-
-**Scope:** two new test files plus surgical edits to the npm test command, build preflight, diagnostic runner and test contract. The stale npm preflight fixture is supplied as a complete replacement. This package does not claim to resolve the full 615-failure report.
+No browser engine, Vite plugin, production page, migration, environment secret or asset binary is changed.

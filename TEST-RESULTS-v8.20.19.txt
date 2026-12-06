@@ -1,0 +1,19 @@
+CALLORIA v8.20.19 — FOCUSED TEST RESULTS
+Runtime: Node.js v22.16.0
+Command: node --test tests/calloria-public-umd-loader-v82018.test.mjs tests/calloria-diagnostic-loader-wiring-v82019.test.mjs tests/package-manifest.test.mjs tests/npm-install-policy-v703.test.mjs
+
+Tests: 22
+Passed: 22
+Failed: 0
+Skipped: 0
+Cancelled: 0
+
+Coverage:
+- Classic UMD APIs load through ESM default imports and createRequire().
+- Non-allowlisted public JavaScript remains native ESM.
+- Aggregate and per-file diagnostic invocations use the same test-only loader.
+- The diagnostic runner still reports deliberate failures and records per-file outputs.
+- npm manifest, Node runtime, pinned dependencies, esbuild approval, preinstall, source-check and v8 recovery command contracts remain present.
+- npm install/preflight synthetic policy cases pass.
+
+Scope limitation: These are focused package tests, not the complete CALLORIA repository test suite.

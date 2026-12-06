@@ -15,7 +15,8 @@ const EXPECTED_CHECK = 'node tools/calloria-build-preflight.mjs --manifest && no
 
 const requiredFiles = [
   'tools/calloria-v8-integration-audit.mjs',
-  'tools/calloria-node-test-diagnostic-v8172.mjs',
+  'tests/helpers/calloria-public-umd-loader-v82018.mjs',
+  'tests/calloria-public-umd-loader-v82018.test.mjs',
   'build/calloria-workforce-development-suite-v8.mjs',
   'build/calloria-production-integration-gate-v8.mjs',
   'build/calloria-workforce-trend-cloud-sync-v801.mjs',
@@ -79,7 +80,7 @@ function fixture() {
   fs.writeFileSync(path.join(root, 'tools/calloria-build-artifact-audit.mjs'), 'export {};\n');
   fs.writeFileSync(path.join(root, 'tools/calloria-navigation-integrity-audit.mjs'), 'export {};\n');
   fs.writeFileSync(path.join(root, 'tools/calloria-v8-integration-audit.mjs'), 'export {};\n');
-  fs.writeFileSync(path.join(root, 'tools/calloria-node-test-diagnostic-v8172.mjs'), 'export {};\n');
+  fs.writeFileSync(path.join(root, 'tools/calloria-node-test-diagnostic-v8172.mjs'), fs.readFileSync(path.resolve(here, '../tools/calloria-node-test-diagnostic-v8172.mjs')));
   fs.writeFileSync(path.join(root, '.npmrc'), 'strict-allow-scripts=true\n');
   fs.writeFileSync(path.join(root, 'build/calloria-third-person-player-plugin.mjs'), "const marker = '__CALLORIA_THIRD_PERSON_PLAYER_V26__';\nconst plugin = { enforce: 'post' };\nconst warn = context.warn?.('safe skip');\nexport { marker, plugin, warn };\n");
   fs.writeFileSync(path.join(root, 'build/plugin.js'), 'export default {};\n');
